@@ -1,0 +1,427 @@
+/* ------------------------------------------------------------------ schémas (src/illustrations) */
+.fig-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.fig-text {
+  font-family: var(--f-ui);
+  fill: var(--ink);
+}
+.fig-sub {
+  fill: var(--ink-2);
+}
+.fig-blue { --tone: var(--tk-blue); }
+.fig-yellow { --tone: var(--tk-yellow); }
+.fig-red { --tone: var(--tk-red); }
+.fig-green { --tone: var(--tk-green); }
+.fig-violet { --tone: var(--tk-violet); }
+.fig-ink { --tone: var(--ink); }
+.fig-plain { --tone: var(--ink); }
+.fig-before { --tone: var(--series-before); }
+.fig-after { --tone: var(--series-after); }
+
+/* Épaisseurs par défaut seulement si l'élément n'en précise pas (un attribut SVG ne l'emporterait pas sur le CSS). */
+.fig-box {
+  fill: color-mix(in srgb, var(--tone) 15%, var(--paper));
+  stroke: var(--ink);
+}
+.fig-box:not([stroke-width]) {
+  stroke-width: 2;
+}
+.fig-box.fig-plain {
+  fill: var(--paper);
+}
+.fig-box.fig-yellow {
+  fill: color-mix(in srgb, var(--tone) 26%, var(--paper));
+}
+.fig-box.is-strong {
+  stroke-width: 3.2;
+}
+.fig-arrow path {
+  stroke: var(--tone, var(--ink));
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.fig-arrow.fig-plain path,
+.fig-arrow.fig-ink path {
+  stroke: var(--ink-2);
+}
+.fig-badge {
+  fill: var(--tone);
+}
+.fig-badge__t {
+  font-family: var(--f-ui);
+  fill: var(--paper);
+}
+.fig-badgeg.fig-yellow .fig-badge__t {
+  fill: #1c2b4b;
+}
+.fig-shape {
+  fill: var(--tone);
+  stroke: var(--ink);
+  stroke-linejoin: round;
+}
+.fig-shape.is-empty {
+  fill: var(--paper);
+  stroke: var(--ink-3);
+  stroke-dasharray: 3 3;
+}
+.fig-line {
+  stroke: var(--ink-2);
+  fill: none;
+}
+.fig-line:not([stroke-width]) {
+  stroke-width: 1.6;
+}
+.fig-grid {
+  stroke: var(--rule);
+  fill: none;
+}
+.fig-grid:not([stroke-width]) {
+  stroke-width: 1;
+}
+.fig-fill {
+  fill: color-mix(in srgb, var(--tone) 22%, transparent);
+  stroke: var(--tone);
+}
+.fig-fill:not([stroke-width]) {
+  stroke-width: 2.4;
+}
+.fig-stroke {
+  fill: none;
+  stroke: var(--tone);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.fig-stroke:not([stroke-width]) {
+  stroke-width: 2.6;
+}
+.fig-dot {
+  fill: var(--tone);
+  stroke: var(--paper);
+}
+.fig-dot:not([stroke-width]) {
+  stroke-width: 2;
+}
+.fig-road {
+  fill: none;
+  stroke: var(--sunk);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Texte posé sur un trait : liseré de la couleur du fond */
+.fig-halo text {
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 6px;
+  stroke-linejoin: round;
+}
+
+/* Agrandir un schéma */
+.fig {
+  position: relative;
+}
+.fig__zoom {
+  position: absolute;
+  top: 0.2rem;
+  right: 0.2rem;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.fig:hover .fig__zoom,
+.fig__zoom:focus-visible {
+  opacity: 1;
+}
+@media (hover: none) {
+  .fig__zoom {
+    opacity: 1;
+  }
+}
+html:not(.js) .fig__zoom {
+  display: none;
+}
+.figzoom .modal__inner {
+  width: min(96vw, 1400px);
+  max-width: none;
+}
+.figzoom svg {
+  width: 100%;
+  height: auto;
+  max-height: 80vh;
+}
+/* Sur téléphone, les schémas gardent un texte lisible : ils défilent horizontalement (ou s'agrandissent). */
+@media (max-width: 600px) {
+  .fig__frame {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+  .fig__frame > svg {
+    min-width: 500px;
+  }
+  .fig__frame:has(> svg[viewBox^="0 0 6"]) > svg {
+    min-width: 540px;
+  }
+  .anim__stage {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+  .anim__stage > svg {
+    min-width: 470px;
+  }
+}
+
+/* ------------------------------------------------------------------ animations (lecteur) */
+.anim {
+  margin: 1.8rem 0;
+  border: 2px solid var(--ink);
+  border-radius: var(--r-card, 14px);
+  background: var(--paper);
+  overflow: hidden;
+}
+.anim__head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.7rem 1rem 0.2rem;
+  font: 700 var(--fs-ui) / 1.35 var(--f-ui);
+}
+.anim__stage {
+  position: relative;
+  padding: 0.4rem 0.8rem;
+}
+.anim__stage > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 70vh;
+}
+.anim__poster {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--paper) 35%, transparent);
+  border: 0;
+  cursor: pointer;
+  color: var(--ink);
+}
+.anim__poster span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1.3rem 0.75rem 1rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font: 700 var(--fs-ui) / 1.2 var(--f-ui);
+  box-shadow: var(--shadow-float);
+  transition: transform 0.15s;
+}
+.anim__poster:hover span,
+.anim__poster:focus-visible span {
+  transform: scale(1.04);
+}
+.anim__poster .icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.anim__caption {
+  min-height: 3.2em;
+  margin: 0;
+  padding: 0.55rem 1rem;
+  border-top: 1px solid var(--rule);
+  background: var(--sunk);
+  font: 400 var(--fs-ui) / 1.45 var(--f-ui);
+}
+.anim__caption b {
+  margin-right: 0.35rem;
+}
+.anim__controls {
+  display: grid;
+  grid-template-columns: auto auto auto 1fr auto;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  padding: 0.45rem 0.7rem;
+  border-top: 1px solid var(--rule);
+}
+.anim__controls .iconbtn {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+.anim__play {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 50%;
+}
+.anim__play:hover {
+  background: var(--pen);
+}
+.anim__track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 6rem;
+}
+.anim__track input {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--pen);
+  height: 2.2rem;
+  cursor: pointer;
+}
+.anim__ticks {
+  position: absolute;
+  inset: auto 0.45rem 0.25rem;
+  height: 0.5rem;
+  pointer-events: none;
+}
+.anim__ticks i {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: var(--ink-3);
+}
+.anim__time {
+  font: 600 var(--fs-small) / 1 var(--f-ui);
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.anim__opts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.9rem;
+  padding: 0.1rem 1rem 0.6rem;
+  font: 600 var(--fs-small) / 1.3 var(--f-ui);
+  color: var(--ink-2);
+}
+.anim__opts label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+}
+.anim__opts input {
+  accent-color: var(--pen);
+  width: 1.05rem;
+  height: 1.05rem;
+}
+.anim__speed {
+  min-width: 3.2rem;
+  padding: 0.35rem 0.6rem;
+  border: 1.5px solid var(--rule-strong);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 700 var(--fs-small) / 1 var(--f-ui);
+  cursor: pointer;
+}
+.anim__dl {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.anim__dl .icon {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+.anim__steps {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 !important;
+  padding: 0.2rem 1rem 0.8rem !important;
+}
+.anim__steps li {
+  margin: 0 !important;
+}
+.anim__steps button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.7rem 0.3rem 0.35rem;
+  border: 1.5px solid var(--rule-strong);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink-2);
+  font: 600 var(--fs-small) / 1.2 var(--f-ui);
+  cursor: pointer;
+}
+.anim__steps button i {
+  display: grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background: var(--sunk);
+  font-style: normal;
+  font-size: 0.78rem;
+}
+.anim__steps button[aria-current="step"] {
+  border-color: var(--ink);
+  color: var(--ink);
+  background: var(--pen-wash);
+}
+.anim__steps button[aria-current="step"] i,
+.anim__steps button.is-done i {
+  background: var(--ink);
+  color: var(--paper);
+}
+.anim__transcript {
+  border-top: 1px solid var(--rule);
+  padding: 0.5rem 1rem;
+  font: 400 var(--fs-small) / 1.5 var(--f-ui);
+}
+.anim__transcript summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+.anim__transcript ol {
+  margin: 0.5rem 0 0.2rem;
+}
+.anim figcaption {
+  padding: 0.6rem 1rem 0.8rem;
+  border-top: 1px solid var(--rule);
+  font: 400 var(--fs-small) / 1.5 var(--f-ui);
+  color: var(--ink-2);
+}
+.anim:fullscreen {
+  display: flex;
+  flex-direction: column;
+  border: 0;
+  border-radius: 0;
+  overflow: auto;
+}
+.anim:fullscreen .anim__stage {
+  flex: 1;
+  display: grid;
+  place-items: center;
+}
+.anim:fullscreen .anim__stage > svg {
+  max-height: calc(100vh - 14rem);
+}
+/* Sans JavaScript : l'image finale et le texte de l'animation restent lisibles. */
+html:not(.js) .anim__poster,
+html:not(.js) .anim__controls,
+html:not(.js) .anim__opts,
+html:not(.js) .anim__steps {
+  display: none;
+}
+@media (max-width: 520px) {
+  .anim__controls {
+    grid-template-columns: auto auto auto 1fr;
+  }
+  .anim__time {
+    grid-column: 1 / -1;
+    justify-self: end;
+    order: 5;
+  }
+}

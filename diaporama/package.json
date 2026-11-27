@@ -1,0 +1,13 @@
+{
+  "name": "diaporama-initiation-remediation-cognitive",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Trame de la présentation orale : de la réhabilitation psychosociale à la remédiation cognitive.",
+  "scripts": {
+    "build": "node build_deck.js"
+  },
+  "dependencies": {
+    "jszip": "^3.10.1",
+    "pptxgenjs": "^4.0.1"
+  }
+}

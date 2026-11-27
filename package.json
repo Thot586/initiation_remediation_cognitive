@@ -1,0 +1,32 @@
+{
+  "name": "initiation-remediation-cognitive",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Module d’autoformation : de la réhabilitation psychosociale à la remédiation cognitive (React + TypeScript).",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "preview": "vite preview",
+    "check": "node tools/check/content.mjs",
+    "videos": "python3 tools/videos/export.py"
+  },
+  "dependencies": {
+    "@floating-ui/dom": "^1.7.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.0.0",
+    "mdast-util-from-markdown": "^2.0.2",
+    "mdast-util-directive": "^3.1.0",
+    "micromark-extension-directive": "^4.0.0",
+    "micromark-extension-gfm-table": "^2.1.1"
+  }
+}

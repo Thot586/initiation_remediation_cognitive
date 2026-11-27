@@ -1,0 +1,15 @@
+{
+  "//": "Vérification des types sans accès au registre npm : remplace @types/react par les déclarations minimales de typings-offline. En environnement connecté, utiliser tsconfig.json (npm run typecheck).",
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "react": ["./typings-offline/react/index.d.ts"],
+      "react/jsx-runtime": ["./typings-offline/react/jsx-runtime.d.ts"],
+      "react/jsx-dev-runtime": ["./typings-offline/react/jsx-runtime.d.ts"],
+      "react-dom": ["./typings-offline/react-dom/index.d.ts"],
+      "react-dom/client": ["./typings-offline/react-dom/client.d.ts"],
+      "react-dom/server": ["./typings-offline/react-dom/server.d.ts"]
+    }
+  },
+  "include": ["src", "typings-offline"]
+}

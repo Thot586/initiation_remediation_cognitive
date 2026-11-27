@@ -1,0 +1,102 @@
+import { Badge, Box, fade, Label } from "../kit";
+import { stepIndex, type Scene } from "./types";
+
+/* Chapitre 9 : RECOS, des modules choisis en croisant le bilan, l'ERF et le choix de la personne (profil fictif). */
+const MODULES = [
+  ["Mémoire et compré-", "hension verbales"],
+  ["Mémoire et attention", "visuo-spatiales"],
+  ["Raisonnement"],
+  ["Attention"],
+  ["Fonctions", "exécutives"],
+  ["Vitesse", "de traitement"]
+];
+const BILAN = [0.55, 0.8, 0.85, 0.25, 0.7, 0.2]; // plus c'est bas, plus la performance est faible
+const ERF = [true, false, false, true, false, true];
+const CHOSEN = [3, 5];
+const col = (i: number) => 10 + (i % 3) * 182;
+const row = (i: number) => 14 + Math.floor(i / 3) * 74;
+
+export const recosModules: Scene = {
+  id: "recos-modules",
+  title: "RECOS : choisir les modules",
+  desc: "Six modules. Le bilan neuropsychologique montre des performances faibles en attention et en vitesse de traitement ; l’ERF repère des difficultés au quotidien dans ces mêmes domaines et pour la mémoire verbale. Avec la personne, on retient les modules attention et vitesse de traitement, travaillés par des exercices papier-crayon, un logiciel et des tâches à domicile. Profil fictif.",
+  w: 560,
+  h: 340,
+  duration: 30,
+  steps: [
+    { at: 0, title: "Six modules", caption: "RECOS propose six modules : mémoire et compréhension verbales, mémoire et attention visuo-spatiales, raisonnement, attention, fonctions exécutives, vitesse de traitement." },
+    { at: 5.5, title: "Le bilan", caption: "Le bilan neuropsychologique situe les performances dans chaque domaine (profil fictif)." },
+    { at: 11, title: "L’ERF", caption: "L’ERF explore les mêmes domaines dans la vie quotidienne : où les difficultés se voient-elles ?" },
+    { at: 17, title: "Choisir ensemble", caption: "On retient les modules où bilan et quotidien convergent, et que la personne veut travailler." },
+    { at: 23, title: "Le programme", caption: "Exercices papier-crayon, logiciel et tâches à domicile ; environ trois à quatre mois, deux séances par semaine." }
+  ],
+  Frame({ t }) {
+    const s = recosModules.steps;
+    const cur = stepIndex(recosModules, t);
+    const choose = fade(t, s[3].at + 0.4, 0.8);
+    return (
+      <>
+        {MODULES.map((m, i) => {
+          const chosen = CHOSEN.includes(i);
+          const dim = choose * (chosen ? 0 : 0.6);
+          return (
+            <g key={i} opacity={fade(t, i * 0.4, 0.6) * (1 - dim)}>
+              <Box x={col(i)} y={row(i)} w={172} h={62} tone={chosen && choose > 0.5 ? "violet" : "plain"} strong={chosen && choose > 0.5} title={m} size={14.5} />
+              <Badge x={col(i) + 4} y={row(i) + 4} n={i + 1} r={11} tone={chosen && choose > 0.5 ? "violet" : "ink"} />
+            </g>
+          );
+        })}
+        {/* bilan */}
+        <g opacity={fade(t, s[1].at, 0.6)}>
+          <Label x={10} y={186} size={14} weight={700} anchor="start">
+            Bilan neuropsychologique
+          </Label>
+          {BILAN.map((v, i) => {
+            const grow = fade(t, s[1].at + 0.5 + i * 0.25, 0.8);
+            const low = v < 0.4;
+            return (
+              <g key={i}>
+                <rect x={14 + i * 44} y={196} width={30} height={70} rx={4} className="fig-grid" />
+                <rect x={14 + i * 44} y={266 - 70 * v * grow} width={30} height={70 * v * grow} rx={4} className={`fig-fill fig-${low ? "before" : "after"}`} />
+                <Label x={29 + i * 44} y={284} size={12} muted>
+                  {i + 1}
+                </Label>
+              </g>
+            );
+          })}
+        </g>
+        {/* ERF */}
+        <g opacity={fade(t, s[2].at, 0.6)}>
+          <Label x={300} y={186} size={14} weight={700} anchor="start">
+            ERF : au quotidien
+          </Label>
+          {ERF.map((v, i) => (
+            <g key={i} opacity={fade(t, s[2].at + 0.4 + i * 0.25, 0.4)}>
+              <rect x={304 + i * 42} y={198} width={34} height={34} rx={8} className={`fig-box fig-${v ? "red" : "plain"}`} strokeWidth={1.6} />
+              <Label x={321 + i * 42} y={221} size={15} weight={700}>
+                {v ? "!" : "–"}
+              </Label>
+              <Label x={321 + i * 42} y={252} size={12} muted>
+                {i + 1}
+              </Label>
+            </g>
+          ))}
+        </g>
+        {/* programme */}
+        <g opacity={fade(t, s[4].at + 0.3, 0.6)}>
+          {["exercices papier-crayon", "logiciel", "tâches à domicile"].map((l, i) => (
+            <g key={l}>
+              <rect x={10 + i * 182} y={300} width={172} height={30} rx={15} className="fig-box fig-violet" strokeWidth={1.4} />
+              <Label x={96 + i * 182} y={320} size={13.5} weight={700}>
+                {l}
+              </Label>
+            </g>
+          ))}
+        </g>
+        <Label x={550} y={290} size={12.5} anchor="end" muted italic opacity={cur < 4 ? 1 : 0}>
+          profil fictif
+        </Label>
+      </>
+    );
+  }
+};

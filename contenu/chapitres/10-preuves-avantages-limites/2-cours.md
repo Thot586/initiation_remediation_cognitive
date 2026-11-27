@@ -1,0 +1,84 @@
+:::essentiel
+- La remédiation cognitive améliore la cognition (effets petits à moyens, d ≈ 0,3 à 0,45) et le fonctionnement (d ≈ 0,2 à 0,4), de façon durable.
+- L’effet sur le fonctionnement est plus fort quand elle est associée à d’autres soins de réhabilitation et fondée sur les stratégies.
+- Ni un faible niveau d’études ni des symptômes marqués n’empêchent d’en bénéficier.
+- Les programmes de cognition sociale ont des effets nets sur la reconnaissance des émotions et la théorie de l’esprit, et sur le fonctionnement social.
+- Limites : effets moyens modestes, variabilité, transfert à organiser, accès encore insuffisant.
+:::
+
+:::accordeon[Lire une taille d’effet]{#ch10-es sous-titre="Le d de Cohen, et comment l’expliquer simplement"}
+Le d de Cohen exprime l’écart entre deux groupes en nombre d’écarts-types. Par convention, 0,2 est un petit effet, 0,5 un effet moyen, 0,8 un grand effet. Ces seuils sont des repères, pas des verdicts : un effet de 0,3 sur un critère important, obtenu sans effet indésirable, peut être cliniquement précieux.
+
+Pour l’expliquer, la **probabilité de supériorité** est parlante : c’est la chance qu’une personne tirée au hasard dans le groupe traité ait un meilleur résultat qu’une personne tirée au hasard dans le groupe témoin. Elle vaut 50 % quand il n’y a aucun effet, environ 58 % pour d = 0,3 et environ 64 % pour d = 0,5.
+
+:::animation{#taille-effet}
+La probabilité de supériorité vaut Φ(d / √2) : 50 % sans effet, 56 % pour d = 0,2, 58 % pour 0,3, 64 % pour 0,5 et 71 % pour 0,8.
+:::
+
+À vous : faites varier la taille d’effet.
+
+::outil-interactif{#effect}
+:::
+
+:::accordeon[Les grandes méta-analyses]{#ch10-meta sous-titre="Neurocognition, cognition sociale, biais, symptômes négatifs"}
+### Remédiation de la neurocognition
+
+| Méta-analyse | Données | Cognition | Fonctionnement | À noter |
+| --- | --- | --- | --- | --- |
+| McGurk et al., 2007[@mcgurk2007] | 26 essais, 1 151 participants | 0,41 | 0,36 | Symptômes 0,28 ; effet sur le fonctionnement plus fort avec la réhabilitation |
+| Wykes et al., 2011[@wykes2011] | 40 études, 2 104 participants | 0,45 | 0,42 | Effets durables ; effet sur les symptômes faible et non maintenu ; rigueur méthodologique sans influence |
+| Vita et al., 2021[@vita2021] | 130 études, 8 851 participants | 0,29 | 0,22 | Thérapeute actif, stratégies et intégration à la réhabilitation améliorent l’effet |
+| Lejeune et al., 2021[@lejeune2021] | 73 essais, 4 594 participants | 0,19 à 0,33 | 0,21 | Groupes de liens avec le quotidien bénéfiques ; âge, sexe, symptômes et dose ne sont pas des freins |
+
+:::figure{#meta-neurocognition}
+Les quatre méta-analyses du tableau : des effets petits à moyens, un peu plus nets sur la cognition que sur le fonctionnement.
+:::
+
+### Cognition sociale, biais, symptômes négatifs
+
+| Méta-analyse | Données | Principaux résultats |
+| --- | --- | --- |
+| Kurtz et Richardson, 2012[@kurtz2012] | 19 études, 692 participants | Reconnaissance des émotions 0,71 à 1,01 ; théorie de l’esprit 0,46 ; pas d’effet significatif sur la perception sociale ni sur les attributions ; fonctionnement 0,78 |
+| Nijman et al., 2020[@nijman2020] | 46 essais, méta-analyse en réseau | Programmes ciblés : émotions 0,68 ; programmes plus larges : théorie de l’esprit 0,42 et fonctionnement 0,82 ; meilleurs résultats en groupe ; effet sur le fonctionnement social maintenu au suivi |
+| Penney et al., 2022[@penney2022] | 43 études (MCT) | Symptômes positifs 0,50 ; idées délirantes 0,69 ; hallucinations 0,26 ; fonctionnement 0,41 ; biais 0,16 ; maintien jusqu’à un an |
+| Cella et al., 2017[@cella2017] | 45 études, 2 511 participants | Symptômes négatifs : 0,30 en fin de traitement, 0,36 au suivi |
+
+Sur la base de ces données, l’Association européenne de psychiatrie recommande la remédiation cognitive pour les troubles cognitifs de la schizophrénie[@vita2022].
+:::
+
+::::accordeon[Ce qui rend la remédiation plus efficace]{#ch10-conditions sous-titre="Les modérateurs identifiés"}
+- **Un thérapeute actif et formé**, un **développement structuré de stratégies** et l’**intégration à la réhabilitation** psychosociale[@vita2021].
+- **L’association stratégies et réhabilitation** multiplie l’effet sur le fonctionnement[@wykes2011] ; un exemple : l’association avec l’emploi accompagné[@mcgurk2005].
+- **La stabilité clinique** au moment de la remédiation[@wykes2011].
+- **Les groupes de liens avec le quotidien**, et le coaching de stratégies pour la mémoire épisodique[@lejeune2021].
+
+Les personnes ayant moins d’années d’études, un QI prémorbide plus bas ou des symptômes plus marqués en tirent plutôt davantage de bénéfice[@vita2021] : il n’y a pas de raison de réserver la remédiation aux profils « faciles ».
+
+:::idee-recue[La remédiation ne profite qu’aux personnes qui ont fait des études.]
+C’est plutôt l’inverse : un niveau d’études plus bas et un QI prémorbide plus faible sont associés à un meilleur bénéfice[@vita2021].
+:::
+::::
+
+:::accordeon[Avantages]{#ch10-avantages sous-titre="Pourquoi la proposer"}
+- Une intervention non médicamenteuse, bien tolérée, dont les effets durent dans le temps[@wykes2011].
+- Des gains qui se traduisent dans le fonctionnement quand le transfert est organisé.
+- Un effet sur les symptômes négatifs[@cella2017] et, dans certaines études, sur l’estime de soi[@franck2013].
+- Un levier pour d’autres soins, notamment l’emploi[@mcgurk2005; @cervello2021].
+- Une mise en œuvre possible par des soignants formés, y compris des infirmiers[@gaudelus2016], et un rapport coût-efficacité favorable dans un essai britannique[@wykes2007].
+- Une meilleure compréhension de son propre fonctionnement, qui redonne du pouvoir d’agir.
+- Des modifications cérébrales associées[@ramsay2015; @eack2010].
+:::
+
+::::accordeon[Limites]{#ch10-limites sous-titre="Ce qu’il faut dire aussi"}
+- **Des effets moyens modestes**, avec une grande variabilité d’une personne à l’autre.
+- **Un transfert qui n’est pas automatique** : sans travail spécifique, les gains peuvent rester confinés aux tests.
+- **Des critères souvent indirects** : beaucoup d’études mesurent des tests plutôt que la vie réelle, et le recul au-delà d’un an est limité.
+- **Des données surtout issues de la schizophrénie** ; elles sont plus limitées pour les autres troubles.
+- **Un engagement exigeant** : séances régulières pendant plusieurs mois, avec des abandons.
+- **Un accès insuffisant** : dans une enquête française récente, environ un tiers des professionnels interrogés déclarent pouvoir proposer une remédiation cognitive[@amp2026].
+- **Un risque de centrer le discours sur les déficits** si la remédiation n’est pas reliée aux objectifs et aux forces de la personne.
+
+:::idee-recue[Des effets de 0,3 sont trop faibles pour servir à quelque chose.]
+Ce sont des effets comparables à ceux de nombreux traitements reconnus, obtenus sans effet indésirable, et plus importants quand la remédiation est intégrée à la réhabilitation.
+:::
+::::

@@ -1,0 +1,149 @@
+import { useMemo, type ReactNode } from "react";
+import { chapters } from "../data";
+import { buildDeck, dueCards } from "../lib/leitner";
+import { chapterStatus, useAppState } from "../lib/store";
+import { cx, pct, pctLabel } from "../lib/text";
+import { useIsMac } from "../lib/hooks";
+import type { Shape, TokenColor } from "../types";
+import { Icon } from "../components/ui/Icon";
+import { shapeElement, Token, tokenFill } from "../components/ui/Token";
+import { TrailNav } from "./Trail";
+import { routeHref } from "../lib/router";
+
+/* ---------------------------------------------------------------- barre du haut */
+export function TopBar({ navOpen, onMenu, onSearch, onSettings }: { navOpen: boolean; onMenu: () => void; onSearch: () => void; onSettings: () => void }) {
+  const s = useAppState((x) => x);
+  const mac = useIsMac();
+  return (
+    <header className="topbar">
+      <button type="button" className="iconbtn topbar__menu" aria-label={navOpen ? "Fermer le sommaire" : "Ouvrir le sommaire"} aria-expanded={navOpen} aria-controls="sidebar" onClick={onMenu}>
+        <Icon name={navOpen ? "close" : "menu"} />
+      </button>
+      <a href={routeHref("accueil")} className="brand">
+        <BrandMark />
+        <span className="brand__long">Initiation à la remédiation cognitive</span>
+        <span className="brand__short">Remédiation cognitive</span>
+      </a>
+      <ol className="topbar__trail" aria-label="Avancement des chapitres">
+        {chapters.map((c) => {
+          const st = chapterStatus(s, c.id);
+          return (
+            <li key={c.id}>
+              <a href={routeHref(`${c.id}-avant`)} title={`Chapitre ${c.n}. ${c.short}`}>
+                <Token shape={c.shape} color={c.color} state={st} label={`Chapitre ${c.n}, ${st === "done" ? "terminé" : st === "half" ? "commencé" : "à faire"}`} />
+              </a>
+            </li>
+          );
+        })}
+      </ol>
+      <button type="button" className="searchbtn" onClick={onSearch} aria-label="Rechercher dans le module">
+        <Icon name="search" />
+        <span className="searchbtn__label">Rechercher</span>
+        <kbd>{mac ? "⌘ K" : "Ctrl K"}</kbd>
+      </button>
+      <button type="button" className="iconbtn" aria-label="Réglages" onClick={onSettings}>
+        <Icon name="settings" />
+      </button>
+    </header>
+  );
+}
+
+function BrandMark() {
+  const marks: [Shape, TokenColor, number, number][] = [
+    ["circle", "blue", 0, 6],
+    ["triangle", "yellow", 13, 0],
+    ["square", "red", 13, 13]
+  ];
+  return (
+    <svg className="brand__mark" viewBox="0 0 30 30" aria-hidden="true" focusable="false">
+      {marks.map(([shape, color, x, y]) => (
+        <g key={shape} transform={`translate(${x} ${y}) scale(0.5)`} style={{ fill: tokenFill(color, "done"), stroke: "var(--ink)" }} strokeWidth="3">
+          {shapeElement(shape)}
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+/* ---------------------------------------------------------------- sommaire */
+function NavLink({ href, page, current, token, children, meta }: { href: string; page: string; current: string; token: ReactNode; children: ReactNode; meta?: ReactNode }) {
+  return (
+    <li>
+      <a href={href} className="nav-link" aria-current={current === page ? "page" : undefined}>
+        {token}
+        <span className="nav-link__text">{children}</span>
+        {meta != null && meta !== "" && <span className="nav-link__meta">{meta}</span>}
+      </a>
+    </li>
+  );
+}
+
+export function Sidebar({ current, open, desktop, onClose }: { current: string; open: boolean; desktop: boolean; onClose: () => void }) {
+  const s = useAppState((x) => x);
+  const deck = useMemo(() => buildDeck(s.flash), [s.flash]);
+  const due = dueCards(deck).length;
+  const pos = s.quizzes.pos;
+  const bilan = s.quizzes.bilan1;
+  const hidden = !desktop && !open;
+  return (
+    <>
+      <aside id="sidebar" className="sidebar" data-open={open ? "true" : "false"} inert={hidden ? true : undefined} aria-label="Sommaire du module">
+        <nav onClick={(e: { target: EventTarget }) => (e.target as HTMLElement).closest("a") && onClose()}>
+          <ul className="nav-list">
+            <NavLink href={routeHref("accueil")} page="accueil" current={current} token={<Token shape="circle" color="ink" />}>
+              Accueil
+            </NavLink>
+            <NavLink href={routeHref("positionnement")} page="positionnement" current={current} token={<Token shape="square" color="ink" state={pos?.done ? "done" : "empty"} />} meta={pos?.done ? pctLabel(pos.last) : ""}>
+              Test de positionnement
+            </NavLink>
+          </ul>
+          <p className="nav__part">Partie I. Réhabilitation psychosociale</p>
+          <TrailNav part={1} current={current} />
+          <ul className="nav-list">
+            <NavLink href={routeHref("bilan1")} page="bilan1" current={current} token={<Token shape="star" color="violet" state={bilan?.done ? "done" : "empty"} />} meta={bilan?.done ? pctLabel(bilan.best) : ""}>
+              Bilan de la partie I
+            </NavLink>
+          </ul>
+          <p className="nav__part">Partie II. Remédiation cognitive</p>
+          <TrailNav part={2} current={current} />
+          <ul className="nav-list">
+            <NavLink href={routeHref("final")} page="final" current={current} token={<Token shape="star" color="yellow" state={s.exam.best != null ? "done" : "empty"} />} meta={s.exam.best != null ? `${pct(s.exam.best)}/100` : ""}>
+              Évaluation finale notée
+            </NavLink>
+          </ul>
+          <p className="nav__part">Ressources</p>
+          <ul className="nav-list">
+            <NavLink href={routeHref("revisions")} page="revisions" current={current} token={<Token shape="square" color="green" state="empty" />} meta={due ? <span className="badge">{due}</span> : ""}>
+              Révisions espacées
+              {due > 0 && <span className="visually-hidden">, {due} carte(s) à revoir</span>}
+            </NavLink>
+            <NavLink href={routeHref("progres")} page="progres" current={current} token={<Token shape="circle" color="blue" state="empty" />}>
+              Mes progrès
+            </NavLink>
+            <NavLink href={routeHref("glossaire")} page="glossaire" current={current} token={<Token shape="diamond" color="red" state="empty" />}>
+              Glossaire des sigles
+            </NavLink>
+            <NavLink href={routeHref("biblio")} page="biblio" current={current} token={<Token shape="hexagon" color="yellow" state="empty" />}>
+              Bibliographie
+            </NavLink>
+            <NavLink href={routeHref("pedagogie")} page="pedagogie" current={current} token={<Token shape="triangle" color="violet" state="empty" />}>
+              Comment ce module est conçu
+            </NavLink>
+          </ul>
+        </nav>
+      </aside>
+      <div className={cx("scrim", open && !desktop && "is-open")} onClick={onClose} aria-hidden="true" />
+    </>
+  );
+}
+
+export function Footer() {
+  return (
+    <footer className="footer">
+      <p>Conception : Dr T. J. F. Fenohasina, psychiatre (CH Le Vinatier, Lyon). Les situations cliniques sont fictives.</p>
+      <p>
+        Vos réponses, scores et notes restent dans ce navigateur. Polices TeX Gyre Schola et Adventor (licence GUST). Version 2 : React et TypeScript.
+      </p>
+    </footer>
+  );
+}
