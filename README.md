@@ -13,7 +13,6 @@ Conception : Dr FENOHASINA T.J. Felicien, Psychiatre, Développeur d’applicati
 ## Consulter
 
 - **Le site**, version détaillée avec toutes les ressources : https://thot586.github.io/initiation_remediation_cognitive/
-- **Le diaporama**, trame de la présentation orale (une demi-journée, deux parties) : [`diaporama/Initiation_remediation_cognitive.pptx`](diaporama/Initiation_remediation_cognitive.pptx). Le diaporama suit le même plan que le site, en plus court ; ses schémas sont dessinés dans PowerPoint, lisibles sur téléphone et modifiables.
 
 Le site est reconstruit et republié automatiquement à chaque envoi sur la branche `main` (GitHub Actions, voir `.github/workflows/pages.yml`).
 
@@ -42,7 +41,6 @@ npm run videos       # exporte les animations en MP4 (Python, Playwright, ffmpeg
 
 ```
 contenu/                     le texte du module, en Markdown (voir contenu/LISEZMOI.md)
-diaporama/                   le diaporama de l’oral et son script de construction (voir diaporama/LISEZMOI.md)
 markdown/                    compilation du Markdown en arbre JSON (directives, tableaux, citations, typographie)
 scripts/
   build.mjs                  construction : vérification, script client, rendu de chaque page, fichiers statiques
