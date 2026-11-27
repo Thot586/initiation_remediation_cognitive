@@ -10,7 +10,7 @@
 
 ::activite{#ch6-act-3}
 
-:::reflexion{#ch6 titre="À vous"}
+:::reflexion{#ch6 titre="Une demande d’arrêt du traitement"}
 Une personne que vous accompagnez vous dit : « J’aimerais arrêter mon traitement. » Quelles questions lui poseriez-vous avant toute chose, et à qui en parleriez-vous ?
 
 ---

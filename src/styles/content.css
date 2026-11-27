@@ -884,9 +884,6 @@ table.data td:first-child {
   display: block;
   margin-bottom: 0.5rem;
 }
-.reflect__hint {
-  margin: 0.4rem 0 0.2rem;
-}
 .reflect__answer {
   margin-top: 0.5rem;
   padding: 0.8rem 1rem 0.1rem;

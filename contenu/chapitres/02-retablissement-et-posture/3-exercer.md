@@ -10,7 +10,7 @@ Cas fictif. Choisissez à chaque étape la réponse qui vous semble la plus adap
 
 ::activite{#ch2-act-1}
 
-:::reflexion{#ch2 titre="À vous de reformuler"}
+:::reflexion{#ch2 titre="Réécrire une transmission"}
 Dans une transmission, vous lisez : « Refuse son traitement, aucune conscience de ses troubles. » Comment l’écririez-vous dans une perspective de rétablissement ?
 
 ---

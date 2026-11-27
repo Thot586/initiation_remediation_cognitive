@@ -140,10 +140,11 @@ export function Sidebar({ current, open, desktop, onClose }: { current: string; 
 export function Footer() {
   return (
     <footer className="footer">
-      <p>Conception : Dr T. J. F. Fenohasina, psychiatre (CH Le Vinatier, Lyon). Les situations cliniques sont fictives.</p>
-      <p>
-        Vos réponses, scores et notes restent dans ce navigateur. Polices TeX Gyre Schola et Adventor (licence GUST). Version 2 : React et TypeScript.
-      </p>
+      <div className="footer__logos">
+        <img src="logos/crr.jpg" width={143} height={86} alt="Centre ressource de réhabilitation psychosociale" loading="lazy" />
+        <img src="logos/psykozy.jpg" width={180} height={81} alt="Association Psy-Kôzy Madagascar" loading="lazy" />
+      </div>
+      <p>Dr FENOHASINA T.J. Felicien, Psychiatre, Développeur d’application web</p>
     </footer>
   );
 }

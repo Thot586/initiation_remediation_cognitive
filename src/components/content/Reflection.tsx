@@ -36,7 +36,6 @@ export function Reflection({
         onChange={(e: ChangeEvent<HTMLTextAreaElement>) => saveNote(key, e.target.value)}
         placeholder="Vos idées…"
       />
-      <p className="small reflect__hint">Vos notes restent dans ce navigateur.</p>
       {children}
       {answer && (
         <>

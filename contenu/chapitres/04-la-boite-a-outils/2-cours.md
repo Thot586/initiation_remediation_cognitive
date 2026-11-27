@@ -162,7 +162,7 @@ Filtrez les fiches selon le besoin de la personne :
 :::
 ::::
 
-::::accordeon[Du besoin à l’outil : comment choisir]{#ch4-choisir sous-titre="Cinq questions à se poser avant de proposer un outil"}
+::::accordeon[Choisir un outil à partir d’un besoin]{#ch4-choisir sous-titre="Cinq questions à se poser avant de proposer un outil"}
 1. **À quel objectif du PSI répond-il ?** Si on ne sait pas le dire, ce n’est pas le bon moment.
 2. **Que disent les études pour ce besoin ?** Privilégier les outils dont l’effet est démontré sur le critère qui compte pour la personne.
 3. **Qu’en pense la personne ?** Format (groupe ou individuel), horaires, lieu, envie : l’adhésion conditionne l’efficacité.

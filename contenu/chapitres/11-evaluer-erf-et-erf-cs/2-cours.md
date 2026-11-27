@@ -61,7 +61,7 @@ Une même position s’exprime sur toutes les échelles ; la zone orangée corre
 Profil fictif. Le seuil de −1,65 est un repère : ce qui compte, c’est le lien avec les objectifs et le quotidien.
 :::
 
-À vous : convertissez un score.
+Convertir un score d’une échelle à l’autre :
 
 ::outil-interactif{#converter}
 :::
@@ -117,7 +117,7 @@ L’ERF-CS s’inscrit dans le parcours de remédiation de la cognition sociale 
 :::
 ::::
 
-:::accordeon[De l’évaluation aux objectifs]{#ch11-objectifs sous-titre="Trois exemples complets"}
+:::accordeon[Formuler des objectifs à partir de l’évaluation]{#ch11-objectifs sous-titre="Trois exemples complets"}
 | Constat croisé | Objectif formulé avec la personne | Moyens | Comment on saura |
 | --- | --- | --- | --- |
 | Mémoire de travail basse ; à l’ERF, oublis des consignes orales au travail | « Ne plus avoir à redemander les consignes à mon responsable. » | RECOS (module adapté), stratégie de reformulation et de prise de notes, tâche à domicile au téléphone | Nombre de consignes redemandées par semaine, avis du conseiller en emploi |

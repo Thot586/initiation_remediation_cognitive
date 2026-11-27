@@ -146,7 +146,7 @@ Elle peut commencer tôt, y compris dès un premier épisode : les programmes d�
 :::
 ::::
 
-::::accordeon[Réhabilitation, réadaptation, rétablissement : ne pas confondre]{#ch1-defs sous-titre="Trois mots proches, trois points de vue différents"}
+::::accordeon[Réhabilitation, réadaptation, rétablissement : trois notions distinctes]{#ch1-defs sous-titre="Trois mots proches, trois points de vue différents"}
 :::figure{#trois-mots}
 La réhabilitation est une démarche des soignants et des services ; le rétablissement est vécu par la personne. La première est un moyen au service du second.
 :::

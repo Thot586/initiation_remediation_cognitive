@@ -15,7 +15,7 @@ Pour l’expliquer, la **probabilité de supériorité** est parlante : c’est 
 La probabilité de supériorité vaut Φ(d / √2) : 50 % sans effet, 56 % pour d = 0,2, 58 % pour 0,3, 64 % pour 0,5 et 71 % pour 0,8.
 :::
 
-À vous : faites varier la taille d’effet.
+Faire varier la taille d’effet pour voir ce qu’elle signifie :
 
 ::outil-interactif{#effect}
 :::

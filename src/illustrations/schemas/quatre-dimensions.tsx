@@ -1,44 +1,47 @@
-import { Glyph, Label, Svg } from "../kit";
+import { Label, Svg, type Tone } from "../kit";
 
-/** Chapitre 2 : quatre dimensions du rétablissement, qui avancent à des rythmes différents (exemple). */
-const ROWS = [
-  { name: "Clinique", sub: "symptômes, santé", p: 0.78, tone: "blue" as const },
-  { name: "Fonctionnelle", sub: "autonomie, cognition", p: 0.42, tone: "yellow" as const },
-  { name: "Sociale", sub: "logement, travail", p: 0.24, tone: "red" as const },
-  { name: "Personnelle", sub: "espoir, sens", p: 0.6, tone: "green" as const }
-];
-const X0 = 190;
-const X1 = 520;
+/** Chapitre 2 : les quatre dimensions du rétablissement, le rétablissement personnel au centre (d'après Franck, 2017, adapté de van der Stel, 2012). */
+const R = 86;
+const SOCIAL = { x: 330, y: 100 };
+const PERSONNEL = { x: 330, y: 322 };
+const CLINIQUE = { x: 120, y: 478 };
+const FONCTIONNEL = { x: 540, y: 478 };
+
+function Disc({ x, y, tone, lines, strong }: { x: number; y: number; tone: Tone; lines: string[]; strong?: boolean }) {
+  return (
+    <g>
+      <circle cx={x} cy={y} r={R} className={`fig-box fig-${tone}${strong ? " is-strong" : ""}`} />
+      <Label x={x} y={y + 7 - ((lines.length - 1) * 24.7) / 2} size={19} weight={700} lines={lines} />
+    </g>
+  );
+}
 
 export function QuatreDimensions() {
+  const edge = (a: { x: number; y: number }, b: { x: number; y: number }) => <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} className="fig-line" strokeWidth={4} />;
   return (
-    <Svg id="quatre-dimensions" w={540} h={282} title="Quatre dimensions, quatre rythmes" desc="Exemple : la dimension clinique a beaucoup progressé, la dimension personnelle à peu près à moitié, la dimension fonctionnelle un peu moins, la dimension sociale encore peu. Progresser dans l’une ne garantit pas de progresser dans les autres.">
-      <Label x={X0} y={22} size={13} anchor="start" muted>
-        point de départ
-      </Label>
-      <Label x={X1} y={22} size={13} anchor="end" muted>
-        objectifs de la personne
-      </Label>
-      {ROWS.map((r, i) => {
-        const y = 62 + i * 58;
-        const x = X0 + (X1 - X0) * r.p;
-        return (
-          <g key={r.name}>
-            <Label x={20} y={y - 2} size={16} weight={700} anchor="start">
-              {r.name}
-            </Label>
-            <Label x={20} y={y + 17} size={13} anchor="start" muted>
-              {r.sub}
-            </Label>
-            <line x1={X0} y1={y} x2={X1} y2={y} className="fig-road" strokeWidth={8} />
-            <line x1={X0} y1={y} x2={x} y2={y} className={`fig-stroke fig-${r.tone}`} strokeWidth={6} />
-            <Glyph shape="circle" x={x} y={y} size={20} tone={r.tone} />
-          </g>
-        );
-      })}
-      <Label x={20} y={272} size={13} anchor="start" muted italic>
-        Exemple fictif : chaque dimension s’évalue à part.
-      </Label>
+    <Svg
+      id="quatre-dimensions"
+      w={660}
+      h={572}
+      title="Les quatre dimensions du rétablissement"
+      desc="Quatre cercles reliés. Au centre, le rétablissement personnel : restauration du sens de l’existence, responsabilisation, espoir. En haut, le rétablissement social : autonomie en termes de logement, d’emploi, de revenu et de relations sociales. En bas à gauche, le rétablissement clinique, la rémission symptomatique, auquel contribuent les interventions psychologiques et pharmacologiques. En bas à droite, le rétablissement fonctionnel : la capacité à affronter des situations, à se saisir de ses capacités et de ses limitations. Les trois dimensions extérieures sont reliées entre elles et au rétablissement personnel."
+    >
+      {edge(SOCIAL, CLINIQUE)}
+      {edge(SOCIAL, FONCTIONNEL)}
+      {edge(CLINIQUE, FONCTIONNEL)}
+      {edge(PERSONNEL, SOCIAL)}
+      {edge(PERSONNEL, CLINIQUE)}
+      {edge(PERSONNEL, FONCTIONNEL)}
+
+      <Disc {...SOCIAL} tone="blue" lines={["Rétablissement", "social"]} />
+      <Disc {...CLINIQUE} tone="ink" lines={["Rétablissement", "clinique"]} />
+      <Disc {...FONCTIONNEL} tone="red" lines={["Rétablissement", "fonctionnel"]} />
+      <Disc {...PERSONNEL} tone="green" strong lines={["Rétablissement", "personnel"]} />
+
+      <Label x={430} y={50} size={17} anchor="start" italic lines={["Autonomie : logement,", "emploi, revenu,", "relations sociales"]} />
+      <Label x={330} y={432} size={17} italic lines={["Sens de l’existence,", "responsabilisation, espoir"]} />
+      <Label x={14} y={226} size={17} anchor="start" italic lines={["Rémission", "des symptômes ;", "soins psychologiques", "et médicamenteux"]} />
+      <Label x={646} y={226} size={17} anchor="end" italic lines={["Affronter", "les situations,", "se saisir de ses capacités", "et de ses limites"]} />
     </Svg>
   );
 }

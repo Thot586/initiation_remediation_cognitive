@@ -4,16 +4,16 @@ Module d’autoformation pour les soignants de toutes professions qui accompagne
 
 - des quiz avant et après chaque chapitre ;
 - des activités et des cas cliniques à embranchements ;
-- des schémas, des animations pilotables et des tableaux ;
+- des schémas, des vidéos pilotables et des tableaux ;
 - des révisions espacées et une évaluation finale notée sur 100 ;
 - un tableau de bord de progression.
 
-Conception : Dr FENOHASINA T.J. Felicien, Psychiatre, Développeur d’application web. Les situations cliniques sont fictives.
+Conception : Dr FENOHASINA T.J. Felicien, Psychiatre, Développeur d’application web. Avec le centre ressource de réhabilitation psychosociale et l’association Psy-Kôzy Madagascar.
 
 ## Consulter
 
 - **Le site**, version détaillée avec toutes les ressources : https://thot586.github.io/initiation_remediation_cognitive/
-- **Le diaporama**, trame de la présentation orale (une demi-journée, deux parties) : [`diaporama/Initiation_remediation_cognitive.pptx`](diaporama/Initiation_remediation_cognitive.pptx). Le diaporama suit le même plan que le site, en plus court ; les notes de l’orateur renvoient au site pour approfondir.
+- **Le diaporama**, trame de la présentation orale (une demi-journée, deux parties) : [`diaporama/Initiation_remediation_cognitive.pptx`](diaporama/Initiation_remediation_cognitive.pptx). Le diaporama suit le même plan que le site, en plus court ; ses schémas sont dessinés dans PowerPoint, lisibles sur téléphone et modifiables.
 
 Le site est reconstruit et republié automatiquement à chaque envoi sur la branche `main` (GitHub Actions, voir `.github/workflows/pages.yml`).
 

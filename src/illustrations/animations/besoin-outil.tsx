@@ -6,7 +6,7 @@ const QUESTIONS = ["À quel objectif répond-il ?", "Que disent les études ?", 
 
 export const besoinOutil: Scene = {
   id: "besoin-outil",
-  title: "Du besoin à l’outil : l’exemple de Mme L.",
+  title: "Choisir des outils avec Mme L., à partir de ses besoins",
   desc: "Cinq questions à gauche, et à droite le plan qui se construit : l’objectif de Mme L., retravailler auprès de personnes âgées à temps partiel ; deux outils aux preuves solides, l’emploi accompagné et la remédiation cognitive de l’attention et de la vitesse, choisis avec elle et menés en parallèle ; et ce que l’on regardera à la réévaluation.",
   w: 560,
   h: 380,

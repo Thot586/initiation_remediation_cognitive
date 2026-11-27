@@ -10,7 +10,7 @@
 
 ::activite{#ch3-act-3}
 
-:::reflexion{#ch3 titre="À vous"}
+:::reflexion{#ch3 titre="Formuler un objectif avec Mme L."}
 Mme L. souhaite aussi « avoir une vie plus normale ». Aidez-la à transformer ce souhait en un objectif concret pour son PSI, avec ses mots.
 
 ---

@@ -111,6 +111,7 @@ with sync_playwright() as p:
     ok("activité recommencée", act.locator(".feedback").count() == 0)
     ta = page.locator("textarea.lined").first
     ta.fill("Une note de test")
+    page.wait_for_timeout(300)  # l'enregistrement est différé de 150 ms
     page.reload()
     ok("note conservée après rechargement", page.locator("textarea.lined").first.input_value() == "Une note de test")
 

@@ -6,9 +6,7 @@ const pptxgen = require("pptxgenjs");
 const { appliquerTheme } = require("./theme.js");
 
 const OUT = path.join(__dirname, "Initiation_remediation_cognitive.pptx");
-const IMG = path.join(__dirname, "img");
-const POSTERS = path.join(__dirname, "posters");
-const VIDEOS = path.join(__dirname, "..", "public", "videos");
+const LOGOS = path.join(__dirname, "logos");
 
 const THEME = {
   name: "Initiation remediation cognitive",
@@ -78,7 +76,7 @@ pres.defineSlideMaster({
 });
 
 /* ---------------------------------------------------------------- outils de mise en page */
-const TONES = { blue: "accent1", yellow: "accent2", red: "accent3", green: "accent4", violet: "accent5", pink: "accent6", ink: "text1" };
+const TONES = { blue: "accent1", yellow: "accent2", red: "accent3", green: "accent4", violet: "accent5", pink: "accent6", ink: "text1", slate: "text2" };
 let objN = 0;
 const nm = (p) => `${p}-${++objN}`;
 
@@ -115,53 +113,83 @@ function stat(slide, { x, y, w, value, label, tone = "blue", size = 44 }) {
 function foot(slide, t) {
   text(slide, t, { x: X, y: 6.86, w: 11.0, h: 0.42, fontSize: 11, color: C.text2, valign: "bottom" });
 }
-const PNG = (name) => path.join(IMG, `${name}.png`);
-function pngSize(file) {
-  const b = fs.readFileSync(file);
-  return { w: b.readUInt32BE(16), h: b.readUInt32BE(20) };
+/* Trait entre deux points (en pouces), avec flèche facultative à l'arrivée. */
+function seg(slide, x1, y1, x2, y2, { color = C.text2, width = 2, arrow = false, dash } = {}) {
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+  slide.addShape(pres.shapes.LINE, {
+    x: Math.min(x1, x2), y: Math.min(y1, y2), w: Math.abs(dx), h: Math.abs(dy),
+    flipH: dx < 0, flipV: dy < 0,
+    line: { color, width, dashType: dash, endArrowType: arrow ? "triangle" : undefined },
+    objectName: nm(arrow ? "fleche" : "trait")
+  });
 }
-function figure(slide, name, { x, y, w, h: maxH, alt }) {
-  const f = PNG(name);
-  const s = pngSize(f);
-  let iw = w;
-  let ih = (w * s.h) / s.w;
-  if (maxH && ih > maxH) {
-    ih = maxH;
-    iw = (maxH * s.w) / s.h;
-  }
-  slide.addImage({ path: f, x: x + (w - iw) / 2, y, w: iw, h: ih, altText: fr(alt), objectName: nm("schema") });
-  return ih;
+/* Disque teinté avec texte centré. */
+function disc(slide, { cx, cy, r, tone, label, size = 17, strong = false }) {
+  const col = C[TONES[tone]];
+  slide.addShape(pres.shapes.OVAL, { x: cx - r, y: cy - r, w: 2 * r, h: 2 * r, fill: { color: col }, line: { color: strong ? C.text1 : col, width: strong ? 3 : 1 }, objectName: nm("disque") });
+  text(slide, label, { x: cx - r + 0.1, y: cy - r, w: 2 * r - 0.2, h: 2 * r, fontSize: size, bold: true, color: C.background1, align: "center", valign: "middle" });
 }
-function video(slide, name, { x, y, w }) {
-  const h = (w * 9) / 16;
-  const cover = "data:image/png;base64," + fs.readFileSync(path.join(POSTERS, `${name}.png`)).toString("base64");
-  slide.addMedia({ type: "video", path: path.join(VIDEOS, `${name}.mp4`), x, y, w, h, cover, objectName: nm("video") });
-  return h;
+/* Ligne brisée (courbe échantillonnée) en coordonnées de diapositive. */
+function polyline(slide, pts, { color = C.accent1, width = 3 } = {}) {
+  const xs = pts.map((p) => p[0]);
+  const ys = pts.map((p) => p[1]);
+  const x0 = Math.min(...xs);
+  const y0 = Math.min(...ys);
+  const w = Math.max(0.01, Math.max(...xs) - x0);
+  const h = Math.max(0.01, Math.max(...ys) - y0);
+  slide.addShape(pres.shapes.CUSTOM_GEOMETRY, { x: x0, y: y0, w, h, points: pts.map(([x, y], i) => ({ x: x - x0, y: y - y0, ...(i === 0 ? { moveTo: true } : {}) })), line: { color, width }, fill: { type: "none" }, objectName: nm("courbe") });
+}
+/* Carte avec titre et paragraphes libres (sans puces). */
+function note(slide, { x, y, w, h, tone = "blue", title, paras = [], titleSize = 20, bodySize = 17, strong = false, align = "left" }) {
+  card(slide, { x, y, w, h, tone, strong, fillOnly: true });
+  const parts = [];
+  if (title) parts.push({ text: fr(title), options: { bold: true, fontSize: titleSize, breakLine: paras.length > 0 } });
+  paras.forEach((p, i) => {
+    const o = typeof p === "string" ? { text: p } : p;
+    parts.push({ text: fr(o.text), options: { fontSize: o.size || bodySize, italic: !!o.italic, color: o.muted ? C.text2 : C.text1, breakLine: i < paras.length - 1, paraSpaceBefore: i === 0 && title ? 6 : 6 } });
+  });
+  slide.addText(parts, { isTextBox: true, lang: "fr-FR", x: x + 0.18, y: y + 0.14, w: w - 0.36, h: h - 0.28, margin: 0, color: C.text1, valign: "top", align, objectName: nm("carte-texte") });
+}
+/* Logos du centre ressource et de Psy-Kôzy Madagascar, sur fond blanc. */
+function logos(slide, { x, y, h = 0.95 }) {
+  const L = [
+    { f: "crr.jpg", w: 286, hh: 173, alt: "Centre ressource de réhabilitation psychosociale" },
+    { f: "psykozy.jpg", w: 450, hh: 203, alt: "Association Psy-Kôzy Madagascar" }
+  ];
+  let cx = x;
+  L.forEach((l) => {
+    const ih = h - 0.2;
+    const iw = (ih * l.w) / l.hh;
+    slide.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: cx, y, w: iw + 0.3, h, rectRadius: 0.1, fill: { color: C.background1 }, line: { color: C.background1, width: 0.5 }, objectName: nm("logo-fond") });
+    slide.addImage({ path: path.join(LOGOS, l.f), x: cx + 0.15, y: y + 0.1, w: iw, h: ih, altText: l.alt, objectName: nm("logo") });
+    cx += iw + 0.3 + 0.25;
+  });
 }
 
 /* ---------------------------------------------------------------- plan général */
 const PLAN = [
-  { part: "Introduction", items: [{ id: "intro", t: "Trois mots, et pourquoi ce sujet" }] },
+  { part: "Introduction", items: [{ id: "intro", t: "Définitions et enjeux" }] },
   {
     part: "Partie I. La réhabilitation psychosociale",
     items: [
-      { id: 1, t: "1. Histoire : ce que l’on peut proposer" },
+      { id: 1, t: "1. Histoire de l’offre de soins" },
       { id: 2, t: "2. Les postures orientées rétablissement" },
-      { id: 3, t: "3. Le parcours et la boîte à outils" },
+      { id: 3, t: "3. Le parcours et les outils" },
       { id: 4, t: "4. Le traitement au service du rétablissement" }
     ]
   },
   {
     part: "Partie II. La remédiation cognitive",
     items: [
-      { id: 5, t: "5. Pourquoi la cognition compte" },
+      { id: 5, t: "5. La cognition et le fonctionnement" },
       { id: 6, t: "6. Les principes de la remédiation" },
       { id: 7, t: "7. Les indications et les programmes" },
-      { id: 8, t: "8. Les étapes, dont l’évaluation" },
+      { id: 8, t: "8. Les étapes et l’évaluation" },
       { id: 9, t: "9. Efficacité et limites" }
     ]
   },
-  { part: "Conclusion", items: [{ id: "fin", t: "Ce qu’il faut retenir" }] }
+  { part: "Conclusion", items: [{ id: "fin", t: "Synthèse" }] }
 ];
 const ORDER = ["intro", 1, 2, 3, 4, 5, 6, 7, 8, 9, "fin"];
 
@@ -230,11 +258,11 @@ function vfQuestions(kicker, items, notes) {
     text(s, String(i + 1), { x: X + 0.25, y: y + 0.2, w: 0.5, h: 0.6, fontFace: THEME.headFontFace, fontSize: 28, bold: true, color: C.accent1 });
     text(s, it.q, { x: X + 0.9, y: y + 0.16, w: W - 1.2, h: 0.7, fontSize: 19, valign: "middle" });
   });
-  text(s, "Seul, puis avec votre voisin : vrai ou faux ? Réponse à main levée.", { x: X, y: 6.62, w: W, h: 0.4, fontSize: 14, italic: true, color: C.text2 });
+  text(s, "Réflexion individuelle, puis avec votre voisin ; vote à main levée.", { x: X, y: 6.62, w: W, h: 0.4, fontSize: 14, italic: true, color: C.text2 });
   return s;
 }
 function vfAnswers(kicker, items, notes) {
-  const s = content(kicker, "Vrai ou faux : les réponses", notes);
+  const s = content(kicker, "Vrai ou faux : réponses", notes);
   items.forEach((it, i) => {
     const y = 1.8 + i * 1.24;
     const tone = it.v ? "green" : "red";
@@ -273,53 +301,57 @@ function quizSlides(kicker, qs, notesQ, notesA) {
     });
   }
 }
-function grid(slide, { rows, head, y = 1.85, colW, rowH }) {
-  const hdr = head.map((h) => ({ text: fr(h), options: { bold: true, color: C.background1, fill: { color: C.text1 }, fontSize: 17, lang: "fr-FR" } }));
-  const body = rows.map((r) => r.map((c, j) => ({ text: fr(c), options: { fontSize: 16, bold: j === 0 && head.length > 3, color: C.text1, fill: { color: C.background1 }, lang: "fr-FR" } })));
-  slide.addTable([hdr, ...body], { x: X, y, w: W, colW: colW || (head.length === 4 ? [2.2, 3.2, 3.2, 3.2] : head.length === 2 ? [4.4, 7.4] : undefined), border: { type: "solid", pt: 1, color: "B8C1D2" }, margin: [6, 8, 6, 8], rowH, valign: "middle", autoPage: false, objectName: nm("tableau") });
+function grid(slide, { rows, head, x = X, y = 1.85, w = W, colW, rowH, size = 16, boldFirst }) {
+  const hdr = head.map((h) => ({ text: fr(h), options: { bold: true, color: C.background1, fill: { color: C.text1 }, fontSize: size + 1, lang: "fr-FR" } }));
+  const body = rows.map((r) => r.map((c, j) => ({ text: fr(c), options: { fontSize: size, bold: j === 0 && (boldFirst ?? head.length > 3), color: C.text1, fill: { color: C.background1 }, lang: "fr-FR" } })));
+  slide.addTable([hdr, ...body], { x, y, w, colW: colW || (head.length === 4 ? [2.2, 3.2, 3.2, 3.2] : head.length === 2 ? [4.4, 7.4] : undefined), border: { type: "solid", pt: 1, color: "B8C1D2" }, margin: [6, 8, 6, 8], rowH, valign: "middle", autoPage: false, objectName: nm("tableau") });
 }
 
 /* ================================================================= DIAPOSITIVES */
 sect("Ouverture");
 {
   const s = pres.addSlide({ masterName: "TITRE", sectionTitle: section });
+  logos(s, { x: X, y: 0.6, h: 1.0 });
   s.addText(fr("Initiation à la remédiation cognitive"), { placeholder: "title" });
   s.addText(fr("De la réhabilitation psychosociale à la remédiation cognitive"), { placeholder: "body" });
   s.addText(fr("Dr FENOHASINA T.J. Felicien, Psychiatre, Développeur d’application web"), { placeholder: "credit" });
-  s.addNotes(fr("Accueil. Présenter le fil de la demi-journée : d’abord la réhabilitation psychosociale, sa philosophie et ses outils, dont le traitement ; ensuite la remédiation cognitive, un outil parmi d’autres. Une personne fictive, Mme L., nous accompagnera du début à la fin. Le site du module reprend chaque point en détail, avec les sources, des schémas animés et des quiz."));
+  s.addNotes(fr("Accueil. Présenter le fil de la demi-journée : d’abord la réhabilitation psychosociale, sa philosophie et ses outils, dont le traitement ; ensuite la remédiation cognitive, un outil parmi d’autres. Une personne fictive, Mme L., nous accompagnera du début à la fin. Le site du module reprend chaque point en détail, avec les sources, des vidéos et des quiz."));
 }
 {
-  const s = content("Plan général", "Deux parties, un même fil : le projet de la personne", "Présenter le plan. Insister : la partie I donne la philosophie et le cadre, la partie II un outil précis. Le chapitre 4, sur le traitement, fait le pont : réduire ce qui pèse sur la cognition prépare la remédiation.");
+  const s = content("Plan général", "Plan de la présentation", "Présenter le plan. Insister : la partie I donne la philosophie et le cadre, la partie II un outil précis. Le chapitre 4, sur le traitement, fait le pont : réduire ce qui pèse sur la cognition prépare la remédiation.");
   drawPlan(s, null);
 }
 
 sect("Introduction");
 {
-  const s = content("Introduction", "Trois mots à ne pas confondre", "Le rétablissement est le but, défini et vécu par la personne. La réhabilitation psychosociale rassemble les moyens, soins et accompagnements, pour l’atteindre. La remédiation cognitive est l’un de ces moyens. Question à la salle : dans votre service, lequel de ces trois mots entendez-vous le plus ? Le plus souvent, on parle des outils avant de parler du but.");
+  const s = content("Introduction", "Le rétablissement est le but, la réhabilitation et la remédiation sont des moyens", "Le rétablissement est le but, défini et vécu par la personne. La réhabilitation psychosociale rassemble les moyens, soins et accompagnements, pour l’atteindre. La remédiation cognitive est l’un de ces moyens. Question à la salle : dans votre service, lequel de ces trois mots entendez-vous le plus ? Le plus souvent, on parle des outils avant de parler du but.");
   const cols = [
     { tone: "green", t: "Rétablissement", b: ["Le but.", "Une vie choisie, porteuse d’espoir et de sens, même avec des symptômes.", "C’est la personne qui le définit."] },
     { tone: "blue", t: "Réhabilitation psychosociale", b: ["Les moyens.", "Soins et accompagnements qui aident à retrouver les rôles sociaux souhaités.", "Ils partent du projet de la personne."] },
     { tone: "yellow", t: "Remédiation cognitive", b: ["Un de ces moyens.", "Un entraînement qui améliore l’attention, la mémoire, le raisonnement…", "Au service d’objectifs de vie."] }
   ];
   cols.forEach((c, i) => card(s, { x: X + i * 4.0, y: 1.95, w: 3.8, h: 4.3, tone: c.tone, title: c.t, body: c.b, titleSize: 23, bodySize: 20, strong: i === 0 }));
-  text(s, "Le rétablissement est le but ; la réhabilitation et la remédiation sont au service de ce but.", { x: X, y: 6.45, w: W, h: 0.45, fontSize: 16, italic: true, color: C.text2 });
 }
 {
-  const s = content("Introduction", "La cognition pèse sur la vie quotidienne, et elle se travaille", "Trois chiffres pour l’intérêt du sujet. Quatre personnes sur cinq vivant avec une schizophrénie ont des troubles cognitifs (Franck, 2018), en moyenne d’environ un écart-type sous la population (Heinrichs et Zakzanis, 1998). Ces troubles prédisent le travail, l’autonomie et les relations mieux que les symptômes positifs (Green, 1996 ; Fett et al., 2011), et les antipsychotiques les améliorent peu. La remédiation cognitive améliore la cognition et le fonctionnement : les effets sont modestes en moyenne mais durables (Vita et al., 2021). Préciser ce qu’est une taille d’effet d de 0,2 : un petit effet, comparable à beaucoup de traitements en médecine.");
+  const s = content("Introduction", "Les troubles cognitifs sont fréquents et retentissent sur la vie quotidienne", "Trois chiffres pour l’intérêt du sujet. Quatre personnes sur cinq vivant avec une schizophrénie ont des troubles cognitifs (Franck, 2018), en moyenne d’environ un écart-type sous la population (Heinrichs et Zakzanis, 1998). Ces troubles prédisent le travail, l’autonomie et les relations mieux que les symptômes positifs (Green, 1996 ; Fett et al., 2011), et les antipsychotiques les améliorent peu. La remédiation cognitive améliore la cognition et le fonctionnement : les effets sont modestes en moyenne mais durables (Vita et al., 2021). Préciser ce qu’est une taille d’effet d de 0,2 : un petit effet, comparable à beaucoup de traitements en médecine.");
   stat(s, { x: X, y: 2.05, w: 3.6, value: "4 sur 5", label: "personnes vivant avec une schizophrénie ont des troubles cognitifs (Franck, 2018)" });
   stat(s, { x: X + 4.1, y: 2.05, w: 3.6, value: "1 écart-type", size: 34, label: "sous la population en moyenne, avec une grande variabilité (Heinrichs et Zakzanis, 1998)", tone: "violet" });
   stat(s, { x: X + 8.2, y: 2.05, w: 3.6, value: "d = 0,22", label: "effet de la remédiation sur le fonctionnement ; 0,29 sur la cognition (Vita et al., 2021)", tone: "green" });
-  card(s, { x: X, y: 4.65, w: W, h: 1.35, tone: "yellow", title: "Pourquoi c’est important", body: "Les troubles cognitifs prédisent le travail, l’autonomie et les relations mieux que les symptômes positifs (Green, 1996 ; Fett et al., 2011).", titleSize: 17, bodySize: 17 });
+  card(s, { x: X, y: 4.65, w: W, h: 1.35, tone: "yellow", title: "Un levier pour le fonctionnement", body: "Les troubles cognitifs prédisent le travail, l’autonomie et les relations mieux que les symptômes positifs (Green, 1996 ; Fett et al., 2011).", titleSize: 17, bodySize: 17 });
 }
 {
-  const s = content("Introduction", "Le rétablissement avance sur quatre dimensions, à des rythmes différents", "Les quatre piliers : clinique, fonctionnelle, sociale, personnelle. Une personne peut aller mieux sur un plan et moins bien sur un autre : il faut les évaluer toutes. La remédiation cognitive agit surtout sur la dimension fonctionnelle, au service des trois autres. Exemple : un emploi retrouvé (dimension sociale) nourrit l’espoir (dimension personnelle).");
-  const D = [
-    { tone: "blue", t: "Clinique", b: "Symptômes, rechutes, santé physique, effets des traitements. Leviers : traitement ajusté avec la personne, psychoéducation." },
-    { tone: "yellow", t: "Fonctionnelle", b: "Autonomie au quotidien, cognition, habiletés. Leviers : remédiation cognitive, ergothérapie, compétences sociales." },
-    { tone: "red", t: "Sociale", b: "Logement, travail, études, relations, citoyenneté. Leviers : emploi accompagné, logement d’abord, accès aux droits." },
-    { tone: "green", t: "Personnelle", b: "Espoir, identité, sens, pouvoir d’agir. Leviers : pairs, lutte contre l’autostigmatisation, décision partagée." }
-  ];
-  D.forEach((d, i) => card(s, { x: X + (i % 2) * 6.0, y: 1.9 + Math.floor(i / 2) * 2.3, w: 5.8, h: 2.1, tone: d.tone, title: d.t, body: d.b, titleSize: 22, bodySize: 19, strong: d.t === "Fonctionnelle" }));
+  const s = content("Introduction", "Les quatre dimensions du rétablissement", "Le rétablissement personnel est au centre : les trois autres dimensions y contribuent, dans des proportions qui varient d’une personne à l’autre (Franck, 2017, adapté de van der Stel, 2012). Clinique : rémission des symptômes, à laquelle contribuent les soins psychologiques et médicamenteux. Fonctionnelle : affronter les situations, se saisir de ses capacités et de ses limitations ; la remédiation cognitive agit surtout ici. Sociale : logement, emploi, revenu, relations. Personnelle : sens de l’existence, responsabilisation, espoir. Les dimensions avancent à des rythmes différents : il faut les évaluer toutes. Exemple : un emploi retrouvé nourrit l’espoir.");
+  const P = { social: [6.67, 2.7], perso: [6.67, 4.95], clin: [3.77, 5.82], fonc: [9.57, 5.82] };
+  [[P.social, P.clin], [P.social, P.fonc], [P.clin, P.fonc], [P.perso, P.social], [P.perso, P.clin], [P.perso, P.fonc]].forEach(([a, b]) => seg(s, a[0], a[1], b[0], b[1], { color: C.text2, width: 3 }));
+  disc(s, { cx: P.social[0], cy: P.social[1], r: 1.0, tone: "blue", label: "Rétablissement social", size: 16 });
+  disc(s, { cx: P.clin[0], cy: P.clin[1], r: 1.0, tone: "slate", label: "Rétablissement clinique", size: 16 });
+  disc(s, { cx: P.fonc[0], cy: P.fonc[1], r: 1.0, tone: "red", label: "Rétablissement fonctionnel", size: 16 });
+  disc(s, { cx: P.perso[0], cy: P.perso[1], r: 1.0, tone: "green", label: "Rétablissement personnel", size: 16, strong: true });
+  text(s, "Autonomie en termes de logement, d’emploi, de revenu et de relations sociales", { x: 7.85, y: 2.0, w: 4.4, h: 0.85, fontSize: 15, italic: true });
+  text(s, "Sens de l’existence, responsabilisation, espoir", { x: 7.9, y: 3.75, w: 2.45, h: 0.8, fontSize: 15, italic: true, fill: { color: C.background1 } });
+  text(s, "Rémission des symptômes ; soins psychologiques et médicamenteux", { x: X, y: 3.85, w: 2.7, h: 0.85, fontSize: 15, italic: true, align: "right" });
+  text(s, "Affronter les situations, se saisir de ses capacités et de ses limitations", { x: 10.7, y: 4.85, w: 2.1, h: 1.4, fontSize: 15, italic: true });
+  foot(s, "Note. D’après Franck (2017), adapté de van der Stel (2012).");
 }
 
 /* ================================================================= PARTIE I */
@@ -345,15 +377,15 @@ vfAnswers("Partie I", VF1, "Commenter chaque réponse en une phrase. Les affirma
     "Traitement : un antipsychotique, un correcteur anticholinergique prescrit lors de son hospitalisation, une benzodiazépine le soir."
   ] });
   card(s, { x: X + 7.4, y: 1.85, w: 4.4, h: 2.3, tone: "yellow", title: "Ce qu’elle dit", titleSize: 20, bodySize: 19, body: "« Je voudrais retravailler et revoir mes amies. Le matin, je suis dans le brouillard. »" });
-  card(s, { x: X + 7.4, y: 4.35, w: 4.4, h: 1.9, tone: "blue", title: "À vous", titleSize: 20, bodySize: 19, body: "Par quoi commenceriez-vous ?" });
+  card(s, { x: X + 7.4, y: 4.35, w: 4.4, h: 1.9, tone: "blue", title: "Question pour la salle", titleSize: 20, bodySize: 19, body: "Par quoi commenceriez-vous ?" });
   foot(s, "Sigles : CMP, centre médico-psychologique.");
 }
 {
-  const s = content("Partie I", "À la fin de cette partie, vous saurez…", "Les trois objectifs de la partie I.");
+  const s = content("Partie I", "Objectifs de la première partie", "Les trois objectifs de la partie I.");
   [
-    "expliquer comment l’offre de soins a évolué jusqu’à la réhabilitation psychosociale ;",
-    "adopter une posture orientée rétablissement, en décidant avec la personne ;",
-    "proposer une réduction de traitement réfléchie, au service de la cognition et du projet."
+    "Expliquer comment l’offre de soins a évolué jusqu’à la réhabilitation psychosociale",
+    "Adopter une posture orientée rétablissement, en décidant avec la personne",
+    "Proposer une réduction de traitement réfléchie, au service de la cognition et du projet"
   ].forEach((o, i) => {
     text(s, String(i + 1), { x: X, y: 2.0 + i * 1.35, w: 0.8, h: 0.9, fontFace: THEME.headFontFace, fontSize: 40, bold: true, color: C.accent1 });
     text(s, o, { x: X + 1.0, y: 2.15 + i * 1.35, w: 10.6, h: 0.9, fontSize: 21 });
@@ -361,9 +393,9 @@ vfAnswers("Partie I", VF1, "Commenter chaque réponse en une phrase. Les affirma
 }
 
 /* ---------------- chapitre 1 */
-planSlide(1, "Plan général", "Chapitre 1. Histoire : ce que l’on peut proposer", "Ouverture du chapitre 1.");
+planSlide(1, "Plan général", "Chapitre 1. Histoire de l’offre de soins", "Ouverture du chapitre 1.");
 {
-  const s = content("Chapitre 1. Histoire", "En deux siècles, on est passé de l’isolement à la décision partagée", "Parcourir les cinq époques de gauche à droite. Chaque époque ajoute des réponses sans effacer toutes les précédentes. Jusqu’aux années 1950 : asile, travail, contention, comas insuliniques (1933), lobotomie (1936), électrochocs alors sans anesthésie (1938) ; l’électroconvulsivothérapie, aujourd’hui sous anesthésie, garde des indications précises. 1952 : la chlorpromazine ; 1960 : la politique de secteur et le CMP. Années 1990 : retour de la clozapine (1991 en France) et antipsychotiques de deuxième génération ; ils diffèrent davantage par leurs effets indésirables que par leur efficacité (Huhn et al., 2019). Années 2000-2010 : psychoéducation, éducation thérapeutique (loi HPST de 2009), habiletés sociales, remédiation cognitive. Aujourd’hui : pair-aidance, emploi accompagné (loi du 8 août 2016), plans de crise, réduction concertée des traitements. Faire le lien : la question n’est plus seulement « quel traitement ? » mais « quel projet ? ».");
+  const s = content("Chapitre 1. Histoire", "L’offre de soins est passée de l’isolement à la décision partagée", "Parcourir les cinq époques de gauche à droite. Chaque époque ajoute des réponses sans effacer toutes les précédentes. Jusqu’aux années 1950 : asile, travail, contention, comas insuliniques (1933), lobotomie (1936), électrochocs alors sans anesthésie (1938) ; l’électroconvulsivothérapie, aujourd’hui sous anesthésie, garde des indications précises. 1952 : la chlorpromazine ; 1960 : la politique de secteur et le CMP. Années 1990 : retour de la clozapine (1991 en France) et antipsychotiques de deuxième génération ; ils diffèrent davantage par leurs effets indésirables que par leur efficacité (Huhn et al., 2019). Années 2000-2010 : psychoéducation, éducation thérapeutique (loi HPST de 2009), habiletés sociales, remédiation cognitive. Aujourd’hui : pair-aidance, emploi accompagné (loi du 8 août 2016), plans de crise, réduction concertée des traitements. Faire le lien : la question n’est plus seulement « quel traitement ? » mais « quel projet ? ».");
   const E = [
     { when: "jusqu’aux années 1950", t: "On isole", o: ["Asile, travail, contention", "comas insuliniques, lobotomie, électrochocs sans anesthésie"], c: "Protéger, mais à l’écart de la cité", tone: "ink" },
     { when: "à partir de 1952", t: "On ouvre les portes", o: ["Premiers antipsychotiques", "secteur et CMP (1960)"], c: "Sortir de l’hôpital, malgré des effets moteurs", tone: "blue" },
@@ -388,7 +420,7 @@ planSlide(1, "Plan général", "Chapitre 1. Histoire : ce que l’on peut propos
 /* ---------------- chapitre 2 */
 planSlide(2, "Plan général", "Chapitre 2. Les postures orientées rétablissement", "Fin du chapitre 1, ouverture du chapitre 2.");
 {
-  const s = content("Chapitre 2. Postures", "Les outils ne sont que des outils : la posture décide de leur utilité", "Message central de la partie. Un même outil, la psychoéducation par exemple, peut servir le projet de la personne ou devenir un moyen de la faire « adhérer ». La posture orientée rétablissement part des objectifs de la personne, s’appuie sur ses forces, partage l’information et les décisions, et anticipe les crises avec elle (Slade et al., 2014). Cinq processus soutiennent le rétablissement personnel : lien, espoir, identité, sens, pouvoir d’agir (Leamy et al., 2011).");
+  const s = content("Chapitre 2. Postures", "La posture compte davantage que les outils", "Message central de la partie. Un même outil, la psychoéducation par exemple, peut servir le projet de la personne ou devenir un moyen de la faire « adhérer ». La posture orientée rétablissement part des objectifs de la personne, s’appuie sur ses forces, partage l’information et les décisions, et anticipe les crises avec elle (Slade et al., 2014). Cinq processus soutiennent le rétablissement personnel : lien, espoir, identité, sens, pouvoir d’agir (Leamy et al., 2011).");
   const rows = [
     ["Qu’est-ce qui ne va pas ?", "Qu’est-ce qui compte pour vous ?"],
     ["Le patient doit adhérer au traitement.", "On cherche ensemble ce qui l’aide."],
@@ -408,18 +440,29 @@ planSlide(2, "Plan général", "Chapitre 2. Les postures orientées rétablissem
   foot(s, "Note. D’après Slade et al. (2014) et Leamy et al. (2011).");
 }
 {
-  const s = content("Chapitre 2. Postures", "Décider ensemble : deux expertises, une décision", "La HAS définit la décision partagée comme un échange d’informations dans les deux sens, notamment sur les preuves, puis une délibération qui aboutit à une décision acceptée d’un commun accord (HAS, 2013). Le professionnel apporte la connaissance des options ; la personne, ses valeurs et ses préférences. Dans la psychose, la décision partagée renforce modestement le pouvoir d’agir (Stovell et al., 2016). Les quatre temps du schéma se répètent : on réajuste.");
-  figure(s, "decider-ensemble", { x: X, y: 1.8, w: 6.6, h: 4.75, alt: "Quatre temps en boucle : informer, explorer les préférences, décider ensemble, suivre." });
+  const s = content("Chapitre 2. Postures", "La décision partagée associe l’expertise du soignant et celle de la personne", "La HAS définit la décision partagée comme un échange d’informations dans les deux sens, notamment sur les preuves, puis une délibération qui aboutit à une décision acceptée d’un commun accord (HAS, 2013). Le professionnel apporte la connaissance des options ; la personne, ses valeurs et ses préférences. Dans la psychose, la décision partagée renforce modestement le pouvoir d’agir (Stovell et al., 2016). Les quatre temps se répètent : on réajuste.");
+  const Bx = [
+    { x: 2.95, y: 1.9, t: "Informer", b: "options, bénéfices, risques, inconnues", tone: "blue" },
+    { x: 4.95, y: 3.45, t: "Explorer", b: "préférences, craintes, projets", tone: "yellow" },
+    { x: 2.95, y: 5.0, t: "Décider ensemble", b: "un accord, un plan écrit", tone: "green", strong: true },
+    { x: 0.95, y: 3.45, t: "Suivre", b: "signes à surveiller, ajustements", tone: "violet" }
+  ];
+  Bx.forEach((b) => note(s, { x: b.x, y: b.y, w: 2.6, h: 1.25, tone: b.tone, strong: b.strong, title: b.t, paras: [b.b], titleSize: 18, bodySize: 15, align: "center" }));
+  seg(s, 5.55, 2.55, 6.35, 3.4, { arrow: true, color: C.text1 });
+  seg(s, 6.35, 4.75, 5.55, 5.6, { arrow: true, color: C.text1 });
+  seg(s, 2.95, 5.6, 2.15, 4.75, { arrow: true, color: C.text1 });
+  seg(s, 2.15, 3.4, 2.95, 2.55, { arrow: true, color: C.text1 });
+  text(s, "avec la personne", { x: 3.6, y: 3.6, w: 1.3, h: 0.95, fontSize: 16, bold: true, align: "center", valign: "middle" });
   bullets(s, [
     [{ text: "Signaler qu’il existe un choix", bold: true }],
     [{ text: "Présenter les options, ce que l’on sait et ce que l’on ignore", bold: true }],
     [{ text: "Explorer ce qui compte pour la personne", bold: true }],
     [{ text: "Décider, ou différer, et prévoir quand réévaluer", bold: true }]
-  ], { x: X + 7.0, y: 2.1, w: 4.8, h: 3.6, fontSize: 18 });
+  ], { x: 8.1, y: 2.1, w: 4.65, h: 3.8, fontSize: 18 });
   foot(s, "Note. D’après HAS (2013) et Stovell et al. (2016). Sigles : HAS, Haute Autorité de santé.");
 }
 {
-  const s = content("Chapitre 2. Postures", "Pairs et plans de crise rendent le pouvoir d’agir concret", "Deux exemples d’outils qui incarnent la posture. Les directives anticipées réduisent d’environ un quart les hospitalisations sans consentement (de Jong et al., 2016) ; rédigées avec des pairs, elles ont fait leurs preuves en France (Tinland et al., 2022). Le savoir expérientiel des pairs apporte de l’espoir : « quelqu’un comme moi s’en est sorti ». Ces outils ne valent que si la personne en est l’autrice.");
+  const s = content("Chapitre 2. Postures", "Le plan de crise et la pair-aidance renforcent le pouvoir d’agir", "Deux exemples d’outils qui incarnent la posture. Les directives anticipées réduisent d’environ un quart les hospitalisations sans consentement (de Jong et al., 2016) ; rédigées avec des pairs, elles ont fait leurs preuves en France (Tinland et al., 2022). Le savoir expérientiel des pairs apporte de l’espoir : « quelqu’un comme moi s’en est sorti ». Ces outils ne valent que si la personne en est l’autrice.");
   card(s, { x: X, y: 1.9, w: 5.8, h: 4.3, tone: "violet", title: "Plan de crise, directives anticipées", titleSize: 22, bodySize: 20, body: [
     "Préparer à froid ce qui devra se passer en cas de crise : signes, personnes, souhaits.",
     "Environ un quart d’hospitalisations sans consentement en moins (de Jong et al., 2016).",
@@ -432,7 +475,7 @@ planSlide(2, "Plan général", "Chapitre 2. Les postures orientées rétablissem
   ] });
 }
 {
-  const s = content("Partie I. Cas fil rouge", "Mme L. : ce qui va dans le sens d’une posture orientée rétablissement", "Cas fictif. Grille à remplir ligne par ligne : la première ligne par l’enseignant, la deuxième avec votre voisin, la troisième avec toute la salle. Réponses possibles : va dans ce sens, elle formule un projet, elle questionne son traitement ; va contre, un correcteur poursuivi trois ans sans réévaluation ; attendu mais absent, son avis sur le traitement, un plan de crise, une évaluation cognitive.");
+  const s = content("Partie I. Cas fil rouge", "Analyse de la situation de Mme L. selon une posture orientée rétablissement", "Cas fictif. Grille à remplir ligne par ligne : la première ligne par l’enseignant, la deuxième avec votre voisin, la troisième avec toute la salle. Réponses possibles : va dans ce sens, elle formule un projet, elle questionne son traitement ; va contre, un correcteur poursuivi trois ans sans réévaluation ; attendu mais absent, son avis sur le traitement, un plan de crise, une évaluation cognitive.");
   grid(s, {
     head: ["Remplie par", "Va dans ce sens", "Va contre", "Attendu mais absent"],
     rows: [
@@ -446,20 +489,29 @@ planSlide(2, "Plan général", "Chapitre 2. Les postures orientées rétablissem
 }
 
 /* ---------------- chapitre 3 */
-planSlide(3, "Plan général", "Chapitre 3. Le parcours et la boîte à outils", "Fin du chapitre 2, ouverture du chapitre 3.");
+planSlide(3, "Plan général", "Chapitre 3. Le parcours et les outils", "Fin du chapitre 2, ouverture du chapitre 3.");
 {
-  const s = content("Chapitre 3. Parcours et outils", "Le parcours part d’une évaluation et revient aux objectifs de la personne", "Faire défiler la vidéo étape par étape, en pause à chaque étape : premier contact, évaluation multidisciplinaire en quatre volets (clinique, neuropsychologique, fonctionnel, social), synthèse, restitution, construction du plan de suivi individualisé avec la personne, réévaluation. La personne évalue aussi elle-même sa satisfaction et ses priorités. Le PSI est daté, partagé, révisé : un outil de travail, pas un compte rendu.");
-  video(s, "parcours", { x: X, y: 1.8, w: 7.6 });
-  bullets(s, [
-    "Évaluer les capacités préservées autant que les difficultés",
-    "La personne évalue aussi sa satisfaction et ses priorités",
-    "Un objectif : choisi, concret, daté",
-    "Le PSI est révisé régulièrement"
-  ], { x: X + 8.0, y: 1.95, w: 3.8, h: 4.2, fontSize: 17 });
-  foot(s, "Vidéo : cliquer pour lire, mettre en pause, avancer. Sigles : PSI, plan de suivi individualisé.");
+  const s = content("Chapitre 3. Parcours et outils", "Le parcours de réhabilitation se construit avec la personne, en six étapes", "Parcourir les six étapes. Premier contact : on vérifie l’indication et surtout la demande. Évaluation multidisciplinaire en quatre volets (clinique, neuropsychologique, fonctionnel, social), qui explore les capacités autant que les difficultés. Synthèse : les intervenants croisent leurs regards sans décider à la place de la personne. Restitution : les résultats lui sont expliqués, en commençant par ses ressources. Plan de suivi individualisé : avec elle, on choisit les domaines prioritaires et on formule les objectifs avec ses mots ; la personne évalue aussi sa satisfaction. Réévaluation à échéance convenue, souvent à six mois : la boucle repart. Le PSI est daté, partagé, révisé : un outil de travail, pas un compte rendu.");
+  const steps = [
+    { x: 0.95, y: 1.85, t: "1. Premier contact", b: "la demande de la personne", tone: "blue" },
+    { x: 5.15, y: 1.85, t: "2. Évaluation", b: "clinique, neuropsychologique, fonctionnelle, sociale", tone: "violet" },
+    { x: 9.35, y: 1.85, t: "3. Synthèse", b: "regards croisés en équipe", tone: "yellow" },
+    { x: 9.35, y: 4.75, t: "4. Restitution", b: "à la personne, ses ressources d’abord", tone: "red" },
+    { x: 5.15, y: 4.75, t: "5. Plan de suivi (PSI)", b: "objectifs choisis, avec ses mots", tone: "green", strong: true },
+    { x: 0.95, y: 4.75, t: "6. Réévaluation", b: "souvent à six mois, ou à sa demande", tone: "slate" }
+  ];
+  steps.forEach((st) => note(s, { x: st.x, y: st.y, w: 3.4, h: 1.5, tone: st.tone, strong: st.strong, title: st.t, paras: [st.b], titleSize: 19, bodySize: 16 }));
+  seg(s, 4.38, 2.6, 5.12, 2.6, { arrow: true, color: C.text1 });
+  seg(s, 8.58, 2.6, 9.32, 2.6, { arrow: true, color: C.text1 });
+  seg(s, 11.05, 3.38, 11.05, 4.72, { arrow: true, color: C.text1 });
+  seg(s, 9.32, 5.5, 8.58, 5.5, { arrow: true, color: C.text1 });
+  seg(s, 5.12, 5.5, 4.38, 5.5, { arrow: true, color: C.text1 });
+  seg(s, 2.65, 4.72, 2.65, 3.38, { arrow: true, color: C.text1 });
+  text(s, "On évalue les capacités préservées autant que les difficultés.", { x: 3.2, y: 3.6, w: 6.9, h: 0.9, fontSize: 17, italic: true, color: C.text2, align: "center", valign: "middle" });
+  foot(s, "Sigles : PSI, plan de suivi individualisé.");
 }
 {
-  const s = content("Chapitre 3. Parcours et outils", "Un outil se choisit à partir d’un besoin, jamais l’inverse", "Parcourir le tableau. Les niveaux de preuve sont inégaux : très solides pour l’emploi accompagné, les interventions familiales ou le logement d’abord ; plus modestes pour la pair-aidance (Modini et al., 2016 pour l’emploi accompagné). Les outils se combinent : remédiation cognitive et emploi accompagné se renforcent. Cinq questions avant de proposer un outil : à quel objectif répond-il, que disent les études, qu’en pense la personne, avec quoi le combiner, comment saura-t-on que cela aide ?");
+  const s = content("Chapitre 3. Parcours et outils", "Les outils se choisissent à partir des besoins de la personne", "Parcourir le tableau. Les niveaux de preuve sont inégaux : très solides pour l’emploi accompagné, les interventions familiales ou le logement d’abord ; plus modestes pour la pair-aidance (Modini et al., 2016 pour l’emploi accompagné). Les outils se combinent : remédiation cognitive et emploi accompagné se renforcent. Cinq questions avant de proposer un outil : à quel objectif répond-il, que disent les études, qu’en pense la personne, avec quoi le combiner, comment saura-t-on que cela aide ?");
   grid(s, {
     head: ["Ce que la personne souhaite", "Outils à discuter"],
     rows: [
@@ -475,7 +527,7 @@ planSlide(3, "Plan général", "Chapitre 3. Le parcours et la boîte à outils",
   foot(s, "Sigles : GEM, groupe d’entraide mutuelle.");
 }
 {
-  const s = content("Partie I. Activité", "Du besoin à l’outil : à vous de proposer", "Activité faisable en amphithéâtre. Une minute seul, deux minutes avec le voisin, puis tour de salle à main levée. Pour chaque objectif de Mme L., quel outil discuter avec elle ? Réponses attendues : emploi accompagné et remédiation cognitive ; compétences sociales, cognition sociale, GEM ; révision du traitement (chapitre 4) ; agenda numérique entraîné en séance.");
+  const s = content("Partie I. Mise en pratique", "Quels outils proposer à Mme L. pour chacun de ses objectifs ?", "Activité faisable en amphithéâtre. Une minute seul, deux minutes avec le voisin, puis tour de salle à main levée. Pour chaque objectif de Mme L., quel outil discuter avec elle ? Réponses attendues : emploi accompagné et remédiation cognitive ; compétences sociales, cognition sociale, GEM ; révision du traitement (chapitre 4) ; agenda numérique entraîné en séance.");
   const O = [
     ["Emploi", "« Je voudrais retravailler auprès de personnes âgées, à temps partiel. »"],
     ["Amitiés", "« Je voudrais revoir des amies une fois par semaine. »"],
@@ -483,40 +535,89 @@ planSlide(3, "Plan général", "Chapitre 3. Le parcours et la boîte à outils",
     ["Rendez-vous", "« Je ne veux plus oublier mes rendez-vous. »"]
   ];
   O.forEach((o, i) => card(s, { x: X + (i % 2) * 6.0, y: 1.85 + Math.floor(i / 2) * 1.95, w: 5.8, h: 1.75, tone: "red", title: o[0], body: o[1], titleSize: 20, bodySize: 17 }));
-  text(s, "Seul, puis avec votre voisin : quel outil pour chaque objectif ? Réponses à main levée.", { x: X, y: 5.9, w: W, h: 0.5, fontSize: 17, italic: true, color: C.text2 });
+  text(s, "Réflexion individuelle, puis avec votre voisin ; mise en commun à main levée.", { x: X, y: 5.9, w: W, h: 0.5, fontSize: 17, italic: true, color: C.text2 });
 }
 
 /* ---------------- chapitre 4 */
 planSlide(4, "Plan général", "Chapitre 4. Le traitement au service du rétablissement", "Fin du chapitre 3, ouverture du chapitre 4. Ce chapitre applique la posture au médicament et prépare la partie II.");
 {
-  const s = content("Chapitre 4. Le traitement", "Trois charges médicamenteuses pèsent sur la cognition", "Les correcteurs anticholinergiques, mais aussi certains antipsychotiques, antidépresseurs et l’hydroxyzine, additionnent leur charge anticholinergique. Chez 1 120 personnes, une charge élevée était associée à de moins bonnes performances dans tous les domaines (Joshi et al., 2021). L’activité anticholinergique sanguine expliquait à elle seule 20 % des différences de gain après un entraînement cognitif (Vinogradov et al., 2009). Réduire les benzodiazépines prises en journée a été suivi d’une amélioration de la mémoire (Kitajima et al., 2012). Les recommandations européennes conseillent d’alléger ces charges (Vita et al., 2022).");
-  figure(s, "charges-cognitives", { x: X, y: 1.75, w: 7.2, h: 4.95, alt: "Correcteurs anticholinergiques, benzodiazépines et hypnotiques, antipsychotique au-delà de la dose utile : trois charges qui diminuent l’attention, la mémoire et la vitesse, et le bénéfice de la remédiation." });
-  stat(s, { x: X + 7.6, y: 1.95, w: 4.2, value: "20 %", label: "des différences de gain cognitif expliqués par la charge anticholinergique (Vinogradov et al., 2009)", tone: "red" });
-  stat(s, { x: X + 7.6, y: 4.3, w: 4.2, value: "1 120", label: "personnes : charge élevée, cognition plus basse dans tous les domaines (Joshi et al., 2021)", tone: "violet" });
+  const s = content("Chapitre 4. Le traitement", "Certains médicaments altèrent la cognition et réduisent le bénéfice de la remédiation", "Les correcteurs anticholinergiques, mais aussi certains antipsychotiques, antidépresseurs et l’hydroxyzine, additionnent leur charge anticholinergique. Chez 1 120 personnes, une charge élevée était associée à de moins bonnes performances dans tous les domaines (Joshi et al., 2021). L’activité anticholinergique sanguine expliquait à elle seule 20 % des différences de gain après un entraînement cognitif (Vinogradov et al., 2009). Réduire les benzodiazépines prises en journée a été suivi d’une amélioration de la mémoire (Kitajima et al., 2012). Les recommandations européennes conseillent d’alléger ces charges (Vita et al., 2022).");
+  const L = [
+    { y: 1.85, t: "Correcteurs anticholinergiques", b: "souvent poursuivis sans réévaluation", tone: "violet" },
+    { y: 3.33, t: "Benzodiazépines et hypnotiques", b: "sédation, oublis", tone: "yellow" },
+    { y: 4.81, t: "Antipsychotique au-delà de la dose utile", b: "ralentissement", tone: "blue" }
+  ];
+  L.forEach((l) => {
+    note(s, { x: X, y: l.y, w: 3.7, h: 1.38, tone: l.tone, title: l.t, paras: [{ text: l.b, italic: true }], titleSize: 17, bodySize: 15 });
+    seg(s, X + 3.72, l.y + 0.69, 5.25, 3.8, { arrow: true, color: C.text1 });
+  });
+  note(s, { x: 5.3, y: 3.1, w: 2.9, h: 1.4, tone: "red", strong: true, title: "Attention, mémoire, vitesse", paras: ["s’ajoutent aux troubles liés à la maladie"], titleSize: 17, bodySize: 15, align: "center" });
+  seg(s, 6.75, 4.52, 6.75, 5.1, { arrow: true, color: C.text1 });
+  note(s, { x: 5.3, y: 5.15, w: 2.9, h: 1.0, tone: "ink", title: "Moins de bénéfice de la remédiation", titleSize: 16, align: "center" });
+  stat(s, { x: 8.75, y: 1.95, w: 4.0, value: "20 %", label: "des différences de gain cognitif expliqués par la charge anticholinergique (Vinogradov et al., 2009)", tone: "red" });
+  stat(s, { x: 8.75, y: 4.3, w: 4.0, value: "1 120", label: "personnes : charge élevée, cognition plus basse dans tous les domaines (Joshi et al., 2021)", tone: "violet" });
 }
 {
-  const s = content("Chapitre 4. Le traitement", "La même baisse en milligrammes n’a pas le même effet sur les récepteurs", "L’imagerie mesure la part des récepteurs D2 occupés. La réponse clinique devient probable au-delà d’environ 65 %, la prolactine s’élève au-delà de 72 % et les effets moteurs apparaissent au-delà de 78 % (Kapur et al., 2000). La relation entre dose et occupation est hyperbolique (Horowitz et al., 2021). Lire le schéma : en haut de la courbe, retirer un quart de la dose fait perdre environ 5 points ; en bas, la dernière marche en fait perdre 50. Courbe théorique, à titre d’illustration.");
-  figure(s, "occupation-d2", { x: X, y: 1.75, w: 7.0, h: 4.95, alt: "Courbe hyperbolique : aux fortes doses, retirer un quart de la dose fait perdre 5 points d’occupation ; de 25 % à zéro, 50 points." });
+  const s = content("Chapitre 4. Le traitement", "L’occupation des récepteurs D2 n’est pas proportionnelle à la dose", "L’imagerie mesure la part des récepteurs D2 occupés. La réponse clinique devient probable au-delà d’environ 65 %, la prolactine s’élève au-delà de 72 % et les effets moteurs apparaissent au-delà de 78 % (Kapur et al., 2000). La relation entre dose et occupation est hyperbolique (Horowitz et al., 2021). Lire la courbe : en haut, retirer un quart de la dose fait perdre environ 5 points ; en bas, la dernière marche en fait perdre 50. Courbe théorique, à titre d’illustration.");
+  const OX = 1.95, OY = 6.1, SW = 5.9, SH = 4.0;
+  const px = (d) => OX + (d / 100) * SW;
+  const py = (o) => OY - (o / 100) * SH;
+  const occ = (d) => (100 * d) / (d + 25);
+  [65, 72, 78].forEach((o) => seg(s, OX, py(o), OX + SW, py(o), { color: C.text2, width: 1, dash: "dash" }));
+  seg(s, OX, OY, OX + SW + 0.1, OY, { color: C.text2, width: 1.5 });
+  seg(s, OX, OY, OX, py(100) - 0.1, { color: C.text2, width: 1.5 });
+  [0, 25, 50, 75, 100].forEach((v) => {
+    text(s, `${v} %`, { x: px(v) - 0.45, y: OY + 0.06, w: 0.9, h: 0.3, fontSize: 14, color: C.text2, align: "center" });
+    text(s, `${v} %`, { x: OX - 1.0, y: py(v) - 0.15, w: 0.88, h: 0.3, fontSize: 14, color: C.text2, align: "right" });
+  });
+  text(s, "dose, en % de la dose habituelle", { x: OX, y: OY + 0.38, w: SW, h: 0.3, fontSize: 14, color: C.text2, align: "center" });
+  text(s, "récepteurs D2 occupés", { x: OX + 0.1, y: 1.72, w: 3.0, h: 0.3, fontSize: 14, bold: true, color: C.text2 });
+  const curve = (a, b) => { const pts = []; for (let d = a; d <= b + 1e-9; d += 1) pts.push([px(d), py(occ(d))]); return pts; };
+  polyline(s, curve(0, 100), { color: C.accent1, width: 3 });
+  polyline(s, curve(0, 25), { color: C.accent3, width: 6 });
+  polyline(s, curve(75, 100), { color: C.accent4, width: 6 });
+  [["78 % : effets moteurs", 78], ["72 % : prolactine", 72], ["65 % : réponse clinique", 65]].forEach(([t, o]) => text(s, t, { x: OX + 0.08, y: py(o) - 0.13, w: 2.25, h: 0.26, fontSize: 14, color: C.text1, fill: { color: C.background1 }, valign: "middle" }));
+  text(s, "−25 % de dose : −5 points", { x: px(52), y: py(96), w: px(100) - px(52), h: 0.32, fontSize: 15, bold: true, color: C.accent4, align: "right" });
+  text(s, "de 25 % à 0 : −50 points", { x: px(28), y: py(36), w: 3.0, h: 0.32, fontSize: 15, bold: true, color: C.accent3 });
   bullets(s, [
     "Aux fortes doses, baisser change peu",
     "Aux faibles doses, chaque petite baisse compte",
     "Une réduction « linéaire » devient brutale à la fin"
-  ], { x: X + 7.4, y: 2.2, w: 4.4, h: 3.6, fontSize: 20 });
+  ], { x: 8.55, y: 2.2, w: 4.2, h: 3.6, fontSize: 19 });
   foot(s, "Note. Courbe théorique, d’après Kapur et al. (2000) et Horowitz et al. (2021). Sigles : D2, récepteur dopaminergique de type 2.");
 }
 {
-  const s = content("Chapitre 4. Le traitement", "Réduire d’un quart de la dose en cours, par paliers de plus en plus petits", "Dérouler la vidéo étape par étape. Horowitz et ses collègues proposent de retirer à chaque palier un quart, ou la moitié, de la dernière dose : environ 5, ou 10, points d’occupation. Paliers de 3 à 6 mois pour un antipsychotique, ajustés à la tolérance ; certaines personnes préfèrent 10 % ou moins par mois. La dernière dose avant l’arrêt peut être d’un quarantième d’une dose thérapeutique : formes buvables ou préparations, avec le pharmacien. Le principe est solide ; son bénéfice sur les rechutes reste à démontrer par des essais (Horowitz et al., 2021). Le NICE applique déjà des réductions proportionnelles aux benzodiazépines et hypnotiques (NICE, 2022).");
-  video(s, "decroissance-hyperbolique", { x: X, y: 1.8, w: 7.6 });
-  bullets(s, [
-    "Un quart de la dernière dose à chaque palier",
-    "Plusieurs mois entre deux paliers",
-    "Retour au palier précédent si besoin",
-    "Un médicament à la fois"
-  ], { x: X + 8.0, y: 1.95, w: 3.8, h: 4.2, fontSize: 17 });
-  foot(s, "Note. D’après Horowitz et al. (2021) et NICE (2022). Sigles : NICE, National Institute for Health and Care Excellence.");
+  const s = content("Chapitre 4. Le traitement", "La réduction hyperbolique procède par paliers de plus en plus petits", "Comparer deux façons de réduire en dix paliers. Retirer chaque fois 10 % de la dose de départ : presque rien n’est perdu au début, mais près de 30 points d’occupation au dernier palier ; la fin est brutale. Retirer chaque fois un quart de la dose en cours : chaque palier fait perdre entre 5 et 7 points. Horowitz et ses collègues proposent de retirer à chaque palier un quart, ou la moitié, de la dernière dose. Paliers de 3 à 6 mois pour un antipsychotique, ajustés à la tolérance ; retour au palier précédent si besoin ; un médicament à la fois. La dernière dose avant l’arrêt peut être d’un quarantième d’une dose thérapeutique : formes buvables ou préparations, avec le pharmacien. Le principe est solide ; son bénéfice sur les rechutes reste à démontrer par des essais (Horowitz et al., 2021). Le NICE applique déjà des réductions proportionnelles aux benzodiazépines et hypnotiques (NICE, 2022). Le site du module propose une vidéo qui déroule les paliers un à un.");
+  const occ = (d) => (100 * d) / (d + 25);
+  const cats = [], lin = [], prop = [];
+  for (let k = 1; k <= 10; k++) {
+    cats.push(String(k));
+    lin.push(Math.round((occ(100 - 10 * (k - 1)) - occ(100 - 10 * k)) * 10) / 10);
+    prop.push(Math.round((occ(100 * 0.75 ** (k - 1)) - occ(100 * 0.75 ** k)) * 10) / 10);
+  }
+  s.addText(fr("Points d’occupation des récepteurs D2 perdus à chaque palier"), { isTextBox: true, lang: "fr-FR", x: X, y: 1.75, w: 7.6, h: 0.35, margin: 0, fontSize: 16, bold: true, color: C.text1, objectName: nm("titre-graphique") });
+  s.addChart(pres.charts.BAR, [
+    { name: fr("10 % de la dose de départ"), labels: cats, values: lin },
+    { name: fr("Un quart de la dose en cours"), labels: cats, values: prop }
+  ], {
+    x: X, y: 2.1, w: 7.6, h: 4.6, barDir: "col", barGrouping: "clustered", barGapWidthPct: 55,
+    chartColors: ["B85C24", THEME.colors.accent1],
+    showLegend: true, legendPos: "t", legendFontSize: 15, legendFontFace: "+mn-lt", legendColor: THEME.colors.dk1,
+    catAxisLabelFontSize: 14, valAxisLabelFontSize: 14, catAxisLabelFontFace: "+mn-lt", valAxisLabelFontFace: "+mn-lt",
+    catAxisLabelColor: THEME.colors.dk2, valAxisLabelColor: THEME.colors.dk2,
+    showCatAxisTitle: true, catAxisTitle: fr("palier"), catAxisTitleFontSize: 14, catAxisTitleColor: THEME.colors.dk2, catAxisTitleFontFace: "+mn-lt",
+    valAxisMaxVal: 30, valAxisMajorUnit: 10, valGridLine: { color: "D5DBE6", size: 0.75 }, catGridLine: { style: "none" },
+    showValue: false, objectName: nm("graphique")
+  });
+  text(s, "−29 points", { x: 8.85, y: 1.95, w: 3.9, h: 0.75, fontFace: THEME.headFontFace, fontSize: 36, bold: true, color: "B85C24" });
+  text(s, "au dernier palier, en retirant chaque fois 10 % de la dose de départ", { x: 8.85, y: 2.72, w: 3.9, h: 0.85, fontSize: 16 });
+  text(s, "5 à 7 points", { x: 8.85, y: 3.85, w: 3.9, h: 0.75, fontFace: THEME.headFontFace, fontSize: 36, bold: true, color: C.accent1 });
+  text(s, "à chaque palier, en retirant un quart de la dose en cours", { x: 8.85, y: 4.62, w: 3.9, h: 0.85, fontSize: 16 });
+  text(s, "Plusieurs mois entre deux paliers ; un médicament à la fois.", { x: 8.85, y: 5.75, w: 3.9, h: 0.8, fontSize: 16, italic: true, color: C.text2 });
+  foot(s, "Note. Calcul théorique d’après Horowitz et al. (2021). Sigles : D2, récepteur dopaminergique de type 2.");
 }
 {
-  const s = content("Chapitre 4. Le traitement", "Réduire un antipsychotique : plus de rechutes au début, un bénéfice possible ensuite", "Présenter honnêtement les quatre résultats. Après un premier épisode : Wunderink, rétablissement à 7 ans de 40 % contre 18 % ; HAMLETT (347 personnes), plus de rechutes et une qualité de vie plus basse la première année, mais un meilleur fonctionnement aux années 3 et 4, avec des doses comparables entre les groupes dès la deuxième année ; trois suicides dans le groupe réduction contre un. Psychoses récurrentes : RADAR, pas de gain de fonctionnement, rechutes sévères 25 % contre 13 %. Méta-analyse multi-épisodes : rechute plus 44 % sous la dose standard. Conclusion : réduire n’est ni interdit ni anodin ; c’est un choix éclairé, avec un filet de sécurité.");
+  const s = content("Chapitre 4. Le traitement", "Les essais de réduction des antipsychotiques donnent des résultats contrastés", "Présenter honnêtement les quatre résultats. Après un premier épisode : Wunderink, rétablissement à 7 ans de 40 % contre 18 % ; HAMLETT (347 personnes), plus de rechutes et une qualité de vie plus basse la première année, mais un meilleur fonctionnement aux années 3 et 4, avec des doses comparables entre les groupes dès la deuxième année ; trois suicides dans le groupe réduction contre un. Psychoses récurrentes : RADAR, pas de gain de fonctionnement, rechutes sévères 25 % contre 13 %. Méta-analyse multi-épisodes : rechute plus 44 % sous la dose standard. Conclusion : réduire n’est ni interdit ni anodin ; c’est un choix éclairé, avec un filet de sécurité.");
   grid(s, {
     head: ["Étude", "Personnes", "Ce qui a été observé"],
     colW: [3.3, 3.4, 5.1],
@@ -530,7 +631,7 @@ planSlide(4, "Plan général", "Chapitre 4. Le traitement au service du rétabli
   });
 }
 {
-  const s = content("Chapitre 4. Le traitement", "Benzodiazépines et correcteurs : deux réductions qui comptent pour la cognition", "Benzodiazépines : la HAS recommande de proposer une stratégie d’arrêt après 30 jours de prise quotidienne ; arrêt progressif, au rythme choisi par la personne, de quelques semaines à un an ou plus ; en cas de signes de sevrage, revenir au palier précédent ; une baisse est déjà un succès (HAS, 2015). Correcteurs : leur bénéfice au long cours est discutable (Desmarais et al., 2012) ; une réduction progressive, sur quatre semaines dans une étude, a permis l’arrêt chez la plupart des personnes, sans retour notable des effets moteurs, avec une meilleure cognition (Ogino et al., 2011 ; Desmarais et al., 2014).");
+  const s = content("Chapitre 4. Le traitement", "Réduire les benzodiazépines et les correcteurs anticholinergiques", "Benzodiazépines : la HAS recommande de proposer une stratégie d’arrêt après 30 jours de prise quotidienne ; arrêt progressif, au rythme choisi par la personne, de quelques semaines à un an ou plus ; en cas de signes de sevrage, revenir au palier précédent ; une baisse est déjà un succès (HAS, 2015). Correcteurs : leur bénéfice au long cours est discutable (Desmarais et al., 2012) ; une réduction progressive, sur quatre semaines dans une étude, a permis l’arrêt chez la plupart des personnes, sans retour notable des effets moteurs, avec une meilleure cognition (Ogino et al., 2011 ; Desmarais et al., 2014).");
   card(s, { x: X, y: 1.9, w: 5.8, h: 4.3, tone: "yellow", title: "Benzodiazépines et hypnotiques", titleSize: 21, bodySize: 19, body: [
     "Proposer un arrêt après 30 jours de prise quotidienne.",
     "Réduire progressivement, au rythme de la personne : de quelques semaines à un an.",
@@ -544,7 +645,7 @@ planSlide(4, "Plan général", "Chapitre 4. Le traitement au service du rétabli
   ] });
 }
 {
-  const s = content("Chapitre 4. Le traitement", "Chaque métier a un rôle dans une réduction", "Pour des soignants de toutes professions : chacun contribue. Insister sur les signes : le sevrage apparaît dans les jours qui suivent une baisse et s’atténue en quelques semaines ; les rechutes se regroupent plutôt dans les mois qui suivent (Horowitz et al., 2021). La décision et le plan écrit se font avec la personne et le psychiatre.");
+  const s = content("Chapitre 4. Le traitement", "Une réduction de traitement mobilise toute l’équipe", "Pour des soignants de toutes professions : chacun contribue. Insister sur les signes : le sevrage apparaît dans les jours qui suivent une baisse et s’atténue en quelques semaines ; les rechutes se regroupent plutôt dans les mois qui suivent (Horowitz et al., 2021). La décision et le plan écrit se font avec la personne et le psychiatre.");
   grid(s, {
     head: ["Qui", "Ce qu’il ou elle peut faire"],
     rows: [
@@ -559,18 +660,18 @@ planSlide(4, "Plan général", "Chapitre 4. Le traitement au service du rétabli
   });
 }
 {
-  const s = content("Partie I. Cas fil rouge", "Mme L., trois mois plus tard : « plus réveillée »", "Cas fictif. Ce que l’équipe a proposé, avec elle : un médicament à la fois, en commençant par le correcteur, la charge la plus facile à alléger et la plus liée à sa plainte. Le correcteur a été arrêté en six semaines, sans retour des raideurs. La benzodiazépine du soir est réduite d’un quart toutes les trois semaines, avec un agenda du sommeil. L’antipsychotique sera rediscuté plus tard, si elle le souhaite. Comparer avec les propositions faites par la salle au début de la partie.");
+  const s = content("Partie I. Cas fil rouge", "Mme L., trois mois plus tard", "Cas fictif. Ce que l’équipe a proposé, avec elle : un médicament à la fois, en commençant par le correcteur, la charge la plus facile à alléger et la plus liée à sa plainte. Le correcteur a été arrêté en six semaines, sans retour des raideurs. La benzodiazépine du soir est réduite d’un quart toutes les trois semaines, avec un agenda du sommeil. L’antipsychotique sera rediscuté plus tard, si elle le souhaite. Comparer avec les propositions faites par la salle au début de la partie.");
   const steps = [
     { tone: "green", t: "Décidé ensemble", b: "Un médicament à la fois, un plan écrit, ses signes d’alerte, un filet de sécurité." },
     { tone: "violet", t: "Correcteur", b: "Arrêté en six semaines, sans retour des raideurs." },
     { tone: "yellow", t: "Benzodiazépine du soir", b: "Un quart de moins toutes les trois semaines, avec un agenda du sommeil." },
-    { tone: "blue", t: "Et ensuite", b: "Bilan cognitif, puis remédiation cognitive : partie II." }
+    { tone: "blue", t: "Suite du parcours", b: "Bilan cognitif, puis remédiation cognitive : partie II." }
   ];
   steps.forEach((st, i) => card(s, { x: X + i * 2.98, y: 2.0, w: 2.8, h: 3.6, tone: st.tone, title: st.t, body: st.b, titleSize: 20, bodySize: 18, strong: i === 3 }));
   text(s, "« Je suis plus réveillée le matin. »", { x: X, y: 5.9, w: W, h: 0.55, fontFace: THEME.headFontFace, fontSize: 22, italic: true, color: C.accent3 });
 }
 {
-  const s = content("Partie I", "Trois idées à retenir", "Faire reformuler par un participant avant d’afficher. Ces trois idées reviennent dans le quiz.");
+  const s = content("Partie I", "À retenir de la première partie", "Faire reformuler par un participant avant d’afficher. Ces trois idées reviennent dans le quiz.");
   [
     ["Les outils ne sont que des outils", "La posture orientée rétablissement décide de leur utilité."],
     ["On part du projet de la personne", "On décide avec elle, on réévalue avec elle."],
@@ -589,15 +690,15 @@ const QUIZ1 = [
 ];
 quizSlides("Partie I. Quiz", QUIZ1, "Quiz formatif, sans nom ni note. Laisser répondre seul, puis comparer avec le voisin.", "Corriger en expliquant chaque réponse ; revenir au chapitre concerné si la salle hésite.");
 {
-  const s = content("Partie I. Clôture", "Ce que nous avons vu, et ce qui vient", "Clôture de la partie I. Devoir utile : choisir une personne que vous accompagnez, relever ses médicaments sédatifs ou anticholinergiques, et préparer une question à lui poser sur ce qu’ils lui apportent et lui coûtent.");
+  const s = content("Partie I. Clôture", "Synthèse de la première partie", "Clôture de la partie I. Devoir utile : choisir une personne que vous accompagnez, relever ses médicaments sédatifs ou anticholinergiques, et préparer une question à lui poser sur ce qu’ils lui apportent et lui coûtent.");
   drawPlan(s, 5, { y0: 1.8, compact: true });
-  card(s, { x: X, y: 6.15, w: W, h: 0.75, tone: "yellow", body: "À faire : pour une personne que vous accompagnez, relevez ses médicaments sédatifs ou anticholinergiques et préparez une question sur ce qu’ils lui apportent et lui coûtent.", bodySize: 15 });
+  card(s, { x: X, y: 6.15, w: W, h: 0.75, tone: "yellow", body: "Travail personnel : pour une personne que vous accompagnez, relevez ses médicaments sédatifs ou anticholinergiques et préparez une question sur ce qu’ils lui apportent et lui coûtent.", bodySize: 15 });
 }
 
 /* ================================================================= PARTIE II */
 sect("Partie II. Remédiation cognitive");
 {
-  const s = dark("Partie II", "La remédiation cognitive", "Annoncer la partie II : pourquoi la cognition compte, comment agit la remédiation, pour qui, comment on l’évalue et ce qu’elle apporte.");
+  const s = dark("Partie II", "La remédiation cognitive", "Annoncer la partie II : le lien entre cognition et fonctionnement, les principes de la remédiation, ses indications, son évaluation et ce qu’elle apporte.");
   drawPlan(s, 5, { dark: true, y0: 2.75 });
 }
 const VF2 = [
@@ -609,25 +710,29 @@ const VF2 = [
 vfQuestions("Partie II", VF2, "Même déroulé : seul, voisin, main levée, sans donner la réponse.");
 vfAnswers("Partie II", VF2, "Commenter chaque réponse ; l’affirmation 4 sera reprise au chapitre 8.");
 {
-  const s = content("Partie II. Cas fil rouge", "Le bilan de Mme L. montre une lenteur, et un raisonnement préservé", "Cas fictif. Lire le bilan et ce qu’elle dit de son quotidien. Question : la remédiation cognitive est-elle indiquée ? Pour quels objectifs ? Garder les réponses : on les comparera après le chapitre 8.");
-  card(s, { x: X, y: 1.85, w: 5.8, h: 4.3, tone: "violet", title: "Le bilan", titleSize: 20, bodySize: 19, body: [
+  const s = content("Partie II. Cas fil rouge", "Le bilan de Mme L. montre un raisonnement préservé et une lenteur qui la gêne au quotidien", "Cas fictif. Lire le bilan comme on le restitue : d’abord les ressources, puis les difficultés, puis ce qu’elle en dit. Question à la salle : la remédiation cognitive est-elle indiquée ? Pour quels objectifs ? Garder les réponses : on les comparera après le chapitre 8.");
+  card(s, { x: X, y: 1.9, w: 3.8, h: 3.3, tone: "green", title: "Ses ressources", titleSize: 20, bodySize: 17, body: [
+    "Raisonnement préservé",
+    "Expérience d’aide-soignante",
+    "Un projet qui la motive"
+  ] });
+  card(s, { x: X + 4.0, y: 1.9, w: 3.8, h: 3.3, tone: "violet", title: "Ses difficultés", titleSize: 20, bodySize: 17, body: [
     "Vitesse de traitement ralentie",
     "Attention et mémoire de travail fragiles",
-    "Raisonnement préservé",
-    "Difficulté à reconnaître la peur et la colère sur les visages"
+    "Reconnaître la peur et la colère sur les visages"
   ] });
-  card(s, { x: X + 6.0, y: 1.85, w: 5.8, h: 2.6, tone: "yellow", title: "Au quotidien", titleSize: 20, bodySize: 19, body: [
+  card(s, { x: X + 8.0, y: 1.9, w: 3.8, h: 3.3, tone: "yellow", title: "Au quotidien", titleSize: 20, bodySize: 17, body: [
     "Oublie environ un rendez-vous sur trois.",
     "« Au travail, j’avais peur de ne pas tenir le rythme. »"
   ] });
-  card(s, { x: X + 6.0, y: 4.65, w: 5.8, h: 1.5, tone: "blue", title: "À vous", titleSize: 20, bodySize: 19, body: "Une remédiation cognitive est-elle indiquée ? Pour quels objectifs ?" });
+  card(s, { x: X, y: 5.4, w: W, h: 1.05, tone: "blue", title: "Question pour la salle", titleSize: 18, bodySize: 18, body: "Une remédiation cognitive est-elle indiquée ? Pour quels objectifs ?" });
 }
 {
-  const s = content("Partie II", "À la fin de cette partie, vous saurez…", "Les trois objectifs de la partie II.");
+  const s = content("Partie II", "Objectifs de la deuxième partie", "Les trois objectifs de la partie II.");
   [
-    "expliquer pourquoi la cognition compte et comment agit la remédiation ;",
-    "poser une indication et choisir un programme avec la personne ;",
-    "évaluer avec l’ERF et l’ERF-CS, puis fixer des objectifs avec la personne."
+    "Expliquer pourquoi la cognition compte et comment agit la remédiation",
+    "Poser une indication et choisir un programme avec la personne",
+    "Évaluer avec l’ERF et l’ERF-CS, puis fixer des objectifs avec la personne"
   ].forEach((o, i) => {
     text(s, String(i + 1), { x: X, y: 2.0 + i * 1.35, w: 0.8, h: 0.9, fontFace: THEME.headFontFace, fontSize: 40, bold: true, color: C.accent1 });
     text(s, o, { x: X + 1.0, y: 2.15 + i * 1.35, w: 10.6, h: 0.9, fontSize: 21 });
@@ -636,7 +741,7 @@ vfAnswers("Partie II", VF2, "Commenter chaque réponse ; l’affirmation 4 sera 
 }
 
 /* ---------------- chapitre 5 */
-planSlide(5, "Plan général", "Chapitre 5. Pourquoi la cognition compte", "Ouverture du chapitre 5.");
+planSlide(5, "Plan général", "Chapitre 5. La cognition et le fonctionnement", "Ouverture du chapitre 5.");
 {
   const s = content("Chapitre 5. La cognition", "La cognition prédit le fonctionnement mieux que les symptômes positifs", "La cognition regroupe la neurocognition (attention, mémoire, fonctions exécutives, vitesse), la cognition sociale (émotions, théorie de l’esprit, attributions) et la métacognition. Dès 1996, Green montre que les troubles neurocognitifs expliquent une part importante des difficultés fonctionnelles, davantage que les symptômes positifs ; une méta-analyse confirme les liens de la neurocognition et de la cognition sociale avec le fonctionnement (Fett et al., 2011). Les antipsychotiques améliorent peu la cognition.");
   const B = [
@@ -651,33 +756,63 @@ planSlide(5, "Plan général", "Chapitre 5. Pourquoi la cognition compte", "Ouve
   foot(s, "Note. D’après Green (1996) et Fett et al. (2011).");
 }
 {
-  const s = content("Chapitre 5. La cognition", "Une tâche ordinaire mobilise plusieurs fonctions à la fois", "Dérouler la vidéo : une tâche du quotidien décomposée en fonctions cognitives. Demander à la salle de citer une tâche de Mme L. qui mobilise la vitesse et l’attention : suivre le rythme au travail, ne pas oublier un rendez-vous. La plainte ne suffit pas : il faut une évaluation objective et fonctionnelle.");
-  video(s, "tache-quotidienne", { x: X + 1.6, y: 1.8, w: 8.6 });
+  const s = content("Chapitre 5. La cognition", "Prendre le bus pour un rendez-vous sollicite presque toutes les fonctions cognitives", "Parcourir le tableau ligne par ligne. Demander ensuite à la salle de citer une tâche de Mme L. qui mobilise la vitesse et l’attention : suivre le rythme au travail, ne pas oublier un rendez-vous. La plainte ne suffit pas : il faut une évaluation objective et fonctionnelle. Le site du module propose une vidéo qui déroule l’exemple pas à pas.");
+  grid(s, {
+    head: ["Ce que fait la personne", "Fonction sollicitée"],
+    colW: [6.6, 5.2],
+    size: 18,
+    boldFirst: false,
+    rows: [
+      ["Penser au rendez-vous de jeudi, 14 h", "Mémoire épisodique"],
+      ["Préparer le trajet et l’heure de départ", "Fonctions exécutives : planifier"],
+      ["Retenir « ligne 12 » jusqu’à l’arrêt", "Mémoire de travail"],
+      ["Repérer son bus dans le bruit et la foule", "Attention, vitesse de traitement"],
+      ["Le bus ne passe pas : changer de plan", "Flexibilité"],
+      ["Demander son chemin", "Cognition sociale"]
+    ],
+    rowH: 0.66
+  });
 }
 
 /* ---------------- chapitre 6 */
 planSlide(6, "Plan général", "Chapitre 6. Les principes de la remédiation", "Fin du chapitre 5, ouverture du chapitre 6.");
 {
-  const s = content("Chapitre 6. Principes", "Restaurer, compenser, aménager : trois façons d’agir", "On restaure en entraînant la fonction ; on compense en contournant la difficulté par des stratégies et des aides externes ; on aménage l’environnement. La plupart des programmes combinent les trois. Exemple pour Mme L. : entraîner la vitesse, utiliser un agenda avec alarmes, poser ses clés au même endroit.");
-  figure(s, "restaurer-compenser-amenager", { x: X + 1.4, y: 1.75, w: 9.0, h: 4.95, alt: "Restaurer : entraîner la fonction. Compenser : aides externes. Aménager : réduire la charge de l’environnement." });
+  const s = content("Chapitre 6. Principes", "La remédiation peut restaurer, compenser ou aménager", "On restaure en entraînant la fonction ; on compense en contournant la difficulté par des stratégies et des aides externes ; on aménage l’environnement. La plupart des programmes combinent les trois. Exemple pour Mme L. : entraîner la vitesse, utiliser un agenda avec alarmes, poser ses clés au même endroit.");
+  const A = [
+    { t: "Restaurer", b: "Entraîner la fonction, développer des stratégies internes.", e: "Exemple : regrouper une liste de courses par catégories pour mieux la retenir.", tone: "green" },
+    { t: "Compenser", b: "S’appuyer sur des aides externes et sur les fonctions préservées.", e: "Exemple : agenda, alarmes, photos, listes.", tone: "blue" },
+    { t: "Aménager", b: "Réduire la charge cognitive de l’environnement.", e: "Exemple : poser ses clés toujours au même endroit.", tone: "violet" }
+  ];
+  A.forEach((a, i) => note(s, { x: X + i * 4.0, y: 1.95, w: 3.8, h: 3.9, tone: a.tone, title: a.t, paras: [a.b, { text: a.e, italic: true }], titleSize: 23, bodySize: 18 }));
+  text(s, "Les trois approches se combinent souvent.", { x: X, y: 6.1, w: W, h: 0.45, fontSize: 17, italic: true, color: C.text2 });
 }
 {
-  const s = content("Chapitre 6. Principes", "Quatre ingrédients font l’efficacité, et le transfert ne se fait pas tout seul", "Les quatre ingrédients consensuels : un thérapeute formé et actif, des exercices répétés et gradués, le développement de stratégies, des procédures de transfert vers la vie quotidienne (Bowie et al., 2020). Techniques clés : apprentissage sans erreur, étayage puis estompage des aides, verbalisation, questionnement métacognitif. La motivation est un ingrédient à part entière (Medalia et Saperstein, 2011). Le transfert se prépare dès le premier jour : objectifs fonctionnels, tâches à domicile, lien avec l’équipe et les proches.");
+  const s = content("Chapitre 6. Principes", "Quatre ingrédients conditionnent l’efficacité de la remédiation", "Les quatre ingrédients consensuels : un thérapeute formé et actif, des exercices répétés et gradués, le développement de stratégies, des procédures de transfert vers la vie quotidienne (Bowie et al., 2020). Techniques clés : apprentissage sans erreur, étayage puis estompage des aides, verbalisation, questionnement métacognitif. La motivation est un ingrédient à part entière (Medalia et Saperstein, 2011). Le transfert proche porte sur d’autres tâches cognitives ; le transfert lointain, sur la vie quotidienne : c’est lui qui compte, et il se prépare dès le premier jour.");
   const I = [
     { t: "Un thérapeute", b: "formé, actif, qui questionne", tone: "blue" },
     { t: "Des exercices", b: "répétés, gradués", tone: "yellow" },
     { t: "Des stratégies", b: "explicites, réutilisables", tone: "red" },
     { t: "Le transfert", b: "vers la vie réelle", tone: "green" }
   ];
-  I.forEach((it, i) => card(s, { x: X + i * 2.98, y: 1.95, w: 2.8, h: 1.65, tone: it.tone, title: it.t, body: it.b, titleSize: 20, bodySize: 18, align: "center", strong: i === 3 }));
-  figure(s, "transfert", { x: X + 1.6, y: 3.8, w: 8.6, h: 2.95, alt: "Transfert proche puis lointain, de l’exercice en séance à la vie quotidienne ; il se prépare dès le premier jour." });
+  I.forEach((it, i) => card(s, { x: X + i * 2.98, y: 1.9, w: 2.8, h: 1.55, tone: it.tone, title: it.t, body: it.b, titleSize: 20, bodySize: 17, align: "center", strong: i === 3 }));
+  const T = [
+    { x: 0.95, t: "Exercice en séance", tone: "ink" },
+    { x: 5.52, t: "Autres tâches cognitives", tone: "ink" },
+    { x: 10.08, t: "Vie quotidienne", tone: "green", strong: true }
+  ];
+  T.forEach((b) => note(s, { x: b.x, y: 4.05, w: 2.67, h: 0.95, tone: b.tone, strong: b.strong, title: b.t, titleSize: 17, align: "center" }));
+  seg(s, 3.65, 4.52, 5.49, 4.52, { arrow: true, color: C.text1 });
+  seg(s, 8.22, 4.52, 10.05, 4.52, { arrow: true, color: C.text1 });
+  text(s, "transfert proche", { x: 3.62, y: 4.12, w: 1.9, h: 0.32, fontSize: 15, bold: true, color: C.text2, align: "center" });
+  text(s, "transfert lointain", { x: 8.19, y: 4.12, w: 1.9, h: 0.32, fontSize: 15, bold: true, color: C.accent4, align: "center" });
+  note(s, { x: X, y: 5.3, w: W, h: 1.3, tone: "ink", title: "Il se prépare dès le premier jour", paras: ["Objectifs fonctionnels, stratégies explicites, tâches à domicile, lien avec l’équipe et les proches."], titleSize: 18, bodySize: 17 });
   foot(s, "Note. D’après Bowie et al. (2020) et Medalia et Saperstein (2011).");
 }
 
 /* ---------------- chapitre 7 */
 planSlide(7, "Plan général", "Chapitre 7. Les indications et les programmes", "Fin du chapitre 6, ouverture du chapitre 7.");
 {
-  const s = content("Chapitre 7. Indications", "On propose une remédiation quand un objectif bute sur une difficulté cognitive", "L’indication part d’une plainte, d’une observation ou d’un objectif du PSI qui bute sur une difficulté cognitive objectivée. On la propose en période stabilisée, après avoir allégé ce qui pèse sur la cognition (chapitre 4) (Franck, 2023). Ni un faible niveau d’études ni des symptômes marqués n’empêchent d’en bénéficier (Vita et al., 2021). Les recommandations européennes la recommandent pour les personnes ayant des troubles cognitifs (Vita et al., 2022).");
+  const s = content("Chapitre 7. Indications", "La remédiation est indiquée lorsqu’un objectif de vie se heurte à une difficulté cognitive", "L’indication part d’une plainte, d’une observation ou d’un objectif du PSI qui bute sur une difficulté cognitive objectivée. On la propose en période stabilisée, après avoir allégé ce qui pèse sur la cognition (chapitre 4) (Franck, 2023). Ni un faible niveau d’études ni des symptômes marqués n’empêchent d’en bénéficier (Vita et al., 2021). Les recommandations européennes la recommandent pour les personnes ayant des troubles cognitifs (Vita et al., 2022).");
   card(s, { x: X, y: 1.9, w: 5.8, h: 4.35, tone: "green", title: "Ce qui va dans le sens d’une indication", titleSize: 21, bodySize: 19, body: [
     "Un objectif de vie qui bute sur la cognition",
     "Des troubles objectivés au bilan, qui retentissent au quotidien",
@@ -693,24 +828,69 @@ planSlide(7, "Plan général", "Chapitre 7. Les indications et les programmes", 
   foot(s, "Note. D’après Franck (2023), Vita et al. (2021, 2022). Sigles : PSI, plan de suivi individualisé.");
 }
 {
-  const s = content("Chapitre 7. Programmes", "Le programme se choisit selon la cible et la personne", "Neurocognition : CRT, RECOS, NEAR, CIRCuiTS ; cognition sociale : Gaïa, RC2S, ToMRemed, SCIT ; biais de raisonnement : MCT ; approche intégrative : IPT. Aucun programme n’est « le meilleur » : RECOS et CRT ont une efficacité globalement comparable. On choisit à partir des fonctions altérées qui retentissent au quotidien, des objectifs et des préférences de la personne, puis selon les ressources disponibles. Pour Mme L. : RECOS (vitesse, attention) et un programme sur la reconnaissance des émotions, à discuter avec elle.");
-  figure(s, "carte-programmes", { x: X + 1.0, y: 1.75, w: 9.8, h: 4.85, alt: "Programmes rangés par cible (neurocognition, cognition sociale, biais de raisonnement) et par format (individuel, groupe)." });
+  const s = content("Chapitre 7. Programmes", "Le choix du programme dépend de la cible et des préférences de la personne", "Neurocognition : CRT, RECOS, CIRCuiTS, Cognitus et Moi chez l’enfant, en individuel ; NEAR en groupe. Cognition sociale : Gaïa, RC2S en individuel ; ToMRemed, SCIT en groupe. Biais de raisonnement : MCT, en groupe. Approche intégrative : IPT, en groupe, qui couvre neurocognition et cognition sociale. Aucun programme n’est « le meilleur » : RECOS et CRT ont une efficacité globalement comparable. On choisit à partir des fonctions altérées qui retentissent au quotidien, des objectifs et des préférences de la personne, puis selon les ressources disponibles. Pour Mme L. : RECOS (vitesse, attention) et un programme sur la reconnaissance des émotions, à discuter avec elle.");
+  grid(s, {
+    head: ["Cible", "En individuel", "En groupe"],
+    colW: [3.3, 4.6, 3.9],
+    size: 18,
+    boldFirst: true,
+    rows: [
+      ["Neurocognition", "CRT, RECOS, CIRCuiTS ; Cognitus & Moi (enfants)", "NEAR ; IPT"],
+      ["Cognition sociale", "Gaïa, RC2S", "ToMRemed, SCIT ; IPT"],
+      ["Biais de raisonnement", "", "MCT"]
+    ],
+    rowH: [0.55, 0.95, 0.95, 0.8]
+  });
+  note(s, { x: X, y: 5.35, w: W, h: 1.2, tone: "yellow", paras: ["Aucun programme n’est « le meilleur » : on choisit selon les difficultés qui retentissent au quotidien, les objectifs et les préférences de la personne, puis selon les ressources disponibles."], bodySize: 17 });
   foot(s, "Sigles : CRT, Cognitive Remediation Therapy ; RECOS, remédiation cognitive pour la schizophrénie ; MCT, entraînement métacognitif ; IPT, thérapie psychologique intégrée.");
 }
 
 /* ---------------- chapitre 8 */
-planSlide(8, "Plan général", "Chapitre 8. Les étapes, dont l’évaluation", "Fin du chapitre 7, ouverture du chapitre 8.");
+planSlide(8, "Plan général", "Chapitre 8. Les étapes et l’évaluation", "Fin du chapitre 7, ouverture du chapitre 8.");
 {
-  const s = content("Chapitre 8. Étapes", "Dix étapes, de l’indication à la réévaluation", "Parcourir les dix étapes : indication ; information et psychoéducation sur la cognition ; évaluation ; restitution et deux ou trois objectifs avec ses mots ; choix du programme et du cadre ; séances ; transfert ; point intermédiaire ; réévaluation avec les mêmes outils ; compte rendu et mise à jour du PSI. La remédiation part d’un objectif et y revient.");
-  figure(s, "dix-etapes", { x: X + 0.6, y: 1.85, w: 10.6, h: 4.8, alt: "Dix étapes : indication, information, évaluation, restitution et objectifs, programme et cadre, séances, transfert, point intermédiaire, réévaluation, compte rendu et suite du PSI." });
+  const s = content("Chapitre 8. Étapes", "Une remédiation cognitive se déroule en dix étapes", "Parcourir les dix étapes : indication ; information et psychoéducation sur la cognition ; évaluation ; restitution et deux ou trois objectifs avec ses mots ; choix du programme et du cadre ; séances ; transfert ; point intermédiaire ; réévaluation avec les mêmes outils ; compte rendu et mise à jour du PSI. La remédiation part d’un objectif et y revient.");
+  const E = ["Indication", "Information", "Évaluation", "Restitution et objectifs", "Programme et cadre", "Séances", "Transfert", "Point intermédiaire", "Réévaluation", "Compte rendu, suite du PSI"];
+  const tone = (i) => (i === 2 || i === 8 ? "violet" : i === 6 ? "green" : i === 3 ? "red" : "blue");
+  E.forEach((e, i) => {
+    const row = Math.floor(i / 5);
+    const col = i % 5;
+    const cx = X + 1.18 + col * 2.36;
+    const cy = 2.5 + row * 2.35;
+    if (col < 4) seg(s, cx + 0.44, cy, cx + 2.36 - 0.44, cy, { arrow: true, color: C.text2, width: 2 });
+    disc(s, { cx, cy, r: 0.4, tone: tone(i), label: String(i + 1), size: 20 });
+    text(s, e, { x: cx - 1.15, y: cy + 0.52, w: 2.3, h: 0.85, fontSize: 17, align: "center" });
+  });
+  foot(s, "Sigles : PSI, plan de suivi individualisé.");
 }
 {
-  const s = content("Chapitre 8. Évaluation", "On évalue à trois niveaux, et l’on finit par des objectifs", "Trois niveaux : les performances au bilan neuropsychologique, en période stabilisée, lues comme un profil de forces et de faiblesses ; les répercussions au quotidien avec l’ERF, l’ERF-CS et des mises en situation ; le vécu de la personne, sa plainte, ses priorités, sa motivation. On termine toujours par des objectifs formulés avec elle, et l’on refait les mêmes évaluations après le programme.");
-  figure(s, "trois-niveaux-evaluation", { x: X + 1.4, y: 1.75, w: 9.0, h: 4.9, alt: "Performance au bilan, répercussions au quotidien (ERF, ERF-CS), vécu de la personne : trois niveaux qui convergent vers des objectifs formulés avec elle." });
+  const s = content("Chapitre 8. Évaluation", "L’évaluation porte sur trois niveaux complémentaires", "Trois niveaux : les performances au bilan neuropsychologique, en période stabilisée, lues comme un profil de forces et de faiblesses (par exemple vitesse, attention, mémoire, fonctions exécutives, reconnaissance des émotions, théorie de l’esprit) ; les répercussions au quotidien avec l’ERF, l’ERF-CS et des mises en situation ; le vécu de la personne, sa plainte, ses priorités, sa motivation. On termine toujours par des objectifs formulés avec elle, et l’on refait les mêmes évaluations après le programme.");
+  const N = [
+    { t: "Performance", q: "Que réussit-elle en test, par rapport à une population de référence ?", o: "bilan neuropsychologique", tone: "violet" },
+    { t: "Répercussions", q: "Comment les difficultés se voient-elles au quotidien ?", o: "ERF, ERF-CS, mises en situation", tone: "yellow" },
+    { t: "Vécu", q: "Qu’est-ce qui la gêne, que veut-elle changer ?", o: "entretien, plainte, priorités", tone: "red" }
+  ];
+  N.forEach((n, i) => {
+    note(s, { x: X + i * 4.0, y: 1.9, w: 3.8, h: 2.75, tone: n.tone, title: n.t, paras: [n.q, { text: n.o, italic: true, muted: true }], titleSize: 21, bodySize: 17 });
+    seg(s, X + i * 4.0 + 1.9, 4.68, 6.67 + (i - 1) * 1.2, 5.2, { arrow: true, color: C.text1 });
+  });
+  note(s, { x: 3.67, y: 5.25, w: 6.0, h: 1.15, tone: "green", strong: true, title: "Objectifs de remédiation", paras: ["formulés avec la personne"], titleSize: 20, bodySize: 17, align: "center" });
   foot(s, "Sigles : ERF, évaluation des répercussions fonctionnelles ; ERF-CS, échelle de répercussion fonctionnelle des troubles de la cognition sociale.");
 }
 {
-  const s = content("Chapitre 8. Évaluation", "L’ERF et l’ERF-CS recueillent les difficultés là où elles se vivent", "ERF (Vianin, 2017) : entretien semi-structuré sur le dernier mois, six domaines qui correspondent aux modules de RECOS ; la cotation s’appuie sur les réponses et sur l’observation ; il se conclut par la question décisive des priorités. ERF-CS (Peyroux et Gaudelus) : 14 questions, quatre domaines ; pour chaque réponse positive, demander des exemples concrets, puis coter la fréquence et la pénibilité de 1 à 5. L’ERF-CS est disponible sur le site du centre ressource.");
+  const s = content("Chapitre 8. Évaluation", "Le recueil des plaintes s’appuie sur des situations concrètes", "Questions utiles à toutes les professions, en entretien. Partir d’exemples concrets plutôt que de termes techniques : « Arrivez-vous à suivre une conversation à plusieurs ? », « Vous arrive-t-il d’oublier un rendez-vous ? ». Pour chaque difficulté : depuis quand, à quelle fréquence, comment elle évolue, ce qu’elle empêche. La plainte oriente l’évaluation mais ne suffit pas : elle se complète par les échelles de répercussions et le bilan.");
+  const D = [
+    { t: "Attention", b: "suivre le fil d’une conversation, rester concentré en réunion", tone: "blue" },
+    { t: "Fonctions exécutives", b: "décider, organiser ses journées, s’adapter à l’imprévu", tone: "violet" },
+    { t: "Mémoire", b: "oublis récents ou anciens, retenir plusieurs informations, se repérer dans le temps", tone: "yellow" },
+    { t: "Émotions", b: "gérer la colère, la tristesse, l’anxiété, le stress", tone: "red" },
+    { t: "Autonomie", b: "médicaments, repas, courses, ménage, argent, transports", tone: "green" },
+    { t: "Relations", b: "converser, gérer un conflit, garder des liens, obtenir et garder un emploi", tone: "slate" }
+  ];
+  D.forEach((d, i) => note(s, { x: X + (i % 3) * 4.0, y: 1.85 + Math.floor(i / 3) * 2.1, w: 3.8, h: 1.9, tone: d.tone, title: d.t, paras: [d.b], titleSize: 19, bodySize: 16 }));
+  text(s, "Pour chaque plainte : depuis quand ? À quelle fréquence ? Comment évolue-t-elle ?", { x: X, y: 6.12, w: W, h: 0.45, fontSize: 17, italic: true, color: C.text2 });
+}
+{
+  const s = content("Chapitre 8. Évaluation", "L’ERF et l’ERF-CS évaluent les répercussions au quotidien", "ERF (Vianin, 2017) : entretien semi-structuré sur le dernier mois, six domaines qui correspondent aux modules de RECOS ; la cotation s’appuie sur les réponses et sur l’observation ; il se conclut par la question décisive des priorités. ERF-CS (Peyroux et Gaudelus) : 14 questions, quatre domaines ; pour chaque réponse positive, demander des exemples concrets, puis coter la fréquence et la pénibilité de 1 à 5. L’ERF-CS est disponible sur le site du centre ressource.");
   card(s, { x: X, y: 1.85, w: 5.8, h: 4.45, tone: "blue", title: "ERF : la neurocognition au quotidien", titleSize: 20, bodySize: 18, body: [
     "Entretien semi-structuré, sur le dernier mois.",
     "Six domaines : mémoire verbale, mémoire visuo-spatiale, raisonnement, attention, fonctions exécutives, vitesse.",
@@ -725,13 +905,13 @@ planSlide(8, "Plan général", "Chapitre 8. Les étapes, dont l’évaluation", 
   foot(s, "Note. D’après Vianin (2017) et Peyroux et Gaudelus. Sigles : ERF, ERF-CS, RECOS (voir diapositives précédentes).");
 }
 {
-  const s = content("Partie II. Activité", "D’une réponse à l’ERF-CS à un objectif", "Activité en amphithéâtre : une minute seul, deux minutes avec le voisin, réponses à main levée. Exemple de reformulation : « Dans le bus, je voudrais pouvoir rester jusqu’à mon arrêt sans descendre avant, d’ici deux mois. » Rappeler les critères : choisi, concret, observable, daté.");
+  const s = content("Partie II. Mise en pratique", "Formuler avec Mme L. un objectif concret", "Activité en amphithéâtre : une minute seul, deux minutes avec le voisin, réponses à main levée. Exemple de reformulation : « Dans le bus, je voudrais pouvoir rester jusqu’à mon arrêt sans descendre avant, d’ici deux mois. » Rappeler les critères : choisi, concret, observable, daté.");
   card(s, { x: X, y: 1.9, w: W, h: 1.7, tone: "red", title: "Question 9 (style attributionnel), réponse de Mme L.", titleSize: 20, bodySize: 19, body: "« Dans le bus, j’ai l’impression que les gens m’en veulent ; alors je descends avant mon arrêt. »" });
-  card(s, { x: X, y: 3.85, w: W, h: 1.6, tone: "blue", title: "À vous", titleSize: 20, bodySize: 18, body: "Formulez avec ses mots un objectif choisi, concret, observable et daté." });
-  text(s, "Seul, puis avec votre voisin. Réponses à main levée.", { x: X, y: 5.75, w: W, h: 0.5, fontSize: 17, italic: true, color: C.text2 });
+  card(s, { x: X, y: 3.85, w: W, h: 1.6, tone: "blue", title: "Consigne", titleSize: 20, bodySize: 18, body: "Formulez avec ses mots un objectif choisi, concret, observable et daté." });
+  text(s, "Réflexion individuelle, puis avec votre voisin ; mise en commun à main levée.", { x: X, y: 5.75, w: W, h: 0.5, fontSize: 17, italic: true, color: C.text2 });
 }
 {
-  const s = content("Partie II. Cas fil rouge", "Mme L. : la remédiation est indiquée, au service de son projet d’emploi", "Cas fictif. Grille ligne par ligne : enseignant, voisin, salle. Réponses possibles : va dans ce sens, un objectif d’emploi qui bute sur la lenteur, un traitement allégé, un raisonnement préservé ; va contre, rien de rédhibitoire ; attendu mais absent, l’ERF et l’ERF-CS, la mesure de sa motivation, l’articulation avec l’emploi accompagné.");
+  const s = content("Partie II. Cas fil rouge", "Pour Mme L., l’indication repose sur son projet professionnel", "Cas fictif. Grille ligne par ligne : enseignant, voisin, salle. Réponses possibles : va dans ce sens, un objectif d’emploi qui bute sur la lenteur, un traitement allégé, un raisonnement préservé ; va contre, rien de rédhibitoire ; attendu mais absent, l’ERF et l’ERF-CS, la mesure de sa motivation, l’articulation avec l’emploi accompagné.");
   grid(s, {
     head: ["Remplie par", "Va dans ce sens", "Va contre", "Attendu mais absent"],
     rows: [
@@ -747,9 +927,22 @@ planSlide(8, "Plan général", "Chapitre 8. Les étapes, dont l’évaluation", 
 /* ---------------- chapitre 9 */
 planSlide(9, "Plan général", "Chapitre 9. Efficacité et limites", "Fin du chapitre 8, ouverture du chapitre 9.");
 {
-  const s = content("Chapitre 9. Efficacité", "La remédiation améliore la cognition et le fonctionnement, modestement mais durablement", "Quatre méta-analyses concordent : effets petits à moyens sur la cognition (d de 0,29 à 0,45) et sur le fonctionnement (d de 0,2 à 0,4), durables (McGurk et al., 2007 ; Wykes et al., 2011 ; Vita et al., 2021 ; Lejeune et al., 2021). L’effet sur le fonctionnement est plus fort quand la remédiation est intégrée à la réhabilitation, fondée sur les stratégies, avec un thérapeute actif et formé (Vita et al., 2021).");
-  figure(s, "meta-neurocognition", { x: X, y: 1.8, w: 7.2, h: 4.8, alt: "Tailles d’effet sur la cognition et le fonctionnement dans quatre méta-analyses, de 0,19 à 0,45." });
-  card(s, { x: X + 7.5, y: 1.9, w: 4.3, h: 4.4, tone: "green", title: "Ce qui augmente l’effet", titleSize: 20, bodySize: 18, body: [
+  const s = content("Chapitre 9. Efficacité", "La remédiation améliore la cognition et le fonctionnement, avec des effets modestes et durables", "Quatre méta-analyses concordent : effets petits à moyens sur la cognition (d de 0,19 à 0,45) et sur le fonctionnement (d de 0,21 à 0,42), durables (McGurk et al., 2007 ; Wykes et al., 2011 ; Vita et al., 2021 ; Lejeune et al., 2021). L’effet sur le fonctionnement est plus fort quand la remédiation est intégrée à la réhabilitation, fondée sur les stratégies, avec un thérapeute actif et formé (Vita et al., 2021). Repère : d = 0,2 correspond à un petit effet, d = 0,5 à un effet moyen.");
+  grid(s, {
+    head: ["Méta-analyse", "Cognition", "Fonctionnement"],
+    x: X, w: 7.3, colW: [2.75, 2.15, 2.4],
+    size: 17,
+    boldFirst: false,
+    rows: [
+      ["McGurk et al., 2007", "d = 0,41", "d = 0,36"],
+      ["Wykes et al., 2011", "d = 0,45", "d = 0,42"],
+      ["Vita et al., 2021", "d = 0,29", "d = 0,22"],
+      ["Lejeune et al., 2021", "d = 0,19 à 0,33", "d = 0,21"]
+    ],
+    rowH: 0.7
+  });
+  text(s, "Repère : d = 0,2, petit effet ; d = 0,5, effet moyen.", { x: X, y: 5.65, w: 7.2, h: 0.45, fontSize: 16, italic: true, color: C.text2 });
+  card(s, { x: X + 7.5, y: 1.85, w: 4.3, h: 4.4, tone: "green", title: "Ce qui augmente l’effet", titleSize: 20, bodySize: 18, body: [
     "Intégrée à la réhabilitation",
     "Développement de stratégies",
     "Thérapeute formé et actif",
@@ -758,7 +951,7 @@ planSlide(9, "Plan général", "Chapitre 9. Efficacité et limites", "Fin du cha
   foot(s, "Note. D’après McGurk et al. (2007), Wykes et al. (2011), Vita et al. (2021) et Lejeune et al. (2021).");
 }
 {
-  const s = content("Chapitre 9. Limites", "Des limites à connaître : effets modestes, transfert, accès", "Les effets moyens sont modestes et variables d’une personne à l’autre. Le transfert vers la vie réelle ne se fait pas tout seul. L’accès reste insuffisant. Une charge anticholinergique élevée réduit le bénéfice (Vinogradov et al., 2009), d’où le chapitre 4. Le piège principal en pratique : des exercices sans objectif fonctionnel ni travail de transfert.");
+  const s = content("Chapitre 9. Limites", "Les limites de la remédiation cognitive", "Les effets moyens sont modestes et variables d’une personne à l’autre. Le transfert vers la vie réelle ne se fait pas tout seul. L’accès reste insuffisant. Une charge anticholinergique élevée réduit le bénéfice (Vinogradov et al., 2009), d’où le chapitre 4. Le piège principal en pratique : des exercices sans objectif fonctionnel ni travail de transfert.");
   [
     { t: "Effets modestes et variables", b: "Un petit effet moyen, de grandes différences entre personnes.", tone: "yellow" },
     { t: "Un transfert à organiser", b: "Sans tâches à domicile ni lien avec la vie réelle, peu de bénéfice.", tone: "red" },
@@ -767,7 +960,7 @@ planSlide(9, "Plan général", "Chapitre 9. Efficacité et limites", "Fin du cha
   ].forEach((c, i) => card(s, { x: X + (i % 2) * 6.0, y: 1.9 + Math.floor(i / 2) * 2.25, w: 5.8, h: 2.05, tone: c.tone, title: c.t, body: c.b, titleSize: 21, bodySize: 19 }));
 }
 {
-  const s = content("Partie II. Cas fil rouge", "Mme L., six mois plus tard : un poste à temps partiel en vue", "Cas fictif. Elle a suivi les modules attention et vitesse de RECOS, avec des tâches à domicile ; un agenda numérique avec alarmes est entraîné en séance. En parallèle, l’emploi accompagné l’aide à préparer un poste à temps partiel. À la réévaluation : objectifs « rendez-vous » atteint, « rythme de travail » partiellement atteint. Le PSI est mis à jour avec elle.");
+  const s = content("Partie II. Cas fil rouge", "Mme L., six mois plus tard", "Cas fictif. Elle a suivi les modules attention et vitesse de RECOS, avec des tâches à domicile ; un agenda numérique avec alarmes est entraîné en séance. En parallèle, l’emploi accompagné l’aide à préparer un poste à temps partiel. À la réévaluation : objectifs « rendez-vous » atteint, « rythme de travail » partiellement atteint. Le PSI est mis à jour avec elle.");
   const steps = [
     { tone: "violet", t: "Bilan et objectifs", b: "ERF : vitesse et attention en priorité, choisies par elle." },
     { tone: "yellow", t: "Programme", b: "Modules attention et vitesse ; tâches à domicile ; agenda avec alarmes." },
@@ -778,7 +971,7 @@ planSlide(9, "Plan général", "Chapitre 9. Efficacité et limites", "Fin du cha
   text(s, "« Je n’oublie plus mes rendez-vous. Pour le travail, j’avance. »", { x: X, y: 5.9, w: W, h: 0.55, fontFace: THEME.headFontFace, fontSize: 22, italic: true, color: C.accent3 });
 }
 {
-  const s = content("Partie II", "Trois idées à retenir", "Faire reformuler avant d’afficher.");
+  const s = content("Partie II", "À retenir de la deuxième partie", "Faire reformuler avant d’afficher.");
   [
     ["La cognition prédit le fonctionnement", "La remédiation vise la vie quotidienne, pas le score au test."],
     ["Thérapeute, exercices, stratégies, transfert", "Sans transfert, peu de bénéfice ; intégrée à la réhabilitation, plus d’effet."],
@@ -797,15 +990,15 @@ const QUIZ2 = [
 ];
 quizSlides("Partie II. Quiz", QUIZ2, "Quiz formatif, sans nom ni note ; les questions 7 et 8 reviennent sur la partie I.", "Corriger en expliquant chaque réponse.");
 {
-  const s = content("Partie II. Clôture", "Ce que nous avons vu", "Clôture de la partie II. Devoir utile : lire l’ERF-CS et repérer deux questions à poser dès demain à une personne que vous accompagnez.");
+  const s = content("Partie II. Clôture", "Synthèse de la deuxième partie", "Clôture de la partie II. Devoir utile : lire l’ERF-CS et repérer deux questions à poser dès demain à une personne que vous accompagnez.");
   drawPlan(s, "fin", { y0: 1.8, compact: true });
-  card(s, { x: X, y: 6.15, w: W, h: 0.75, tone: "yellow", body: "À faire : lisez l’ERF-CS et repérez deux questions que vous pourriez poser dès demain à une personne que vous accompagnez.", bodySize: 15 });
+  card(s, { x: X, y: 6.15, w: W, h: 0.75, tone: "yellow", body: "Travail personnel : lisez l’ERF-CS et repérez deux questions que vous pourriez poser dès demain à une personne que vous accompagnez.", bodySize: 15 });
 }
 
 /* ================================================================= CONCLUSION */
 sect("Conclusion");
 {
-  const s = content("Conclusion", "Le parcours de Mme L. tient en une ligne : son projet, du début à la fin", "Récapituler le cas fictif : chaque étape a servi son projet. Revenir aux trois mots de l’introduction : le rétablissement est le but, la réhabilitation et la remédiation sont des moyens.");
+  const s = content("Conclusion", "Le projet de Mme L. a guidé chaque étape", "Récapituler le cas fictif : chaque étape a servi son projet. Revenir aux définitions de l’introduction : le rétablissement est le but, la réhabilitation et la remédiation sont des moyens.");
   const P = [
     { t: "Son projet", b: "retravailler, revoir ses amies", tone: "red" },
     { t: "La posture", b: "décider avec elle", tone: "green" },
@@ -868,6 +1061,7 @@ for (let p = 0, k = 1; p < REFS.length; p += 19, k++) {
 }
 {
   const s = dark("Merci", "Questions et échanges", "Ouvrir les questions. Rappeler que le site du module reprend chaque chapitre en détail, avec des quiz, des schémas, des vidéos et des ressources à explorer.");
+  logos(s, { x: X, y: 4.85, h: 1.0 });
   text(s, "Dr FENOHASINA T.J. Felicien, Psychiatre, Développeur d’application web", { x: X, y: 6.2, w: 10.8, h: 0.5, fontSize: 15, color: C.background2 });
 }
 

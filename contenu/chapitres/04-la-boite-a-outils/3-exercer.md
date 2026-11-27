@@ -1,4 +1,4 @@
-## Du besoin à l’outil
+## Choisir un outil à partir d’un besoin
 
 ::activite{#ch4-act-1}
 

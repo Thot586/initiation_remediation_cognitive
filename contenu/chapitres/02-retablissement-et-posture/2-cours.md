@@ -29,10 +29,10 @@ Défini de l’extérieur, par des critères : rémission des symptômes et reto
 Défini par la personne : se sentir à nouveau acteur de sa vie, avoir des projets, des liens, une identité qui ne se résume pas au diagnostic. C’est un processus, possible avec des symptômes[@slade2014].
 :::
 
-Dans la pratique, on parle souvent de quatre dimensions qui avancent à des rythmes différents : il faut les évaluer toutes, car progresser dans l’une ne garantit pas de progresser dans les autres.
+Dans la pratique, on parle souvent de quatre dimensions. Le rétablissement personnel est au centre : les trois autres y contribuent, dans des proportions qui varient d’une personne à l’autre. Elles avancent à des rythmes différents : il faut les évaluer toutes, car progresser dans l’une ne garantit pas de progresser dans les autres.
 
 :::figure{#quatre-dimensions}
-Exemple fictif : à un moment donné, chaque dimension en est à un point différent du chemin.
+D’après Franck (2017), adapté de van der Stel (2012).
 :::
 
 | Dimension | Ce qu’elle recouvre | Exemples de leviers |
