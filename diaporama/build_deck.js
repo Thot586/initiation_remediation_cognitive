@@ -65,6 +65,16 @@ pres.defineSlideMaster({
   slideNumber: { x: 12.25, y: 7.0, w: 0.6, h: 0.3, fontSize: 11, color: C.background2, align: "right" }
 });
 pres.defineSlideMaster({
+  title: "DIVISION",
+  background: { color: C.text1 },
+  objects: [
+    MARGIN_LINE(),
+    { placeholder: { options: { name: "kicker", type: "body", x: X, y: 2.75, w: 10, h: 0.45, fontSize: 18, bold: true, color: C.accent6, align: "left", margin: 0 }, text: "" } },
+    { placeholder: { options: { name: "title", type: "title", x: X, y: 3.25, w: 11.4, h: 1.4, fontFace: THEME.headFontFace, fontSize: 40, bold: true, color: C.background1, valign: "top", align: "left", margin: 0 }, text: "" } }
+  ],
+  slideNumber: { x: 12.25, y: 7.0, w: 0.6, h: 0.3, fontSize: 11, color: C.background2, align: "right" }
+});
+pres.defineSlideMaster({
   title: "CONTENU",
   background: { color: C.background1 },
   objects: [
@@ -193,8 +203,9 @@ const PLAN = [
 ];
 const ORDER = ["intro", 1, 2, 3, 4, 5, 6, 7, 8, 9, "fin"];
 
-function drawPlan(slide, current, { dark = false, y0 = 1.95, compact = false } = {}) {
+function drawPlan(slide, current, { dark = false, y0 = 1.95, compact = false, done } = {}) {
   const ci = ORDER.indexOf(current);
+  const di = done === undefined ? -1 : ORDER.indexOf(done);
   const cols = [
     [PLAN[0], PLAN[1]],
     [PLAN[2], PLAN[3]]
@@ -207,13 +218,14 @@ function drawPlan(slide, current, { dark = false, y0 = 1.95, compact = false } =
       y += compact ? 0.42 : 0.48;
       grp.items.forEach((it) => {
         const idx = ORDER.indexOf(it.id);
-        const cur = idx === ci;
+        const cur = ci >= 0 && idx === ci;
         const past = ci >= 0 && idx < ci;
+        const covered = di >= 0 && idx <= di;
         if (cur)
           slide.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: x - 0.12, y: y - 0.06, w: 5.75, h: compact ? 0.44 : 0.5, rectRadius: 0.1, fill: { color: dark ? C.background1 : C.accent1 }, line: { color: dark ? C.background1 : C.accent1, width: 1 }, objectName: nm("plan-actif") });
         text(slide, it.t, {
-          x, y, w: 5.55, h: compact ? 0.34 : 0.4, fontSize: compact ? 15 : 17, bold: cur,
-          color: cur ? (dark ? C.text1 : C.background1) : dark ? C.background2 : past ? C.text2 : C.text1,
+          x, y, w: 5.55, h: compact ? 0.34 : 0.4, fontSize: compact ? 15 : 17, bold: cur || covered,
+          color: cur ? (dark ? C.text1 : C.background1) : dark ? C.background2 : covered ? C.text1 : past || di >= 0 ? C.text2 : C.text1,
           valign: "middle"
         });
         y += compact ? 0.47 : 0.56;
@@ -239,6 +251,13 @@ function content(kicker, title, notes) {
 function dark(kicker, title, notes) {
   const s = pres.addSlide({ masterName: "PARTIE", sectionTitle: section });
   if (kicker) s.addText(fr(kicker), { placeholder: "kicker" });
+  s.addText(fr(title), { placeholder: "title" });
+  if (notes) s.addNotes(fr(notes));
+  return s;
+}
+function divider(kicker, title, notes) {
+  const s = pres.addSlide({ masterName: "DIVISION", sectionTitle: section });
+  s.addText(fr(kicker), { placeholder: "kicker" });
   s.addText(fr(title), { placeholder: "title" });
   if (notes) s.addNotes(fr(notes));
   return s;
@@ -318,7 +337,7 @@ sect("Ouverture");
   s.addNotes(fr("Accueil. Présenter le fil de la demi-journée : d’abord la réhabilitation psychosociale, sa philosophie et ses outils, dont le traitement ; ensuite la remédiation cognitive, un outil parmi d’autres. Une personne fictive, Mme L., nous accompagnera du début à la fin. Le site du module reprend chaque point en détail, avec les sources, des vidéos et des quiz."));
 }
 {
-  const s = content("Plan général", "Plan de la présentation", "Présenter le plan. Insister : la partie I donne la philosophie et le cadre, la partie II un outil précis. Le chapitre 4, sur le traitement, fait le pont : réduire ce qui pèse sur la cognition prépare la remédiation.");
+  const s = content("Ouverture", "Plan de la présentation", "Présenter le plan. Insister : la partie I donne la philosophie et le cadre, la partie II un outil précis. Le chapitre 4, sur le traitement, fait le pont : réduire ce qui pèse sur la cognition prépare la remédiation.");
   drawPlan(s, null);
 }
 
@@ -356,13 +375,10 @@ sect("Introduction");
 
 /* ================================================================= PARTIE I */
 sect("Partie I. Réhabilitation psychosociale");
-{
-  const s = dark("Partie I", "La réhabilitation psychosociale", "Annoncer la partie I : d’où l’on vient, la posture, le parcours et les outils, et le traitement, qui se décide lui aussi avec la personne.");
-  drawPlan(s, 1, { dark: true, y0: 2.75 });
-}
+divider("Partie I", "La réhabilitation psychosociale", "Annoncer la partie I : d’où l’on vient, la posture, le parcours et les outils, et le traitement, qui se décide lui aussi avec la personne.");
 const VF1 = [
   { q: "Se rétablir suppose la disparition des symptômes.", v: false, why: "On peut mener une vie choisie avec des symptômes ; on peut aussi être en rémission sans se sentir rétabli." },
-  { q: "Depuis 2019, une instruction nationale organise la réhabilitation dans chaque région.", v: true, why: "Instruction du 16 janvier 2019 : centres ressources, centres de proximité, lien avec les projets territoriaux." },
+  { q: "L’OMS recommande des services de proximité, fondés sur les droits et orientés vers le rétablissement.", v: true, why: "Orientations de l’OMS sur les services communautaires de santé mentale (OMS, 2021)." },
   { q: "Quand une personne va bien depuis longtemps, un arrêt brutal est la méthode la plus sûre.", v: false, why: "L’arrêt brutal est la façon la plus susceptible de provoquer rechute et sevrage (Horowitz et al., 2021)." },
   { q: "Un correcteur anticholinergique peut aggraver les troubles de mémoire.", v: true, why: "Une charge anticholinergique élevée va avec une cognition plus basse dans tous les domaines (Joshi et al., 2021)." }
 ];
@@ -373,12 +389,11 @@ vfAnswers("Partie I", VF1, "Commenter chaque réponse en une phrase. Les affirma
   card(s, { x: X, y: 1.85, w: 7.1, h: 4.4, tone: "red", strong: true, title: "Mme L., 34 ans", titleSize: 22, bodySize: 19, body: [
     "Vit avec une schizophrénie depuis neuf ans.",
     "Ancienne aide-soignante auprès de personnes âgées ; sans emploi depuis quatre ans.",
-    "Vit seule ; suivie au CMP.",
+    "Vit seule ; suivie en consultation de psychiatrie.",
     "Traitement : un antipsychotique, un correcteur anticholinergique prescrit lors de son hospitalisation, une benzodiazépine le soir."
   ] });
   card(s, { x: X + 7.4, y: 1.85, w: 4.4, h: 2.3, tone: "yellow", title: "Ce qu’elle dit", titleSize: 20, bodySize: 19, body: "« Je voudrais retravailler et revoir mes amies. Le matin, je suis dans le brouillard. »" });
   card(s, { x: X + 7.4, y: 4.35, w: 4.4, h: 1.9, tone: "blue", title: "Question pour la salle", titleSize: 20, bodySize: 19, body: "Par quoi commenceriez-vous ?" });
-  foot(s, "Sigles : CMP, centre médico-psychologique.");
 }
 {
   const s = content("Partie I", "Objectifs de la première partie", "Les trois objectifs de la partie I.");
@@ -393,12 +408,12 @@ vfAnswers("Partie I", VF1, "Commenter chaque réponse en une phrase. Les affirma
 }
 
 /* ---------------- chapitre 1 */
-planSlide(1, "Plan général", "Chapitre 1. Histoire de l’offre de soins", "Ouverture du chapitre 1.");
+planSlide(1, "Partie I", "Chapitre 1. Histoire de l’offre de soins", "Ouverture du chapitre 1.");
 {
-  const s = content("Chapitre 1. Histoire", "L’offre de soins est passée de l’isolement à la décision partagée", "Parcourir les cinq époques de gauche à droite. Chaque époque ajoute des réponses sans effacer toutes les précédentes. Jusqu’aux années 1950 : asile, travail, contention, comas insuliniques (1933), lobotomie (1936), électrochocs alors sans anesthésie (1938) ; l’électroconvulsivothérapie, aujourd’hui sous anesthésie, garde des indications précises. 1952 : la chlorpromazine ; 1960 : la politique de secteur et le CMP. Années 1990 : retour de la clozapine (1991 en France) et antipsychotiques de deuxième génération ; ils diffèrent davantage par leurs effets indésirables que par leur efficacité (Huhn et al., 2019). Années 2000-2010 : psychoéducation, éducation thérapeutique (loi HPST de 2009), habiletés sociales, remédiation cognitive. Aujourd’hui : pair-aidance, emploi accompagné (loi du 8 août 2016), plans de crise, réduction concertée des traitements. Faire le lien : la question n’est plus seulement « quel traitement ? » mais « quel projet ? ».");
+  const s = content("Chapitre 1. Histoire", "L’offre de soins est passée de l’isolement à la décision partagée", "Parcourir les cinq époques de gauche à droite. Chaque époque ajoute des réponses sans effacer toutes les précédentes. Jusqu’aux années 1950 : asile, travail, contention, comas insuliniques (1933), lobotomie (1936), électrochocs alors sans anesthésie (1938) ; l’électroconvulsivothérapie, aujourd’hui sous anesthésie, garde des indications précises. 1952 : la chlorpromazine ; puis les soins de proximité se développent, à des rythmes très différents selon les pays (par exemple la politique de secteur en France en 1960, la loi Basaglia en Italie en 1978). Années 1990 : retour de la clozapine et antipsychotiques de deuxième génération ; ils diffèrent davantage par leurs effets indésirables que par leur efficacité (Huhn et al., 2019). Années 2000-2010 : psychoéducation, éducation thérapeutique, habiletés sociales, remédiation cognitive. Aujourd’hui : pair-aidance, emploi accompagné, plans de crise, réduction concertée des traitements ; l’OMS appelle à des services de proximité fondés sur les droits et orientés vers le rétablissement (OMS, 2021). Demander à la salle où en sont les services qu’elle connaît : chaque pays, chaque région combine ces époques à sa façon. Faire le lien : la question n’est plus seulement « quel traitement ? » mais « quel projet ? ».");
   const E = [
     { when: "jusqu’aux années 1950", t: "On isole", o: ["Asile, travail, contention", "comas insuliniques, lobotomie, électrochocs sans anesthésie"], c: "Protéger, mais à l’écart de la cité", tone: "ink" },
-    { when: "à partir de 1952", t: "On ouvre les portes", o: ["Premiers antipsychotiques", "secteur et CMP (1960)"], c: "Sortir de l’hôpital, malgré des effets moteurs", tone: "blue" },
+    { when: "à partir de 1952", t: "On ouvre les portes", o: ["Premiers antipsychotiques", "soins de proximité, hors de l’hôpital"], c: "Sortir de l’hôpital, malgré des effets moteurs", tone: "blue" },
     { when: "années 1990", t: "On choisit selon la tolérance", o: ["Retour de la clozapine", "antipsychotiques de 2e génération"], c: "Choisir selon les effets indésirables", tone: "violet" },
     { when: "années 2000-2010", t: "On soigne le fonctionnement", o: ["Psychoéducation, éducation thérapeutique", "habiletés sociales, remédiation"], c: "Agir sur la vie quotidienne", tone: "yellow" },
     { when: "aujourd’hui", t: "On décide avec la personne", o: ["Pair-aidance, emploi accompagné", "plan de crise, réduction concertée"], c: "Le projet de la personne guide les soins", tone: "green" }
@@ -414,11 +429,11 @@ planSlide(1, "Plan général", "Chapitre 1. Histoire de l’offre de soins", "Ou
     text(s, "Ce que cela change", { x: x + 0.15, y: 5.5, w: 1.95, h: 0.3, fontSize: 12, bold: true, color: C.text2 });
     text(s, e.c, { x: x + 0.15, y: 5.8, w: 1.95, h: 0.75, fontSize: 14, italic: true });
   });
-  foot(s, "Note. D’après Shorter (1997), Huhn et al. (2019) et les lois de 2009 et 2016. Sigles : CMP, centre médico-psychologique.");
+  foot(s, "Note. D’après Shorter (1997), Huhn et al. (2019) et OMS (2021).");
 }
 
 /* ---------------- chapitre 2 */
-planSlide(2, "Plan général", "Chapitre 2. Les postures orientées rétablissement", "Fin du chapitre 1, ouverture du chapitre 2.");
+planSlide(2, "Partie I", "Chapitre 2. Les postures orientées rétablissement", "Fin du chapitre 1, ouverture du chapitre 2.");
 {
   const s = content("Chapitre 2. Postures", "La posture compte davantage que les outils", "Message central de la partie. Un même outil, la psychoéducation par exemple, peut servir le projet de la personne ou devenir un moyen de la faire « adhérer ». La posture orientée rétablissement part des objectifs de la personne, s’appuie sur ses forces, partage l’information et les décisions, et anticipe les crises avec elle (Slade et al., 2014). Cinq processus soutiennent le rétablissement personnel : lien, espoir, identité, sens, pouvoir d’agir (Leamy et al., 2011).");
   const rows = [
@@ -440,7 +455,7 @@ planSlide(2, "Plan général", "Chapitre 2. Les postures orientées rétablissem
   foot(s, "Note. D’après Slade et al. (2014) et Leamy et al. (2011).");
 }
 {
-  const s = content("Chapitre 2. Postures", "La décision partagée associe l’expertise du soignant et celle de la personne", "La HAS définit la décision partagée comme un échange d’informations dans les deux sens, notamment sur les preuves, puis une délibération qui aboutit à une décision acceptée d’un commun accord (HAS, 2013). Le professionnel apporte la connaissance des options ; la personne, ses valeurs et ses préférences. Dans la psychose, la décision partagée renforce modestement le pouvoir d’agir (Stovell et al., 2016). Les quatre temps se répètent : on réajuste.");
+  const s = content("Chapitre 2. Postures", "La décision partagée associe l’expertise du soignant et celle de la personne", "Le modèle d’Elwyn tient en trois temps : signaler qu’il existe un choix, présenter les options, aider la personne à explorer ses préférences et à décider (Elwyn et al., 2012). Le professionnel apporte la connaissance des options ; la personne, ses valeurs et ses préférences. Dans la psychose, la décision partagée renforce modestement le pouvoir d’agir (Stovell et al., 2016). Les quatre temps se répètent : on réajuste. Dans beaucoup de cultures, la famille prend part aux décisions de santé : l’associer, avec l’accord de la personne.");
   const Bx = [
     { x: 2.95, y: 1.9, t: "Informer", b: "options, bénéfices, risques, inconnues", tone: "blue" },
     { x: 4.95, y: 3.45, t: "Explorer", b: "préférences, craintes, projets", tone: "yellow" },
@@ -457,16 +472,17 @@ planSlide(2, "Plan général", "Chapitre 2. Les postures orientées rétablissem
     [{ text: "Signaler qu’il existe un choix", bold: true }],
     [{ text: "Présenter les options, ce que l’on sait et ce que l’on ignore", bold: true }],
     [{ text: "Explorer ce qui compte pour la personne", bold: true }],
-    [{ text: "Décider, ou différer, et prévoir quand réévaluer", bold: true }]
-  ], { x: 8.1, y: 2.1, w: 4.65, h: 3.8, fontSize: 18 });
-  foot(s, "Note. D’après HAS (2013) et Stovell et al. (2016). Sigles : HAS, Haute Autorité de santé.");
+    [{ text: "Décider, ou différer, et prévoir quand réévaluer", bold: true }],
+    [{ text: "Associer la famille si la personne le souhaite", bold: true }]
+  ], { x: 8.1, y: 2.0, w: 4.65, h: 4.3, fontSize: 18 });
+  foot(s, "Note. D’après Elwyn et al. (2012) et Stovell et al. (2016).");
 }
 {
-  const s = content("Chapitre 2. Postures", "Le plan de crise et la pair-aidance renforcent le pouvoir d’agir", "Deux exemples d’outils qui incarnent la posture. Les directives anticipées réduisent d’environ un quart les hospitalisations sans consentement (de Jong et al., 2016) ; rédigées avec des pairs, elles ont fait leurs preuves en France (Tinland et al., 2022). Le savoir expérientiel des pairs apporte de l’espoir : « quelqu’un comme moi s’en est sorti ». Ces outils ne valent que si la personne en est l’autrice.");
+  const s = content("Chapitre 2. Postures", "Le plan de crise et la pair-aidance renforcent le pouvoir d’agir", "Deux exemples d’outils qui incarnent la posture. Les directives anticipées réduisent d’environ un quart les hospitalisations sans consentement (de Jong et al., 2016) ; rédigées avec un pair, elles ont aussi réduit les hospitalisations sans consentement dans un essai randomisé (Tinland et al., 2022). Le savoir expérientiel des pairs apporte de l’espoir : « quelqu’un comme moi s’en est sorti ». Ces outils ne valent que si la personne en est l’autrice.");
   card(s, { x: X, y: 1.9, w: 5.8, h: 4.3, tone: "violet", title: "Plan de crise, directives anticipées", titleSize: 22, bodySize: 20, body: [
     "Préparer à froid ce qui devra se passer en cas de crise : signes, personnes, souhaits.",
     "Environ un quart d’hospitalisations sans consentement en moins (de Jong et al., 2016).",
-    "Avec des pairs, efficaces en France (Tinland et al., 2022)."
+    "Rédigées avec un pair, elles réduisent aussi les hospitalisations sans consentement (Tinland et al., 2022)."
   ] });
   card(s, { x: X + 6.0, y: 1.9, w: 5.8, h: 4.3, tone: "yellow", title: "Pair-aidance", titleSize: 22, bodySize: 20, body: [
     "Un soutien fondé sur l’expérience vécue du trouble et du rétablissement.",
@@ -489,7 +505,7 @@ planSlide(2, "Plan général", "Chapitre 2. Les postures orientées rétablissem
 }
 
 /* ---------------- chapitre 3 */
-planSlide(3, "Plan général", "Chapitre 3. Le parcours et les outils", "Fin du chapitre 2, ouverture du chapitre 3.");
+planSlide(3, "Partie I", "Chapitre 3. Le parcours et les outils", "Fin du chapitre 2, ouverture du chapitre 3.");
 {
   const s = content("Chapitre 3. Parcours et outils", "Le parcours de réhabilitation se construit avec la personne, en six étapes", "Parcourir les six étapes. Premier contact : on vérifie l’indication et surtout la demande. Évaluation multidisciplinaire en quatre volets (clinique, neuropsychologique, fonctionnel, social), qui explore les capacités autant que les difficultés. Synthèse : les intervenants croisent leurs regards sans décider à la place de la personne. Restitution : les résultats lui sont expliqués, en commençant par ses ressources. Plan de suivi individualisé : avec elle, on choisit les domaines prioritaires et on formule les objectifs avec ses mots ; la personne évalue aussi sa satisfaction. Réévaluation à échéance convenue, souvent à six mois : la boucle repart. Le PSI est daté, partagé, révisé : un outil de travail, pas un compte rendu.");
   const steps = [
@@ -511,23 +527,22 @@ planSlide(3, "Plan général", "Chapitre 3. Le parcours et les outils", "Fin du 
   foot(s, "Sigles : PSI, plan de suivi individualisé.");
 }
 {
-  const s = content("Chapitre 3. Parcours et outils", "Les outils se choisissent à partir des besoins de la personne", "Parcourir le tableau. Les niveaux de preuve sont inégaux : très solides pour l’emploi accompagné, les interventions familiales ou le logement d’abord ; plus modestes pour la pair-aidance (Modini et al., 2016 pour l’emploi accompagné). Les outils se combinent : remédiation cognitive et emploi accompagné se renforcent. Cinq questions avant de proposer un outil : à quel objectif répond-il, que disent les études, qu’en pense la personne, avec quoi le combiner, comment saura-t-on que cela aide ?");
+  const s = content("Chapitre 3. Parcours et outils", "Les outils se choisissent à partir des besoins de la personne", "Parcourir le tableau. Les niveaux de preuve sont inégaux : très solides pour l’emploi accompagné, les interventions familiales ou le logement d’abord ; plus modestes pour la pair-aidance (Modini et al., 2016 pour l’emploi accompagné). Les outils se combinent : remédiation cognitive et emploi accompagné se renforcent. Adapter aux ressources locales : associations d’usagers, familles, réseaux communautaires, soignants de proximité. Cinq questions avant de proposer un outil : à quel objectif répond-il, que disent les études, qu’en pense la personne, avec quoi le combiner, comment saura-t-on que cela aide ?");
   grid(s, {
     head: ["Ce que la personne souhaite", "Outils à discuter"],
     rows: [
       ["Retravailler ou reprendre des études", "Emploi accompagné ; remédiation cognitive en parallèle"],
       ["Comprendre son trouble et ses traitements", "Psychoéducation, éducation thérapeutique ; décision partagée"],
-      ["Revoir du monde, s’affirmer", "Compétences sociales ; remédiation de la cognition sociale ; GEM"],
+      ["Revoir du monde, s’affirmer", "Compétences sociales ; remédiation de la cognition sociale ; groupe d’entraide"],
       ["Vivre dans un logement à soi", "Logement d’abord ; suivi intensif dans le milieu de vie"],
       ["Ne plus revivre une crise subie", "Plan de crise conjoint, directives anticipées"],
       ["Retrouver espoir", "Pair-aidance ; lutte contre l’autostigmatisation"]
     ],
     rowH: 0.62
   });
-  foot(s, "Sigles : GEM, groupe d’entraide mutuelle.");
 }
 {
-  const s = content("Partie I. Mise en pratique", "Quels outils proposer à Mme L. pour chacun de ses objectifs ?", "Activité faisable en amphithéâtre. Une minute seul, deux minutes avec le voisin, puis tour de salle à main levée. Pour chaque objectif de Mme L., quel outil discuter avec elle ? Réponses attendues : emploi accompagné et remédiation cognitive ; compétences sociales, cognition sociale, GEM ; révision du traitement (chapitre 4) ; agenda numérique entraîné en séance.");
+  const s = content("Partie I. Mise en pratique", "Quels outils proposer à Mme L. pour chacun de ses objectifs ?", "Activité faisable en amphithéâtre. Une minute seul, deux minutes avec le voisin, puis tour de salle à main levée. Pour chaque objectif de Mme L., quel outil discuter avec elle ? Réponses attendues : emploi accompagné et remédiation cognitive ; compétences sociales, cognition sociale, groupe d’entraide ; révision du traitement (chapitre 4) ; agenda numérique entraîné en séance.");
   const O = [
     ["Emploi", "« Je voudrais retravailler auprès de personnes âgées, à temps partiel. »"],
     ["Amitiés", "« Je voudrais revoir des amies une fois par semaine. »"],
@@ -539,7 +554,7 @@ planSlide(3, "Plan général", "Chapitre 3. Le parcours et les outils", "Fin du 
 }
 
 /* ---------------- chapitre 4 */
-planSlide(4, "Plan général", "Chapitre 4. Le traitement au service du rétablissement", "Fin du chapitre 3, ouverture du chapitre 4. Ce chapitre applique la posture au médicament et prépare la partie II.");
+planSlide(4, "Partie I", "Chapitre 4. Le traitement au service du rétablissement", "Fin du chapitre 3, ouverture du chapitre 4. Ce chapitre applique la posture au médicament et prépare la partie II.");
 {
   const s = content("Chapitre 4. Le traitement", "Certains médicaments altèrent la cognition et réduisent le bénéfice de la remédiation", "Les correcteurs anticholinergiques, mais aussi certains antipsychotiques, antidépresseurs et l’hydroxyzine, additionnent leur charge anticholinergique. Chez 1 120 personnes, une charge élevée était associée à de moins bonnes performances dans tous les domaines (Joshi et al., 2021). L’activité anticholinergique sanguine expliquait à elle seule 20 % des différences de gain après un entraînement cognitif (Vinogradov et al., 2009). Réduire les benzodiazépines prises en journée a été suivi d’une amélioration de la mémoire (Kitajima et al., 2012). Les recommandations européennes conseillent d’alléger ces charges (Vita et al., 2022).");
   const L = [
@@ -631,12 +646,12 @@ planSlide(4, "Plan général", "Chapitre 4. Le traitement au service du rétabli
   });
 }
 {
-  const s = content("Chapitre 4. Le traitement", "Réduire les benzodiazépines et les correcteurs anticholinergiques", "Benzodiazépines : la HAS recommande de proposer une stratégie d’arrêt après 30 jours de prise quotidienne ; arrêt progressif, au rythme choisi par la personne, de quelques semaines à un an ou plus ; en cas de signes de sevrage, revenir au palier précédent ; une baisse est déjà un succès (HAS, 2015). Correcteurs : leur bénéfice au long cours est discutable (Desmarais et al., 2012) ; une réduction progressive, sur quatre semaines dans une étude, a permis l’arrêt chez la plupart des personnes, sans retour notable des effets moteurs, avec une meilleure cognition (Ogino et al., 2011 ; Desmarais et al., 2014).");
+  const s = content("Chapitre 4. Le traitement", "Réduire les benzodiazépines et les correcteurs anticholinergiques", "Benzodiazépines : réévaluer la prescription à chaque consultation ; ne jamais arrêter brutalement ; réduire progressivement, au rythme choisi par la personne, souvent sur plusieurs mois ; en cas de signes de sevrage, ralentir ou revenir au palier précédent ; réduire sans viser l’arrêt est aussi une option (NICE, 2022). Correcteurs : leur bénéfice au long cours est discutable (Desmarais et al., 2012) ; une réduction progressive, sur quatre semaines dans une étude, a permis l’arrêt chez la plupart des personnes, sans retour notable des effets moteurs, avec une meilleure cognition (Ogino et al., 2011 ; Desmarais et al., 2014).");
   card(s, { x: X, y: 1.9, w: 5.8, h: 4.3, tone: "yellow", title: "Benzodiazépines et hypnotiques", titleSize: 21, bodySize: 19, body: [
-    "Proposer un arrêt après 30 jours de prise quotidienne.",
-    "Réduire progressivement, au rythme de la personne : de quelques semaines à un an.",
-    "Signes de sevrage : revenir au palier précédent.",
-    "Une baisse est déjà un succès (HAS, 2015)."
+    "Réévaluer la prescription avec la personne, à chaque consultation.",
+    "Réduire progressivement, à son rythme : souvent sur plusieurs mois.",
+    "Signes de sevrage : ralentir ou revenir au palier précédent.",
+    "Réduire sans viser l’arrêt est aussi une option (NICE, 2022)."
   ] });
   card(s, { x: X + 6.0, y: 1.9, w: 5.8, h: 4.3, tone: "violet", title: "Correcteurs anticholinergiques", titleSize: 21, bodySize: 19, body: [
     "Souvent poursuivis des années sans réévaluation.",
@@ -645,7 +660,7 @@ planSlide(4, "Plan général", "Chapitre 4. Le traitement au service du rétabli
   ] });
 }
 {
-  const s = content("Chapitre 4. Le traitement", "Une réduction de traitement mobilise toute l’équipe", "Pour des soignants de toutes professions : chacun contribue. Insister sur les signes : le sevrage apparaît dans les jours qui suivent une baisse et s’atténue en quelques semaines ; les rechutes se regroupent plutôt dans les mois qui suivent (Horowitz et al., 2021). La décision et le plan écrit se font avec la personne et le psychiatre.");
+  const s = content("Chapitre 4. Le traitement", "Une réduction de traitement mobilise toute l’équipe", "Pour des soignants de toutes professions : chacun contribue. Insister sur les signes : le sevrage apparaît dans les jours qui suivent une baisse et s’atténue en quelques semaines ; les rechutes se regroupent plutôt dans les mois qui suivent (Horowitz et al., 2021). La décision et le plan écrit se font avec la personne et le médecin. Là où les psychiatres sont peu nombreux, le guide d’intervention mhGAP de l’OMS, disponible en français, aide les médecins et les soignants non spécialistes à prendre en charge les psychoses (OMS, 2016).");
   grid(s, {
     head: ["Qui", "Ce qu’il ou elle peut faire"],
     rows: [
@@ -653,7 +668,7 @@ planSlide(4, "Plan général", "Chapitre 4. Le traitement au service du rétabli
       ["Infirmier, infirmière", "Repérer somnolence, effets moteurs, signes précoces ; accompagner le calendrier"],
       ["Psychologue, neuropsychologue", "Évaluer la cognition avant et après la modification"],
       ["Pharmacien", "Calculer la charge anticholinergique ; proposer une forme buvable"],
-      ["Psychiatre", "Proposer les options, prescrire, écrire le plan avec la personne"],
+      ["Psychiatre, médecin", "Proposer les options, prescrire, écrire le plan avec la personne"],
       ["Pair-aidant, proches", "Partager une expérience ; connaître les signes d’alerte (avec accord)"]
     ],
     rowH: 0.66
@@ -679,9 +694,9 @@ planSlide(4, "Plan général", "Chapitre 4. Le traitement au service du rétabli
   ].forEach((r, i) => card(s, { x: X, y: 1.9 + i * 1.5, w: W, h: 1.32, tone: ["blue", "green", "yellow"][i], title: r[0], body: r[1], titleSize: 21, bodySize: 17 }));
 }
 const QUIZ1 = [
-  { q: "Ce qui a d’abord permis à beaucoup de personnes de sortir de l’hôpital :", o: ["La loi de 1838 sur les asiles départementaux", "Les premiers antipsychotiques", "La loi handicap de 2005"], a: 1, why: "À partir de 1952, les antipsychotiques rendent les sorties possibles ; le secteur suit en 1960." },
+  { q: "Ce qui a d’abord permis à beaucoup de personnes de sortir de l’hôpital :", o: ["La construction de nouveaux asiles", "Les premiers antipsychotiques", "Les comas insuliniques"], a: 1, why: "À partir de 1952, les antipsychotiques rendent les sorties possibles ; les soins de proximité se développent ensuite." },
   { q: "Le rétablissement personnel désigne :", o: ["Une vie choisie et porteuse de sens, même avec des symptômes", "L’absence de symptômes pendant deux ans", "Le retour au niveau de fonctionnement d’avant le premier épisode"], a: 0, why: "Il se distingue du rétablissement clinique, défini de l’extérieur par des critères." },
-  { q: "Dans la décision partagée, le professionnel :", o: ["Choisit seul l’option la mieux étayée par les études", "Laisse la personne choisir seule", "Informe, explore les préférences, décide avec elle"], a: 2, why: "Échange d’informations, délibération, décision acceptée d’un commun accord (HAS, 2013)." },
+  { q: "Dans la décision partagée, le professionnel :", o: ["Choisit seul l’option la mieux étayée par les études", "Laisse la personne choisir seule", "Informe, explore les préférences, décide avec elle"], a: 2, why: "Présenter les options, explorer les préférences, décider ensemble (Elwyn et al., 2012)." },
   { q: "Un objectif bien formulé pour un PSI :", o: ["« Améliorer l’autonomie »", "« Réduire l’isolement social »", "« Faire mes courses seule chaque semaine d’ici deux mois »"], a: 2, why: "Choisi par la personne, concret, observable, daté." },
   { q: "On choisit un outil de réhabilitation à partir :", o: ["D’un besoin exprimé dans le plan de suivi", "Du diagnostic posé à l’admission", "Des places disponibles dans les groupes du service"], a: 0, why: "Un outil se choisit à partir d’un besoin, jamais l’inverse." },
   { q: "Quelle charge pèse le plus directement sur la mémoire ?", o: ["Une supplémentation en vitamine D", "Un correcteur anticholinergique", "Des séances d’activité physique adaptée"], a: 1, why: "Charge anticholinergique et cognition plus basse dans tous les domaines (Joshi et al., 2021)." },
@@ -691,16 +706,13 @@ const QUIZ1 = [
 quizSlides("Partie I. Quiz", QUIZ1, "Quiz formatif, sans nom ni note. Laisser répondre seul, puis comparer avec le voisin.", "Corriger en expliquant chaque réponse ; revenir au chapitre concerné si la salle hésite.");
 {
   const s = content("Partie I. Clôture", "Synthèse de la première partie", "Clôture de la partie I. Devoir utile : choisir une personne que vous accompagnez, relever ses médicaments sédatifs ou anticholinergiques, et préparer une question à lui poser sur ce qu’ils lui apportent et lui coûtent.");
-  drawPlan(s, 5, { y0: 1.8, compact: true });
+  drawPlan(s, null, { y0: 1.8, compact: true, done: 4 });
   card(s, { x: X, y: 6.15, w: W, h: 0.75, tone: "yellow", body: "Travail personnel : pour une personne que vous accompagnez, relevez ses médicaments sédatifs ou anticholinergiques et préparez une question sur ce qu’ils lui apportent et lui coûtent.", bodySize: 15 });
 }
 
 /* ================================================================= PARTIE II */
 sect("Partie II. Remédiation cognitive");
-{
-  const s = dark("Partie II", "La remédiation cognitive", "Annoncer la partie II : le lien entre cognition et fonctionnement, les principes de la remédiation, ses indications, son évaluation et ce qu’elle apporte.");
-  drawPlan(s, 5, { dark: true, y0: 2.75 });
-}
+divider("Partie II", "La remédiation cognitive", "Annoncer la partie II : le lien entre cognition et fonctionnement, les principes de la remédiation, ses indications, son évaluation et ce qu’elle apporte.");
 const VF2 = [
   { q: "La remédiation cognitive consiste surtout à faire des exercices sur ordinateur, seul.", v: false, why: "Un thérapeute formé et actif, des stratégies et un travail de transfert font partie de la méthode." },
   { q: "L’effet sur la vie quotidienne est plus grand si la remédiation est intégrée à la réhabilitation.", v: true, why: "C’est l’un des modérateurs retrouvés par Vita et al. (2021)." },
@@ -741,7 +753,7 @@ vfAnswers("Partie II", VF2, "Commenter chaque réponse ; l’affirmation 4 sera 
 }
 
 /* ---------------- chapitre 5 */
-planSlide(5, "Plan général", "Chapitre 5. La cognition et le fonctionnement", "Ouverture du chapitre 5.");
+planSlide(5, "Partie II", "Chapitre 5. La cognition et le fonctionnement", "Ouverture du chapitre 5.");
 {
   const s = content("Chapitre 5. La cognition", "La cognition prédit le fonctionnement mieux que les symptômes positifs", "La cognition regroupe la neurocognition (attention, mémoire, fonctions exécutives, vitesse), la cognition sociale (émotions, théorie de l’esprit, attributions) et la métacognition. Dès 1996, Green montre que les troubles neurocognitifs expliquent une part importante des difficultés fonctionnelles, davantage que les symptômes positifs ; une méta-analyse confirme les liens de la neurocognition et de la cognition sociale avec le fonctionnement (Fett et al., 2011). Les antipsychotiques améliorent peu la cognition.");
   const B = [
@@ -775,7 +787,7 @@ planSlide(5, "Plan général", "Chapitre 5. La cognition et le fonctionnement", 
 }
 
 /* ---------------- chapitre 6 */
-planSlide(6, "Plan général", "Chapitre 6. Les principes de la remédiation", "Fin du chapitre 5, ouverture du chapitre 6.");
+planSlide(6, "Partie II", "Chapitre 6. Les principes de la remédiation", "Fin du chapitre 5, ouverture du chapitre 6.");
 {
   const s = content("Chapitre 6. Principes", "La remédiation peut restaurer, compenser ou aménager", "On restaure en entraînant la fonction ; on compense en contournant la difficulté par des stratégies et des aides externes ; on aménage l’environnement. La plupart des programmes combinent les trois. Exemple pour Mme L. : entraîner la vitesse, utiliser un agenda avec alarmes, poser ses clés au même endroit.");
   const A = [
@@ -810,7 +822,7 @@ planSlide(6, "Plan général", "Chapitre 6. Les principes de la remédiation", "
 }
 
 /* ---------------- chapitre 7 */
-planSlide(7, "Plan général", "Chapitre 7. Les indications et les programmes", "Fin du chapitre 6, ouverture du chapitre 7.");
+planSlide(7, "Partie II", "Chapitre 7. Les indications et les programmes", "Fin du chapitre 6, ouverture du chapitre 7.");
 {
   const s = content("Chapitre 7. Indications", "La remédiation est indiquée lorsqu’un objectif de vie se heurte à une difficulté cognitive", "L’indication part d’une plainte, d’une observation ou d’un objectif du PSI qui bute sur une difficulté cognitive objectivée. On la propose en période stabilisée, après avoir allégé ce qui pèse sur la cognition (chapitre 4) (Franck, 2023). Ni un faible niveau d’études ni des symptômes marqués n’empêchent d’en bénéficier (Vita et al., 2021). Les recommandations européennes la recommandent pour les personnes ayant des troubles cognitifs (Vita et al., 2022).");
   card(s, { x: X, y: 1.9, w: 5.8, h: 4.35, tone: "green", title: "Ce qui va dans le sens d’une indication", titleSize: 21, bodySize: 19, body: [
@@ -841,12 +853,12 @@ planSlide(7, "Plan général", "Chapitre 7. Les indications et les programmes", 
     ],
     rowH: [0.55, 0.95, 0.95, 0.8]
   });
-  note(s, { x: X, y: 5.35, w: W, h: 1.2, tone: "yellow", paras: ["Aucun programme n’est « le meilleur » : on choisit selon les difficultés qui retentissent au quotidien, les objectifs et les préférences de la personne, puis selon les ressources disponibles."], bodySize: 17 });
+  note(s, { x: X, y: 5.35, w: W, h: 1.2, tone: "yellow", paras: ["Aucun programme n’est « le meilleur » : on choisit selon les difficultés qui retentissent au quotidien, les objectifs et les préférences de la personne, puis selon les ressources disponibles. Certains sont gratuits et traduits dans de nombreuses langues, comme le MCT."], bodySize: 17 });
   foot(s, "Sigles : CRT, Cognitive Remediation Therapy ; RECOS, remédiation cognitive pour la schizophrénie ; MCT, entraînement métacognitif ; IPT, thérapie psychologique intégrée.");
 }
 
 /* ---------------- chapitre 8 */
-planSlide(8, "Plan général", "Chapitre 8. Les étapes et l’évaluation", "Fin du chapitre 7, ouverture du chapitre 8.");
+planSlide(8, "Partie II", "Chapitre 8. Les étapes et l’évaluation", "Fin du chapitre 7, ouverture du chapitre 8.");
 {
   const s = content("Chapitre 8. Étapes", "Une remédiation cognitive se déroule en dix étapes", "Parcourir les dix étapes : indication ; information et psychoéducation sur la cognition ; évaluation ; restitution et deux ou trois objectifs avec ses mots ; choix du programme et du cadre ; séances ; transfert ; point intermédiaire ; réévaluation avec les mêmes outils ; compte rendu et mise à jour du PSI. La remédiation part d’un objectif et y revient.");
   const E = ["Indication", "Information", "Évaluation", "Restitution et objectifs", "Programme et cadre", "Séances", "Transfert", "Point intermédiaire", "Réévaluation", "Compte rendu, suite du PSI"];
@@ -925,7 +937,7 @@ planSlide(8, "Plan général", "Chapitre 8. Les étapes et l’évaluation", "Fi
 }
 
 /* ---------------- chapitre 9 */
-planSlide(9, "Plan général", "Chapitre 9. Efficacité et limites", "Fin du chapitre 8, ouverture du chapitre 9.");
+planSlide(9, "Partie II", "Chapitre 9. Efficacité et limites", "Fin du chapitre 8, ouverture du chapitre 9.");
 {
   const s = content("Chapitre 9. Efficacité", "La remédiation améliore la cognition et le fonctionnement, avec des effets modestes et durables", "Quatre méta-analyses concordent : effets petits à moyens sur la cognition (d de 0,19 à 0,45) et sur le fonctionnement (d de 0,21 à 0,42), durables (McGurk et al., 2007 ; Wykes et al., 2011 ; Vita et al., 2021 ; Lejeune et al., 2021). L’effet sur le fonctionnement est plus fort quand la remédiation est intégrée à la réhabilitation, fondée sur les stratégies, avec un thérapeute actif et formé (Vita et al., 2021). Repère : d = 0,2 correspond à un petit effet, d = 0,5 à un effet moyen.");
   grid(s, {
@@ -955,7 +967,7 @@ planSlide(9, "Plan général", "Chapitre 9. Efficacité et limites", "Fin du cha
   [
     { t: "Effets modestes et variables", b: "Un petit effet moyen, de grandes différences entre personnes.", tone: "yellow" },
     { t: "Un transfert à organiser", b: "Sans tâches à domicile ni lien avec la vie réelle, peu de bénéfice.", tone: "red" },
-    { t: "Un accès inégal", b: "Thérapeutes formés et programmes encore inégalement répartis.", tone: "blue" },
+    { t: "Un accès inégal", b: "Peu de thérapeutes formés dans de nombreux pays ; les formats en groupe et les programmes gratuits élargissent l’accès.", tone: "blue" },
     { t: "Une ordonnance à alléger", b: "La charge anticholinergique réduit le gain (Vinogradov et al., 2009).", tone: "violet" }
   ].forEach((c, i) => card(s, { x: X + (i % 2) * 6.0, y: 1.9 + Math.floor(i / 2) * 2.25, w: 5.8, h: 2.05, tone: c.tone, title: c.t, body: c.b, titleSize: 21, bodySize: 19 }));
 }
@@ -991,7 +1003,7 @@ const QUIZ2 = [
 quizSlides("Partie II. Quiz", QUIZ2, "Quiz formatif, sans nom ni note ; les questions 7 et 8 reviennent sur la partie I.", "Corriger en expliquant chaque réponse.");
 {
   const s = content("Partie II. Clôture", "Synthèse de la deuxième partie", "Clôture de la partie II. Devoir utile : lire l’ERF-CS et repérer deux questions à poser dès demain à une personne que vous accompagnez.");
-  drawPlan(s, "fin", { y0: 1.8, compact: true });
+  drawPlan(s, null, { y0: 1.8, compact: true, done: 9 });
   card(s, { x: X, y: 6.15, w: W, h: 0.75, tone: "yellow", body: "Travail personnel : lisez l’ERF-CS et repérez deux questions que vous pourriez poser dès demain à une personne que vous accompagnez.", bodySize: 15 });
 }
 
@@ -1017,12 +1029,11 @@ const REFS = [
   "de Jong, M. H., et al. (2016). Interventions to reduce compulsory psychiatric admissions. JAMA Psychiatry, 73(7), 657-664.",
   "Desmarais, J. E., et al. (2012). Anticholinergics in the era of atypical antipsychotics. Journal of Psychopharmacology, 26(9), 1167-1174.",
   "Desmarais, J. E., et al. (2014). Effects of discontinuing anticholinergic treatment. Therapeutic Advances in Psychopharmacology, 4(6), 257-267.",
+  "Elwyn, G., et al. (2012). Shared decision making: A model for clinical practice. Journal of General Internal Medicine, 27(10), 1361-1367.",
   "Fett, A. K., et al. (2011). The relationship between neurocognition and social cognition with functional outcomes in schizophrenia. Neuroscience & Biobehavioral Reviews, 35(3), 573-588.",
   "Franck, N. (2018). Remédiation cognitive dans la schizophrénie. Santé mentale, 231.",
   "Franck, N. (dir.) (2023). Remédiation cognitive (3e éd.). Elsevier Masson.",
   "Green, M. F. (1996). What are the functional consequences of neurocognitive deficits in schizophrenia? American Journal of Psychiatry, 153(3), 321-330.",
-  "HAS (2013). Patient et professionnels de santé : décider ensemble.",
-  "HAS (2015). Arrêt des benzodiazépines et médicaments apparentés : démarche du médecin traitant en ambulatoire.",
   "Heinrichs, R. W., et Zakzanis, K. K. (1998). Neurocognitive deficit in schizophrenia. Neuropsychology, 12(3), 426-445.",
   "Højlund, M., et al. (2021). Standard versus reduced dose of antipsychotics for relapse prevention in multi-episode schizophrenia. Lancet Psychiatry, 8(6), 471-486.",
   "Horowitz, M. A., et al. (2021). A method for tapering antipsychotic treatment that may minimize the risk of relapse. Schizophrenia Bulletin, 47(4), 1116-1129.",
@@ -1038,6 +1049,8 @@ const REFS = [
   "Moncrieff, J., et al. (2023). Antipsychotic dose reduction and discontinuation versus maintenance treatment (the RADAR trial). Lancet Psychiatry, 10(11), 848-859.",
   "NICE (2022). Medicines associated with dependence or withdrawal symptoms (NG215).",
   "Ogino, S., et al. (2011). Effects of discontinuation of long-term biperiden use on cognitive function. Progress in Neuro-Psychopharmacology & Biological Psychiatry, 35(1), 78-83.",
+  "OMS (2016). Guide d’intervention mhGAP pour la prise en charge des troubles mentaux, neurologiques et liés à l’utilisation de substances psychoactives dans les structures de soins non spécialisées, version 2.0. Organisation mondiale de la santé.",
+  "OMS (2021). Guidance on community mental health services: Promoting person-centred and rights-based approaches. Organisation mondiale de la santé.",
   "Peyroux, E., et Gaudelus, B. Échelle de répercussion fonctionnelle des troubles de la cognition sociale (ERF-CS). CH Le Vinatier.",
   "Shorter, E. (1997). A history of psychiatry: From the era of the asylum to the age of Prozac. Wiley.",
   "Slade, M., et al. (2014). Uses and abuses of recovery. World Psychiatry, 13(1), 12-20.",
