@@ -13,11 +13,11 @@ const SECTOR: [number, number][] = [
   [228, 208], [298, 208]
 ];
 const LIFE = [
-  { label: "logement", x: 418, y: 132 },
-  { label: "travail", x: 510, y: 132 },
-  { label: "proches, pairs", x: 418, y: 168 },
-  { label: "loisirs", x: 510, y: 168 },
-  { label: "soins", x: 464, y: 204 }
+  { label: "logement", x: 416, y: 142 },
+  { label: "travail", x: 512, y: 142 },
+  { label: "proches, pairs", x: 416, y: 176 },
+  { label: "loisirs", x: 512, y: 176 },
+  { label: "soins", x: 464, y: 210 }
 ];
 
 export const asileCite: Scene = {
@@ -88,17 +88,17 @@ export const asileCite: Scene = {
             Aujourd’hui
           </Label>
           {LIFE.map((l, i) => (
-            <line key={l.label} x1={464} y1={80} x2={l.x} y2={l.y} className="fig-line" strokeDasharray="4 4" opacity={fade(t, s[2].at + 0.6 + i * 0.35, 0.5)} />
+            <line key={l.label} x1={464} y1={76} x2={l.x} y2={l.y} className="fig-line" strokeDasharray="4 4" opacity={fade(t, s[2].at + 0.6 + i * 0.35, 0.5)} />
           ))}
-          <circle cx={464} cy={80} r={32} className="fig-box fig-green" strokeWidth={2.4} />
-          <Glyph shape="circle" x={464} y={70} size={18} tone="green" />
-          <Label x={464} y={96} size={12.5} weight={700}>
+          <circle cx={464} cy={76} r={42} className="fig-box fig-green" strokeWidth={2.4} />
+          <Glyph shape="circle" x={464} y={62} size={18} tone="green" />
+          <Label x={464} y={95} size={12} weight={700}>
             la personne
           </Label>
           {LIFE.map((l, i) => (
             <g key={l.label} opacity={fade(t, s[2].at + 0.8 + i * 0.35, 0.5)}>
-              <rect x={l.x - 44} y={l.y - 13} width={88} height={26} rx={13} className="fig-box fig-plain" strokeWidth={1.5} />
-              <Label x={l.x} y={l.y + 5} size={12} weight={700}>
+              <rect x={l.x - 46} y={l.y - 13} width={92} height={26} rx={13} className="fig-box fig-plain" strokeWidth={1.5} />
+              <Label x={l.x} y={l.y + 4.5} size={11.5} weight={700}>
                 {l.label}
               </Label>
             </g>

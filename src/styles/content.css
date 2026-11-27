@@ -551,7 +551,7 @@
 .fig {
   margin: 1.6rem 0;
 }
-.fig svg {
+.fig svg:not(.icon) {
   display: block;
   width: 100%;
   height: auto;
@@ -926,11 +926,11 @@ table.data td:first-child {
   color: var(--ink-2);
   max-width: 34rem;
 }
-.hero__facts {
-  margin-top: 1rem;
-  font: 400 var(--fs-small) / 1.5 var(--f-ui);
-  color: var(--ink-3);
-  max-width: 34rem;
+/* Une seule colonne : la carte du parcours reste une illustration, pas un écran entier. */
+@media (max-width: 979px) {
+  .hero > .trail-sheet {
+    max-width: 30rem;
+  }
 }
 .trail-sheet {
   margin: 0;
@@ -1036,6 +1036,20 @@ table.data td:first-child {
 }
 .home__prose > * {
   max-width: var(--measure);
+}
+/* Accueil : la feuille est large mais sans marge réservée ; les notes n'y apparaissent que si elles tiennent. */
+.home__prose {
+  container: homesheet / inline-size;
+}
+@media (min-width: 1400px) {
+  .home__prose .sidenote {
+    display: none;
+  }
+}
+@container homesheet (min-width: 62rem) {
+  .home__prose .sidenote {
+    display: block;
+  }
 }
 .home__prose > .pathmap {
   max-width: none;

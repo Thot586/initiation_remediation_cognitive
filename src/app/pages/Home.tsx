@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { pageContent } from "../../content";
-import { allQuestions, chapterById, chapters, refs } from "../../data";
+import { chapterById } from "../../data";
 import { parseRoute, routeHref } from "../../lib/router";
 import { useAppState } from "../../lib/store";
 import { PageInfoProvider } from "../../components/content/contexts";
@@ -44,10 +44,6 @@ export function Home() {
               {resumeCh ? "Voir mes progrès" : "Aller au chapitre 1"}
             </ButtonLink>
           </ButtonRow>
-          <p className="hero__facts">
-            {chapters.length} chapitres progressifs, environ 9 heures de travail, {allQuestions.length} questions et activités, {Object.keys(refs).length} références
-            cliquables.
-          </p>
         </div>
         <TrailSheet />
       </section>

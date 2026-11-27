@@ -126,18 +126,25 @@
 }
 .fig__zoom {
   position: absolute;
-  top: 0.2rem;
-  right: 0.2rem;
+  top: 0.4rem;
+  right: 0.4rem;
   opacity: 0;
   transition: opacity 0.15s;
+  --btn-bg: color-mix(in srgb, var(--paper) 92%, transparent);
+  --btn-bd: var(--rule);
+  box-shadow: 0 2px 8px -4px rgba(18, 30, 58, 0.25);
 }
 .fig:hover .fig__zoom,
 .fig__zoom:focus-visible {
   opacity: 1;
 }
+/* Écran tactile : le bouton passe sous le schéma, sans rien masquer. */
 @media (hover: none) {
   .fig__zoom {
+    position: static;
     opacity: 1;
+    margin-top: 0.5rem;
+    box-shadow: none;
   }
 }
 html:not(.js) .fig__zoom {
@@ -157,6 +164,12 @@ html:not(.js) .fig__zoom {
   .fig__frame {
     overflow-x: auto;
     overscroll-behavior-x: contain;
+    /* Ombres de défilement : indiquent qu'il reste du schéma à droite ou à gauche */
+    background:
+      linear-gradient(90deg, var(--paper) 40%, transparent) left / 1.5rem 100% no-repeat local,
+      linear-gradient(270deg, var(--paper) 40%, transparent) right / 1.5rem 100% no-repeat local,
+      radial-gradient(farthest-side at 0 50%, rgba(18, 30, 58, 0.22), transparent) left / 0.7rem 100% no-repeat scroll,
+      radial-gradient(farthest-side at 100% 50%, rgba(18, 30, 58, 0.22), transparent) right / 0.7rem 100% no-repeat scroll;
   }
   .fig__frame > svg {
     min-width: 500px;

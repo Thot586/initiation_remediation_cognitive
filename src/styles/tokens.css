@@ -155,3 +155,11 @@
   --series-after: #6e8df2;
   --shadow-float: 0 18px 48px -18px rgba(0, 0, 0, 0.7), 0 2px 6px rgba(0, 0, 0, 0.3);
 }
+
+/* Très grands écrans (2K, 4K à densité 1) : tout grandit en proportion,
+   la page garde l'équilibre d'un écran de bureau au lieu de flotter au milieu du vide. */
+@media (min-width: 1920px) {
+  :root {
+    --fs-root: calc(clamp(1.28rem, 1.068vw, 2.6rem) * var(--user-scale));
+  }
+}
