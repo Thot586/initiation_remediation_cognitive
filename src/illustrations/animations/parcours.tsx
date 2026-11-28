@@ -90,3 +90,42 @@ export const parcours: Scene = {
     );
   }
 };
+
+/* Téléphone : les étapes en colonne, reliées par un fil ; la flèche de droite relance la boucle. */
+const NARROW_STEPS = [
+  { title: "Premier contact", lines: ["ce que la personne demande"] },
+  { title: "Évaluation", lines: ["clinique, cognitive,", "fonctionnelle, sociale"] },
+  { title: "Synthèse", lines: ["l’équipe croise ses regards"] },
+  { title: "Restitution", lines: ["à la personne, forces d’abord"] },
+  { title: "Plan de suivi", lines: ["objectifs choisis", "avec la personne"] },
+  { title: "Réévaluation", lines: ["en général tous les six mois"] }
+];
+function NarrowFrame({ t }: { t: number }) {
+  const cur = stepIndex(parcours, t);
+  const s = parcours.steps;
+  const y = (k: number) => 60 + k * 66;
+  return (
+    <>
+      <g opacity={0.35 + 0.65 * fade(t, 0, 0.8)}>
+        <Box x={0} y={0} w={320} h={50} tone="red" title={["La personne au centre"]} lines={["ses demandes, ses priorités"]} size={15} />
+      </g>
+      <line x1={12} y1={y(0) + 4} x2={12} y2={y(5) + 4} className="fig-line" strokeWidth={2} opacity={fade(t, s[1].at - 0.3, 0.9)} />
+      <Arrow from={[266, y(5) + 30]} to={[266, y(1) + 30]} bend={40} tone="red" width={2.6} progress={prog(t, s[5].at + 2.4, 1.2)} />
+      <g className="fig-halo" opacity={fade(t, s[5].at + 3.2, 0.6)}>
+        <Label x={291} y={y(3) + 20} size={13} weight={700} lines={["nouveau", "tour"]} />
+      </g>
+      {NARROW_STEPS.map((n, k) => {
+        const a = fade(t, s[k].at, 0.7);
+        const active = k === cur;
+        const done = k < cur;
+        return (
+          <g key={k} opacity={a} transform={`translate(0 ${((1 - a) * 8).toFixed(1)})`}>
+            <Box x={12} y={y(k)} w={248} h={60} title={[n.title]} lines={n.lines} size={15} tone={active ? "red" : done ? "blue" : "plain"} strong={active} />
+            <Badge x={12} y={y(k)} n={k + 1} r={11} tone={active ? "red" : done ? "blue" : "ink"} />
+          </g>
+        );
+      })}
+    </>
+  );
+}
+parcours.narrow = { w: 320, h: 454, Frame: NarrowFrame };

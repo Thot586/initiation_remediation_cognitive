@@ -3,7 +3,7 @@
  * Les couleurs passent par les variables CSS du thème (clair ou sombre) : voir styles/media.css.
  * Repère : unités du viewBox ; le texte courant fait 15 à 17 unités pour rester lisible sur téléphone.
  */
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import type { Shape } from "../types";
 import { shapeElement } from "../components/ui/Token";
 
@@ -54,7 +54,7 @@ export function Box({ x: x0, y: y0, w, h, tone = "plain", title = [], lines = []
   const lh = size * 1.28;
   const sub = size * 0.86;
   const slh = sub * 1.3;
-  const fs = sub * 0.94;
+  const fs = Math.max(sub * 0.94, 13);
   const flh = fs * 1.28;
   const footH = foot.length ? foot.length * flh + 10 : 0;
   const total = title.length * lh + lines.length * slh;
@@ -138,7 +138,7 @@ export function Badge({ x: x0, y: y0, n, r = 14, tone = "ink", opacity = 1 }: { 
   return (
     <g opacity={opacity} className={`fig-badgeg fig-${tone}`}>
       <circle cx={x} cy={y} r={r} className="fig-badge" />
-      <text x={x} y={r2(y + r * 0.36)} fontSize={r * 1.05} fontWeight={700} textAnchor="middle" className="fig-badge__t">
+      <text x={x} y={r2(y + Math.max(r * 1.05, 13) * 0.34)} fontSize={r2(Math.max(r * 1.05, 13))} fontWeight={700} textAnchor="middle" className="fig-badge__t">
         {n}
       </text>
     </g>
@@ -218,22 +218,49 @@ export function Arrow({
   );
 }
 
+/** Largeur des variantes étroites (téléphone) : à cette largeur, le texte de 13 unités reste à 12 px environ. */
+export const NARROW_W = 320;
+
 /**
  * Cadre de figure accessible : titre et description lus par les lecteurs d'écran.
  * Le titre est aussi affiché au-dessus du dessin, pour que le schéma se comprenne seul.
+ * `narrow` : la même figure recomposée en hauteur, affichée quand la place manque pour lire la version large.
  */
-export function Svg({ w, h, title, desc, children, id }: { w: number; h: number; title: string; desc: string; children: ReactNode; id: string }) {
+export function Svg({
+  w,
+  h,
+  title,
+  desc,
+  children,
+  id,
+  narrow
+}: {
+  w: number;
+  h: number;
+  title: string;
+  desc: string;
+  children: ReactNode;
+  id: string;
+  narrow?: { h: number; w?: number; children: ReactNode };
+}) {
   return (
     <>
       <p className="fig__title" aria-hidden="true">
         {title}
       </p>
       <div className="fig__scroll">
-        <svg viewBox={`0 0 ${w} ${h}`} role="img" aria-labelledby={`${id}-t ${id}-d`} className="fig-svg" data-w={w}>
+        <svg viewBox={`0 0 ${w} ${h}`} role="img" aria-labelledby={`${id}-t ${id}-d`} className={`fig-svg fig-svg--wide${narrow ? " has-narrow" : ""}`} style={{ "--vbh": h } as CSSProperties}>
           <title id={`${id}-t`}>{title}</title>
           <desc id={`${id}-d`}>{desc}</desc>
           {children}
         </svg>
+        {narrow && (
+          <svg viewBox={`0 0 ${narrow.w ?? NARROW_W} ${narrow.h}`} role="img" aria-labelledby={`${id}-nt ${id}-nd`} className="fig-svg fig-svg--narrow">
+            <title id={`${id}-nt`}>{title}</title>
+            <desc id={`${id}-nd`}>{desc}</desc>
+            {narrow.children}
+          </svg>
+        )}
       </div>
     </>
   );

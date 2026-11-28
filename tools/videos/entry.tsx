@@ -80,9 +80,14 @@ w.__sceneGallery = (ids: string[], width: number, dark: boolean, at?: number) =>
                   <p>{s.title}</p>
                 </div>
                 <div className="anim__stage">
-                  <svg viewBox={`0 0 ${s.w} ${s.h}`}>
+                  <svg viewBox={`0 0 ${s.w} ${s.h}`} className={`anim__svg anim__svg--wide${s.narrow ? " has-narrow" : ""}`}>
                     <Frame t={t} />
                   </svg>
+                  {s.narrow && (
+                    <svg viewBox={`0 0 ${s.narrow.w} ${s.narrow.h}`} className="anim__svg anim__svg--narrow">
+                      <s.narrow.Frame t={t} />
+                    </svg>
+                  )}
                 </div>
               </div>
             </div>

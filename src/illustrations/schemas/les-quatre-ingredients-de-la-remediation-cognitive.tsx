@@ -18,6 +18,7 @@ export function LesQuatreIngredientsDeLaRemediationCognitive() {
       w={560}
       h={308}
       title="Les quatre ingrédients de la remédiation cognitive"
+      narrow={{ h: 324, children: <Narrow /> }}
       desc="Au centre, les objectifs choisis par la personne. Autour, quatre ingrédients : un thérapeute formé, actif, qui questionne ; des exercices répétés, de difficulté progressive ; des stratégies explicites et réutilisables ; le transfert vers la vie quotidienne."
     >
       {ITEMS.map((it) => {
@@ -31,5 +32,28 @@ export function LesQuatreIngredientsDeLaRemediationCognitive() {
         <Box key={it.title[0]} x={it.x} y={it.y} w={BW} h={BH} tone={it.tone} title={it.title} lines={it.lines} size={16} />
       ))}
     </Svg>
+  );
+}
+
+/** Téléphone : deux ingrédients au-dessus, deux en dessous, les objectifs au milieu. */
+function Narrow() {
+  const items = [
+    { x: 0, y: 0, tone: "blue" as const, title: "Un thérapeute", lines: ["formé, actif,", "qui questionne"] },
+    { x: 166, y: 0, tone: "yellow" as const, title: "Des exercices", lines: ["répétés, de", "difficulté", "progressive"] },
+    { x: 0, y: 224, tone: "red" as const, title: "Des stratégies", lines: ["explicites,", "réutilisables"] },
+    { x: 166, y: 224, tone: "violet" as const, title: "Le transfert", lines: ["vers la vie", "quotidienne"] }
+  ];
+  return (
+    <>
+      <line x1={120} y1={100} x2={136} y2={120} className="fig-line" strokeWidth={2} />
+      <line x1={200} y1={100} x2={184} y2={120} className="fig-line" strokeWidth={2} />
+      <line x1={120} y1={224} x2={136} y2={204} className="fig-line" strokeWidth={2} />
+      <line x1={200} y1={224} x2={184} y2={204} className="fig-line" strokeWidth={2} />
+      <circle cx={160} cy={162} r={58} className="fig-box fig-green is-strong" />
+      <Label x={160} y={148} size={15} weight={700} lines={["Objectifs", "choisis par", "la personne"]} />
+      {items.map((it) => (
+        <Box key={it.title} x={it.x} y={it.y} w={154} h={100} tone={it.tone} title={[it.title]} lines={it.lines} size={15} />
+      ))}
+    </>
   );
 }

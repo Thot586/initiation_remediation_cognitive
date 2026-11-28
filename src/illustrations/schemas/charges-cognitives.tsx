@@ -14,6 +14,7 @@ export function ChargesCognitives() {
       w={560}
       h={372}
       title="Trois charges qui pèsent sur la cognition"
+      narrow={{ h: 424, children: <Narrow /> }}
       desc="À gauche, trois charges médicamenteuses : les correcteurs anticholinergiques, à réduire sur quelques semaines ; les benzodiazépines et hypnotiques, à réduire au rythme de la personne ; un antipsychotique au-delà de la dose utile, pour lequel on cherche la dose minimale efficace. À droite, leurs effets : attention, mémoire et vitesse diminuées, s’ajoutant aux troubles liés à la maladie, et un moindre bénéfice de la remédiation cognitive."
     >
       {CHARGES.map((c, i) => {
@@ -32,5 +33,28 @@ export function ChargesCognitives() {
       <Arrow from={[439, 218]} to={[439, 258]} width={2.4} />
       <Box x={328} y={262} w={222} h={72} tone="plain" dashed title={["Moins de bénéfice de la", "remédiation cognitive"]} size={15} />
     </Svg>
+  );
+}
+
+/** Téléphone : les trois charges, puis leur effet, puis la conséquence. */
+function Narrow() {
+  const rows = [
+    { tone: "violet" as const, title: ["Correcteurs anticholinergiques"], lever: "réduire sur quelques semaines", h: 58 },
+    { tone: "yellow" as const, title: ["Benzodiazépines et hypnotiques"], lever: "réduire au rythme de la personne", h: 58 },
+    { tone: "blue" as const, title: ["Antipsychotique au-delà", "de la dose utile"], lever: "chercher la dose minimale efficace", h: 76 }
+  ];
+  let y = 0;
+  return (
+    <>
+      {rows.map((r) => {
+        const top = y;
+        y += r.h + 8;
+        return <Box key={r.lever} x={0} y={top} w={320} h={r.h} tone={r.tone} title={r.title} lines={[r.lever]} size={15} />;
+      })}
+      <Arrow from={[160, 212]} to={[160, 238]} width={2.6} />
+      <Box x={0} y={242} w={320} h={86} tone="red" strong title={["Attention, mémoire et", "vitesse en baisse"]} lines={["s’ajoute aux troubles liés à la maladie"]} size={15} />
+      <Arrow from={[160, 332]} to={[160, 356]} width={2.4} />
+      <Box x={0} y={360} w={320} h={60} tone="plain" dashed title={["Moins de bénéfice de la", "remédiation cognitive"]} size={15} />
+    </>
   );
 }

@@ -152,3 +152,34 @@ export const tacheQuotidienne: Scene = {
     );
   }
 };
+
+/* Téléphone : l'image de l'étape en haut, les six fonctions en dessous, sur deux colonnes. */
+function NarrowFrame({ t }: { t: number }) {
+  const s = tacheQuotidienne.steps;
+  const cur = stepIndex(tacheQuotidienne, t);
+  const used = new Set(USES.slice(0, cur + 1).flat());
+  const now = new Set(USES[cur]);
+  return (
+    <>
+      <g key={cur} opacity={fade(t, s[cur].at, 0.6)} transform="translate(-245 -50)">
+        <Picture i={cur} />
+      </g>
+      <Box x={0} y={204} w={320} h={38} tone="plain" title={[s[cur].title]} size={15} r={19} opacity={fade(t, s[cur].at, 0.5)} />
+      {FUNCS.map((f, i) => {
+        const active = now.has(i);
+        const on = used.has(i);
+        const x = (i % 2) * 164;
+        const y = 254 + Math.floor(i / 2) * 42;
+        return (
+          <g key={f}>
+            <rect x={x} y={y} width={156} height={34} rx={17} className={`fig-box fig-${active ? "violet" : on ? "blue" : "plain"}${active ? " is-strong" : ""}`} opacity={on ? 1 : 0.55} />
+            <Label x={x + 78} y={y + 22} size={13} weight={active ? 700 : 400}>
+              {f}
+            </Label>
+          </g>
+        );
+      })}
+    </>
+  );
+}
+tacheQuotidienne.narrow = { w: 320, h: 384, Frame: NarrowFrame };

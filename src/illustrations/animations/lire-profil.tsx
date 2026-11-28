@@ -86,3 +86,67 @@ export const lireProfil: Scene = {
     );
   }
 };
+
+/* Téléphone : le nom de chaque fonction au-dessus de sa barre ; l'objectif en bas. */
+const XN = 232;
+const KN = 72;
+const zn = (z: number) => XN + z * KN;
+function NarrowFrame({ t }: { t: number }) {
+  const s = lireProfil.steps;
+  const thr = fade(t, s[1].at + 0.2, 0.8);
+  const res = fade(t, s[2].at + 0.2, 0.8);
+  const goal = fade(t, s[3].at + 0.3, 0.8);
+  return (
+    <>
+      {[-3, -2, -1, 0, 1].map((z) => (
+        <g key={z}>
+          <line x1={zn(z)} y1={28} x2={zn(z)} y2={318} className="fig-grid" strokeWidth={z === 0 ? 2 : 1} />
+          <Label x={zn(z)} y={336} size={13} muted>
+            {z === 0 ? "0" : z > 0 ? `+${z}` : `−${-z}`}
+          </Label>
+        </g>
+      ))}
+      <Label x={zn(-1)} y={354} size={13} muted>
+        score z
+      </Label>
+      <g opacity={thr}>
+        <line x1={zn(-1.65)} y1={20} x2={zn(-1.65)} y2={320} className="fig-stroke fig-before" strokeWidth={2.4} strokeDasharray="6 5" />
+        <Label x={zn(-1.65) + 6} y={14} size={13} weight={700} anchor="start">
+          seuil de déficit : −1,65
+        </Label>
+      </g>
+      {DOMAINS.map((d, i) => {
+        const y = 46 + i * 46;
+        const grow = ease(prog(t, 0.6 + i * 0.4, 1.2));
+        const x = zn(d.z * grow);
+        const deficit = d.z <= -1.65;
+        const resource = d.z > -1;
+        const tone = deficit && thr > 0.5 ? "before" : resource && res > 0.5 ? "green" : "ink";
+        const highlight = goal > 0.5 && d.goal;
+        const note = deficit ? { text: " : sous le seuil", o: thr } : resource ? { text: " : point d’appui", o: res } : null;
+        return (
+          <g key={d.name} opacity={goal > 0.5 && !d.goal ? 0.45 + 0.55 * (1 - goal) : 1}>
+            <g className="fig-halo">
+              <text x={2} y={y} fontSize={13.5} className="fig-text">
+                <tspan fontWeight={highlight ? 700 : 400}>{d.name}</tspan>
+                {note && (
+                  <tspan className="fig-sub" opacity={note.o}>
+                    {note.text}
+                  </tspan>
+                )}
+              </text>
+            </g>
+            <rect x={Math.min(x, XN)} y={y + 6} width={Math.abs(x - XN)} height={20} rx={4} className={`fig-fill fig-${tone}`} strokeWidth={highlight ? 3 : 2} />
+          </g>
+        );
+      })}
+      <g opacity={goal}>
+        <Box x={0} y={368} w={320} h={80} tone="red" strong title={["Objectif de la personne"]} lines={["« tenir un poste à mi-temps » :", "on cible la vitesse et l’attention"]} size={15} />
+      </g>
+      <Label x={316} y={466} size={13} anchor="end" muted italic>
+        profil fictif
+      </Label>
+    </>
+  );
+}
+lireProfil.narrow = { w: 320, h: 472, Frame: NarrowFrame };

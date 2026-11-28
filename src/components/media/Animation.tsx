@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { scenes } from "../../illustrations/animations";
 import { clock, stepEnd, stepIndex, type Scene } from "../../illustrations/animations/types";
 import { VIDEOS } from "../../illustrations/animations/videos";
@@ -20,6 +20,7 @@ export function Animation({ id, caption }: { id: string; caption?: ReactNode }) 
 
 function Player({ scene, caption }: { scene: Scene; caption?: ReactNode }) {
   const { duration, steps, Frame } = scene;
+  const Narrow = scene.narrow?.Frame;
   const [t, setT] = useState(duration);
   const [playing, setPlaying] = useState(false);
   const [started, setStarted] = useState(false);
@@ -67,6 +68,14 @@ function Player({ scene, caption }: { scene: Scene; caption?: ReactNode }) {
   const atEnd = t >= duration - 1e-3;
   const toggle = () => {
     if (playing) return setPlaying(false);
+    // Au lancement, l'animation et sa légende viennent à l'écran, sous la barre collante.
+    if (!started && fig.current) {
+      const el = fig.current;
+      const r = el.getBoundingClientRect();
+      const cap = el.querySelector(".anim__caption")?.getBoundingClientRect();
+      const top = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      if (r.top < top - 1 || (cap && cap.bottom > window.innerHeight)) el.scrollIntoView({ block: "start", behavior: reduced ? "auto" : "smooth" });
+    }
     if (!started || atEnd) return seek(0, true);
     seek(t, true);
   };
@@ -104,9 +113,14 @@ function Player({ scene, caption }: { scene: Scene; caption?: ReactNode }) {
         )}
       </div>
       <div className="anim__stage">
-        <svg viewBox={`0 0 ${scene.w} ${scene.h}`} role="img" aria-label={`${scene.title}. ${scene.desc}`}>
+        <svg viewBox={`0 0 ${scene.w} ${scene.h}`} role="img" aria-label={`${scene.title}. ${scene.desc}`} className={cx("anim__svg anim__svg--wide", Narrow && "has-narrow")} style={{ "--vbh": scene.h } as CSSProperties}>
           <Frame t={shown} />
         </svg>
+        {Narrow && scene.narrow && (
+          <svg viewBox={`0 0 ${scene.narrow.w} ${scene.narrow.h}`} role="img" aria-label={`${scene.title}. ${scene.desc}`} className="anim__svg anim__svg--narrow">
+            <Narrow t={shown} />
+          </svg>
+        )}
         {!started && (
           <button type="button" className="anim__poster" onClick={toggle}>
             <span>

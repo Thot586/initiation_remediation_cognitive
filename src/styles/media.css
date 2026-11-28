@@ -224,6 +224,14 @@
 .fig__scroll {
   padding: 0.5rem 0.9rem 0.9rem;
 }
+@media (max-width: 767.98px) {
+  .fig__scroll {
+    padding: 0.4rem 0.5rem 0.7rem;
+  }
+  .anim .anim__stage {
+    padding-inline: 0.5rem;
+  }
+}
 [data-theme="dark"] .fig__scroll,
 [data-theme="dark"] .anim__stage {
   --stage-bg: radial-gradient(ellipse 80% 70% at 50% 45%, #20242c, #1a1d23);
@@ -304,20 +312,63 @@ html:not(.js) .fig .fig__title {
   [data-theme="dark"] .fig__scroll {
     --scroll-shade: rgba(0, 0, 0, 0.55);
   }
-  .fig__scroll > svg {
+  /* Dernier recours, pour une figure sans version étroite : elle défile dans son cadre */
+  .fig-svg--wide:not(.has-narrow) {
     min-width: 500px;
   }
-  .fig__scroll:has(> svg[viewBox^="0 0 6"]) > svg {
-    min-width: 540px;
-  }
-  .anim__stage {
+  .anim__stage:has(> .anim__svg--wide:not(.has-narrow)) {
     overflow-x: auto;
     overscroll-behavior-x: contain;
   }
-  .anim__stage > svg {
+  .anim__svg--wide:not(.has-narrow) {
     min-width: 470px;
   }
 }
+
+/*
+ * Illustrations adaptées à l'écran.
+ * 1. La version large s'affiche tant que son texte reste lisible : le cadre fait au moins
+ *    544 px, soit une échelle de 0,97 pour un dessin de 560 unités (texte de 13 unités ≈ 12,6 px).
+ * 2. En dessous, la version étroite prend le relais : la même figure recomposée en hauteur.
+ * 3. Sur grand écran, le dessin ne dépasse pas la hauteur visible, sans descendre sous l'échelle 0,97.
+ */
+.fig__scroll,
+.anim__stage {
+  container-type: inline-size;
+}
+.fig .fig__scroll > svg.fig-svg--narrow,
+.anim .anim__stage > svg.anim__svg--narrow {
+  display: none;
+}
+@container (max-width: 543.98px) {
+  .fig .fig__scroll > svg.fig-svg--wide.has-narrow,
+  .anim .anim__stage > svg.anim__svg--wide.has-narrow {
+    display: none;
+  }
+  .fig .fig__scroll > svg.fig-svg--narrow,
+  .anim .anim__stage > svg.anim__svg--narrow {
+    display: block;
+  }
+}
+@supports not (container-type: inline-size) {
+  @media (max-width: 767.98px) {
+    .fig .fig__scroll > svg.fig-svg--wide.has-narrow,
+    .anim .anim__stage > svg.anim__svg--wide.has-narrow {
+      display: none;
+    }
+    .fig .fig__scroll > svg.fig-svg--narrow,
+    .anim .anim__stage > svg.anim__svg--narrow {
+      display: block;
+    }
+  }
+}
+.fig-svg--wide {
+  max-height: max(calc(100dvh - var(--stick, 4rem) - 7rem), calc(var(--vbh, 400) * 0.97px));
+}
+.anim__stage > .anim__svg--wide {
+  max-height: max(calc(100dvh - var(--stick, 4rem) - 12rem), calc(var(--vbh, 400) * 0.97px));
+}
+/* Le haut de page réserve déjà la barre collante (scroll-padding-top sur html). */
 
 /* ------------------------------------------------------------------ animations (lecteur) */
 .anim {
@@ -351,7 +402,6 @@ html:not(.js) .fig .fig__title {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 70vh;
   transition: opacity 0.3s ease-out;
 }
 /* Avant la lecture : l'image finale en filigrane, un seul bouton au centre */

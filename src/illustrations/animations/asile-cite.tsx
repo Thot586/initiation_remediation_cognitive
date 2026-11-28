@@ -12,12 +12,12 @@ const SECTOR: [number, number][] = [
   [280, 136], [302, 128], [318, 148],
   [228, 208], [298, 208]
 ];
-const LIFE = [
+const LIFE: { label: string; x: number; y: number; w?: number }[] = [
   { label: "logement", x: 414, y: 144 },
   { label: "travail", x: 514, y: 144 },
-  { label: "proches, pairs", x: 414, y: 180 },
+  { label: "soins", x: 414, y: 180 },
   { label: "loisirs", x: 514, y: 180 },
-  { label: "soins", x: 464, y: 216 }
+  { label: "proches, pairs", x: 464, y: 216, w: 124 }
 ];
 
 export const asileCite: Scene = {
@@ -70,7 +70,7 @@ export const asileCite: Scene = {
           {[[226, 82], [298, 82], [262, 186]].map(([x, y], i) => (
             <g key={i}>
               <path d={`M${x - 14} ${y} l14 -12 l14 12 v14 h-28z`} className="fig-box fig-plain" strokeWidth={1.6} />
-              <Label x={x} y={y + 30} size={12} weight={700}>
+              <Label x={x} y={y + 30} size={12.5} weight={700}>
                 CMP
               </Label>
             </g>
@@ -94,13 +94,13 @@ export const asileCite: Scene = {
           </Label>
           <circle cx={464} cy={76} r={42} className="fig-box fig-green" strokeWidth={2.4} />
           <Glyph shape="circle" x={464} y={62} size={18} tone="green" />
-          <Label x={464} y={95} size={12} weight={700}>
+          <Label x={464} y={95} size={12.5} weight={700}>
             la personne
           </Label>
           {LIFE.map((l, i) => (
             <g key={l.label} opacity={fade(t, s[2].at + 0.8 + i * 0.35, 0.5)}>
-              <rect x={l.x - 45} y={l.y - 13} width={90} height={26} rx={13} className="fig-box fig-plain" strokeWidth={1.5} />
-              <Label x={l.x} y={l.y + 4.5} size={11.5} weight={700}>
+              <rect x={l.x - (l.w ?? 90) / 2} y={l.y - 13} width={l.w ?? 90} height={26} rx={13} className="fig-box fig-plain" strokeWidth={1.5} />
+              <Label x={l.x} y={l.y + 4.5} size={12.5} weight={700}>
                 {l.label}
               </Label>
             </g>
@@ -122,3 +122,92 @@ export const asileCite: Scene = {
     );
   }
 };
+
+/* Téléphone : les trois époques l'une sous l'autre, le dessin à gauche et le texte à droite. */
+const PEOPLE_N: [number, number][] = [
+  [26, 74], [40, 74], [56, 74], [70, 74],
+  [26, 88], [40, 88], [56, 88], [70, 88]
+];
+const SECTOR_N: [number, number][] = [
+  [16, 172], [30, 160], [36, 182],
+  [62, 172], [76, 160], [82, 182],
+  [36, 214], [62, 214]
+];
+const LIFE_N = [
+  { label: "logement", x: 108, y: 322, w: 74 },
+  { label: "travail", x: 186, y: 322, w: 64 },
+  { label: "soins", x: 254, y: 322, w: 52 },
+  { label: "proches, pairs", x: 108, y: 350, w: 116 },
+  { label: "loisirs", x: 228, y: 350, w: 62 }
+];
+function NarrowFrame({ t }: { t: number }) {
+  const s = asileCite.steps;
+  const cur = stepIndex(asileCite, t);
+  const a1 = fade(t, 0, 0.8);
+  const a2 = fade(t, s[1].at, 0.8);
+  const a3 = fade(t, s[2].at, 0.8);
+  const move = ease(prog(t, s[1].at + 1, 2.4));
+  const DIM = 0.3;
+  const back = fade(t, s[3].at, 0.6);
+  const w1 = lerp(lerp(1, DIM, fade(t, s[1].at, 0.6)), 1, back);
+  const w2 = lerp(lerp(1, DIM, fade(t, s[2].at, 0.6)), 1, back);
+  return (
+    <>
+      {/* 1838 */}
+      <g opacity={a1 * w1}>
+        <rect x={2} y={8} width={94} height={96} rx={10} className="fig-box fig-plain" strokeWidth={3.4} />
+        <path d="M18 60 L49 32 L80 60 Z" className="fig-box fig-ink" />
+        <rect x={18} y={60} width={62} height={36} className="fig-box fig-ink" />
+        <Label x={110} y={26} size={15} weight={700} anchor="start">
+          1838 : l’asile
+        </Label>
+        <Label x={110} y={46} size={13} muted anchor="start" lines={["on soigne à l’écart", "de la cité"]} />
+      </g>
+      {/* 1960 */}
+      <g opacity={a2 * w2}>
+        <rect x={2} y={124} width={94} height={104} rx={10} className="fig-box fig-blue" />
+        <path d="M49 124 V176 M2 200 L49 176 L96 200" className="fig-line" strokeWidth={2} strokeDasharray="5 4" />
+        {[[26, 146], [72, 146], [49, 206]].map(([x, y], i) => (
+          <path key={i} d={`M${x - 9} ${y} l9 -8 l9 8 v9 h-18z`} className="fig-box fig-plain" strokeWidth={1.4} />
+        ))}
+        <Label x={110} y={142} size={15} weight={700} anchor="start">
+          1960 : le secteur
+        </Label>
+        <Label x={110} y={162} size={13} muted anchor="start" lines={["une équipe par territoire,", "des centres de proximité", "(CMP)"]} />
+      </g>
+      {PEOPLE_N.map((p, i) => {
+        const q = SECTOR_N[i];
+        return <circle key={i} cx={lerp(p[0], q[0], move)} cy={lerp(p[1], q[1], move)} r={4.5} className="fig-dot fig-ink" opacity={a1 * (cur <= 1 ? 1 : w2)} />;
+      })}
+      {/* aujourd'hui */}
+      <g opacity={a3}>
+        <circle cx={49} cy={290} r={38} className="fig-box fig-green" strokeWidth={2.4} />
+        <Glyph shape="circle" x={49} y={290} size={18} tone="green" />
+        <Label x={49} y={346} size={13} weight={700}>
+          la personne
+        </Label>
+        <Label x={110} y={266} size={15} weight={700} anchor="start">
+          Aujourd’hui : le parcours
+        </Label>
+        <Label x={110} y={286} size={13} muted anchor="start" lines={["les soins au service", "de la vie choisie"]} />
+        {LIFE_N.map((l, i) => (
+          <g key={l.label} opacity={fade(t, s[2].at + 0.8 + i * 0.35, 0.5)}>
+            <rect x={l.x} y={l.y - 12} width={l.w} height={24} rx={12} className="fig-box fig-plain" strokeWidth={1.4} />
+            <Label x={l.x + l.w / 2} y={l.y + 5} size={13} weight={700}>
+              {l.label}
+            </Label>
+          </g>
+        ))}
+      </g>
+      {/* la question */}
+      <g opacity={fade(t, s[3].at, 0.7)}>
+        <Box x={0} y={384} w={320} h={32} tone="plain" title={["« Où soigner ? »"]} size={15} r={16} />
+      </g>
+      <Arrow from={[160, 418]} to={[160, 432]} size={7} progress={prog(t, s[3].at + 1, 0.6)} />
+      <g opacity={fade(t, s[3].at + 1.4, 0.7)}>
+        <Box x={0} y={436} w={320} h={32} tone="green" strong title={["« Pour quelle vie ? »"]} size={15} r={16} />
+      </g>
+    </>
+  );
+}
+asileCite.narrow = { w: 320, h: 472, Frame: NarrowFrame };

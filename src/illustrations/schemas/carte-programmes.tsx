@@ -22,7 +22,7 @@ const CHIPS: Chip[] = [
 
 export function CarteProgrammes() {
   return (
-    <Svg id="carte-programmes" w={560} h={330} title="Carte des programmes de remédiation" desc="Neurocognition, en individuel : CRT, RECOS, CIRCuiTS, et Cognitus et Moi chez l’enfant ; en groupe : NEAR, et IPT qui couvre aussi la cognition sociale. Cognition sociale, en individuel : Gaïa, RC2S ; en groupe : ToMRemed, SCIT. Biais de raisonnement, en groupe : MCT.">
+    <Svg id="carte-programmes" w={560} h={330} narrow={{ h: 438, children: <Narrow /> }} title="Carte des programmes de remédiation" desc="Neurocognition, en individuel : CRT, RECOS, CIRCuiTS, et Cognitus et Moi chez l’enfant ; en groupe : NEAR, et IPT qui couvre aussi la cognition sociale. Cognition sociale, en individuel : Gaïa, RC2S ; en groupe : ToMRemed, SCIT. Biais de raisonnement, en groupe : MCT.">
       <Label x={265} y={32} size={15} weight={700} muted>
         Individuel
       </Label>
@@ -50,5 +50,70 @@ export function CarteProgrammes() {
         IPT
       </text>
     </Svg>
+  );
+}
+
+/** Téléphone : un bloc par cible, une ligne par format ; IPT apparaît dans les deux blocs. */
+function Narrow() {
+  type R = { label: string; chips: { name: string; w: number; tone: string }[] };
+  const blocks: { name: string; rows: R[] }[] = [
+    {
+      name: "Neurocognition",
+      rows: [
+        { label: "individuel", chips: [{ name: "CRT", w: 50, tone: "violet" }, { name: "RECOS", w: 70, tone: "violet" }, { name: "CIRCuiTS", w: 86, tone: "violet" }] },
+        { label: "", chips: [{ name: "Cognitus & Moi", w: 126, tone: "violet" }] },
+        { label: "en groupe", chips: [{ name: "NEAR", w: 64, tone: "violet" }, { name: "IPT", w: 50, tone: "green" }] }
+      ]
+    },
+    {
+      name: "Cognition sociale",
+      rows: [
+        { label: "individuel", chips: [{ name: "Gaïa", w: 60, tone: "blue" }, { name: "RC2S", w: 62, tone: "blue" }] },
+        { label: "en groupe", chips: [{ name: "ToMRemed", w: 94, tone: "blue" }, { name: "SCIT", w: 56, tone: "blue" }, { name: "IPT", w: 50, tone: "green" }] }
+      ]
+    },
+    { name: "Biais de raisonnement", rows: [{ label: "en groupe", chips: [{ name: "MCT", w: 58, tone: "red" }] }] }
+  ];
+  let y = 0;
+  return (
+    <>
+      {blocks.map((b) => {
+        const top = y;
+        const h = 36 + b.rows.length * 38 + 6;
+        y += h + 10;
+        return (
+          <g key={b.name}>
+            <rect x={0} y={top} width={320} height={h} rx={10} className="fig-grid" />
+            <Label x={12} y={top + 24} size={15} weight={700} anchor="start">
+              {b.name}
+            </Label>
+            {b.rows.map((r, i) => {
+              const ry = top + 36 + i * 38;
+              let x = 96;
+              return (
+                <g key={i}>
+                  <Label x={12} y={ry + 20} size={13} anchor="start" muted>
+                    {r.label}
+                  </Label>
+                  {r.chips.map((c) => {
+                    const cx = x;
+                    x += c.w + 6;
+                    return (
+                      <g key={c.name}>
+                        <rect x={cx} y={ry} width={c.w} height={30} rx={15} className={`fig-box fig-${c.tone}`} strokeWidth={1.6} />
+                        <Label x={cx + c.w / 2} y={ry + 20} size={13.5} weight={700}>
+                          {c.name}
+                        </Label>
+                      </g>
+                    );
+                  })}
+                </g>
+              );
+            })}
+          </g>
+        );
+      })}
+      <Label x={0} y={y + 14} size={13} anchor="start" muted italic lines={["IPT, programme intégratif, travaille", "la neurocognition et la cognition sociale."]} />
+    </>
   );
 }

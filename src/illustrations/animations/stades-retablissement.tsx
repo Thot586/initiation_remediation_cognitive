@@ -101,3 +101,79 @@ export const stadesRetablissement: Scene = {
     );
   }
 };
+
+/* Téléphone : le chemin monte en lacets, chaque stade nommé à droite ; les processus en dessous. */
+const NODES: [number, number][] = [
+  [34, 300],
+  [58, 232],
+  [34, 164],
+  [58, 96],
+  [40, 30]
+];
+function onPath(u: number): [number, number] {
+  const us = STAGES.map((st) => st.u);
+  if (u <= us[0]) return NODES[0];
+  for (let i = 0; i < 4; i++) {
+    if (u <= us[i + 1]) {
+      const p = (u - us[i]) / (us[i + 1] - us[i]);
+      return [lerp(NODES[i][0], NODES[i + 1][0], p), lerp(NODES[i][1], NODES[i + 1][1], p)];
+    }
+  }
+  return NODES[4];
+}
+const PROC_N = [
+  { label: ["retrouver l’espoir"], x: 0, y: 356, w: 152 },
+  { label: ["trouver un sens"], x: 160, y: 356, w: 160 },
+  { label: ["redéfinir son identité"], x: 0, y: 392, w: 200 },
+  { label: ["prendre la responsabilité", "de son rétablissement"], x: 0, y: 428, w: 240 }
+];
+function NarrowFrame({ t }: { t: number }) {
+  const s = stadesRetablissement.steps;
+  const cur = stepIndex(stadesRetablissement, t);
+  let u = STAGES[0].u;
+  for (let i = 1; i < 4; i++) u = lerp(u, STAGES[i].u, ease(prog(t, s[i].at, 1.6)));
+  const back = ease(prog(t, s[4].at + 0.4, 1.6));
+  const again = ease(prog(t, s[4].at + 3, 1.6));
+  u = lerp(lerp(u, STAGES[2].u, back), STAGES[3].u, again);
+  u = lerp(u, STAGES[4].u, ease(prog(t, s[5].at, 2)));
+  const [px, py] = onPath(u);
+  const d = NODES.map((p, i) => `${i ? "L" : "M"}${p[0]} ${p[1]}`).join(" ");
+  return (
+    <>
+      <path d={d} className="fig-road" strokeWidth={20} strokeLinecap="round" strokeLinejoin="round" />
+      <path d={d} className="fig-stroke fig-yellow" strokeWidth={4} strokeDasharray="2 10" />
+      {STAGES.map((st, i) => {
+        const [x, y] = NODES[i];
+        const on = fade(t, s[i < 4 ? i : 5].at, 0.6);
+        const active = (i === cur && i < 4) || (i === 4 && cur === 5) || (cur === 4 && i === (again > 0.5 ? 3 : 2));
+        return (
+          <g key={st.name} opacity={0.25 + 0.75 * on}>
+            <Badge x={x} y={y} n={i + 1} r={12} tone={active ? "yellow" : "ink"} />
+            <Label x={92} y={y - 2} size={15} weight={700} anchor="start">
+              {st.name}
+            </Label>
+            <Label x={92} y={y + 16} size={13} muted anchor="start">
+              {st.gist}
+            </Label>
+          </g>
+        );
+      })}
+      <g opacity={fade(t, s[4].at + 0.4, 0.5) * (1 - fade(t, s[5].at + 2, 0.8) * 0.6)}>
+        <Label x={204} y={132} size={13} weight={700} anchor="start" lines={["un pas en arrière :", "pas un échec"]} />
+      </g>
+      <Glyph shape="triangle" x={px + 22} y={py - 4} size={22} tone="yellow" />
+      <g opacity={fade(t, 0.8, 0.8)}>
+        <Label x={0} y={344} size={13} anchor="start" muted>
+          Tout au long du chemin, quatre processus :
+        </Label>
+        {PROC_N.map((p) => (
+          <g key={p.label.join(" ")}>
+            <rect x={p.x} y={p.y} width={p.w} height={p.label.length > 1 ? 44 : 28} rx={14} className="fig-box fig-yellow" strokeWidth={1.4} />
+            <Label x={p.x + p.w / 2} y={p.y + 19} size={13.5} weight={700} lines={p.label} />
+          </g>
+        ))}
+      </g>
+    </>
+  );
+}
+stadesRetablissement.narrow = { w: 320, h: 476, Frame: NarrowFrame };

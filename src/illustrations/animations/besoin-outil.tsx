@@ -78,3 +78,50 @@ export const besoinOutil: Scene = {
     );
   }
 };
+
+/* Téléphone : les cinq questions en liste compacte, puis le plan de Mme L. qui se construit. */
+function NarrowFrame({ t }: { t: number }) {
+  const s = besoinOutil.steps;
+  const cur = stepIndex(besoinOutil, t);
+  return (
+    <>
+      {QUESTIONS.map((q, i) => {
+        const y = i * 34;
+        const active = i === cur;
+        const done = i < cur || t >= besoinOutil.duration - 0.01;
+        return (
+          <g key={q} opacity={0.35 + 0.65 * fade(t, s[i].at, 0.5)}>
+            <rect x={0} y={y} width={320} height={30} rx={10} className={`fig-box fig-${active ? "green" : "plain"}${active ? " is-strong" : ""}`} />
+            <Badge x={16} y={y + 15} n={done && !active ? "✓" : i + 1} r={10} tone={active || done ? "green" : "ink"} />
+            <Label x={34} y={y + 20} size={13.5} weight={active ? 700 : 400} anchor="start">
+              {q}
+            </Label>
+          </g>
+        );
+      })}
+      <g opacity={fade(t, 0.3, 0.7)}>
+        <Box x={0} y={180} w={320} h={88} tone="red" strong title={["« Retravailler auprès de personnes", "âgées, à temps partiel. »"]} foot={["Mme L. (cas fictif) ; ses freins : lenteur,", "peur de ne pas tenir le rythme"]} size={14} />
+      </g>
+      <g opacity={fade(t, s[1].at + 0.3, 0.7)}>
+        <Box x={0} y={280} w={152} h={92} tone="blue" title={["Emploi", "accompagné"]} foot={["preuves solides"]} size={15} />
+        <Box x={168} y={280} w={152} h={92} tone="violet" title={["Remédiation", "cognitive"]} lines={["attention, vitesse"]} foot={["preuves solides"]} size={15} />
+      </g>
+      <g opacity={fade(t, s[3].at + 0.3, 0.6)}>
+        <circle cx={160} cy={326} r={13} className="fig-box fig-plain" strokeWidth={2.4} />
+        <Label x={160} y={332} size={18} weight={700}>
+          +
+        </Label>
+      </g>
+      <g opacity={fade(t, s[2].at + 0.4, 0.6)}>
+        <rect x={20} y={382} width={280} height={28} rx={14} className="fig-box fig-red" strokeWidth={1.4} />
+        <Label x={160} y={401} size={13} weight={700}>
+          choisi avec Mme L. : format, lieu
+        </Label>
+      </g>
+      <g opacity={fade(t, s[4].at + 0.3, 0.7)}>
+        <Box x={0} y={420} w={320} h={66} dashed tone="plain" title={["À la réévaluation"]} lines={["reprise d’un poste ?", "lenteur moins gênante ?"]} size={15} />
+      </g>
+    </>
+  );
+}
+besoinOutil.narrow = { w: 320, h: 490, Frame: NarrowFrame };

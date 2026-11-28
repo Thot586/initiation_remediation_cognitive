@@ -9,7 +9,7 @@ const STEPS = [
   { name: ["Perdre", "confiance"], gist: ["en soi"] },
   { name: ["Renoncer"], gist: [] as string[] }
 ];
-const X = (i: number) => 10 + i * 72;
+const X = (i: number) => 6 + i * 74;
 const Y = (i: number) => 52 + i * 46;
 
 export const aQuoiBon: Scene = {
@@ -43,9 +43,9 @@ export const aQuoiBon: Scene = {
           const active = i === Math.min(cur, 4);
           return (
             <g key={st.name.join(" ")} opacity={0.3 + 0.7 * fade(t, s[i].at, 0.6)}>
-              <rect x={X(i)} y={Y(i)} width={72} height={330 - Y(i) - 10} rx={6} className={`fig-box fig-${active ? "yellow" : i < cur ? "red" : "plain"}${active ? " is-strong" : ""}`} />
-              <Label x={X(i) + 36} y={Y(i) + 22} size={13} weight={700} lines={st.name} />
-              <Label x={X(i) + 36} y={Y(i) + 26 + st.name.length * 17} size={11.5} muted lines={st.gist} />
+              <rect x={X(i)} y={Y(i)} width={74} height={330 - Y(i) - 10} rx={6} className={`fig-box fig-${active ? "yellow" : i < cur ? "red" : "plain"}${active ? " is-strong" : ""}`} />
+              <Label x={X(i) + 37} y={Y(i) + 22} size={13} weight={700} lines={st.name} />
+              <Label x={X(i) + 37} y={Y(i) + 26 + st.name.length * 17} size={12.5} muted lines={st.gist} />
               <Label x={X(i) + 36} y={330 - 18} size={20} weight={700} muted>
                 {i + 1}
               </Label>
@@ -79,3 +79,57 @@ export const aQuoiBon: Scene = {
     );
   }
 };
+
+/* Téléphone : l'escalier descend de ligne en ligne ; les paroles et les leviers en dessous. */
+function NarrowFrame({ t }: { t: number }) {
+  const s = aQuoiBon.steps;
+  const cur = stepIndex(aQuoiBon, t);
+  let k = 0;
+  for (let i = 1; i < 5; i++) k = lerp(k, i, ease(prog(t, s[i].at, 1.2)));
+  const rowY = (i: number) => 26 + i * 46;
+  const rowX = (i: number) => i * 22;
+  return (
+    <>
+      <Label x={0} y={14} size={13.5} weight={700} anchor="start" muted>
+        L’autostigmatisation, marche après marche
+      </Label>
+      {STEPS.map((st, i) => {
+        const active = i === Math.min(cur, 4);
+        return (
+          <g key={st.name.join(" ")} opacity={0.3 + 0.7 * fade(t, s[i].at, 0.6)}>
+            <rect x={rowX(i) + 26} y={rowY(i)} width={294 - rowX(i)} height={40} rx={8} className={`fig-box fig-${active ? "yellow" : i < cur ? "red" : "plain"}${active ? " is-strong" : ""}`} />
+            <text x={rowX(i) + 38} y={rowY(i) + 25} fontSize={14} className="fig-text">
+              <tspan fontWeight={700}>{`${i + 1}. ${st.name.join(" ")}`}</tspan>
+              <tspan className="fig-sub">{st.gist.length ? ` ${st.gist.join(" ")}` : ""}</tspan>
+            </text>
+          </g>
+        );
+      })}
+      <Glyph shape="circle" x={rowX(k) + 12} y={rowY(k) + 20} size={18} tone="yellow" />
+      <g opacity={fade(t, s[2].at + 0.6, 0.5) * (1 - 0.7 * fade(t, s[4].at, 0.5))}>
+        <Box x={0} y={264} w={186} h={46} tone="plain" title={["« Je suis comme ça,", "moi aussi. »"]} size={13.5} r={22} />
+      </g>
+      <g opacity={fade(t, s[4].at + 0.6, 0.5)}>
+        <Box x={194} y={268} w={126} h={38} tone="red" strong title={["« À quoi bon ? »"]} size={14} r={19} />
+      </g>
+      <g opacity={fade(t, s[5].at + 1, 0.5)}>
+        <Label x={0} y={338} size={14} weight={700} anchor="start">
+          Pour remonter :
+        </Label>
+      </g>
+      {[
+        { l: "rencontrer des pairs", x: 0, y: 348, w: 170 },
+        { l: "travailler ses croyances", x: 0, y: 384, w: 196 },
+        { l: "préparer le dévoilement", x: 0, y: 420, w: 196 }
+      ].map((p, i) => (
+        <g key={p.l} opacity={fade(t, s[5].at + 1.4 + i * 0.6, 0.5)}>
+          <rect x={p.x} y={p.y} width={p.w} height={30} rx={15} className="fig-box fig-green" strokeWidth={1.6} />
+          <Label x={p.x + p.w / 2} y={p.y + 20} size={13.5} weight={700}>
+            {p.l}
+          </Label>
+        </g>
+      ))}
+    </>
+  );
+}
+aQuoiBon.narrow = { w: 320, h: 456, Frame: NarrowFrame };
