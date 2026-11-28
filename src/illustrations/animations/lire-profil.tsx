@@ -50,7 +50,7 @@ export const lireProfil: Scene = {
           <line x1={zx(-1.65)} y1={14} x2={zx(-1.65)} y2={302} className="fig-stroke fig-before" strokeWidth={2.4} strokeDasharray="6 5" />
           <g className="fig-halo">
             <Label x={zx(-1.65) - 6} y={14} size={13} weight={700} anchor="end">
-              seuil −1,65
+              seuil de déficit : −1,65
             </Label>
           </g>
         </g>

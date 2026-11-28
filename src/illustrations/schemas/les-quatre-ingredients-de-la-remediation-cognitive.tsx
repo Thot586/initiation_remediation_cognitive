@@ -1,34 +1,35 @@
-/** Les quatre ingrédients de la remédiation cognitive */
+import { Box, Label, Svg } from "../kit";
+
+/** Chapitre 8 : les quatre ingrédients de la remédiation cognitive, au service des objectifs de la personne. */
+const C: [number, number] = [280, 152];
+const ITEMS = [
+  { x: 6, y: 10, tone: "blue" as const, title: ["Un thérapeute"], lines: ["formé, actif,", "qui questionne"], to: [216, 112] },
+  { x: 364, y: 10, tone: "yellow" as const, title: ["Des exercices"], lines: ["répétés, de difficulté", "progressive"], to: [344, 112] },
+  { x: 6, y: 210, tone: "red" as const, title: ["Des stratégies"], lines: ["explicites,", "réutilisables"], to: [216, 192] },
+  { x: 364, y: 210, tone: "violet" as const, title: ["Le transfert"], lines: ["vers la vie", "quotidienne"], to: [344, 192] }
+];
+const BW = 190;
+const BH = 88;
+
 export function LesQuatreIngredientsDeLaRemediationCognitive() {
   return (
-    <svg viewBox="0 0 640 220" role="img" aria-labelledby="ing-t ing-d">
-      <title id="ing-t">Les quatre ingrédients de la remédiation cognitive</title>
-      <desc id="ing-d">Autour des objectifs de la personne : le thérapeute, les exercices cognitifs, les stratégies et le transfert.</desc>
-      <g strokeWidth="1.8" style={{ stroke: "var(--ink)" }}>
-        <circle cx="320" cy="110" r="58" style={{ fill: "var(--surface)" }} />
-        <rect x="20" y="22" width="210" height="64" rx="8" style={{ fill: "color-mix(in srgb, var(--t-blue) 18%, var(--surface))" }} />
-        <rect x="410" y="22" width="210" height="64" rx="8" style={{ fill: "color-mix(in srgb, var(--t-yellow) 28%, var(--surface))" }} />
-        <rect x="20" y="134" width="210" height="64" rx="8" style={{ fill: "color-mix(in srgb, var(--t-red) 18%, var(--surface))" }} />
-        <rect x="410" y="134" width="210" height="64" rx="8" style={{ fill: "color-mix(in srgb, var(--t-green) 20%, var(--surface))" }} />
-      </g>
-      <g strokeWidth="1.6" style={{ stroke: "var(--ink-2)" }}>
-        <path d="M230 60 L268 84" />
-        <path d="M410 60 L372 84" />
-        <path d="M230 160 L268 136" />
-        <path d="M410 160 L372 136" />
-      </g>
-      <g className="svg-text" textAnchor="middle">
-        <text x="320" y="106" fontSize="14" fontWeight="700">Objectifs</text>
-        <text x="320" y="124" fontSize="14" fontWeight="700">de la personne</text>
-        <text x="125" y="50" fontSize="14" fontWeight="700">Un thérapeute</text>
-        <text x="125" y="70" fontSize="12">formé, actif, qui questionne</text>
-        <text x="515" y="50" fontSize="14" fontWeight="700">Des exercices</text>
-        <text x="515" y="70" fontSize="12">répétés, gradués</text>
-        <text x="125" y="162" fontSize="14" fontWeight="700">Des stratégies</text>
-        <text x="125" y="182" fontSize="12">explicites, réutilisables</text>
-        <text x="515" y="162" fontSize="14" fontWeight="700">Le transfert</text>
-        <text x="515" y="182" fontSize="12">vers la vie réelle</text>
-      </g>
-    </svg>
+    <Svg
+      id="les-quatre-ingredients-de-la-remediation-cognitive"
+      w={560}
+      h={308}
+      title="Les quatre ingrédients de la remédiation cognitive"
+      desc="Au centre, les objectifs choisis par la personne. Autour, quatre ingrédients : un thérapeute formé, actif, qui questionne ; des exercices répétés, de difficulté progressive ; des stratégies explicites et réutilisables ; le transfert vers la vie quotidienne."
+    >
+      {ITEMS.map((it) => {
+        const bx = it.x < C[0] ? it.x + BW : it.x;
+        const by = it.y < C[1] ? it.y + BH : it.y;
+        return <line key={it.title[0]} x1={bx} y1={by} x2={it.to[0]} y2={it.to[1]} className="fig-line" strokeWidth={2} />;
+      })}
+      <circle cx={C[0]} cy={C[1]} r={74} className="fig-box fig-green is-strong" />
+      <Label x={C[0]} y={C[1] - 12} size={16} weight={700} lines={["Objectifs", "choisis par", "la personne"]} />
+      {ITEMS.map((it) => (
+        <Box key={it.title[0]} x={it.x} y={it.y} w={BW} h={BH} tone={it.tone} title={it.title} lines={it.lines} size={16} />
+      ))}
+    </Svg>
   );
 }

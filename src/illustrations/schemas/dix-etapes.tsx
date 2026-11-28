@@ -9,9 +9,9 @@ const STEPS = [
   ["Programme", "et cadre"],
   ["Séances"],
   ["Transfert"],
-  ["Point inter-", "médiaire"],
+  ["Point à", "mi-parcours"],
   ["Réévaluation"],
-  ["Compte rendu,", "suite du PSI"]
+  ["Compte rendu,", "suite du plan"]
 ];
 const XS = [54, 160, 266, 372, 478];
 
@@ -19,7 +19,7 @@ export function DixEtapes() {
   const pos = (i: number): [number, number] => (i < 5 ? [XS[i], 76] : [XS[9 - i], 196]);
   const path = `M${XS[0]} 76 H${XS[4]} C${XS[4] + 50} 76 ${XS[4] + 50} 196 ${XS[4]} 196 H${XS[0]}`;
   return (
-    <Svg id="dix-etapes" w={560} h={268} title="Dix étapes, de l’indication à la suite du PSI" desc="Indication, information, évaluation, restitution et objectifs, choix du programme et du cadre, séances, transfert, point intermédiaire, réévaluation, compte rendu et suite du plan de suivi individualisé.">
+    <Svg id="dix-etapes" w={560} h={268} title="Dix étapes, de l’indication à la suite du plan de suivi" desc="Indication, information, évaluation, restitution et objectifs, choix du programme et du cadre, séances, transfert, point intermédiaire, réévaluation, compte rendu et suite du plan de suivi individualisé.">
       <path d={path} className="fig-stroke fig-violet" strokeWidth={5} opacity={0.55} />
       {STEPS.map((s, i) => {
         const [x, y] = pos(i);

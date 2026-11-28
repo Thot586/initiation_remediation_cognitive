@@ -17,6 +17,7 @@ export interface Chapter {
 }
 
 export const TAB_KEYS = ["avant", "cours", "exercer", "verifier", "sources"] as const;
+export const TAB_LABELS: Record<(typeof TAB_KEYS)[number], string> = { avant: "Avant", cours: "Cours", exercer: "S’exercer", verifier: "Vérifier", sources: "Sources" };
 export type TabKey = (typeof TAB_KEYS)[number];
 
 /* ---------------------------------------------------------------- références et glossaire */

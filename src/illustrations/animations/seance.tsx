@@ -58,7 +58,7 @@ export const seance: Scene = {
           {Math.round(minutes)} min
         </Label>
         <Label x={C[0]} y={C[1] + 28} size={13} muted>
-          sur 60 environ
+          sur une heure environ
         </Label>
         {PARTS.map((p, i) => {
           const y = 52 + i * 54;

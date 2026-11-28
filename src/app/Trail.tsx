@@ -6,6 +6,7 @@ import { pctLabel } from "../lib/text";
 import { shapeElement, tokenFill, tokenStroke } from "../components/ui/Token";
 import { cx } from "../lib/text";
 import { routeHref } from "../lib/router";
+import { TAB_KEYS, TAB_LABELS, type TabKey } from "../types";
 
 /* Le parcours dessiné comme une feuille de test de traçage : des points numérotés reliés dans l'ordre.
    Le trait est encré entre deux étapes terminées, au crayon (pointillés) ailleurs. */
@@ -135,7 +136,7 @@ export function TrailSheet() {
 }
 
 /** Version verticale, dans le sommaire. */
-export function TrailNav({ part, current }: { part: 1 | 2; current: string }) {
+export function TrailNav({ part, current, tab }: { part: 1 | 2; current: string; tab: TabKey | null }) {
   const s = useAppState((x) => x);
   const list = chapters.filter((c) => c.part === part);
   return (
@@ -146,7 +147,7 @@ export function TrailNav({ part, current }: { part: 1 | 2; current: string }) {
         const post = s.quizzes[`${c.id}-post`];
         return (
           <li key={c.id} className="trail__item" data-link={prev == null ? "none" : prev === "done" && st === "done" ? "ink" : "pencil"}>
-            <a href={routeHref(`${c.id}-avant`)} className="nav-link" aria-current={current === c.id ? "page" : undefined}>
+            <a href={routeHref(`${c.id}-avant`)} className="nav-link" aria-current={current === c.id ? (tab && tab !== "avant" ? "true" : "page") : undefined}>
               <span className={cx("trail__token", `is-${st}`)}>
                 <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
                   <g style={{ fill: tokenFill(c.color, st), stroke: tokenStroke(c.color, st) }} strokeWidth="2" strokeDasharray={st === "empty" ? "3 3" : undefined}>
@@ -160,6 +161,26 @@ export function TrailNav({ part, current }: { part: 1 | 2; current: string }) {
               </span>
               {post?.done && <span className="nav-link__meta">{pctLabel(post.best)}</span>}
             </a>
+            {current === c.id && (
+              /* Chapitre ouvert : ses cinq étapes, l'étape affichée en évidence */
+              <ol className="trail__steps" aria-label={`Étapes du chapitre ${c.n}`}>
+                {TAB_KEYS.map((k, j) => {
+                  const here = (tab ?? "avant") === k;
+                  const seen = !!s.tabs[c.id]?.[k];
+                  return (
+                    <li key={k}>
+                      <a href={routeHref(`${c.id}-${k}`)} aria-current={here ? "page" : undefined} data-seen={seen && !here ? "true" : undefined}>
+                        <span className="trail__stepn" aria-hidden="true">
+                          {j + 1}
+                        </span>
+                        {TAB_LABELS[k]}
+                        {seen && !here && <span className="visually-hidden">, déjà vu</span>}
+                      </a>
+                    </li>
+                  );
+                })}
+              </ol>
+            )}
           </li>
         );
       })}

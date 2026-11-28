@@ -104,7 +104,7 @@ export function Figure({ caption, children }: { caption?: ReactNode; children: R
         Agrandir
       </Button>
       {caption && <figcaption>{caption}</figcaption>}
-      <Modal open={zoom} onClose={() => setZoom(false)} title="Schéma agrandi" className="figzoom">
+      <Modal open={zoom} onClose={() => setZoom(false)} title="Schéma agrandi" hideTitle className="figzoom">
         {zoom && children}
         {caption && <p className="small">{caption}</p>}
       </Modal>

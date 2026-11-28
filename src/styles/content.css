@@ -112,6 +112,47 @@
   background: var(--paper);
   border-bottom: 1px solid var(--rule);
 }
+/* Ligne de rappel du chapitre : n'apparaît qu'une fois l'en-tête sorti de l'écran.
+   La marge négative compense sa hauteur : le texte en dessous ne saute pas. */
+.ctabs__ctx {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 0;
+  margin: 0;
+  overflow: hidden;
+  opacity: 0;
+  font: 600 var(--fs-small) / 1.2 var(--f-ui);
+  color: var(--ink-2);
+  transition: opacity 0.15s ease-out;
+}
+.ctabs__ctx .tk {
+  flex: none;
+  width: 1.05rem;
+  height: 1.05rem;
+}
+.ctabs__ch {
+  flex: none;
+  font-weight: 700;
+  color: var(--ink-3);
+}
+.ctabs__title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+  color: var(--ink);
+}
+.ctabs.is-stuck {
+  margin-bottom: -0.2rem;
+  box-shadow: var(--shadow-rest);
+}
+.ctabs.is-stuck .ctabs__ctx {
+  height: 2rem;
+  padding-top: 0.35rem;
+  opacity: 1;
+}
 .ctabs ol {
   list-style: none;
   margin: 0;
@@ -596,15 +637,30 @@
   font: 700 1rem / 1.35 var(--f-ui);
 }
 .fig {
-  margin: 1.6rem 0;
+  margin: 1.8rem 0;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-card, 14px);
+  background: var(--paper);
+  overflow: hidden;
 }
 .fig svg:not(.icon) {
   display: block;
   width: 100%;
   height: auto;
 }
+.fig__title {
+  margin: 0;
+  padding: 0.75rem 1rem 0.35rem;
+  font: 700 var(--fs-ui) / 1.35 var(--f-ui);
+  color: var(--ink);
+}
+.fig:has(.fig__zoom) .fig__title {
+  padding-right: 7.5rem;
+}
 .fig figcaption {
-  margin-top: 0.6rem;
+  margin: 0;
+  padding: 0.6rem 1rem 0.8rem;
+  border-top: 1px solid var(--rule);
   font: 400 var(--fs-small) / 1.5 var(--f-ui);
   color: var(--ink-2);
 }

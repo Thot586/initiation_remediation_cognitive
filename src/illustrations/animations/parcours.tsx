@@ -5,25 +5,35 @@ import { stepIndex, type Scene } from "./types";
  * Chapitre 3 : les six étapes du parcours. Le premier contact a lieu une fois ;
  * les cinq étapes suivantes forment une boucle, relancée à chaque réévaluation.
  */
-const C: [number, number] = [280, 252];
-const R = 150;
+const C: [number, number] = [280, 258];
+const RX = 178;
+const RY = 150;
 const RING = [
-  { title: ["Évaluation"], lines: ["quatre volets"] },
-  { title: ["Synthèse"], lines: ["regards croisés"] },
-  { title: ["Restitution"], lines: ["ressources d’abord"] },
-  { title: ["Plan (PSI)"], lines: ["avec la personne"] },
-  { title: ["Réévaluation"], lines: ["souvent à six mois"] }
+  { title: ["Évaluation"], lines: ["clinique, cognitive,", "fonctionnelle, sociale"] },
+  { title: ["Synthèse"], lines: ["l’équipe croise", "ses regards"] },
+  { title: ["Restitution"], lines: ["à la personne,", "forces d’abord"] },
+  { title: ["Plan de suivi"], lines: ["objectifs choisis", "avec la personne"] },
+  { title: ["Réévaluation"], lines: ["en général", "tous les six mois"] }
 ];
 const deg = (i: number, off = 0) => ((-90 + i * 72 + off) * Math.PI) / 180;
-const at = (i: number, off = 0): [number, number] => [C[0] + R * Math.cos(deg(i, off)), C[1] + R * Math.sin(deg(i, off))];
-const FIRST: [number, number] = [96, 50];
+const at = (i: number, off = 0): [number, number] => [C[0] + RX * Math.cos(deg(i, off)), C[1] + RY * Math.sin(deg(i, off))];
+const FIRST: [number, number] = [96, 44];
+const BW = 168;
+const BH = 70;
+/* Flèches de la boucle, d'un cadre au suivant, par l'extérieur du cercle */
+const LOOP: [[number, number], [number, number], number][] = [
+  [[at(0)[0] + BW / 2 + 2, at(0)[1] + 4], [at(1)[0] - 4, at(1)[1] - BH / 2 - 4], -18],
+  [[at(1)[0] + 10, at(1)[1] + BH / 2 + 4], [at(2)[0] + 30, at(2)[1] - BH / 2 - 4], -20],
+  [[at(2)[0] - BW / 2 - 2, at(2)[1] + 6], [at(3)[0] + BW / 2 + 4, at(3)[1] + 6], 0],
+  [[at(3)[0] - 30, at(3)[1] - BH / 2 - 4], [at(4)[0] - 10, at(4)[1] + BH / 2 + 4], -20]
+];
 
 export const parcours: Scene = {
   id: "parcours",
   title: "Le parcours de réhabilitation, une boucle",
-  desc: "Après le premier contact, cinq étapes forment une boucle autour de la personne : évaluation, synthèse, restitution, plan de suivi individualisé, réévaluation, qui relance une nouvelle évaluation.",
+  desc: "Après le premier contact, où l’on recueille la demande de la personne, cinq étapes forment une boucle autour d’elle : l’évaluation, clinique, cognitive, fonctionnelle et sociale ; la synthèse, où l’équipe croise ses regards ; la restitution à la personne, en commençant par ses forces ; le plan de suivi individualisé, aux objectifs choisis avec elle ; la réévaluation, en général tous les six mois, qui relance une nouvelle évaluation.",
   w: 560,
-  h: 446,
+  h: 460,
   duration: 33,
   steps: [
     { at: 0, title: "Premier contact", caption: "On vérifie l’indication et, surtout, la demande : qu’est-ce que la personne attend ?" },
@@ -39,10 +49,11 @@ export const parcours: Scene = {
     const node = (k: number, x: number, y: number, title: string[], lines: string[]) => {
       const a = fade(t, s[k].at, 0.7);
       const active = k === cur;
+      const done = k < cur;
       return (
         <g key={k} opacity={a} transform={`translate(0 ${((1 - a) * 10).toFixed(1)})`}>
-          <Box x={x - 76} y={y - 28} w={152} h={56} title={title} lines={lines} size={16} tone={active ? "red" : "plain"} strong={active} />
-          <Badge x={x - 76} y={y - 28} n={k + 1} r={12} tone={active ? "red" : "ink"} />
+          <Box x={x - BW / 2} y={y - BH / 2} w={BW} h={BH} title={title} lines={lines} size={15.5} tone={active ? "red" : done ? "blue" : "plain"} strong={active} />
+          <Badge x={x - BW / 2} y={y - BH / 2} n={k + 1} r={12} tone={active ? "red" : done ? "blue" : "ink"} />
         </g>
       );
     };
@@ -50,27 +61,27 @@ export const parcours: Scene = {
       <>
         {/* la personne au centre */}
         <g opacity={0.35 + 0.65 * fade(t, 0, 0.8)}>
-          <circle cx={C[0]} cy={C[1]} r={64} className="fig-box fig-red" />
-          <Glyph shape="square" x={C[0]} y={C[1] - 30} size={26} tone="red" />
+          <circle cx={C[0]} cy={C[1]} r={62} className="fig-box fig-red" />
+          <Glyph shape="square" x={C[0]} y={C[1] - 30} size={24} tone="red" />
           <Label x={C[0]} y={C[1] + 2} size={17} weight={700}>
             La personne
           </Label>
-          <Label x={C[0]} y={C[1] + 22} size={14} muted>
+          <Label x={C[0]} y={C[1] + 22} size={13.5} muted>
             ses demandes,
           </Label>
-          <Label x={C[0]} y={C[1] + 39} size={14} muted>
+          <Label x={C[0]} y={C[1] + 39} size={13.5} muted>
             ses priorités
           </Label>
         </g>
         {/* entrée dans la boucle */}
-        <Arrow from={[FIRST[0] + 50, FIRST[1] + 28]} to={[at(0)[0] - 78, at(0)[1] - 8]} bend={-10} progress={prog(t, s[1].at - 0.3, 0.9)} />
+        <Arrow from={[FIRST[0] + 40, FIRST[1] + BH / 2 + 2]} to={[at(0)[0] - BW / 2 - 4, at(0)[1] - 6]} bend={18} progress={prog(t, s[1].at - 0.3, 0.9)} />
         {/* la boucle */}
-        {[0, 1, 2, 3].map((i) => (
-          <Arrow key={i} from={at(i, 22)} to={at(i + 1, -22)} bend={-16} progress={prog(t, s[i + 2].at - 0.3, 0.9)} />
+        {LOOP.map(([from, to, bend], i) => (
+          <Arrow key={i} from={from} to={to} bend={bend} progress={prog(t, s[i + 2].at - 0.3, 0.9)} />
         ))}
-        <Arrow from={at(4, 20)} to={at(5, -34)} bend={-18} tone="red" width={2.6} progress={prog(t, s[5].at + 2.4, 1.2)} />
-        <Label x={86} y={128} size={15} weight={700} opacity={fade(t, s[5].at + 3.2, 0.6)} lines={["nouveau", "tour"]} />
-        {node(0, FIRST[0], FIRST[1], ["Premier contact"], ["la demande"])}
+        <Arrow from={[at(4)[0] + 20, at(4)[1] - BH / 2 - 4]} to={[at(0)[0] - BW / 2 - 4, at(0)[1] + 14]} bend={-22} tone="red" width={2.6} progress={prog(t, s[5].at + 2.4, 1.2)} />
+        <Label x={at(4)[0] - 34} y={at(4)[1] - 74} size={14} weight={700} opacity={fade(t, s[5].at + 3.2, 0.6)} lines={["nouveau", "tour"]} />
+        {node(0, FIRST[0], FIRST[1], ["Premier contact"], ["ce que la personne", "demande"])}
         {RING.map((n, i) => {
           const [x, y] = at(i);
           return node(i + 1, x, y, n.title, n.lines);

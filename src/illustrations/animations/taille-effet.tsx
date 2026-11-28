@@ -40,25 +40,21 @@ export const tailleEffet: Scene = {
         <line x1={sx(0)} y1={sy(0)} x2={sx(0)} y2={sy(0.4)} className="fig-line" strokeDasharray="5 4" />
         <line x1={sx(d)} y1={sy(0)} x2={sx(d)} y2={sy(0.4)} className="fig-stroke fig-after" strokeWidth={2} strokeDasharray="5 4" />
         <Label x={sx(0) - 12} y={sy(0.36)} size={14} weight={700} anchor="end">
-          témoin
+          groupe témoin
         </Label>
         <Label x={sx(d) + 12} y={sy(0.36)} size={14} weight={700} anchor="start">
-          traité
+          groupe traité
         </Label>
         <Label x={BOX[0] + BOX[2]} y={sy(0) + 18} size={13} anchor="end" muted>
-          résultat →
+          meilleur résultat →
         </Label>
         {/* lecture */}
-        <Label x={20} y={36} size={15} anchor="start" muted>
-          taille d’effet
-        </Label>
-        <Label x={20} y={70} size={30} weight={700} anchor="start">
+        <Label x={20} y={22} size={13.5} anchor="start" muted lines={["taille d’effet,", "en écarts-types"]} />
+        <Label x={20} y={74} size={30} weight={700} anchor="start">
           d = {fr(d, 2)}
         </Label>
-        <Label x={540} y={36} size={15} anchor="end" muted>
-          probabilité de supériorité
-        </Label>
-        <Label x={540} y={70} size={30} weight={700} anchor="end">
+        <Label x={540} y={22} size={13.5} anchor="end" muted lines={["chances qu’une personne traitée", "fasse mieux qu’une personne témoin"]} />
+        <Label x={540} y={74} size={30} weight={700} anchor="end">
           {Math.round(ps * 100)} %
         </Label>
         {/* échelle des repères */}

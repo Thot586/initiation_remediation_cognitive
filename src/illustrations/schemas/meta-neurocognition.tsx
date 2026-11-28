@@ -15,7 +15,7 @@ const fr = (v: number) => v.toFixed(2).replace(".", ",");
 
 export function MetaNeurocognition() {
   return (
-    <Svg id="meta-neurocognition" w={560} h={300} title="Effets sur la cognition et sur le fonctionnement" desc="Tailles d’effet (d) dans quatre méta-analyses. McGurk 2007 : cognition 0,41, fonctionnement 0,36. Wykes 2011 : 0,45 et 0,42. Vita 2021 : 0,29 et 0,22. Lejeune 2021 : cognition 0,19 à 0,33, fonctionnement 0,21. Tous les effets se situent entre petit et moyen.">
+    <Svg id="meta-neurocognition" w={560} h={300} title="Effets de la remédiation sur la cognition et sur le fonctionnement" desc="Tailles d’effet (d) dans quatre méta-analyses. McGurk 2007 : cognition 0,41, fonctionnement 0,36. Wykes 2011 : 0,45 et 0,42. Vita 2021 : 0,29 et 0,22. Lejeune 2021 : cognition 0,19 à 0,33, fonctionnement 0,21. Tous les effets se situent entre petit et moyen.">
       {/* légende */}
       <circle cx={X0} cy={22} r={7} className="fig-dot fig-before" />
       <Label x={X0 + 14} y={27} size={14} anchor="start">

@@ -2,14 +2,14 @@ import { Arrow, Badge, Box, fade, Label } from "../kit";
 import { stepIndex, type Scene } from "./types";
 
 /* Chapitre 4 : du besoin à l'outil, les cinq questions appliquées à l'exemple fictif de Mme L. (chapitre 3). */
-const QUESTIONS = ["À quel objectif répond-il ?", "Que disent les études ?", "Qu’en pense la personne ?", "Avec quoi le combiner ?", "Comment saura-t-on que cela aide ?"];
+const QUESTIONS = ["À quel objectif répond l’outil ?", "Que disent les études ?", "Qu’en pense la personne ?", "Avec quoi le combiner ?", "Comment saura-t-on que cela aide ?"];
 
 export const besoinOutil: Scene = {
   id: "besoin-outil",
   title: "Choisir des outils avec Mme L., à partir de ses besoins",
   desc: "Cinq questions à gauche, et à droite le plan qui se construit : l’objectif de Mme L., retravailler auprès de personnes âgées à temps partiel ; deux outils aux preuves solides, l’emploi accompagné et la remédiation cognitive de l’attention et de la vitesse, choisis avec elle et menés en parallèle ; et ce que l’on regardera à la réévaluation.",
   w: 560,
-  h: 380,
+  h: 402,
   duration: 32,
   steps: [
     { at: 0, title: "L’objectif", caption: "On part d’un objectif du plan de suivi, avec les mots de la personne : Mme L. veut retravailler auprès de personnes âgées, à temps partiel. Ses freins : lenteur, peur de ne pas tenir le rythme." },
@@ -39,13 +39,13 @@ export const besoinOutil: Scene = {
         <Arrow from={[212, 51]} to={[236, 51]} progress={fade(t, 0.3, 0.6)} />
         {/* le plan de Mme L. */}
         <g opacity={fade(t, 0.3, 0.7)}>
-          <Box x={242} y={14} w={308} h={74} tone="red" strong title={["« Retravailler auprès de personnes", "âgées, à temps partiel. »"]} size={15} />
+          <Box x={242} y={14} w={308} h={74} tone="red" strong title={["« Retravailler auprès de personnes", "âgées, à temps partiel. »"]} foot={["l’objectif de Mme L."]} size={15} />
           <Label x={396} y={106} size={13} muted>
-            freins : lenteur, peur de ne pas tenir le rythme
+            ses freins : lenteur, peur de ne pas tenir le rythme
           </Label>
         </g>
         <g opacity={fade(t, s[1].at + 0.3, 0.7)}>
-          <Box x={242} y={124} w={146} h={92} tone="blue" title={["Emploi", "accompagné"]} lines={["(IPS)"]} size={15} />
+          <Box x={242} y={124} w={146} h={92} tone="blue" title={["Emploi", "accompagné"]} lines={["un emploi d’abord,", "un soutien ensuite"]} size={15} />
           <Box x={404} y={124} w={146} h={92} tone="violet" title={["Remédiation", "cognitive"]} lines={["attention, vitesse"]} size={15} />
         </g>
         {[242, 404].map((x, i) => (
@@ -71,8 +71,8 @@ export const besoinOutil: Scene = {
         <g opacity={fade(t, s[4].at + 0.3, 0.7)}>
           <Box x={242} y={304} w={308} h={66} dashed tone="plain" title={["À la réévaluation"]} lines={["reprise d’un poste ? lenteur moins gênante ?"]} size={15} />
         </g>
-        <Label x={10} y={376} size={12.5} anchor="start" muted italic>
-          cas fictif
+        <Label x={550} y={396} size={12.5} anchor="end" muted italic>
+          Mme L. : cas fictif
         </Label>
       </>
     );

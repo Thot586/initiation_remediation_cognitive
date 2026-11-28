@@ -25,7 +25,7 @@ export const asileCite: Scene = {
   title: "De l’asile à la cité",
   desc: "Trois époques côte à côte : l’asile de 1838, à l’écart de la cité ; le secteur de 1960, où une équipe suit la population d’un territoire avec le CMP pour pivot ; le parcours orienté rétablissement, où la personne est au centre de sa vie, logement, travail, proches, soins, loisirs. La question est passée de « où soigner ? » à « pour quelle vie ? ».",
   w: 560,
-  h: 360,
+  h: 372,
   duration: 30,
   steps: [
     { at: 0, title: "1838, l’asile", caption: "La loi du 30 juin 1838 prévoit un asile par département : on soigne à l’écart de la cité, souvent pour très longtemps." },
@@ -58,7 +58,7 @@ export const asileCite: Scene = {
           <Label x={96} y={214} size={16} weight={700}>
             L’asile
           </Label>
-          <Label x={96} y={234} size={14} muted lines={["à l’écart", "de la cité"]} />
+          <Label x={96} y={234} size={13.5} muted lines={["on soigne à l’écart", "de la cité"]} />
         </g>
         {/* époque 2 : le secteur */}
         <g opacity={a2 * w2}>
@@ -78,7 +78,7 @@ export const asileCite: Scene = {
           <Label x={262} y={254} size={16} weight={700}>
             Le secteur
           </Label>
-          <Label x={262} y={274} size={14} muted lines={["une équipe", "par territoire"]} />
+          <Label x={262} y={274} size={13.5} muted lines={["une équipe par territoire,", "des centres de proximité", "(CMP)"]} />
         </g>
         {/* personnes : de l'asile vers les secteurs */}
         {PEOPLE.map((p, i) => {
@@ -108,15 +108,15 @@ export const asileCite: Scene = {
           <Label x={464} y={254} size={16} weight={700}>
             Le parcours
           </Label>
-          <Label x={464} y={274} size={14} muted lines={["la vie que la", "personne choisit"]} />
+          <Label x={464} y={274} size={13.5} muted lines={["les soins au service", "de la vie choisie"]} />
         </g>
         {/* la question */}
         <g opacity={fade(t, s[3].at, 0.7)}>
-          <Box x={20} y={318} w={300} h={34} tone="plain" title={["« Où soigner ? »"]} size={16} r={17} />
+          <Box x={20} y={330} w={300} h={34} tone="plain" title={["« Où soigner ? »"]} size={16} r={17} />
         </g>
-        <Arrow from={[324, 335]} to={[352, 335]} progress={prog(t, s[3].at + 1, 0.6)} />
+        <Arrow from={[324, 347]} to={[352, 347]} progress={prog(t, s[3].at + 1, 0.6)} />
         <g opacity={fade(t, s[3].at + 1.4, 0.7)}>
-          <Box x={356} y={318} w={196} h={34} tone="green" strong title={["« Pour quelle vie ? »"]} size={16} r={17} />
+          <Box x={356} y={330} w={196} h={34} tone="green" strong title={["« Pour quelle vie ? »"]} size={16} r={17} />
         </g>
       </>
     );

@@ -15,9 +15,9 @@ const DP = drop(PROP);
 const X0 = 70;
 const STEP = 44;
 const xs = (k: number) => X0 + k * STEP;
-const DOSE: [number, number] = [40, 160]; // y haut, hauteur
+const DOSE: [number, number] = [56, 150]; // y haut, hauteur
 const yDose = (d: number) => DOSE[0] + DOSE[1] - (d / 100) * DOSE[1];
-const BARS: [number, number] = [236, 110];
+const BARS: [number, number] = [246, 110];
 const yBar = (v: number) => BARS[0] + BARS[1] - (v / 30) * BARS[1];
 
 function stairs(doses: number[], upto: number) {
@@ -34,7 +34,7 @@ export const decroissanceHyperbolique: Scene = {
   title: "Réduire de la même quantité, ou d’une même proportion",
   desc: "En haut, deux façons de réduire une dose en dix paliers : retirer chaque fois 10 % de la dose de départ (orange), ou un quart de la dose en cours (bleu). En bas, les points d’occupation des récepteurs perdus à chaque palier : avec la même quantité, les pertes grandissent jusqu’à près de 30 points au dernier palier ; avec la même proportion, elles restent entre 5 et 7 points. Avant l’arrêt, la dernière dose peut être minuscule, et le rythme est celui de la personne.",
   w: 560,
-  h: 380,
+  h: 394,
   duration: 34,
   steps: [
     { at: 0, title: "La même quantité", caption: "Première façon de faire : retirer chaque fois la même quantité, ici 10 % de la dose de départ, en dix paliers." },
@@ -58,20 +58,20 @@ export const decroissanceHyperbolique: Scene = {
       <>
         {/* légende */}
         <g>
-          <line x1={300} y1={14} x2={322} y2={14} className="fig-stroke fig-before" strokeWidth={4} />
-          <Label x={328} y={19} size={13} anchor="start">
-            même quantité
+          <line x1={214} y1={14} x2={236} y2={14} className="fig-stroke fig-before" strokeWidth={4} />
+          <Label x={242} y={19} size={13} anchor="start">
+            à chaque palier, −10 % de la dose de départ
           </Label>
           <g opacity={showP ? 1 : 0.25}>
-            <line x1={452} y1={14} x2={474} y2={14} className="fig-stroke fig-after" strokeWidth={4} />
-            <Label x={480} y={19} size={13} anchor="start">
-              un quart
+            <line x1={214} y1={36} x2={236} y2={36} className="fig-stroke fig-after" strokeWidth={4} />
+            <Label x={242} y={41} size={13} anchor="start">
+              à chaque palier, −25 % de la dose en cours
             </Label>
           </g>
         </g>
         {/* graphique des doses */}
         <Label x={10} y={30} size={13.5} weight={700} anchor="start">
-          dose
+          dose d’antipsychotique
         </Label>
         <line x1={X0} y1={DOSE[0] + DOSE[1]} x2={xs(N)} y2={DOSE[0] + DOSE[1]} className="fig-line" />
         {[0, 50, 100].map((v) => (
@@ -96,7 +96,7 @@ export const decroissanceHyperbolique: Scene = {
 
         {/* graphique des pertes d'occupation */}
         <Label x={10} y={BARS[0] - 14} size={13.5} weight={700} anchor="start">
-          points d’occupation perdus à chaque palier
+          récepteurs D2 : points d’occupation perdus à chaque palier
         </Label>
         <line x1={X0} y1={BARS[0] + BARS[1]} x2={xs(N)} y2={BARS[0] + BARS[1]} className="fig-line" />
         {[10, 20, 30].map((v) => (

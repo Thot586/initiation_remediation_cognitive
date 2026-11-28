@@ -1,39 +1,44 @@
-/** Le modèle de la classification internationale du fonctionnement */
+import { Arrow, Box, Label, Svg } from "../kit";
+
+/** Chapitre 5 : le modèle de la Classification internationale du fonctionnement (CIF), avec un exemple par case. */
+const MID = [
+  { x: 6, title: ["Fonctions", "du corps"], lines: ["ex. attention, mémoire"], tone: "blue" as const },
+  { x: 195, title: ["Activités"], lines: ["ex. préparer un repas"], tone: "yellow" as const },
+  { x: 384, title: ["Participation"], lines: ["ex. travailler,", "voir des amis"], tone: "green" as const }
+];
+const MW = 170;
+const RAIL = 222;
+
 export function LeModeleDeLaClassificationInternationaleDuFonctionnement() {
   return (
-    <svg viewBox="0 0 640 300" role="img" aria-labelledby="cif-t cif-d">
-      <title id="cif-t">Le modèle de la classification internationale du fonctionnement</title>
-      <desc id="cif-d">Le problème de santé interagit avec trois niveaux, fonctions organiques, activités et participation, eux-mêmes en interaction avec les facteurs environnementaux et personnels.</desc>
-      <g strokeWidth="1.8" style={{ stroke: "var(--ink)" }}>
-        <rect x="220" y="12" width="200" height="46" rx="6" style={{ fill: "var(--wash)" }} />
-        <rect x="20" y="118" width="180" height="56" rx="6" style={{ fill: "color-mix(in srgb, var(--t-blue) 18%, var(--surface))" }} />
-        <rect x="230" y="118" width="180" height="56" rx="6" style={{ fill: "color-mix(in srgb, var(--t-yellow) 26%, var(--surface))" }} />
-        <rect x="440" y="118" width="180" height="56" rx="6" style={{ fill: "color-mix(in srgb, var(--t-green) 20%, var(--surface))" }} />
-        <rect x="80" y="232" width="210" height="50" rx="6" style={{ fill: "color-mix(in srgb, var(--t-violet) 18%, var(--surface))" }} />
-        <rect x="350" y="232" width="210" height="50" rx="6" style={{ fill: "color-mix(in srgb, var(--t-red) 16%, var(--surface))" }} />
-      </g>
-      <g strokeWidth="1.6" fill="none" style={{ stroke: "var(--ink-2)" }}>
-        <path d="M320 58 V118" />
-        <path d="M200 146 H230" />
-        <path d="M410 146 H440" />
-        <path d="M320 58 L110 118" />
-        <path d="M320 58 L530 118" />
-        <path d="M110 174 L185 232" />
-        <path d="M320 174 L185 232" />
-        <path d="M530 174 L185 232" />
-        <path d="M110 174 L455 232" />
-        <path d="M320 174 L455 232" />
-        <path d="M530 174 L455 232" />
-      </g>
-      <g className="svg-text" fontSize="14" fontWeight="700" textAnchor="middle">
-        <text x="320" y="40">Problème de santé</text>
-        <text x="110" y="142">Fonctions</text>
-        <text x="110" y="160">organiques</text>
-        <text x="320" y="151">Activités</text>
-        <text x="530" y="151">Participation</text>
-        <text x="185" y="262">Facteurs environnementaux</text>
-        <text x="455" y="262">Facteurs personnels</text>
-      </g>
-    </svg>
+    <Svg
+      id="le-modele-de-la-classification-internationale-du-fonctionnement"
+      w={560}
+      h={352}
+      title="Le modèle de la Classification internationale du fonctionnement (CIF)"
+      desc="En haut, le problème de santé. Au milieu, trois niveaux qui interagissent : les fonctions du corps (par exemple l’attention et la mémoire), les activités (par exemple préparer un repas) et la participation (par exemple travailler, voir des amis). En bas, le contexte : les facteurs environnementaux (transports, regard des autres, aides) et les facteurs personnels (âge, histoire, motivation). Toutes les flèches vont dans les deux sens."
+    >
+      <Box x={170} y={6} w={220} h={62} tone="red" title={["Problème de santé"]} lines={["trouble, maladie"]} size={16} />
+      {MID.map((m) => (
+        <Arrow key={m.x} from={[280, 72]} to={[m.x + MW / 2, 112]} both width={2} size={8} />
+      ))}
+      {MID.map((m) => (
+        <Box key={m.title[0]} x={m.x} y={116} w={MW} h={78} tone={m.tone} title={m.title} lines={m.lines} size={16} />
+      ))}
+      <Arrow from={[179, 155]} to={[192, 155]} both width={2} size={7} />
+      <Arrow from={[368, 155]} to={[381, 155]} both width={2} size={7} />
+      {/* le contexte agit sur les trois niveaux, et réciproquement */}
+      <line x1={MID[0].x + MW / 2} y1={RAIL} x2={MID[2].x + MW / 2} y2={RAIL} className="fig-line" strokeWidth={2} />
+      {MID.map((m) => (
+        <Arrow key={`r${m.x}`} from={[m.x + MW / 2, RAIL]} to={[m.x + MW / 2, 198]} width={2} size={7} />
+      ))}
+      <Arrow from={[150, 248]} to={[150, RAIL]} width={2} size={7} />
+      <Arrow from={[410, 248]} to={[410, RAIL]} width={2} size={7} />
+      <Box x={20} y={252} w={260} h={70} tone="violet" title={["Facteurs environnementaux"]} lines={["ex. transports, regard", "des autres, aides"]} size={15} />
+      <Box x={290} y={252} w={250} h={70} tone="blue" title={["Facteurs personnels"]} lines={["ex. âge, histoire, motivation"]} size={15} />
+      <Label x={280} y={344} size={13} muted italic>
+        Tout interagit, dans les deux sens.
+      </Label>
+    </Svg>
   );
 }

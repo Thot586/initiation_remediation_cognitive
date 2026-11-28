@@ -23,8 +23,8 @@ function along(f: number): [number, number] {
   return ROUTE[ROUTE.length - 1];
 }
 const LANDMARKS = [
-  { x: 70, y: 150, name: "boulangerie", dx: -10, anchor: "end" as const },
-  { x: 300, y: 150, name: "pharmacie", dx: 14, anchor: "start" as const }
+  { x: 70, y: 150, name: "boulangerie", dx: 22, anchor: "start" as const },
+  { x: 300, y: 150, name: "pharmacie", dx: 22, anchor: "start" as const }
 ];
 
 export const estompage: Scene = {
@@ -107,10 +107,13 @@ export const estompage: Scene = {
         </g>
         {visible && <Glyph shape="circle" x={px} y={py} size={22} tone="violet" />}
         <Label x={20} y={24} size={14} anchor="start" muted>
-          aide apportée :
+          aide du thérapeute :
         </Label>
         <rect x={20} y={32} width={160} height={10} rx={5} className="fig-grid" />
-        <rect x={20} y={32} width={Math.max(4, 160 * (cur <= 1 ? 1 : cur === 2 ? 0.55 : cur === 3 ? 0.3 : 0.04))} height={10} rx={5} className="fig-fill fig-blue" />
+        {cur < 4 && <rect x={20} y={32} width={160 * (cur <= 1 ? 1 : cur === 2 ? 0.55 : 0.3)} height={10} rx={5} className="fig-fill fig-blue" />}
+        <Label x={190} y={42} size={13} anchor="start" weight={700}>
+          {cur <= 1 ? "toute l’aide" : cur === 2 ? "moins d’aide" : cur === 3 ? "un peu" : "aucune"}
+        </Label>
       </>
     );
   }

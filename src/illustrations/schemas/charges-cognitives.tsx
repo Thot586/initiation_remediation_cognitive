@@ -28,7 +28,7 @@ export function ChargesCognitives() {
           </g>
         );
       })}
-      <Box x={328} y={86} w={222} h={128} tone="red" strong title={["Attention, mémoire,", "vitesse"]} lines={["s’ajoutent aux troubles", "liés à la maladie"]} size={16} />
+      <Box x={328} y={86} w={222} h={128} tone="red" strong title={["Attention, mémoire", "et vitesse en baisse"]} lines={["s’ajoutent aux troubles", "liés à la maladie"]} size={16} />
       <Arrow from={[439, 218]} to={[439, 258]} width={2.4} />
       <Box x={328} y={262} w={222} h={72} tone="plain" dashed title={["Moins de bénéfice de la", "remédiation cognitive"]} size={15} />
     </Svg>

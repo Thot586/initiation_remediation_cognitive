@@ -203,10 +203,61 @@ main {
   background: var(--sunk);
   text-decoration: none;
 }
-.nav-link[aria-current="page"] {
+.nav-link[aria-current] {
   background: var(--pen-wash);
   font-weight: 700;
   box-shadow: inset 3px 0 0 var(--pen);
+}
+/* Étapes du chapitre ouvert, rangées sous son nom */
+.trail__steps {
+  position: relative;
+  z-index: 1;
+  list-style: none;
+  margin: 0.15rem 0 0.4rem;
+  padding: 0 0 0 2.35rem;
+}
+.trail__steps a {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.25rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 8px;
+  color: var(--ink-2);
+  font: 500 var(--fs-small) / 1.3 var(--f-ui);
+  text-decoration: none;
+}
+.trail__steps a:hover {
+  background: var(--sunk);
+  color: var(--ink);
+  text-decoration: none;
+}
+.trail__stepn {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--rule-strong);
+  font: 700 0.7rem / 1 var(--f-ui);
+  color: var(--ink-3);
+  background: var(--paper);
+}
+.trail__steps a[data-seen] .trail__stepn {
+  border-color: var(--ok);
+  background: var(--ok-wash);
+  color: var(--ok);
+}
+.trail__steps a[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 700;
+  background: var(--pen-wash);
+}
+.trail__steps a[aria-current="page"] .trail__stepn {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
 }
 .nav-link .tk {
   width: 1.3rem;

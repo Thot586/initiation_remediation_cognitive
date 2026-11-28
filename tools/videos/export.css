@@ -48,8 +48,11 @@ body {
   gap: 18px;
 }
 .gal__item {
-  border: 1px solid var(--rule);
-  padding: 10px;
+  padding: 0;
+}
+.gal__item .fig,
+.gal__item .anim {
+  margin: 0;
 }
 .gal__id {
   margin: 0 0 6px;

@@ -11,20 +11,26 @@ const bez = (u: number): [number, number] => {
   return [a * P0[0] + b * P1[0] + c * P2[0] + d * P3[0], a * P0[1] + b * P1[1] + c * P2[1] + d * P3[1]];
 };
 const STAGES = [
-  { u: 0.02, name: "Moratoire", pos: "below" },
-  { u: 0.3, name: "Conscience", pos: "below" },
-  { u: 0.52, name: "Préparation", pos: "left" },
-  { u: 0.74, name: "Reconstruction", pos: "left" },
-  { u: 0.98, name: "Croissance", pos: "below" }
+  { u: 0.02, name: "Moratoire", gist: "retrait, impasse", pos: "below" },
+  { u: 0.3, name: "Conscience", gist: "une vie meilleure est possible", pos: "below" },
+  { u: 0.52, name: "Préparation", gist: "faire le point, s’informer", pos: "left" },
+  { u: 0.74, name: "Reconstruction", gist: "se fixer des objectifs", pos: "left" },
+  { u: 0.98, name: "Croissance", gist: "une vie pleine", pos: "below" }
 ];
-const PROCESSES = ["retrouver l’espoir", "redéfinir son identité", "trouver un sens", "prendre la responsabilité de son rétablissement"];
+/* Les quatre processus : trois courts sur une ligne, le plus long en dessous */
+const PROCESSES = [
+  { label: "retrouver l’espoir", x: 20, y: 338, w: 160 },
+  { label: "redéfinir son identité", x: 190, y: 338, w: 184 },
+  { label: "trouver un sens", x: 384, y: 338, w: 156 },
+  { label: "prendre la responsabilité de son rétablissement", x: 100, y: 374, w: 360 }
+];
 
 export const stadesRetablissement: Scene = {
   id: "stades-retablissement",
   title: "Un chemin par étapes, rarement en ligne droite",
   desc: "Une route qui monte de gauche à droite, jalonnée de cinq stades : moratoire, conscience, préparation, reconstruction, croissance. Un retour en arrière de la reconstruction vers la préparation montre que les allers-retours sont fréquents. Quatre processus accompagnent tout le chemin : retrouver l’espoir, redéfinir son identité, trouver un sens, prendre la responsabilité de son rétablissement.",
   w: 560,
-  h: 380,
+  h: 412,
   duration: 33,
   steps: [
     { at: 0, title: "Moratoire", caption: "Retrait, sentiment de perte et d’impasse, confusion. On propose d’abord présence, espoir et sécurité." },
@@ -61,8 +67,11 @@ export const stadesRetablissement: Scene = {
           return (
             <g key={st.name} opacity={0.25 + 0.75 * on}>
               <Badge x={x} y={y} n={i + 1} r={13} tone={active ? "yellow" : "ink"} />
-              <Label x={st.pos === "left" ? x - 22 : x + (i === 0 ? -8 : 0)} y={st.pos === "left" ? y - 6 : y + 36} size={16} weight={active ? 700 : 400} anchor={st.pos === "left" ? "end" : i === 0 ? "start" : i === 4 ? "end" : "middle"}>
+              <Label x={st.pos === "left" ? x - 22 : x + (i === 0 ? -8 : 0)} y={st.pos === "left" ? y - 14 : y + 34} size={16} weight={700} anchor={st.pos === "left" ? "end" : i === 0 ? "start" : i === 4 ? "end" : "middle"}>
                 {st.name}
+              </Label>
+              <Label x={st.pos === "left" ? x - 22 : x + (i === 0 ? -8 : 0)} y={st.pos === "left" ? y + 4 : y + 52} size={13} muted anchor={st.pos === "left" ? "end" : i === 0 ? "start" : i === 4 ? "end" : "middle"}>
+                {st.gist}
               </Label>
             </g>
           );
@@ -76,14 +85,14 @@ export const stadesRetablissement: Scene = {
         </g>
         {/* les quatre processus, tout au long du chemin */}
         <g opacity={fade(t, 0.8, 0.8)}>
-          <Label x={20} y={298} size={14} anchor="start" muted>
-            Tout au long du chemin :
+          <Label x={20} y={326} size={14} anchor="start" muted>
+            Tout au long du chemin, quatre processus :
           </Label>
-          {PROCESSES.map((p, i) => (
-            <g key={p}>
-              <rect x={20 + (i % 2) * 264} y={308 + Math.floor(i / 2) * 36} width={256} height={28} rx={14} className="fig-box fig-yellow" strokeWidth={1.4} />
-              <Label x={148 + (i % 2) * 264} y={327 + Math.floor(i / 2) * 36} size={13.5} weight={700}>
-                {p}
+          {PROCESSES.map((p) => (
+            <g key={p.label}>
+              <rect x={p.x} y={p.y} width={p.w} height={28} rx={14} className="fig-box fig-yellow" strokeWidth={1.4} />
+              <Label x={p.x + p.w / 2} y={p.y + 19} size={13.5} weight={700}>
+                {p.label}
               </Label>
             </g>
           ))}

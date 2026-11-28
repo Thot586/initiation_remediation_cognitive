@@ -39,6 +39,11 @@
 .fig-box.is-strong {
   stroke-width: 3.2;
 }
+/* Cadre secondaire : la couleur de sa colonne, en plus discret */
+.fig-box.fig-soft {
+  fill: color-mix(in srgb, var(--tone) 7%, var(--paper));
+  stroke: color-mix(in srgb, var(--tone) 45%, var(--ink));
+}
 .fig-arrow path {
   stroke: var(--tone, var(--ink));
   stroke-linecap: round;
@@ -112,6 +117,95 @@
   stroke-linejoin: round;
 }
 
+/*
+ * Mode sombre : de la lumière sur une ardoise.
+ * Dans les figures, les couleurs des chapitres deviennent lumineuses ; les cadres prennent
+ * un contour de leur couleur et un fond teinté plus franc ; l'élément mis en avant rayonne.
+ */
+[data-theme="dark"] .fig-svg,
+[data-theme="dark"] .anim__stage > svg {
+  --tk-blue: #86a9ff;
+  --tk-yellow: #f6c45c;
+  --tk-red: #ff8d95;
+  --tk-green: #52d3a3;
+  --tk-violet: #bba0ff;
+  --series-before: #f3a960;
+  --series-after: #86a9ff;
+  --fig-base: #20242c;
+  --fig-plain-line: #5d6678;
+  --fig-arrow: #95a1b8;
+}
+[data-theme="dark"] .fig-box {
+  fill: color-mix(in srgb, var(--tone) 17%, var(--fig-base));
+  stroke: color-mix(in srgb, var(--tone) 88%, #fff);
+}
+[data-theme="dark"] .fig-box:not([stroke-width]) {
+  stroke-width: 1.8;
+}
+[data-theme="dark"] .fig-box.fig-yellow {
+  fill: color-mix(in srgb, var(--tone) 16%, var(--fig-base));
+}
+[data-theme="dark"] .fig-box.fig-soft {
+  fill: color-mix(in srgb, var(--tone) 9%, var(--fig-base));
+  stroke: color-mix(in srgb, var(--tone) 55%, var(--fig-plain-line));
+}
+[data-theme="dark"] .fig-box.fig-plain,
+[data-theme="dark"] .fig-box.fig-ink {
+  fill: #262a33;
+  stroke: var(--fig-plain-line);
+}
+[data-theme="dark"] .fig-box.fig-ink {
+  fill: #3a404c;
+}
+[data-theme="dark"] .fig-box.is-strong {
+  stroke-width: 2.6;
+  filter: drop-shadow(0 0 7px color-mix(in srgb, var(--tone) 50%, transparent));
+}
+[data-theme="dark"] .fig-box.fig-plain.is-strong {
+  stroke: #e6e8ec;
+  filter: drop-shadow(0 0 6px rgba(230, 232, 236, 0.22));
+}
+/* Sous-titres d'un cadre coloré : un gris teinté de sa couleur */
+[data-theme="dark"] .fig-boxtext .fig-sub {
+  fill: color-mix(in srgb, var(--tone) 22%, #c3c8d1);
+}
+[data-theme="dark"] .fig-boxtext.fig-plain .fig-sub,
+[data-theme="dark"] .fig-boxtext.fig-ink .fig-sub {
+  fill: var(--ink-2);
+}
+[data-theme="dark"] .fig-arrow.fig-plain path,
+[data-theme="dark"] .fig-arrow.fig-ink path {
+  stroke: var(--fig-arrow);
+}
+[data-theme="dark"] .fig-line {
+  stroke: #6b7487;
+}
+[data-theme="dark"] .fig-grid {
+  stroke: #343945;
+}
+[data-theme="dark"] .fig-badge__t {
+  fill: #14171c;
+}
+[data-theme="dark"] .fig-badgeg.fig-ink .fig-badge {
+  fill: #d5d9e1;
+}
+[data-theme="dark"] .fig-shape {
+  stroke: color-mix(in srgb, var(--tone) 55%, #000);
+}
+[data-theme="dark"] .fig-shape.is-empty {
+  fill: transparent;
+  stroke: var(--ink-3);
+}
+[data-theme="dark"] .fig-dot {
+  stroke: var(--fig-base);
+}
+[data-theme="dark"] .fig-fill {
+  fill: color-mix(in srgb, var(--tone) 26%, transparent);
+}
+[data-theme="dark"] .fig-road {
+  stroke: #2b303a;
+}
+
 /* Texte posé sur un trait : liseré de la couleur du fond */
 .fig-halo text {
   paint-order: stroke;
@@ -120,37 +214,51 @@
   stroke-linejoin: round;
 }
 
-/* Agrandir un schéma */
+/* Scène des schémas et des animations : une planche finement pointillée */
+.fig__scroll,
+.anim__stage {
+  --stage-bg: var(--paper);
+  --stage-dots: radial-gradient(circle, rgba(28, 43, 75, 0.09) 1px, transparent 1.4px) 0 0 / 18px 18px;
+  background: var(--stage-dots), var(--stage-bg);
+}
+.fig__scroll {
+  padding: 0.5rem 0.9rem 0.9rem;
+}
+[data-theme="dark"] .fig__scroll,
+[data-theme="dark"] .anim__stage {
+  --stage-bg: radial-gradient(ellipse 80% 70% at 50% 45%, #20242c, #1a1d23);
+  --stage-dots: radial-gradient(circle, rgba(255, 255, 255, 0.06) 1px, transparent 1.4px) 0 0 / 18px 18px;
+}
+
+/* Agrandir un schéma : dans l'en-tête, à droite du titre */
 .fig {
   position: relative;
 }
 .fig__zoom {
   position: absolute;
-  top: 0.4rem;
+  top: 0.35rem;
   right: 0.4rem;
   opacity: 0;
   transition: opacity 0.15s;
-  --btn-bg: color-mix(in srgb, var(--paper) 92%, transparent);
-  --btn-bd: var(--rule);
-  box-shadow: 0 2px 8px -4px rgba(18, 30, 58, 0.25);
+  --btn-bg: transparent;
+  --btn-bd: transparent;
 }
 .fig:hover .fig__zoom,
 .fig__zoom:focus-visible {
   opacity: 1;
 }
-/* Écran tactile : le bouton passe sous le schéma, sans rien masquer. */
 @media (hover: none) {
   .fig__zoom {
-    position: static;
     opacity: 1;
-    margin-top: 0.5rem;
-    box-shadow: none;
   }
 }
 html:not(.js) .fig__zoom {
   display: none;
 }
-.figzoom .modal__inner {
+html:not(.js) .fig .fig__title {
+  padding-right: 1rem;
+}
+.modal.figzoom {
   width: min(96vw, 1400px);
   max-width: none;
 }
@@ -159,22 +267,47 @@ html:not(.js) .fig__zoom {
   height: auto;
   max-height: 80vh;
 }
+/* Agrandi, le schéma garde son titre ; le bouton de fermeture passe dans le coin */
+.figzoom .modal__inner {
+  position: relative;
+}
+.figzoom .modal__head {
+  position: absolute;
+  top: 0.8rem;
+  right: 0.8rem;
+  margin: 0;
+}
+.figzoom .fig__title {
+  padding: 0 3.5rem 0.7rem 0;
+  font: 700 var(--fs-h3) / 1.3 var(--f-ui);
+}
+.figzoom .fig__scroll {
+  border-radius: var(--r-ctrl, 10px);
+}
 /* Sur téléphone, les schémas gardent un texte lisible : ils défilent horizontalement (ou s'agrandissent). */
 @media (max-width: 600px) {
-  .fig__frame {
+  .fig__scroll {
     overflow-x: auto;
     overscroll-behavior-x: contain;
     /* Ombres de défilement : indiquent qu'il reste du schéma à droite ou à gauche */
     background:
       linear-gradient(90deg, var(--paper) 40%, transparent) left / 1.5rem 100% no-repeat local,
       linear-gradient(270deg, var(--paper) 40%, transparent) right / 1.5rem 100% no-repeat local,
-      radial-gradient(farthest-side at 0 50%, rgba(18, 30, 58, 0.22), transparent) left / 0.7rem 100% no-repeat scroll,
-      radial-gradient(farthest-side at 100% 50%, rgba(18, 30, 58, 0.22), transparent) right / 0.7rem 100% no-repeat scroll;
+      radial-gradient(farthest-side at 0 50%, var(--scroll-shade), transparent) left / 0.7rem 100% no-repeat scroll,
+      radial-gradient(farthest-side at 100% 50%, var(--scroll-shade), transparent) right / 0.7rem 100% no-repeat scroll,
+      var(--stage-dots),
+      var(--stage-bg);
   }
-  .fig__frame > svg {
+  .fig__scroll {
+    --scroll-shade: rgba(18, 30, 58, 0.22);
+  }
+  [data-theme="dark"] .fig__scroll {
+    --scroll-shade: rgba(0, 0, 0, 0.55);
+  }
+  .fig__scroll > svg {
     min-width: 500px;
   }
-  .fig__frame:has(> svg[viewBox^="0 0 6"]) > svg {
+  .fig__scroll:has(> svg[viewBox^="0 0 6"]) > svg {
     min-width: 540px;
   }
   .anim__stage {

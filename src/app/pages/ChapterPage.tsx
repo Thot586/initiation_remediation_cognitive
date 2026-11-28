@@ -1,16 +1,16 @@
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { chapterContent } from "../../content";
 import { chapterById, chapters } from "../../data";
 import { markTab, setResume, chapterStatus, useAppState } from "../../lib/store";
-import { pctLabel } from "../../lib/text";
-import { TAB_KEYS, type TabKey } from "../../types";
+import { cx, pctLabel } from "../../lib/text";
+import { TAB_KEYS, TAB_LABELS, type TabKey } from "../../types";
 import { FilterProvider, PageInfoProvider } from "../../components/content/contexts";
 import { ButtonLink } from "../../components/ui/Button";
 import { Icon } from "../../components/ui/Icon";
 import { Token } from "../../components/ui/Token";
 import { routeHref } from "../../lib/router";
 
-export const TAB_LABELS: Record<TabKey, string> = { avant: "Avant", cours: "Cours", exercer: "S’exercer", verifier: "Vérifier", sources: "Sources" };
+export { TAB_LABELS };
 const TAB_HINTS: Record<TabKey, string> = {
   avant: "objectifs et quiz d’amorçage",
   cours: "l’essentiel, puis le détail",
@@ -37,10 +37,24 @@ export function ChapterPage({ id, tab }: { id: string; tab: TabKey | null }) {
   const next = idx < TAB_KEYS.length - 1 ? TAB_KEYS[idx + 1] : null;
   const nextCh = chapters[chapters.indexOf(ch) + 1];
 
+  /* Repère permanent : quand l'en-tête du chapitre quitte l'écran, la barre d'étapes rappelle le chapitre. */
+  const headRef = useRef<HTMLElement>(null);
+  const [stuck, setStuck] = useState(false);
+  useEffect(() => {
+    const el = headRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const top = (document.querySelector(".topbar") as HTMLElement | null)?.offsetHeight ?? 56;
+    const io = new IntersectionObserver(([e]) => setStuck(!e.isIntersecting && e.boundingClientRect.top < top), {
+      rootMargin: `-${top}px 0px 0px 0px`
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [id]);
+
   return (
     <PageInfoProvider value={info}>
       <article className="chapter" aria-labelledby={`${id}-title`}>
-        <header className="chead">
+        <header className="chead" ref={headRef}>
           <Token shape={ch.shape} color={ch.color} state={status} className="chead__token" />
           <p className="chead__part">
             Partie {ch.part === 1 ? "I" : "II"}, chapitre {ch.n} sur {chapters.length}
@@ -59,7 +73,12 @@ export function ChapterPage({ id, tab }: { id: string; tab: TabKey | null }) {
           </p>
         </header>
 
-        <nav className="ctabs" aria-label="Étapes du chapitre">
+        <nav className={cx("ctabs", stuck && "is-stuck")} aria-label={`Étapes du chapitre ${ch.n}`}>
+          <p className="ctabs__ctx" aria-hidden="true">
+            <Token shape={ch.shape} color={ch.color} state={status} />
+            <span className="ctabs__ch">Chapitre {ch.n}</span>
+            <span className="ctabs__title">{ch.title}</span>
+          </p>
           <ol>
             {TAB_KEYS.map((k, i) => {
               const seen = !!visited?.[k] && k !== current;

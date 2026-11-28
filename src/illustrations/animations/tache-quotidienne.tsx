@@ -6,6 +6,16 @@ const FUNCS = ["Mémoire épisodique", "Fonctions exécutives", "Mémoire de tra
 // fonctions sollicitées à chaque étape
 const USES = [[0], [1], [2], [3, 4], [1], [5]];
 
+/** Silhouette simple : une tête et des épaules. */
+function Person({ x, y, tone }: { x: number; y: number; tone: "plain" | "blue" }) {
+  return (
+    <g>
+      <circle cx={x} cy={y - 18} r={16} className={`fig-box fig-${tone}`} />
+      <path d={`M${x - 30} ${y + 34} q0 -30 30 -30 q30 0 30 30z`} className={`fig-box fig-${tone}`} />
+    </g>
+  );
+}
+
 function Picture({ i }: { i: number }) {
   switch (i) {
     case 0:
@@ -83,14 +93,16 @@ function Picture({ i }: { i: number }) {
     default:
       return (
         <g>
-          <circle cx={320} cy={150} r={26} className="fig-box fig-plain" />
-          <circle cx={440} cy={150} r={26} className="fig-box fig-blue" />
-          <rect x={270} y={70} width={150} height={40} rx={18} className="fig-box fig-plain" />
-          <Label x={345} y={95} size={13.5}>
+          <Person x={318} y={150} tone="plain" />
+          <Person x={442} y={150} tone="blue" />
+          <rect x={262} y={58} width={156} height={44} rx={18} className="fig-box fig-plain" />
+          <path d="M312 100 L326 100 L318 112" className="fig-box fig-plain" />
+          <Label x={340} y={85} size={13.5}>
             Pour aller au CMP ?
           </Label>
-          <rect x={350} y={196} width={190} height={40} rx={18} className="fig-box fig-blue" />
-          <Label x={445} y={221} size={13.5}>
+          <rect x={352} y={196} width={190} height={44} rx={18} className="fig-box fig-blue" />
+          <path d="M440 198 L454 198 L448 188" className="fig-box fig-blue" />
+          <Label x={447} y={223} size={13.5}>
             Tout droit, puis à gauche.
           </Label>
         </g>

@@ -114,7 +114,7 @@
   --shadow-btn-hi: 0 2px 4px rgba(18, 30, 58, 0.06), 0 12px 24px rgba(43, 89, 217, 0.075);
   --shadow-token: drop-shadow(0 3px 5px rgba(18, 30, 58, 0.075));
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --stick: calc(var(--top-h) + 3.1rem);
+  --stick: calc(var(--top-h) + 5.2rem);
 
   /* Alias utilisés par les figures migrées de la version 1 */
   --surface: var(--paper);

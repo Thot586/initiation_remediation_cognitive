@@ -43,22 +43,27 @@ interface BoxProps {
   strong?: boolean;
   align?: "middle" | "start";
   className?: string;
+  /** Pied du cadre, en italique discret (qui s'en charge, d'où vient le mot…) */
+  foot?: string[];
 }
 
 /** Cadre arrondi avec un titre et quelques lignes de texte, centrés verticalement. */
-export function Box({ x: x0, y: y0, w, h, tone = "plain", title = [], lines = [], size = 16, r = 12, dashed, opacity = 1, strong, align = "middle", className }: BoxProps) {
+export function Box({ x: x0, y: y0, w, h, tone = "plain", title = [], lines = [], size = 16, r = 12, dashed, opacity = 1, strong, align = "middle", className, foot = [] }: BoxProps) {
   const x = r2(x0);
   const y = r2(y0);
   const lh = size * 1.28;
   const sub = size * 0.86;
   const slh = sub * 1.3;
+  const fs = sub * 0.94;
+  const flh = fs * 1.28;
+  const footH = foot.length ? foot.length * flh + 10 : 0;
   const total = title.length * lh + lines.length * slh;
-  let cy = r2(y + h / 2 - total / 2 + size * 0.82);
+  let cy = r2(y + (h - footH) / 2 - total / 2 + size * 0.82 + (foot.length ? 4 : 0));
   const tx = align === "middle" ? x + w / 2 : x + 16;
   return (
     <g opacity={opacity} className={className}>
       <rect x={x} y={y} width={w} height={h} rx={r} className={`fig-box fig-${tone}${strong ? " is-strong" : ""}`} strokeDasharray={dashed ? "6 5" : undefined} />
-      <g className="fig-text" textAnchor={align}>
+      <g className={`fig-text fig-boxtext fig-${tone}`} textAnchor={align}>
         {title.map((l, i) => (
           <text key={`t${i}`} x={tx} y={r2((cy += i === 0 ? 0 : lh))} fontSize={size} fontWeight={700}>
             {l}
@@ -72,6 +77,11 @@ export function Box({ x: x0, y: y0, w, h, tone = "plain", title = [], lines = []
             </text>
           );
         })}
+        {foot.map((l, i) => (
+          <text key={`f${i}`} x={tx} y={r2(y + h - 12 - (foot.length - 1 - i) * flh)} fontSize={r2(fs)} fontStyle="italic" className="fig-sub fig-foot">
+            {l}
+          </text>
+        ))}
       </g>
     </g>
   );
@@ -208,14 +218,24 @@ export function Arrow({
   );
 }
 
-/** Cadre de figure accessible : titre et description lus par les lecteurs d'écran. */
+/**
+ * Cadre de figure accessible : titre et description lus par les lecteurs d'écran.
+ * Le titre est aussi affiché au-dessus du dessin, pour que le schéma se comprenne seul.
+ */
 export function Svg({ w, h, title, desc, children, id }: { w: number; h: number; title: string; desc: string; children: ReactNode; id: string }) {
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} role="img" aria-labelledby={`${id}-t ${id}-d`} className="fig-svg" data-w={w}>
-      <title id={`${id}-t`}>{title}</title>
-      <desc id={`${id}-d`}>{desc}</desc>
-      {children}
-    </svg>
+    <>
+      <p className="fig__title" aria-hidden="true">
+        {title}
+      </p>
+      <div className="fig__scroll">
+        <svg viewBox={`0 0 ${w} ${h}`} role="img" aria-labelledby={`${id}-t ${id}-d`} className="fig-svg" data-w={w}>
+          <title id={`${id}-t`}>{title}</title>
+          <desc id={`${id}-d`}>{desc}</desc>
+          {children}
+        </svg>
+      </div>
+    </>
   );
 }
 

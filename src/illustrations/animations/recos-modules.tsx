@@ -1,5 +1,5 @@
 import { Badge, Box, fade, Label } from "../kit";
-import { stepIndex, type Scene } from "./types";
+import type { Scene } from "./types";
 
 /* Chapitre 9 : RECOS, des modules choisis en croisant le bilan, l'ERF et le choix de la personne (profil fictif). */
 const MODULES = [
@@ -18,10 +18,10 @@ const row = (i: number) => 14 + Math.floor(i / 3) * 74;
 
 export const recosModules: Scene = {
   id: "recos-modules",
-  title: "RECOS : choisir les modules",
+  title: "RECOS : choisir les modules à travailler",
   desc: "Six modules. Le bilan neuropsychologique montre des performances faibles en attention et en vitesse de traitement ; l’ERF repère des difficultés au quotidien dans ces mêmes domaines et pour la mémoire verbale. Avec la personne, on retient les modules attention et vitesse de traitement, travaillés par des exercices papier-crayon, un logiciel et des tâches à domicile. Profil fictif.",
   w: 560,
-  h: 340,
+  h: 384,
   duration: 30,
   steps: [
     { at: 0, title: "Six modules", caption: "RECOS propose six modules : mémoire et compréhension verbales, mémoire et attention visuo-spatiales, raisonnement, attention, fonctions exécutives, vitesse de traitement." },
@@ -32,7 +32,6 @@ export const recosModules: Scene = {
   ],
   Frame({ t }) {
     const s = recosModules.steps;
-    const cur = stepIndex(recosModules, t);
     const choose = fade(t, s[3].at + 0.4, 0.8);
     return (
       <>
@@ -49,7 +48,7 @@ export const recosModules: Scene = {
         {/* bilan */}
         <g opacity={fade(t, s[1].at, 0.6)}>
           <Label x={10} y={186} size={14} weight={700} anchor="start">
-            Bilan neuropsychologique
+            Bilan : performance par module
           </Label>
           {BILAN.map((v, i) => {
             const grow = fade(t, s[1].at + 0.5 + i * 0.25, 0.8);
@@ -68,7 +67,7 @@ export const recosModules: Scene = {
         {/* ERF */}
         <g opacity={fade(t, s[2].at, 0.6)}>
           <Label x={300} y={186} size={14} weight={700} anchor="start">
-            ERF : au quotidien
+            ERF : gêne au quotidien
           </Label>
           {ERF.map((v, i) => (
             <g key={i} opacity={fade(t, s[2].at + 0.4 + i * 0.25, 0.4)}>
@@ -82,20 +81,37 @@ export const recosModules: Scene = {
             </g>
           ))}
         </g>
+        {/* légendes */}
+        <g opacity={fade(t, s[1].at + 1, 0.6)}>
+          <rect x={14} y={296} width={12} height={12} rx={3} className="fig-fill fig-before" strokeWidth={1.4} />
+          <Label x={32} y={307} size={12.5} anchor="start" muted>
+            faible
+          </Label>
+          <rect x={92} y={296} width={12} height={12} rx={3} className="fig-fill fig-after" strokeWidth={1.4} />
+          <Label x={110} y={307} size={12.5} anchor="start" muted>
+            dans la norme
+          </Label>
+        </g>
+        <g opacity={fade(t, s[2].at + 1, 0.6)}>
+          <Label x={304} y={282} size={12.5} anchor="start" muted lines={["! difficulté repérée", "– pas de difficulté"]} />
+        </g>
+        <Label x={550} y={307} size={12.5} anchor="end" muted italic>
+          profil fictif
+        </Label>
         {/* programme */}
         <g opacity={fade(t, s[4].at + 0.3, 0.6)}>
+          <Label x={10} y={336} size={13.5} weight={700} anchor="start">
+            Le programme retenu :
+          </Label>
           {["exercices papier-crayon", "logiciel", "tâches à domicile"].map((l, i) => (
             <g key={l}>
-              <rect x={10 + i * 182} y={300} width={172} height={30} rx={15} className="fig-box fig-violet" strokeWidth={1.4} />
-              <Label x={96 + i * 182} y={320} size={13.5} weight={700}>
+              <rect x={10 + i * 182} y={346} width={172} height={30} rx={15} className="fig-box fig-violet" strokeWidth={1.4} />
+              <Label x={96 + i * 182} y={366} size={13.5} weight={700}>
                 {l}
               </Label>
             </g>
           ))}
         </g>
-        <Label x={550} y={290} size={12.5} anchor="end" muted italic opacity={cur < 4 ? 1 : 0}>
-          profil fictif
-        </Label>
       </>
     );
   }

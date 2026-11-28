@@ -1,9 +1,9 @@
-import { useMemo, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, type ReactNode } from "react";
 import { buildDeck, dueCards } from "../lib/leitner";
 import { setTheme, useAppState } from "../lib/store";
 import { cx, pct, pctLabel } from "../lib/text";
 import { useIsMac, useMediaQuery } from "../lib/hooks";
-import type { Shape, TokenColor } from "../types";
+import type { Shape, TabKey, TokenColor } from "../types";
 import { Icon } from "../components/ui/Icon";
 import { shapeElement, Token, tokenFill } from "../components/ui/Token";
 import { TrailNav } from "./Trail";
@@ -78,16 +78,27 @@ function NavLink({ href, page, current, token, children, meta }: { href: string;
   );
 }
 
-export function Sidebar({ current, open, desktop, onClose }: { current: string; open: boolean; desktop: boolean; onClose: () => void }) {
+export function Sidebar({ current, tab, open, desktop, onClose }: { current: string; tab: TabKey | null; open: boolean; desktop: boolean; onClose: () => void }) {
   const s = useAppState((x) => x);
   const deck = useMemo(() => buildDeck(s.flash), [s.flash]);
   const due = dueCards(deck).length;
   const pos = s.quizzes.pos;
   const bilan = s.quizzes.bilan1;
   const hidden = !desktop && !open;
+  const asideRef = useRef<HTMLElement>(null);
+  /* Le sommaire se place sur la page affichée, pour qu'on la voie sans le faire défiler. */
+  useEffect(() => {
+    const aside = asideRef.current;
+    if (!aside || hidden) return;
+    const el = aside.querySelector<HTMLElement>('.trail__steps [aria-current="page"], .nav-link[aria-current]');
+    if (!el) return;
+    const a = aside.getBoundingClientRect();
+    const r = el.getBoundingClientRect();
+    if (r.top < a.top + 40 || r.bottom > a.bottom - 40) aside.scrollTop += r.top - a.top - a.height / 3;
+  }, [current, tab, hidden]);
   return (
     <>
-      <aside id="sidebar" className="sidebar" data-open={open ? "true" : "false"} inert={hidden ? true : undefined} aria-label="Sommaire du module">
+      <aside id="sidebar" ref={asideRef} className="sidebar" data-open={open ? "true" : "false"} inert={hidden ? true : undefined} aria-label="Sommaire du module">
         <nav onClick={(e: { target: EventTarget }) => (e.target as HTMLElement).closest("a") && onClose()}>
           <ul className="nav-list">
             <NavLink href={routeHref("accueil")} page="accueil" current={current} token={<Token shape="circle" color="ink" />}>
@@ -98,14 +109,14 @@ export function Sidebar({ current, open, desktop, onClose }: { current: string; 
             </NavLink>
           </ul>
           <p className="nav__part">Partie I. Réhabilitation psychosociale</p>
-          <TrailNav part={1} current={current} />
+          <TrailNav part={1} current={current} tab={tab} />
           <ul className="nav-list">
             <NavLink href={routeHref("bilan1")} page="bilan1" current={current} token={<Token shape="star" color="violet" state={bilan?.done ? "done" : "empty"} />} meta={bilan?.done ? pctLabel(bilan.best) : ""}>
               Bilan de la partie I
             </NavLink>
           </ul>
           <p className="nav__part">Partie II. Remédiation cognitive</p>
-          <TrailNav part={2} current={current} />
+          <TrailNav part={2} current={current} tab={tab} />
           <ul className="nav-list">
             <NavLink href={routeHref("final")} page="final" current={current} token={<Token shape="star" color="yellow" state={s.exam.best != null ? "done" : "empty"} />} meta={s.exam.best != null ? `${pct(s.exam.best)}/100` : ""}>
               Évaluation finale notée

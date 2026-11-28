@@ -7,6 +7,7 @@ import { stepIndex } from "../../src/illustrations/animations/types";
 import { frTypo } from "../../src/lib/text";
 import "../../src/styles/tokens.css";
 import "../../src/styles/base.css";
+import "../../src/styles/content.css";
 import "../../src/styles/media.css";
 import "./export.css";
 
@@ -51,7 +52,39 @@ w.__gallery = (ids: string[], width: number, dark: boolean) => {
           return (
             <div key={id} className="gal__item">
               <p className="gal__id">{id}</p>
-              <S />
+              <figure className="fig">
+                <S />
+              </figure>
+            </div>
+          );
+        })}
+      </div>
+    )
+  );
+};
+
+w.__sceneGallery = (ids: string[], width: number, dark: boolean, at?: number) => {
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  flushSync(() =>
+    root.render(
+      <div className="gal" style={{ width }}>
+        {ids.map((id) => {
+          const s = scenes[id];
+          const t = at ?? s.duration;
+          const { Frame } = s;
+          return (
+            <div key={id} className="gal__item">
+              <p className="gal__id">{id}</p>
+              <div className="anim">
+                <div className="anim__head">
+                  <p>{s.title}</p>
+                </div>
+                <div className="anim__stage">
+                  <svg viewBox={`0 0 ${s.w} ${s.h}`}>
+                    <Frame t={t} />
+                  </svg>
+                </div>
+              </div>
             </div>
           );
         })}

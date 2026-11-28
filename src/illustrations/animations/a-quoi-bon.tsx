@@ -2,9 +2,15 @@ import { Arrow, Box, ease, fade, Glyph, Label, lerp, prog } from "../kit";
 import { stepIndex, type Scene } from "./types";
 
 /* Chapitre 5 : la progression de l'autostigmatisation (Corrigan) jusqu'à l'effet « à quoi bon », puis les leviers. */
-const STEPS = ["Connaître", "Adhérer", "Se les appliquer", "Perdre confiance", "Renoncer"];
+const STEPS = [
+  { name: ["Connaître"], gist: ["les", "stéréotypes"] },
+  { name: ["Y croire"], gist: ["« c’est", "vrai »"] },
+  { name: ["Se les", "appliquer"], gist: ["à soi"] },
+  { name: ["Perdre", "confiance"], gist: ["en soi"] },
+  { name: ["Renoncer"], gist: [] as string[] }
+];
 const X = (i: number) => 10 + i * 72;
-const Y = (i: number) => 40 + i * 48;
+const Y = (i: number) => 52 + i * 46;
 
 export const aQuoiBon: Scene = {
   id: "a-quoi-bon",
@@ -30,14 +36,16 @@ export const aQuoiBon: Scene = {
     const fy = Y(k) - 16;
     return (
       <>
-        {STEPS.map((name, i) => {
+        <Label x={10} y={22} size={14} weight={700} anchor="start" muted>
+          L’autostigmatisation, marche après marche
+        </Label>
+        {STEPS.map((st, i) => {
           const active = i === Math.min(cur, 4);
-          const words = name.split(" ");
-          const lines = words.length === 1 ? [name] : words.length === 3 ? [words.slice(0, 2).join(" "), words[2]] : words;
           return (
-            <g key={name} opacity={0.3 + 0.7 * fade(t, s[i].at, 0.6)}>
-              <rect x={X(i)} y={Y(i)} width={72} height={330 - Y(i) - 10} className={`fig-box fig-${active ? "yellow" : "plain"}`} strokeWidth={active ? 3 : 2} />
-              <Label x={X(i) + 36} y={Y(i) + 24} size={13} weight={700} lines={lines} />
+            <g key={st.name.join(" ")} opacity={0.3 + 0.7 * fade(t, s[i].at, 0.6)}>
+              <rect x={X(i)} y={Y(i)} width={72} height={330 - Y(i) - 10} rx={6} className={`fig-box fig-${active ? "yellow" : i < cur ? "red" : "plain"}${active ? " is-strong" : ""}`} />
+              <Label x={X(i) + 36} y={Y(i) + 22} size={13} weight={700} lines={st.name} />
+              <Label x={X(i) + 36} y={Y(i) + 26 + st.name.length * 17} size={11.5} muted lines={st.gist} />
               <Label x={X(i) + 36} y={330 - 18} size={20} weight={700} muted>
                 {i + 1}
               </Label>

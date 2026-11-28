@@ -77,7 +77,7 @@ export function App({ route }: { route: Route }) {
           </button>
           <TopBar navOpen={navOpen} onMenu={() => setNavOpen(!navOpen)} onSearch={() => setSearchOpen(true)} onSettings={() => setSettingsOpen(true)} />
           <div className="layout">
-            <Sidebar current={route.page} open={navOpen} desktop={desktop} onClose={() => setNavOpen(false)} />
+            <Sidebar current={route.page} tab={route.tab} open={navOpen} desktop={desktop} onClose={() => setNavOpen(false)} />
             <div className="layout__main">
               <main id="main" ref={main} tabIndex={-1}>
                 {page}
