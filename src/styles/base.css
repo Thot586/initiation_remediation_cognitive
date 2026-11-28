@@ -175,7 +175,8 @@ hr {
   letter-spacing: 0.005em;
   text-decoration: none;
   cursor: pointer;
-  transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.1s;
+  box-shadow: var(--shadow-btn);
+  transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.15s var(--ease), box-shadow 0.15s;
 }
 [data-theme="dark"] .btn {
   --btn-fg: #0f1730;
@@ -186,8 +187,17 @@ hr {
   color: var(--btn-fg);
   text-decoration: none;
 }
-.btn:active {
+@media (hover: hover) {
+  .btn:not(:disabled):hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-btn-hi);
+  }
+}
+/* Le bouton s'enfonce quand on appuie */
+.btn:not(:disabled):active {
   transform: translateY(1px);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.18);
+  transition-duration: 0.05s;
 }
 .btn:disabled {
   opacity: 0.45;
@@ -195,9 +205,15 @@ hr {
   transform: none;
 }
 .btn--ghost {
-  --btn-bg: transparent;
+  --btn-bg: var(--paper);
   --btn-fg: var(--pen);
   --btn-bd: var(--rule-strong);
+  box-shadow: var(--shadow-rest);
+}
+@media (hover: hover) {
+  .btn--ghost:not(:disabled):hover {
+    box-shadow: var(--shadow-lift);
+  }
 }
 [data-theme="dark"] .btn--ghost {
   --btn-fg: var(--pen);
@@ -212,6 +228,13 @@ hr {
   --btn-fg: var(--ink-2);
   --btn-bd: transparent;
   padding-inline: 0.6em;
+  box-shadow: none;
+}
+@media (hover: hover) {
+  .btn--quiet:not(:disabled):hover {
+    transform: none;
+    box-shadow: none;
+  }
 }
 [data-theme="dark"] .btn--quiet {
   --btn-fg: var(--ink-2);

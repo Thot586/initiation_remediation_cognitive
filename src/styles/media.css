@@ -189,7 +189,7 @@ html:not(.js) .fig__zoom {
 /* ------------------------------------------------------------------ animations (lecteur) */
 .anim {
   margin: 1.8rem 0;
-  border: 2px solid var(--ink);
+  border: 1px solid var(--rule-strong);
   border-radius: var(--r-card, 14px);
   background: var(--paper);
   overflow: hidden;

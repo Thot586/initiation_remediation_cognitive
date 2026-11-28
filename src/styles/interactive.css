@@ -1,9 +1,9 @@
 /* ------------------------------------------------------------------ quiz : une feuille d'exercice */
 .quiz {
   margin: 1.8rem 0;
-  padding: 1.1rem 1.15rem 0.9rem;
-  border: 1.5px solid var(--ink);
-  border-radius: var(--r-sheet);
+  padding: 1.2rem 1.3rem 1rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-card);
   background: var(--paper);
   scroll-margin-top: calc(var(--stick) + 0.75rem);
 }
@@ -117,10 +117,17 @@
   background: var(--paper);
   font: 400 1rem/1.4 var(--f-ui);
   cursor: pointer;
-  transition: border-color 0.15s, background 0.15s;
+  box-shadow: var(--shadow-rest);
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.2s, transform 0.2s var(--ease);
 }
 .opt:hover {
   border-color: var(--pen);
+}
+@media (hover: hover) {
+  .opt:not(:has(.opt__input:disabled)):hover {
+    box-shadow: var(--shadow-lift);
+    transform: translateY(-1px);
+  }
 }
 .opt__input {
   position: absolute;
@@ -883,7 +890,7 @@
 /* ------------------------------------------------------------------ progrès */
 .kpis {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
   gap: 0.6rem;
   margin: 0 0 1.6rem;
 }
@@ -1120,8 +1127,8 @@
 /* ------------------------------------------------------------------ outils interactifs */
 .widget {
   margin: 1.6rem 0;
-  padding: 1.1rem 1.15rem 0.9rem;
-  border: 1.5px solid var(--ink);
+  padding: 1.2rem 1.3rem 1rem;
+  border: 1px solid var(--rule-strong);
   border-radius: var(--r-sheet);
   background: var(--paper);
 }

@@ -53,7 +53,7 @@ export function ProgressHost() {
         </div>
         <div>
           <dt>Moyenne des quiz de fin de chapitre</dt>
-          <dd>{mean == null ? "pas encore" : pctLabel(mean)}</dd>
+          <dd>{mean == null ? <span>pas encore</span> : pctLabel(mean)}</dd>
         </div>
         <div>
           <dt>Cartes à revoir aujourd’hui</dt>
@@ -63,7 +63,7 @@ export function ProgressHost() {
         </div>
         <div>
           <dt>Évaluation finale</dt>
-          <dd>{s.exam.best == null ? "pas encore" : `${pct(s.exam.best)} / 100`}</dd>
+          <dd>{s.exam.best == null ? <span>pas encore</span> : `${pct(s.exam.best)} / 100`}</dd>
         </div>
       </dl>
 

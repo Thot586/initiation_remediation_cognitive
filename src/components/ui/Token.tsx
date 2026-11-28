@@ -20,12 +20,17 @@ export function shapeElement(shape: Shape): ReactNode {
   }
 }
 
+/* Trois états, comme un dessin au crayon de couleur qu'on repasse à l'encre :
+   à faire = contour pointillé coloré sur un lavis léger ; commencé = lavis plus soutenu ; terminé = aplat. */
 export const tokenFill = (color: TokenColor, state: TokenState) =>
   state === "done"
     ? `var(--tk-${color})`
     : state === "half"
       ? `color-mix(in srgb, var(--tk-${color}) 38%, var(--paper))`
-      : "var(--paper)";
+      : `color-mix(in srgb, var(--tk-${color}) 13%, var(--paper))`;
+
+export const tokenStroke = (color: TokenColor, state: TokenState) =>
+  state === "empty" ? `color-mix(in srgb, var(--tk-${color}) 72%, var(--ink))` : "var(--ink)";
 
 interface TokenProps {
   shape: Shape;
@@ -47,7 +52,7 @@ export function Token({ shape, color, state = "done", label, className }: TokenP
     >
       <svg viewBox="0 0 32 32" focusable="false">
         <g
-          style={{ fill: tokenFill(c, state), stroke: state === "empty" ? "var(--ink-3)" : "var(--ink)" }}
+          style={{ fill: tokenFill(c, state), stroke: tokenStroke(c, state) }}
           strokeWidth="2"
           strokeDasharray={state === "empty" ? "3 3" : undefined}
         >

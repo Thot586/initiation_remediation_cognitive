@@ -13,7 +13,10 @@ export function PathMap() {
     <div className="pathmap">
       {[1, 2].map((part) => (
         <section key={part} className="pathmap__part" aria-label={part === 1 ? "Partie I" : "Partie II"}>
-          <h3>{part === 1 ? "Partie I. La réhabilitation psychosociale" : "Partie II. La remédiation cognitive"}</h3>
+          <h3>
+            <span className="pathmap__kicker">{part === 1 ? "Partie I" : "Partie II"}</span>
+            {part === 1 ? "La réhabilitation psychosociale" : "La remédiation cognitive"}
+          </h3>
           <ol>
             {chapters
               .filter((c) => c.part === part)
@@ -26,12 +29,16 @@ export function PathMap() {
                       <Token shape={c.shape} color={c.color} state={st} />
                       <span className="pathmap__text">
                         <span className="pathmap__title">
-                          {c.n}. {c.title}
+                          <span className="pathmap__n">{c.n}</span> {c.title}
                         </span>
                         <span className="pathmap__desc">{c.desc}</span>
                         <span className="pathmap__meta">
-                          {c.time}, {STATUS[st].toLowerCase()}
-                          {post?.done ? `, meilleur score ${pctLabel(post.best)}` : ""}
+                          {st !== "empty" && <span className={`pathmap__status is-${st}`}>{STATUS[st]}</span>}
+                          <span>
+                            {c.time}
+                            {st === "empty" && <span className="visually-hidden">, {STATUS[st].toLowerCase()}</span>}
+                          </span>
+                          {post?.done && <span>Meilleur score {pctLabel(post.best)}</span>}
                         </span>
                       </span>
                     </a>

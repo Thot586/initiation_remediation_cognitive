@@ -3,7 +3,7 @@ import { chapters } from "../data";
 import { useReducedMotion } from "../lib/hooks";
 import { chapterStatus, useAppState, type ChapterStatus } from "../lib/store";
 import { pctLabel } from "../lib/text";
-import { shapeElement, tokenFill } from "../components/ui/Token";
+import { shapeElement, tokenFill, tokenStroke } from "../components/ui/Token";
 import { cx } from "../lib/text";
 import { routeHref } from "../lib/router";
 
@@ -32,6 +32,7 @@ export function TrailSheet() {
   const s = useAppState((x) => x);
   const reduced = useReducedMotion();
   const [animate] = useState(() => !animatedOnce);
+  const [hot, setHot] = useState<number | null>(null);
   useEffect(() => {
     animatedOnce = true;
   }, []);
@@ -50,10 +51,22 @@ export function TrailSheet() {
     i === 0 ? "Début : test de positionnement" : i === NODES.length - 1 ? "Fin : évaluation finale notée" : `Chapitre ${i} : ${chapters[i - 1].short}`;
   const hrefFor = (i: number) => routeHref(i === 0 ? "positionnement" : i === NODES.length - 1 ? "final" : `${chapters[i - 1].id}-avant`);
   const statusLabel = { done: "terminé", half: "commencé", empty: "à faire" };
+  const entering = animate && !reduced;
 
   return (
-    <figure className="trail-sheet">
-      <svg viewBox="0 0 640 440" role="group" aria-label="Le parcours du module, du test de positionnement à l’évaluation finale">
+    <figure className={cx("trail-sheet", entering && "is-entering")}>
+      <svg viewBox="16 26 600 430" role="group" aria-label="Le parcours du module, du test de positionnement à l’évaluation finale">
+        <defs>
+          {/* Jetons posés sur la page : ombre courte et nette, puis plus diffuse quand on les soulève */}
+          <filter id="trail-tk-shadow" x="-30%" y="-30%" width="160%" height="170%">
+            <feDropShadow dx="0" dy="1.6" stdDeviation="1.1" floodColor="#12203a" floodOpacity="0.22" />
+            <feDropShadow dx="0" dy="4" stdDeviation="3.5" floodColor="#12203a" floodOpacity="0.1" />
+          </filter>
+          <filter id="trail-tk-shadow-hi" x="-40%" y="-40%" width="180%" height="200%">
+            <feDropShadow dx="0" dy="3" stdDeviation="1.6" floodColor="#12203a" floodOpacity="0.22" />
+            <feDropShadow dx="0" dy="9" stdDeviation="6" floodColor="#12203a" floodOpacity="0.16" />
+          </filter>
+        </defs>
         <g className="trail-sheet__lines" aria-hidden="true">
           {segs.map((g, i) => {
             const d = g.inked && animate && !reduced ? delay : 0;
@@ -76,14 +89,26 @@ export function TrailSheet() {
           const c = end ? null : chapters[i - 1];
           const state = st[i];
           return (
-            <a key={i} href={hrefFor(i)} className="trail-sheet__node" aria-label={`${labelFor(i)}, ${statusLabel[state]}`}>
-              {c ? (
-                <g transform={`translate(${x - 30} ${y - 30}) scale(1.875)`} style={{ fill: tokenFill(c.color, state), stroke: state === "empty" ? "var(--ink-3)" : "var(--ink)" }} strokeWidth="1.6" strokeDasharray={state === "empty" ? "3 3" : undefined}>
-                  {shapeElement(c.shape)}
-                </g>
-              ) : (
-                <circle cx={x} cy={y} r="27" className={cx("trail-sheet__end", state === "done" && "is-done")} />
-              )}
+            <a
+              key={i}
+              href={hrefFor(i)}
+              className="trail-sheet__node"
+              aria-label={`${labelFor(i)}, ${statusLabel[state]}`}
+              style={{ ["--i" as string]: i }}
+              onMouseEnter={() => setHot(i)}
+              onMouseLeave={() => setHot(null)}
+              onFocus={() => setHot(i)}
+              onBlur={() => setHot(null)}
+            >
+              <g className="trail-sheet__tok" filter="url(#trail-tk-shadow)">
+                {c ? (
+                  <g transform={`translate(${x - 30} ${y - 30}) scale(1.875)`} style={{ fill: tokenFill(c.color, state), stroke: tokenStroke(c.color, state) }} strokeWidth="1.6" strokeDasharray={state === "empty" ? "3 3" : undefined}>
+                    {shapeElement(c.shape)}
+                  </g>
+                ) : (
+                  <circle cx={x} cy={y} r="27" className={cx("trail-sheet__end", state === "done" && "is-done")} />
+                )}
+              </g>
               <text x={x} y={y + (c?.shape === "triangle" ? 7 : 1)} className={cx("trail-sheet__num", c && state === "done" && c.color !== "yellow" && "is-light")} textAnchor="middle" dominantBaseline="middle">
                 {end ? (i === 0 ? "D" : "F") : i}
               </text>
@@ -97,7 +122,15 @@ export function TrailSheet() {
           );
         })}
       </svg>
-      <figcaption>Le trait s’encre à mesure que vous terminez les chapitres. Chaque point ouvre son chapitre.</figcaption>
+      <figcaption>
+        {hot == null ? (
+          "Le trait s’encre à mesure que vous terminez les chapitres. Chaque point ouvre son chapitre."
+        ) : (
+          <>
+            <b>{labelFor(hot)}</b>, {statusLabel[st[hot]]}
+          </>
+        )}
+      </figcaption>
     </figure>
   );
 }
@@ -117,7 +150,7 @@ export function TrailNav({ part, current }: { part: 1 | 2; current: string }) {
             <a href={routeHref(`${c.id}-avant`)} className="nav-link" aria-current={current === c.id ? "page" : undefined}>
               <span className={cx("trail__token", `is-${st}`)}>
                 <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-                  <g style={{ fill: tokenFill(c.color, st), stroke: st === "empty" ? "var(--ink-3)" : "var(--ink)" }} strokeWidth="2" strokeDasharray={st === "empty" ? "3 3" : undefined}>
+                  <g style={{ fill: tokenFill(c.color, st), stroke: tokenStroke(c.color, st) }} strokeWidth="2" strokeDasharray={st === "empty" ? "3 3" : undefined}>
                     {shapeElement(c.shape)}
                   </g>
                 </svg>

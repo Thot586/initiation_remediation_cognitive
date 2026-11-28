@@ -20,8 +20,9 @@
     --pad-l: 3.4rem;
     --pad-r: 2.6rem;
     --line-x: 2rem;
-    border: 1px solid var(--rule);
-    border-radius: var(--r-sheet);
+    border: 1px solid color-mix(in srgb, var(--rule) 70%, transparent);
+    border-radius: var(--r-card);
+    box-shadow: var(--shadow-sheet);
     padding-block: 2.4rem 2.8rem;
   }
 }
@@ -46,6 +47,7 @@
   width: 3.1rem;
   height: 3.1rem;
   margin-top: 0.1rem;
+  filter: var(--shadow-token);
 }
 .chead__part {
   margin: 0;
@@ -444,10 +446,21 @@
 .essentiel {
   position: relative;
   margin: 0 0 1.8rem;
-  padding: 1.15rem 1.3rem 0.5rem;
-  border: 2px solid var(--ink);
-  border-radius: var(--r-sheet);
-  background: var(--paper);
+  padding: 1.2rem 1.4rem 0.55rem;
+  border: 1px solid color-mix(in srgb, var(--pen) 22%, var(--rule));
+  border-radius: var(--r-card);
+  background: color-mix(in srgb, var(--pen) 4%, var(--paper));
+}
+/* Titre surligné au feutre, comme dans un cahier */
+.essentiel > h2:first-child {
+  display: inline;
+  padding: 0 0.15em;
+  background: linear-gradient(transparent 55%, var(--hl) 55%, var(--hl) 92%, transparent 92%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.essentiel > h2:first-child + * {
+  margin-top: 0.8rem;
 }
 .essentiel h2,
 .aretenir h2 {
@@ -459,11 +472,18 @@
 }
 .aretenir {
   margin: 2.2rem 0 0.5rem;
-  padding: 1.15rem 1.3rem 0.7rem;
-  border-radius: var(--r-sheet);
-  background-color: var(--sunk);
-  background-image: repeating-linear-gradient(180deg, transparent 0, transparent calc(1.62rem - 1px), var(--seyes) calc(1.62rem - 1px), var(--seyes) 1.62rem);
-  border: 1px solid var(--rule);
+  padding: 1.2rem 1.4rem 0.7rem;
+  border-radius: var(--r-card);
+  background: color-mix(in srgb, var(--tk-yellow) 7%, var(--paper));
+  border: 1px solid color-mix(in srgb, var(--tk-yellow) 35%, var(--rule));
+}
+.aretenir > h2:first-child {
+  display: inline;
+  padding: 0 0.15em;
+  background: linear-gradient(transparent 55%, var(--hl) 55%, var(--hl) 92%, transparent 92%);
+}
+.aretenir > h2:first-child + * {
+  margin-top: 0.8rem;
 }
 .objectifs {
   counter-reset: obj;
@@ -906,7 +926,7 @@ table.data td:first-child {
 @media (min-width: 980px) {
   .hero {
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-    gap: 3rem;
+    gap: 2.6rem;
     padding: 1.5rem 0 3rem;
   }
 }
@@ -933,13 +953,22 @@ table.data td:first-child {
   }
 }
 .trail-sheet {
+  --line-x: 2.4rem;
   margin: 0;
-  padding: 1rem 1rem 0.8rem;
+  padding: 1rem 1rem 0;
+  overflow: hidden;
+  /* Page de cahier Seyès : marge rose, carreaux de 8 mm, interlignes fins */
   background-color: var(--paper);
-  background-image: radial-gradient(circle, color-mix(in srgb, var(--ink) 9%, transparent) 1px, transparent 1.3px);
-  background-size: 22px 22px;
-  border: 1px solid var(--rule);
-  border-radius: var(--r-sheet);
+  background-image:
+    linear-gradient(90deg, transparent var(--line-x), var(--margin) var(--line-x), var(--margin) calc(var(--line-x) + 1.5px), transparent calc(var(--line-x) + 1.5px)),
+    linear-gradient(color-mix(in srgb, var(--seyes) 80%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--seyes) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(color-mix(in srgb, var(--seyes) 26%, transparent) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 32px, 32px 100%, 100% 8px;
+  background-position: 0 0, 0 18px, calc(var(--line-x) + 1px) 0, 0 18px;
+  border: 1px solid color-mix(in srgb, var(--rule) 70%, transparent);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-sheet);
 }
 .trail-sheet svg {
   display: block;
@@ -948,16 +977,23 @@ table.data td:first-child {
   overflow: visible;
 }
 .trail-sheet figcaption {
-  margin-top: 0.4rem;
+  margin: 0.3rem -1rem 0;
+  padding: 0.7rem 1rem 0.75rem;
+  min-height: calc(2 * 1.4em + 1.45rem);
+  background: var(--paper);
+  border-top: 1px solid var(--rule);
   font: 400 var(--fs-small) / 1.4 var(--f-ui);
-  color: var(--ink-3);
+  color: var(--ink-2);
+}
+.trail-sheet figcaption b {
+  color: var(--ink);
 }
 .trail-sheet__seg {
   stroke-width: 3;
   stroke-linecap: round;
 }
 .trail-sheet__seg.is-pencil {
-  stroke: var(--rule-strong);
+  stroke: color-mix(in srgb, var(--ink-3) 62%, transparent);
   stroke-dasharray: 3 7;
 }
 .trail-sheet__seg.is-inked {
@@ -974,6 +1010,36 @@ table.data td:first-child {
 }
 .trail-sheet__node {
   cursor: pointer;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.2s var(--ease);
+}
+.trail-sheet__node:hover,
+.trail-sheet__node:focus-visible {
+  transform: translateY(-2px) scale(1.1);
+}
+.trail-sheet__node:hover .trail-sheet__tok,
+.trail-sheet__node:focus-visible .trail-sheet__tok {
+  filter: url(#trail-tk-shadow-hi);
+}
+/* Arrivée sur l'accueil, une fois par visite : les jetons se posent un à un le long du trait. */
+.trail-sheet.is-entering .trail-sheet__node {
+  animation: token-in 0.5s var(--ease) backwards;
+  animation-delay: calc(var(--i) * 60ms + 120ms);
+}
+.trail-sheet.is-entering .trail-sheet__lines {
+  animation: fade-in 0.6s ease-out backwards;
+}
+@keyframes token-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.6);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
 }
 .trail-sheet__node:hover g,
 .trail-sheet__node:focus-visible g {
@@ -1007,7 +1073,7 @@ table.data td:first-child {
   fill: var(--paper);
 }
 .trail-sheet__caption {
-  font: 700 14px var(--f-ui);
+  font: 700 16px var(--f-ui);
   fill: var(--ink-2);
 }
 .sheet {
@@ -1018,8 +1084,9 @@ table.data td:first-child {
 }
 @media (min-width: 720px) {
   .sheet {
-    border: 1px solid var(--rule);
-    border-radius: var(--r-sheet);
+    border: 1px solid color-mix(in srgb, var(--rule) 70%, transparent);
+    border-radius: var(--r-card);
+    box-shadow: var(--shadow-sheet);
     padding: 1.6rem 2rem 1.3rem;
   }
 }
@@ -1056,16 +1123,26 @@ table.data td:first-child {
 }
 .pathmap {
   display: grid;
-  gap: 1.5rem;
-  margin: 1rem 0 1.5rem;
+  gap: 1.8rem;
+  margin: 1.2rem 0 1.8rem;
 }
 @media (min-width: 980px) {
   .pathmap {
     grid-template-columns: 1fr 1fr;
+    column-gap: 2.2rem;
   }
 }
 .pathmap h3 {
-  margin: 0 0 0.6rem;
+  display: grid;
+  gap: 0.15rem;
+  margin: 0 0 0.5rem;
+  padding: 0 0.6rem 0.7rem;
+  border-bottom: 1px solid var(--rule);
+  font-size: var(--fs-h3);
+}
+.pathmap__kicker {
+  font: 700 var(--fs-small) / 1.3 var(--f-ui);
+  color: var(--ink-3);
 }
 .pathmap ol {
   list-style: none;
@@ -1078,36 +1155,74 @@ table.data td:first-child {
 .pathmap__link {
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: 0.8rem;
-  padding: 0.7rem 0.6rem;
+  gap: 0.9rem;
+  padding: 0.85rem 0.6rem;
   border-radius: var(--r-ctrl);
   color: var(--ink);
   text-decoration: none;
+  transition: background-color 0.15s, box-shadow 0.2s, transform 0.2s var(--ease);
 }
+/* La ligne se soulève de la feuille au survol */
 .pathmap__link:hover {
-  background: var(--sunk);
+  background: var(--paper);
+  box-shadow: var(--shadow-lift);
+  transform: translateY(-2px);
   color: var(--ink);
   text-decoration: none;
 }
 .pathmap__link .tk {
-  width: 1.6rem;
-  height: 1.6rem;
-  margin-top: 0.15rem;
+  width: 2rem;
+  height: 2rem;
+  margin-top: 0.05rem;
+  filter: var(--shadow-token);
+  transition: transform 0.2s var(--ease);
+}
+.pathmap__link:hover .tk {
+  transform: rotate(-8deg) scale(1.08) translateY(-1px);
 }
 .pathmap__text {
   display: grid;
-  gap: 0.15rem;
+  gap: 0.25rem;
+  min-width: 0;
 }
 .pathmap__title {
-  font: 700 1rem/1.3 var(--f-text);
+  font: 700 1.02rem / 1.3 var(--f-text);
+}
+.pathmap__link:hover .pathmap__title {
+  color: var(--pen-strong);
+}
+.pathmap__n {
+  color: var(--ink-3);
 }
 .pathmap__desc {
-  font-size: var(--fs-small);
+  font: 400 var(--fs-small) / 1.45 var(--f-ui);
   color: var(--ink-2);
 }
 .pathmap__meta {
-  font: 600 0.75rem / 1.35 var(--f-ui);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.7rem;
+  margin-top: 0.15rem;
+  font: 600 0.74rem / 1.35 var(--f-ui);
   color: var(--ink-3);
+}
+.pathmap__status {
+  padding: 0.12rem 0.55rem;
+  border-radius: 999px;
+  background: var(--sunk);
+  border: 1px solid var(--rule);
+  color: var(--ink-2);
+}
+.pathmap__status.is-half {
+  background: var(--pen-wash);
+  border-color: color-mix(in srgb, var(--pen) 30%, transparent);
+  color: var(--pen-strong);
+}
+.pathmap__status.is-done {
+  background: var(--ok-wash);
+  border-color: color-mix(in srgb, var(--ok) 30%, transparent);
+  color: var(--ok);
 }
 
 /* Un paragraphe seul ou final dans un encadré ne laisse pas d'espace en bas. */

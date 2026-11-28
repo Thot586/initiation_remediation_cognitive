@@ -64,7 +64,8 @@
   --side-w: 18.5rem;
   --top-h: 3.6rem;
   --gap: 1.25rem;
-  --r-sheet: 6px;
+  --r-sheet: 12px;
+  --r-card: 14px;
   --r-ctrl: 10px;
 
   /* Couleurs : papier et encre */
@@ -104,6 +105,14 @@
   --series-after: #2b59d9;
 
   --shadow-float: 0 18px 48px -18px rgba(18, 30, 58, 0.35), 0 2px 6px rgba(18, 30, 58, 0.08);
+  /* Feuille posée sur le bureau : ombre courte et nette, puis halo très diffus */
+  --shadow-sheet: 0 1px 2px rgba(18, 30, 58, 0.05), 0 14px 36px -20px rgba(18, 30, 58, 0.22);
+  /* Ce qui se clique se soulève : ombre de repos, puis ombre levée au survol */
+  --shadow-rest: 0 1px 2px rgba(18, 30, 58, 0.06);
+  --shadow-lift: 0 1px 2px rgba(18, 30, 58, 0.06), 0 10px 24px -12px rgba(18, 30, 58, 0.28);
+  --shadow-btn: 0 1px 2px rgba(18, 30, 58, 0.12), 0 4px 10px -4px color-mix(in srgb, var(--pen) 55%, transparent);
+  --shadow-btn-hi: 0 2px 4px rgba(18, 30, 58, 0.12), 0 10px 20px -8px color-mix(in srgb, var(--pen) 60%, transparent);
+  --shadow-token: drop-shadow(0 1.5px 1px rgba(18, 30, 58, 0.22)) drop-shadow(0 4px 5px rgba(18, 30, 58, 0.1));
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --stick: calc(var(--top-h) + 4.6rem);
 
@@ -154,6 +163,12 @@
   --series-before: #c4822f;
   --series-after: #6e8df2;
   --shadow-float: 0 18px 48px -18px rgba(0, 0, 0, 0.7), 0 2px 6px rgba(0, 0, 0, 0.3);
+  --shadow-sheet: 0 1px 2px rgba(0, 0, 0, 0.3), 0 14px 36px -20px rgba(0, 0, 0, 0.6);
+  --shadow-rest: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-lift: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 26px -12px rgba(0, 0, 0, 0.7);
+  --shadow-btn: 0 1px 2px rgba(0, 0, 0, 0.35), 0 4px 12px -4px rgba(0, 0, 0, 0.5);
+  --shadow-btn-hi: 0 2px 4px rgba(0, 0, 0, 0.35), 0 10px 22px -8px rgba(0, 0, 0, 0.6);
+  --shadow-token: drop-shadow(0 1.5px 1px rgba(0, 0, 0, 0.45)) drop-shadow(0 4px 5px rgba(0, 0, 0, 0.25));
 }
 
 /* Très grands écrans (2K, 4K à densité 1) : tout grandit en proportion,
