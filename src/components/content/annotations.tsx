@@ -23,13 +23,13 @@ export function RefCard({ id, showNote = true }: { id: string; showNote?: boolea
       <span className="ref__cite">
         <Rich html={r.cite} />
       </span>
-      {r.type && <span className="ref__type">{r.type}</span>}
       {showNote && r.note && (
         <span className="ref__note">
           <Rich html={r.note} />
         </span>
       )}
       <span className="ref__links">
+        {r.type && <span className="ref__type">{r.type}</span>}
         {refLinks(r).map((l) => (
           <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer">
             {l.label}

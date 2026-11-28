@@ -104,17 +104,17 @@
   --series-before: #b0651c;
   --series-after: #2b59d9;
 
-  --shadow-float: 0 18px 48px -18px rgba(18, 30, 58, 0.35), 0 2px 6px rgba(18, 30, 58, 0.08);
+  --shadow-float: 0 2px 6px rgba(18, 30, 58, 0.06), 0 24px 56px rgba(18, 30, 58, 0.075);
   /* Feuille posée sur le bureau : ombre courte et nette, puis halo très diffus */
-  --shadow-sheet: 0 1px 2px rgba(18, 30, 58, 0.05), 0 14px 36px -20px rgba(18, 30, 58, 0.22);
+  --shadow-sheet: 0 1px 2px rgba(18, 30, 58, 0.04), 0 10px 32px rgba(18, 30, 58, 0.06);
   /* Ce qui se clique se soulève : ombre de repos, puis ombre levée au survol */
-  --shadow-rest: 0 1px 2px rgba(18, 30, 58, 0.06);
-  --shadow-lift: 0 1px 2px rgba(18, 30, 58, 0.06), 0 10px 24px -12px rgba(18, 30, 58, 0.28);
-  --shadow-btn: 0 1px 2px rgba(18, 30, 58, 0.12), 0 4px 10px -4px color-mix(in srgb, var(--pen) 55%, transparent);
-  --shadow-btn-hi: 0 2px 4px rgba(18, 30, 58, 0.12), 0 10px 20px -8px color-mix(in srgb, var(--pen) 60%, transparent);
-  --shadow-token: drop-shadow(0 1.5px 1px rgba(18, 30, 58, 0.22)) drop-shadow(0 4px 5px rgba(18, 30, 58, 0.1));
+  --shadow-rest: 0 1px 2px rgba(18, 30, 58, 0.05);
+  --shadow-lift: 0 2px 4px rgba(18, 30, 58, 0.05), 0 14px 32px rgba(18, 30, 58, 0.075);
+  --shadow-btn: 0 1px 2px rgba(18, 30, 58, 0.06), 0 6px 16px rgba(43, 89, 217, 0.07);
+  --shadow-btn-hi: 0 2px 4px rgba(18, 30, 58, 0.06), 0 12px 24px rgba(43, 89, 217, 0.075);
+  --shadow-token: drop-shadow(0 3px 5px rgba(18, 30, 58, 0.075));
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --stick: calc(var(--top-h) + 4.6rem);
+  --stick: calc(var(--top-h) + 3.1rem);
 
   /* Alias utilisés par les figures migrées de la version 1 */
   --surface: var(--paper);
@@ -126,49 +126,46 @@
   --t-violet: var(--tk-violet);
 }
 
-@media (min-width: 1600px) {
-  :root {
-    --stick: calc(var(--top-h) + 5.9rem);
-  }
-}
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --paper: #182235;
-  --desk: #10172a;
-  --sunk: #141c2e;
-  --ink: #e8edf6;
-  --ink-2: #b9c3d6;
-  --ink-3: #8f9ab1;
-  --rule: #2c3953;
-  --rule-strong: #43527a;
-  --seyes: #273756;
-  --margin: #d97585;
-  --pen: #93acff;
-  --pen-strong: #b9c9ff;
-  --pen-wash: #22305a;
-  --hl: rgba(242, 179, 61, 0.32);
-  --tk-blue: #5b82f0;
-  --tk-yellow: #f2b33d;
-  --tk-red: #e0646b;
-  --tk-green: #3baa80;
-  --tk-violet: #9a7be0;
-  --tk-ink: #e8edf6;
-  --ok: #6fd3a8;
-  --ok-wash: rgba(59, 170, 128, 0.16);
-  --ko: #f39aa0;
-  --ko-wash: rgba(224, 100, 107, 0.16);
-  --part: #f3c271;
-  --part-wash: rgba(240, 184, 96, 0.14);
-  --series-before: #c4822f;
-  --series-after: #6e8df2;
-  --shadow-float: 0 18px 48px -18px rgba(0, 0, 0, 0.7), 0 2px 6px rgba(0, 0, 0, 0.3);
-  --shadow-sheet: 0 1px 2px rgba(0, 0, 0, 0.3), 0 14px 36px -20px rgba(0, 0, 0, 0.6);
-  --shadow-rest: 0 1px 2px rgba(0, 0, 0, 0.3);
-  --shadow-lift: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 26px -12px rgba(0, 0, 0, 0.7);
-  --shadow-btn: 0 1px 2px rgba(0, 0, 0, 0.35), 0 4px 12px -4px rgba(0, 0, 0, 0.5);
-  --shadow-btn-hi: 0 2px 4px rgba(0, 0, 0, 0.35), 0 10px 22px -8px rgba(0, 0, 0, 0.6);
-  --shadow-token: drop-shadow(0 1.5px 1px rgba(0, 0, 0, 0.45)) drop-shadow(0 4px 5px rgba(0, 0, 0, 0.25));
+  /* Ardoise graphite : neutre, à peine bleutée, sans aplats marine saturés */
+  --paper: #1b1e24;
+  --desk: #131519;
+  --sunk: #17191e;
+  --ink: #e6e8ec;
+  --ink-2: #b4b9c3;
+  --ink-3: #8b919c;
+  --rule: #2b2f37;
+  --rule-strong: #3d424c;
+  --seyes: #262a32;
+  --margin: #7d4652;
+  --pen: #8fa9f0;
+  --pen-strong: #b6c6f6;
+  --pen-wash: rgba(143, 169, 240, 0.12);
+  --hl: rgba(224, 170, 72, 0.24);
+  --tk-blue: #7090e0;
+  --tk-yellow: #d9a74e;
+  --tk-red: #d17880;
+  --tk-green: #5aab8b;
+  --tk-violet: #a08ad6;
+  --tk-ink: #e6e8ec;
+  --ok: #7ccfab;
+  --ok-wash: rgba(90, 171, 139, 0.14);
+  --ko: #eba2a7;
+  --ko-wash: rgba(209, 120, 128, 0.14);
+  --part: #e3bd78;
+  --part-wash: rgba(227, 189, 120, 0.12);
+  --series-before: #c99252;
+  --series-after: #8aa2ec;
+  /* Relief en sombre : liseré clair en haut et bordure, ombres diffuses */
+  --shadow-float: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 24px 56px rgba(0, 0, 0, 0.45);
+  --shadow-sheet: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 10px 32px rgba(0, 0, 0, 0.28);
+  --shadow-rest: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --shadow-lift: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 14px 32px rgba(0, 0, 0, 0.35);
+  --shadow-btn: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 6px 16px rgba(0, 0, 0, 0.3);
+  --shadow-btn-hi: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 12px 24px rgba(0, 0, 0, 0.38);
+  --shadow-token: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.35));
 }
 
 /* Très grands écrans (2K, 4K à densité 1) : tout grandit en proportion,

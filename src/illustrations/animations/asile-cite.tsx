@@ -13,11 +13,11 @@ const SECTOR: [number, number][] = [
   [228, 208], [298, 208]
 ];
 const LIFE = [
-  { label: "logement", x: 416, y: 142 },
-  { label: "travail", x: 512, y: 142 },
-  { label: "proches, pairs", x: 416, y: 176 },
-  { label: "loisirs", x: 512, y: 176 },
-  { label: "soins", x: 464, y: 210 }
+  { label: "logement", x: 414, y: 144 },
+  { label: "travail", x: 514, y: 144 },
+  { label: "proches, pairs", x: 414, y: 180 },
+  { label: "loisirs", x: 514, y: 180 },
+  { label: "soins", x: 464, y: 216 }
 ];
 
 export const asileCite: Scene = {
@@ -40,10 +40,15 @@ export const asileCite: Scene = {
     const a2 = fade(t, s[1].at, 0.8);
     const a3 = fade(t, s[2].at, 0.8);
     const move = ease(prog(t, s[1].at + 1, 2.4));
+    /* L'époque expliquée reste nette, les autres passent au second plan ; tout revient à la dernière étape. */
+    const DIM = 0.3;
+    const back = fade(t, s[3].at, 0.6);
+    const w1 = lerp(lerp(1, DIM, fade(t, s[1].at, 0.6)), 1, back);
+    const w2 = lerp(lerp(1, DIM, fade(t, s[2].at, 0.6)), 1, back);
     return (
       <>
         {/* époque 1 : l'asile */}
-        <g opacity={a1}>
+        <g opacity={a1 * w1}>
           <Label x={96} y={24} size={17} weight={700}>
             1838
           </Label>
@@ -56,7 +61,7 @@ export const asileCite: Scene = {
           <Label x={96} y={234} size={14} muted lines={["à l’écart", "de la cité"]} />
         </g>
         {/* époque 2 : le secteur */}
-        <g opacity={a2}>
+        <g opacity={a2 * w2}>
           <Label x={262} y={24} size={17} weight={700}>
             1960
           </Label>
@@ -80,16 +85,13 @@ export const asileCite: Scene = {
           const q = SECTOR[i];
           const x = lerp(p[0], q[0], move);
           const y = lerp(p[1], q[1], move);
-          return <circle key={i} cx={x} cy={y} r={6} className="fig-dot fig-ink" opacity={a1 * (cur >= 2 ? 0.45 : 1)} />;
+          return <circle key={i} cx={x} cy={y} r={6} className="fig-dot fig-ink" opacity={a1 * (cur <= 1 ? 1 : w2)} />;
         })}
         {/* époque 3 : le parcours */}
         <g opacity={a3}>
           <Label x={464} y={24} size={17} weight={700}>
             Aujourd’hui
           </Label>
-          {LIFE.map((l, i) => (
-            <line key={l.label} x1={464} y1={76} x2={l.x} y2={l.y} className="fig-line" strokeDasharray="4 4" opacity={fade(t, s[2].at + 0.6 + i * 0.35, 0.5)} />
-          ))}
           <circle cx={464} cy={76} r={42} className="fig-box fig-green" strokeWidth={2.4} />
           <Glyph shape="circle" x={464} y={62} size={18} tone="green" />
           <Label x={464} y={95} size={12} weight={700}>
@@ -97,7 +99,7 @@ export const asileCite: Scene = {
           </Label>
           {LIFE.map((l, i) => (
             <g key={l.label} opacity={fade(t, s[2].at + 0.8 + i * 0.35, 0.5)}>
-              <rect x={l.x - 46} y={l.y - 13} width={92} height={26} rx={13} className="fig-box fig-plain" strokeWidth={1.5} />
+              <rect x={l.x - 45} y={l.y - 13} width={90} height={26} rx={13} className="fig-box fig-plain" strokeWidth={1.5} />
               <Label x={l.x} y={l.y + 4.5} size={11.5} weight={700}>
                 {l.label}
               </Label>

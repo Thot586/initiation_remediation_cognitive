@@ -59,12 +59,11 @@ export function TrailSheet() {
         <defs>
           {/* Jetons posés sur la page : ombre courte et nette, puis plus diffuse quand on les soulève */}
           <filter id="trail-tk-shadow" x="-30%" y="-30%" width="160%" height="170%">
-            <feDropShadow dx="0" dy="1.6" stdDeviation="1.1" floodColor="#12203a" floodOpacity="0.22" />
-            <feDropShadow dx="0" dy="4" stdDeviation="3.5" floodColor="#12203a" floodOpacity="0.1" />
+            <feDropShadow dx="0" dy="3" stdDeviation="3.5" floodColor="#12203a" floodOpacity="0.075" />
           </filter>
           <filter id="trail-tk-shadow-hi" x="-40%" y="-40%" width="180%" height="200%">
-            <feDropShadow dx="0" dy="3" stdDeviation="1.6" floodColor="#12203a" floodOpacity="0.22" />
-            <feDropShadow dx="0" dy="9" stdDeviation="6" floodColor="#12203a" floodOpacity="0.16" />
+            <feDropShadow dx="0" dy="2" stdDeviation="2" floodColor="#12203a" floodOpacity="0.06" />
+            <feDropShadow dx="0" dy="9" stdDeviation="7" floodColor="#12203a" floodOpacity="0.075" />
           </filter>
         </defs>
         <g className="trail-sheet__lines" aria-hidden="true">

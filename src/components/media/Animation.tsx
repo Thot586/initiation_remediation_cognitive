@@ -1,9 +1,9 @@
-import { useEffect, useId, useRef, useState, type ChangeEvent, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { scenes } from "../../illustrations/animations";
 import { clock, stepEnd, stepIndex, type Scene } from "../../illustrations/animations/types";
 import { VIDEOS } from "../../illustrations/animations/videos";
 import { useReducedMotion } from "../../lib/hooks";
-import { frTypo } from "../../lib/text";
+import { cx, frTypo } from "../../lib/text";
 import { Icon } from "../ui/Icon";
 
 const SPEEDS = [0.5, 0.75, 1, 1.25, 1.5];
@@ -24,7 +24,6 @@ function Player({ scene, caption }: { scene: Scene; caption?: ReactNode }) {
   const [playing, setPlaying] = useState(false);
   const [started, setStarted] = useState(false);
   const [speed, setSpeed] = useState(1);
-  const [stepwise, setStepwise] = useState(true);
   const [run, setRun] = useState(0); // relance la boucle après un saut
   const [full, setFull] = useState(false);
   const reduced = useReducedMotion();
@@ -34,24 +33,22 @@ function Player({ scene, caption }: { scene: Scene; caption?: ReactNode }) {
   const uid = useId();
   const cur = stepIndex(scene, t);
 
-  // Boucle de lecture
+  // Boucle de lecture : les étapes s'enchaînent jusqu'à la fin, sans s'arrêter entre deux.
   useEffect(() => {
     if (!playing) return;
-    const from = stepIndex(scene, tRef.current);
-    const stopAt = stepwise ? stepEnd(scene, from) : duration;
     let last = performance.now();
     let raf = 0;
     const tick = (now: number) => {
-      const next = Math.min(stopAt, tRef.current + ((now - last) / 1000) * speed);
+      const next = Math.min(duration, tRef.current + ((now - last) / 1000) * speed);
       last = now;
       tRef.current = next;
       setT(next);
-      if (next >= stopAt - 1e-6) setPlaying(false);
+      if (next >= duration - 1e-6) setPlaying(false);
       else raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [playing, speed, stepwise, run, scene, duration]);
+  }, [playing, speed, run, scene, duration]);
 
   useEffect(() => {
     const onFs = () => setFull(document.fullscreenElement === fig.current);
@@ -67,12 +64,13 @@ function Player({ scene, caption }: { scene: Scene; caption?: ReactNode }) {
     setPlaying(play && v < duration);
     setRun((r) => r + 1);
   };
+  const atEnd = t >= duration - 1e-3;
   const toggle = () => {
     if (playing) return setPlaying(false);
-    if (!started || t >= duration - 1e-3) return seek(0, true);
+    if (!started || atEnd) return seek(0, true);
     seek(t, true);
   };
-  const prev = () => seek(t - steps[cur].at > 0.6 && !(t >= duration - 1e-3) ? steps[cur].at : steps[Math.max(0, cur - (t >= duration - 1e-3 ? 0 : 1))].at, true);
+  const prev = () => seek(t - steps[cur].at > 1 && !atEnd ? steps[cur].at : steps[Math.max(0, cur - (atEnd ? 0 : 1))].at, true);
   const next = () => (cur + 1 < steps.length ? seek(steps[cur + 1].at, true) : seek(duration, false));
   const onKey = (e: KeyboardEvent<HTMLElement>) => {
     const el = e.target as HTMLElement;
@@ -92,14 +90,19 @@ function Player({ scene, caption }: { scene: Scene; caption?: ReactNode }) {
 
   // Mouvement réduit : on montre directement l'état final de chaque étape, sans transition.
   const shown = reduced && started ? Math.min(duration, stepEnd(scene, cur) - 1e-3) : t;
-  const atEnd = t >= duration - 1e-3;
   const step = steps[cur];
+  const speedLabel = `${String(speed).replace(".", ",")}×`;
 
   return (
-    <figure className="anim" ref={fig} onKeyDown={onKey} aria-labelledby={`${uid}-h`}>
-      <p className="anim__head" id={`${uid}-h`}>
-        {scene.title}
-      </p>
+    <figure className={cx("anim", !started && "is-poster", started && atEnd && !playing && "is-ended")} ref={fig} onKeyDown={onKey} aria-labelledby={`${uid}-h`}>
+      <div className="anim__head">
+        <p id={`${uid}-h`}>{scene.title}</p>
+        {started && (
+          <span className="anim__count">
+            Étape {cur + 1} sur {steps.length}
+          </span>
+        )}
+      </div>
       <div className="anim__stage">
         <svg viewBox={`0 0 ${scene.w} ${scene.h}`} role="img" aria-label={`${scene.title}. ${scene.desc}`}>
           <Frame t={shown} />
@@ -108,7 +111,7 @@ function Player({ scene, caption }: { scene: Scene; caption?: ReactNode }) {
           <button type="button" className="anim__poster" onClick={toggle}>
             <span>
               <Icon name="playSolid" />
-              Lancer la lecture ({clock(duration)})
+              Lancer l’animation ({clock(duration)})
             </span>
           </button>
         )}
@@ -116,83 +119,75 @@ function Player({ scene, caption }: { scene: Scene; caption?: ReactNode }) {
       <p className="anim__caption" aria-live={started ? "polite" : undefined}>
         {started ? (
           <>
-            <b>
-              {cur + 1}. {step.title}.
-            </b>
-            {frTypo(step.caption)}
+            <b>{step.title}.</b> {frTypo(step.caption)}
           </>
         ) : (
           <>
-            <b>{steps.length} étapes.</b>
-            {frTypo(scene.desc)}
+            <b>
+              {steps.length} étapes, {clock(duration)}.
+            </b>{" "}
+            Les étapes s’enchaînent d’elles-mêmes ; vous pouvez revenir sur chacune.
           </>
         )}
       </p>
+      <ol className="anim__segs" aria-label="Étapes de l’animation">
+        {steps.map((s, i) => {
+          const end = stepEnd(scene, i);
+          const fill = started ? Math.max(0, Math.min(1, (t - s.at) / (end - s.at))) : 0;
+          return (
+            <li key={s.at} style={{ flexGrow: end - s.at }}>
+              <button
+                type="button"
+                onClick={() => seek(s.at, true)}
+                aria-current={started && i === cur ? "step" : undefined}
+                aria-label={`Étape ${i + 1} : ${s.title}`}
+              >
+                <span className="anim__bar" aria-hidden="true">
+                  <span style={{ transform: `scaleX(${fill})` }} />
+                </span>
+                <span className="anim__seglabel" aria-hidden="true">
+                  <i>{i + 1}</i>
+                  <span>{s.title}</span>
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ol>
       <div className="anim__controls">
-        <button type="button" className="iconbtn" onClick={prev} aria-label="Étape précédente">
+        {started && atEnd && !playing ? (
+          <button type="button" className="anim__again" onClick={toggle}>
+            <Icon name="refresh" />
+            Revoir
+          </button>
+        ) : (
+          <button type="button" className="iconbtn anim__play" onClick={toggle} aria-label={playing ? "Mettre en pause" : "Lire"} data-tip={playing ? "Pause" : "Lire"}>
+            <Icon name={playing ? "pause" : "playSolid"} />
+          </button>
+        )}
+        <button type="button" className="iconbtn" onClick={prev} aria-label="Revenir à l’étape précédente" data-tip="Étape précédente">
           <Icon name="stepBack" />
         </button>
-        <button type="button" className="iconbtn anim__play" onClick={toggle} aria-label={playing ? "Pause" : atEnd && started ? "Revoir depuis le début" : "Lecture"}>
-          <Icon name={playing ? "pause" : atEnd && started ? "refresh" : "playSolid"} />
-        </button>
-        <button type="button" className="iconbtn" onClick={next} aria-label="Étape suivante">
+        <button type="button" className="iconbtn" onClick={next} aria-label="Passer à l’étape suivante" data-tip="Étape suivante">
           <Icon name="stepForward" />
         </button>
-        <div className="anim__track">
-          <input
-            type="range"
-            min={0}
-            max={duration}
-            step={0.05}
-            value={t}
-            aria-label="Position dans la lecture"
-            aria-valuetext={`${clock(t)} sur ${clock(duration)}, étape ${cur + 1} : ${step.title}`}
-            onChange={(e: ChangeEvent<HTMLInputElement>) => seek(Number(e.target.value), playing)}
-          />
-          <span className="anim__ticks" aria-hidden="true">
-            {steps.slice(1).map((s) => (
-              <i key={s.at} style={{ left: `${(s.at / duration) * 100}%` }} />
-            ))}
-          </span>
-        </div>
         <span className="anim__time">
-          {clock(t)} / {clock(duration)}
+          {clock(started ? t : 0)} / {clock(duration)}
         </span>
-      </div>
-      <div className="anim__opts">
-        <label>
-          <input type="checkbox" checked={stepwise} onChange={(e: ChangeEvent<HTMLInputElement>) => setStepwise(e.target.checked)} />
-          Pause après chaque étape
-        </label>
         <button
           type="button"
           className="anim__speed"
           onClick={() => setSpeed(SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length])}
-          aria-label={`Vitesse de lecture : ${String(speed).replace(".", ",")} fois`}
+          aria-label={`Changer la vitesse, actuellement ${speedLabel.replace("×", " fois")}`}
+          data-tip="Vitesse"
+          data-tip-align="end"
         >
-          {String(speed).replace(".", ",")}×
+          {speedLabel}
         </button>
-        <button type="button" className="linkbtn anim__fs" onClick={fullscreen}>
+        <button type="button" className="iconbtn" onClick={fullscreen} aria-label={full ? "Quitter le plein écran" : "Afficher en plein écran"} data-tip={full ? "Quitter le plein écran" : "Plein écran"} data-tip-align="end">
           <Icon name={full ? "shrink" : "expand"} />
-          {full ? "Quitter le plein écran" : "Plein écran"}
         </button>
-        {VIDEOS.has(scene.id) && (
-          <a className="anim__dl" href={`videos/${scene.id}.mp4`} download>
-            <Icon name="download" />
-            Vidéo MP4
-          </a>
-        )}
       </div>
-      <ol className="anim__steps" aria-label="Étapes">
-        {steps.map((s, i) => (
-          <li key={s.at}>
-            <button type="button" aria-current={started && i === cur ? "step" : undefined} className={started && i < cur ? "is-done" : undefined} onClick={() => seek(s.at, true)}>
-              <i>{i + 1}</i>
-              {s.title}
-            </button>
-          </li>
-        ))}
-      </ol>
       <details className="anim__transcript">
         <summary>Texte de chaque étape</summary>
         <ol>
@@ -202,6 +197,12 @@ function Player({ scene, caption }: { scene: Scene; caption?: ReactNode }) {
             </li>
           ))}
         </ol>
+        {VIDEOS.has(scene.id) && (
+          <a className="anim__dl" href={`videos/${scene.id}.mp4`} download>
+            <Icon name="download" />
+            Télécharger la vidéo (MP4)
+          </a>
+        )}
       </details>
       {caption && <figcaption>{caption}</figcaption>}
     </figure>

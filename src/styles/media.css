@@ -197,9 +197,18 @@ html:not(.js) .fig__zoom {
 .anim__head {
   display: flex;
   align-items: baseline;
+  justify-content: space-between;
   gap: 0.6rem;
-  padding: 0.7rem 1rem 0.2rem;
+  padding: 0.75rem 1rem 0.25rem;
+}
+.anim__head p {
+  margin: 0;
   font: 700 var(--fs-ui) / 1.35 var(--f-ui);
+}
+.anim__count {
+  font: 600 var(--fs-small) / 1.3 var(--f-ui);
+  color: var(--ink-3);
+  white-space: nowrap;
 }
 .anim__stage {
   position: relative;
@@ -210,13 +219,18 @@ html:not(.js) .fig__zoom {
   width: 100%;
   height: auto;
   max-height: 70vh;
+  transition: opacity 0.3s ease-out;
+}
+/* Avant la lecture : l'image finale en filigrane, un seul bouton au centre */
+.anim.is-poster .anim__stage > svg {
+  opacity: 0.22;
 }
 .anim__poster {
   position: absolute;
   inset: 0;
   display: grid;
   place-items: center;
-  background: color-mix(in srgb, var(--paper) 35%, transparent);
+  background: transparent;
   border: 0;
   cursor: pointer;
   color: var(--ink);
@@ -225,44 +239,134 @@ html:not(.js) .fig__zoom {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  padding: 0.75rem 1.3rem 0.75rem 1rem;
+  padding: 0.8rem 1.4rem 0.8rem 1.1rem;
   border-radius: 999px;
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--pen);
+  color: #fff;
   font: 700 var(--fs-ui) / 1.2 var(--f-ui);
-  box-shadow: var(--shadow-float);
-  transition: transform 0.15s;
+  box-shadow: var(--shadow-btn);
+  transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
+}
+[data-theme="dark"] .anim__poster span {
+  color: #121418;
 }
 .anim__poster:hover span,
 .anim__poster:focus-visible span {
-  transform: scale(1.04);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-btn-hi);
 }
 .anim__poster .icon {
-  width: 1.5rem;
-  height: 1.5rem;
+  width: 1.4rem;
+  height: 1.4rem;
+}
+/* Fin : le bouton de lecture devient « Revoir », sans rien poser sur l'image */
+.anim__again {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0 1.05rem 0 0.85rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font: 700 var(--fs-small) / 1 var(--f-ui);
+  cursor: pointer;
+  animation: replay-in 0.3s ease-out both;
+}
+.anim__again:hover {
+  background: var(--pen);
+}
+.anim__again .icon {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+@keyframes replay-in {
+  from {
+    opacity: 0;
+  }
 }
 .anim__caption {
-  min-height: 3.2em;
+  min-height: 4.4em;
   margin: 0;
-  padding: 0.55rem 1rem;
+  padding: 0.65rem 1rem;
   border-top: 1px solid var(--rule);
   background: var(--sunk);
-  font: 400 var(--fs-ui) / 1.45 var(--f-ui);
+  font: 400 var(--fs-ui) / 1.5 var(--f-ui);
 }
 .anim__caption b {
-  margin-right: 0.35rem;
+  margin-right: 0.2rem;
+}
+/* Barre de progression découpée en étapes : chaque segment se remplit, un clic y revient */
+.anim__segs {
+  list-style: none;
+  display: flex;
+  gap: 0.35rem;
+  margin: 0 !important;
+  padding: 0.75rem 1rem 0.2rem !important;
+}
+.anim__segs li {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0 !important;
+}
+.anim__segs button {
+  display: grid;
+  gap: 0.4rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.35rem 0 0.2rem;
+  border: 0;
+  background: none;
+  color: var(--ink-3);
+  text-align: left;
+  cursor: pointer;
+}
+.anim__bar {
+  display: block;
+  height: 0.35rem;
+  border-radius: 999px;
+  background: var(--rule);
+  overflow: hidden;
+}
+.anim__bar > span {
+  display: block;
+  height: 100%;
+  background: var(--pen);
+  transform-origin: left center;
+}
+.anim__segs button:hover .anim__bar {
+  background: var(--rule-strong);
+}
+.anim__seglabel {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  min-width: 0;
+  font: 600 var(--fs-small) / 1.25 var(--f-ui);
+}
+.anim__seglabel i {
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+}
+.anim__seglabel span {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.anim__segs button[aria-current="step"] {
+  color: var(--ink);
 }
 .anim__controls {
-  display: grid;
-  grid-template-columns: auto auto auto 1fr auto;
+  display: flex;
   align-items: center;
-  gap: 0.25rem 0.5rem;
-  padding: 0.45rem 0.7rem;
-  border-top: 1px solid var(--rule);
+  gap: 0.35rem;
+  padding: 0.35rem 0.7rem 0.55rem;
 }
 .anim__controls .iconbtn {
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
 }
 .anim__play {
   background: var(--ink);
@@ -271,121 +375,42 @@ html:not(.js) .fig__zoom {
 }
 .anim__play:hover {
   background: var(--pen);
-}
-.anim__track {
-  position: relative;
-  display: flex;
-  align-items: center;
-  min-width: 6rem;
-}
-.anim__track input {
-  width: 100%;
-  margin: 0;
-  accent-color: var(--pen);
-  height: 2.2rem;
-  cursor: pointer;
-}
-.anim__ticks {
-  position: absolute;
-  inset: auto 0.45rem 0.25rem;
-  height: 0.5rem;
-  pointer-events: none;
-}
-.anim__ticks i {
-  position: absolute;
-  top: 0;
-  width: 2px;
-  height: 100%;
-  background: var(--ink-3);
+  color: var(--paper);
 }
 .anim__time {
+  margin-left: 0.4rem;
   font: 600 var(--fs-small) / 1 var(--f-ui);
   color: var(--ink-2);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-.anim__opts {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.3rem 0.9rem;
-  padding: 0.1rem 1rem 0.6rem;
-  font: 600 var(--fs-small) / 1.3 var(--f-ui);
-  color: var(--ink-2);
-}
-.anim__opts label {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  cursor: pointer;
-}
-.anim__opts input {
-  accent-color: var(--pen);
-  width: 1.05rem;
-  height: 1.05rem;
-}
 .anim__speed {
-  min-width: 3.2rem;
-  padding: 0.35rem 0.6rem;
-  border: 1.5px solid var(--rule-strong);
-  border-radius: 999px;
-  background: var(--paper);
-  color: var(--ink);
+  margin-left: auto;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.6rem;
+  border: 1px solid transparent;
+  border-radius: var(--r-ctrl);
+  background: transparent;
+  color: var(--ink-2);
   font: 700 var(--fs-small) / 1 var(--f-ui);
+  font-variant-numeric: tabular-nums;
   cursor: pointer;
+}
+.anim__speed:hover {
+  background: var(--sunk);
+  border-color: var(--rule);
+  color: var(--ink);
 }
 .anim__dl {
-  margin-left: auto;
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
+  margin-top: 0.3rem;
 }
 .anim__dl .icon {
   width: 1.1rem;
   height: 1.1rem;
-}
-.anim__steps {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  margin: 0 !important;
-  padding: 0.2rem 1rem 0.8rem !important;
-}
-.anim__steps li {
-  margin: 0 !important;
-}
-.anim__steps button {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.3rem 0.7rem 0.3rem 0.35rem;
-  border: 1.5px solid var(--rule-strong);
-  border-radius: 999px;
-  background: var(--paper);
-  color: var(--ink-2);
-  font: 600 var(--fs-small) / 1.2 var(--f-ui);
-  cursor: pointer;
-}
-.anim__steps button i {
-  display: grid;
-  place-items: center;
-  width: 1.4rem;
-  height: 1.4rem;
-  border-radius: 50%;
-  background: var(--sunk);
-  font-style: normal;
-  font-size: 0.78rem;
-}
-.anim__steps button[aria-current="step"] {
-  border-color: var(--ink);
-  color: var(--ink);
-  background: var(--pen-wash);
-}
-.anim__steps button[aria-current="step"] i,
-.anim__steps button.is-done i {
-  background: var(--ink);
-  color: var(--paper);
 }
 .anim__transcript {
   border-top: 1px solid var(--rule);
@@ -419,22 +444,20 @@ html:not(.js) .fig__zoom {
   place-items: center;
 }
 .anim:fullscreen .anim__stage > svg {
-  max-height: calc(100vh - 14rem);
+  max-height: calc(100vh - 15rem);
 }
 /* Sans JavaScript : l'image finale et le texte de l'animation restent lisibles. */
 html:not(.js) .anim__poster,
 html:not(.js) .anim__controls,
-html:not(.js) .anim__opts,
-html:not(.js) .anim__steps {
+html:not(.js) .anim__segs {
   display: none;
 }
+html:not(.js) .anim.is-poster .anim__stage > svg {
+  opacity: 1;
+}
+/* Téléphone : numéros d'étape seulement, le titre est dans la légende */
 @media (max-width: 520px) {
-  .anim__controls {
-    grid-template-columns: auto auto auto 1fr;
-  }
-  .anim__time {
-    grid-column: 1 / -1;
-    justify-self: end;
-    order: 5;
+  .anim__seglabel span {
+    display: none;
   }
 }

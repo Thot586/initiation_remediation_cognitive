@@ -5,6 +5,7 @@ import { parseRoute, routeHref } from "../../lib/router";
 import { useAppState } from "../../lib/store";
 import { PageInfoProvider } from "../../components/content/contexts";
 import { Warmup } from "../../components/learning/widgets/Warmup";
+import { PathMap } from "../../components/learning/PathMap";
 import { ButtonLink, ButtonRow } from "../../components/ui/Button";
 import { TrailSheet } from "../Trail";
 import { TAB_LABELS } from "./ChapterPage";
@@ -46,6 +47,17 @@ export function Home() {
           </ButtonRow>
         </div>
         <TrailSheet />
+      </section>
+
+      <section className="sheet parcours-sheet" aria-labelledby="parcours-title">
+        <div className="sheet__head">
+          <h2 id="parcours-title">Le parcours</h2>
+          <p className="small">
+            Deux parties qui se répondent : la première installe le cadre (pourquoi et comment on accompagne le rétablissement), la seconde détaille un outil
+            central de ce cadre, la remédiation cognitive.
+          </p>
+        </div>
+        <PathMap />
       </section>
 
       <section className="sheet warmup-sheet" aria-labelledby="warmup-title">

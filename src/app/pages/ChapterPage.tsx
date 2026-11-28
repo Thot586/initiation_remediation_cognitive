@@ -41,38 +41,43 @@ export function ChapterPage({ id, tab }: { id: string; tab: TabKey | null }) {
     <PageInfoProvider value={info}>
       <article className="chapter" aria-labelledby={`${id}-title`}>
         <header className="chead">
-          <Token shape={ch.shape} color={ch.color} className="chead__token" />
+          <Token shape={ch.shape} color={ch.color} state={status} className="chead__token" />
           <p className="chead__part">
-            Partie {ch.part === 1 ? "I" : "II"}, chapitre {ch.n}
+            Partie {ch.part === 1 ? "I" : "II"}, chapitre {ch.n} sur {chapters.length}
           </p>
           <h1 id={`${id}-title`} tabIndex={-1}>
             {ch.title}
           </h1>
-          <p className="chead__desc">{ch.desc}</p>
           <p className="chead__meta">
             <span>
               <Icon name="clock" />
-              Durée indicative : {ch.time}
+              {ch.time}
             </span>
             <span className={`chead__status is-${status}`}>
-              {status === "done" ? `Chapitre terminé, meilleur score ${post ? pctLabel(post.best) : ""}` : status === "half" ? "Chapitre commencé" : "Chapitre à découvrir"}
+              {status === "done" ? `Terminé, meilleur score ${post ? pctLabel(post.best) : ""}` : status === "half" ? "Commencé" : "À découvrir"}
             </span>
           </p>
         </header>
 
-        <nav className="stepper" aria-label="Étapes du chapitre">
+        <nav className="ctabs" aria-label="Étapes du chapitre">
           <ol>
-            {TAB_KEYS.map((k, i) => (
-              <li key={k} data-visited={visited?.[k] ? "true" : "false"}>
-                <a href={routeHref(`${id}-${k}`)} aria-current={k === current ? "step" : undefined}>
-                  <span className="stepper__n">{i + 1}</span>
-                  <span className="stepper__label">
-                    {TAB_LABELS[k]}
-                    <span className="stepper__hint">{TAB_HINTS[k]}</span>
-                  </span>
-                </a>
-              </li>
-            ))}
+            {TAB_KEYS.map((k, i) => {
+              const seen = !!visited?.[k] && k !== current;
+              return (
+                <li key={k}>
+                  <a href={routeHref(`${id}-${k}`)} aria-current={k === current ? "page" : undefined} data-seen={seen ? "true" : undefined}>
+                    <span className="ctabs__n" aria-hidden="true">
+                      {seen ? <Icon name="check" /> : i + 1}
+                    </span>
+                    <span className="ctabs__label">{TAB_LABELS[k]}</span>
+                    <span className="visually-hidden">
+                      , {TAB_HINTS[k]}
+                      {seen ? ", déjà vu" : ""}
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
           </ol>
         </nav>
 

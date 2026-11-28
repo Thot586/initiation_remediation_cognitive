@@ -1,9 +1,8 @@
 import { useMemo, type ReactNode } from "react";
-import { chapters } from "../data";
 import { buildDeck, dueCards } from "../lib/leitner";
-import { chapterStatus, useAppState } from "../lib/store";
+import { setTheme, useAppState } from "../lib/store";
 import { cx, pct, pctLabel } from "../lib/text";
-import { useIsMac } from "../lib/hooks";
+import { useIsMac, useMediaQuery } from "../lib/hooks";
 import type { Shape, TokenColor } from "../types";
 import { Icon } from "../components/ui/Icon";
 import { shapeElement, Token, tokenFill } from "../components/ui/Token";
@@ -12,11 +11,10 @@ import { routeHref } from "../lib/router";
 
 /* ---------------------------------------------------------------- barre du haut */
 export function TopBar({ navOpen, onMenu, onSearch, onSettings }: { navOpen: boolean; onMenu: () => void; onSearch: () => void; onSettings: () => void }) {
-  const s = useAppState((x) => x);
   const mac = useIsMac();
   return (
     <header className="topbar">
-      <button type="button" className="iconbtn topbar__menu" aria-label={navOpen ? "Fermer le sommaire" : "Ouvrir le sommaire"} aria-expanded={navOpen} aria-controls="sidebar" onClick={onMenu}>
+      <button type="button" className="iconbtn topbar__menu" aria-label={navOpen ? "Fermer le sommaire" : "Ouvrir le sommaire"} aria-expanded={navOpen} aria-controls="sidebar" onClick={onMenu} data-tip={navOpen ? "Fermer le sommaire" : "Sommaire"} data-tip-align="start">
         <Icon name={navOpen ? "close" : "menu"} />
       </button>
       <a href={routeHref("accueil")} className="brand">
@@ -24,27 +22,29 @@ export function TopBar({ navOpen, onMenu, onSearch, onSettings }: { navOpen: boo
         <span className="brand__long">Initiation à la remédiation cognitive</span>
         <span className="brand__short">Remédiation cognitive</span>
       </a>
-      <ol className="topbar__trail" aria-label="Avancement des chapitres">
-        {chapters.map((c) => {
-          const st = chapterStatus(s, c.id);
-          return (
-            <li key={c.id}>
-              <a href={routeHref(`${c.id}-avant`)} title={`Chapitre ${c.n}. ${c.short}`}>
-                <Token shape={c.shape} color={c.color} state={st} label={`Chapitre ${c.n}, ${st === "done" ? "terminé" : st === "half" ? "commencé" : "à faire"}`} />
-              </a>
-            </li>
-          );
-        })}
-      </ol>
-      <button type="button" className="searchbtn" onClick={onSearch} aria-label="Rechercher dans le module">
+      <button type="button" className="searchbtn" onClick={onSearch} aria-label="Rechercher dans le module" data-tip="Rechercher" data-tip-align="end">
         <Icon name="search" />
         <span className="searchbtn__label">Rechercher</span>
         <kbd>{mac ? "⌘ K" : "Ctrl K"}</kbd>
       </button>
-      <button type="button" className="iconbtn" aria-label="Réglages" onClick={onSettings}>
+      <ThemeToggle />
+      <button type="button" className="iconbtn" aria-label="Ouvrir les réglages" onClick={onSettings} data-tip="Réglages" data-tip-align="end">
         <Icon name="settings" />
       </button>
     </header>
+  );
+}
+
+/** Bascule clair / sombre en un clic ; le réglage « comme l'appareil » reste dans les réglages. */
+function ThemeToggle() {
+  const theme = useAppState((x) => x.theme);
+  const systemDark = useMediaQuery("(prefers-color-scheme: dark)");
+  const dark = theme === "dark" || (theme === "auto" && systemDark);
+  const label = dark ? "Passer en mode clair" : "Passer en mode sombre";
+  return (
+    <button type="button" className="iconbtn" aria-label={label} data-tip={dark ? "Mode clair" : "Mode sombre"} data-tip-align="end" onClick={() => setTheme(dark ? "light" : "dark")}>
+      <Icon name={dark ? "sun" : "moon"} />
+    </button>
   );
 }
 

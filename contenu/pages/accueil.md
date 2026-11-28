@@ -2,16 +2,6 @@
 titre: Accueil
 ---
 
-## À qui s’adresse ce module ?
-
-Aux professionnels qui débutent en réhabilitation psychosociale : infirmiers, internes, psychologues, ergothérapeutes, éducateurs, travailleurs sociaux, médiateurs de santé-pairs, médecins. Aucun prérequis n’est nécessaire. Les professionnels plus expérimentés peuvent passer directement aux chapitres qui les intéressent : chaque chapitre se suffit à lui-même.
-
-## Le parcours
-
-Deux parties qui se répondent : la première installe le cadre (pourquoi et comment on accompagne le rétablissement), la seconde détaille un outil central de ce cadre, la remédiation cognitive.
-
-::parcours
-
 ## Comment travailler avec ce module
 
 :::etapes
@@ -23,6 +13,10 @@ Deux parties qui se répondent : la première installe le cadre (pourquoi et com
 :::
 
 Au fil du parcours, les notions et vos erreurs alimentent des [révisions espacées](revisions). Un [bilan intermédiaire](bilan1) clôt la partie I et une [évaluation finale notée sur 100](final) clôt le module.
+
+## À qui s’adresse ce module ?
+
+Aux professionnels qui débutent en réhabilitation psychosociale : infirmiers, internes, psychologues, ergothérapeutes, éducateurs, travailleurs sociaux, médiateurs de santé-pairs, médecins. Aucun prérequis n’est nécessaire. Les professionnels plus expérimentés peuvent passer directement aux chapitres qui les intéressent : chaque chapitre se suffit à lui-même.
 
 :::encadre[À savoir avant de commencer]{ton=attention}
 Les situations cliniques présentées sont fictives : toute ressemblance avec des personnes réelles serait fortuite. Ce module est une initiation : il ne remplace ni une formation diplômante (par exemple le diplôme universitaire de remédiation cognitive[@duRC]) ni la formation spécifique exigée pour animer un programme.
