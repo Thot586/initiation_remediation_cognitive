@@ -7,7 +7,8 @@ import { existsSync } from "node:fs";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
-import { esbuildContent } from "./content-plugin.mjs";
+import { esbuildContent, searchScript } from "./content-plugin.mjs";
+import { compileContent } from "../markdown/compile.mjs";
 import { checkContent } from "../tools/check/content.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -20,7 +21,7 @@ const common = {
   jsx: "automatic",
   charset: "utf8",
   legalComments: "none",
-  loader: { ".woff": "dataurl", ".woff2": "dataurl", ".svg": "text" },
+  loader: { ".woff": "dataurl", ".woff2": "dataurl", ".svg": "text", ".png": "dataurl" },
   plugins: [esbuildContent(root)],
   logLevel: "warning"
 };
@@ -56,6 +57,10 @@ const cssFile = `assets/app.${hash(css)}.css`;
 await mkdir(path.join(out, "assets"), { recursive: true });
 await writeFile(path.join(out, jsFile), js);
 await writeFile(path.join(out, cssFile), css);
+// Index de recherche : chargé seulement quand on ouvre la recherche (un script, pas fetch : marche aussi en file://).
+const searchJs = searchScript(compileContent(path.join(root, "contenu")).content.search);
+const searchFile = `assets/recherche.${hash(searchJs)}.js`;
+await writeFile(path.join(out, searchFile), searchJs);
 for (const f of await readdir(path.join(tmp, "client"))) {
   if (!/\.(js|css)$/.test(f)) await cp(path.join(tmp, "client", f), path.join(out, "assets", f));
 }
@@ -67,20 +72,24 @@ await build({
   outfile: path.join(tmp, "ssr.cjs"),
   platform: "node",
   format: "cjs",
-  loader: { ...common.loader, ".css": "empty", ".woff": "empty", ".woff2": "empty" },
+  loader: { ...common.loader, ".css": "empty", ".woff": "empty", ".woff2": "empty", ".png": "empty" },
   define: { "process.env.NODE_ENV": '"production"' }
 });
 const ssr = createRequire(import.meta.url)(path.join(tmp, "ssr.cjs"));
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-// Avant l'affichage : thème et taille de texte choisis, et marqueur « js » (sans JavaScript, la page reste lisible).
-const boot = `(function(){var d=document.documentElement;d.classList.add("js");try{var s=JSON.parse(localStorage.getItem("rc-initiation-v2")||localStorage.getItem("rc-initiation-v1")||"{}");var t=s.theme||"auto";var dark=t==="dark"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);d.dataset.theme=dark?"dark":"light";if(s.scale)d.style.setProperty("--user-scale",String(s.scale))}catch(e){}})();`;
+// Passage d'une page à l'autre : sens du parcours (chapitre et étape suivants ou précédents),
+// lu dans les adresses de départ et d'arrivée, pour que le contenu glisse du bon côté.
+const passage = `addEventListener("pagereveal",function(e){var v=e.viewTransition;if(!v||!v.types)return;try{var a=window.navigation&&navigation.activation,f=(a&&a.from&&a.from.url)||document.referrer,t=location.href,k=["avant","cours","exercer","verifier","sources"],r=function(u){var m=/\\/ch(\\d+)-([a-z]+)\\.html/.exec(u||"");return m?m[1]*10+k.indexOf(m[2]):-1},x=r(f),y=r(t);if(x>=0&&y>=0&&x!==y)v.types.add(y>x?"avant":"arriere")}catch(e){}});`;
+// Avant l'affichage : thème et taille de texte choisis, marqueur « js » (sans JavaScript, la page reste lisible),
+// et « revu » si l'accueil a déjà été ouvert pendant la session (les jetons du parcours ne se reposent pas à chaque retour).
+const boot = `(function(){var d=document.documentElement;d.classList.add("js");try{var s=JSON.parse(localStorage.getItem("rc-initiation-v2")||localStorage.getItem("rc-initiation-v1")||"{}");var t=s.theme||"auto";var dark=t==="dark"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);d.dataset.theme=dark?"dark":"light";if(s.scale)d.style.setProperty("--user-scale",String(s.scale))}catch(e){}try{if(sessionStorage.getItem("rc-vu"))d.dataset.revu="";if(/(^|\\/)(index\\.html)?$/.test(location.pathname))sessionStorage.setItem("rc-vu","1")}catch(e){}})();${passage}`;
 
 // Le script de l'application est chargé juste après le premier affichage : le texte apparaît sans attendre.
 const start = `requestAnimationFrame(function(){setTimeout(function(){var s=document.createElement("script");s.src="${jsFile}";document.body.appendChild(s)},0)});`;
 
 const page = (id, r) => `<!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-recherche="${searchFile}">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -112,7 +121,7 @@ if (existsSync(path.join(root, "public"))) await cp(path.join(root, "public"), o
 
 await rm(tmp, { recursive: true, force: true });
 const kb = (n) => (n / 1024).toFixed(0) + " Ko";
-console.log(`dist/ : ${ssr.routes.length} pages (${kb(total)} de HTML), ${jsFile} ${kb(Buffer.byteLength(js))}, ${cssFile} ${kb(Buffer.byteLength(css))}`);
+console.log(`dist/ : ${ssr.routes.length} pages (${kb(total)} de HTML), ${jsFile} ${kb(Buffer.byteLength(js))}, ${cssFile} ${kb(Buffer.byteLength(css))}, ${searchFile} ${kb(Buffer.byteLength(searchJs))}`);
 const inputs = Object.entries(client.metafile.inputs)
   .map(([file, info]) => [file.replace(/^.*node_modules\//, "node_modules/"), info.bytes])
   .sort((a, b) => b[1] - a[1])

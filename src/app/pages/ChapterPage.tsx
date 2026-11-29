@@ -26,6 +26,8 @@ export function ChapterPage({ id, tab }: { id: string; tab: TabKey | null }) {
   const status = useAppState((s) => chapterStatus(s, id));
   const visited = useAppState((s) => s.tabs[id]);
   const post = useAppState((s) => s.quizzes[`${id}-post`]);
+  // Repère dans le module : une lettre par chapitre (d terminé, h commencé, e à faire), chaîne stable pour le magasin.
+  const marks = useAppState((s) => chapters.map((c) => chapterStatus(s, c.id)[0]).join(""));
   useEffect(() => {
     markTab(id, current);
     setResume(`${id}-${current}`);
@@ -70,6 +72,11 @@ export function ChapterPage({ id, tab }: { id: string; tab: TabKey | null }) {
             <span className={`chead__status is-${status}`}>
               {status === "done" ? `Terminé, meilleur score ${post ? pctLabel(post.best) : ""}` : status === "half" ? "Commencé" : "À découvrir"}
             </span>
+            <span className="chead__repere" aria-hidden="true" title={`Chapitre ${ch.n} sur ${chapters.length}`}>
+              {chapters.map((c, i) => (
+                <i key={c.id} data-st={marks[i]} className={cx(c.id === id && "is-here", i > 0 && c.part !== chapters[i - 1].part && "is-part")} />
+              ))}
+            </span>
           </p>
         </header>
 
@@ -89,6 +96,7 @@ export function ChapterPage({ id, tab }: { id: string; tab: TabKey | null }) {
                       {seen ? <Icon name="check" /> : i + 1}
                     </span>
                     <span className="ctabs__label">{TAB_LABELS[k]}</span>
+                    {k === current && <span className="ctabs__mark" aria-hidden="true" />}
                     <span className="visually-hidden">
                       , {TAB_HINTS[k]}
                       {seen ? ", déjà vu" : ""}

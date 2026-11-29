@@ -1,0 +1,107 @@
+/* ==================================================================
+   Passage d'une page à l'autre
+   Chaque étape est une vraie page HTML : le navigateur enchaîne les deux
+   pages par un fondu court (View Transitions entre documents). La barre du
+   haut, le sommaire et l'en-tête du chapitre restent immobiles ; seul le
+   contenu change, en glissant légèrement dans le sens du parcours, et le
+   trait de l'onglet actif se déplace jusqu'à l'onglet choisi.
+   Sans préférence « animations réduites » seulement ; les navigateurs qui
+   ne connaissent pas ce mécanisme changent de page comme avant.
+   ================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+.topbar {
+  view-transition-name: barre;
+}
+@media (min-width: 1100px) {
+  .sidebar {
+    view-transition-name: sommaire;
+  }
+}
+main {
+  view-transition-name: contenu;
+}
+.chead {
+  view-transition-name: entete;
+}
+.ctabs {
+  view-transition-name: onglets;
+}
+.ctabs__mark {
+  view-transition-name: trait;
+}
+
+/* Ce qui ne bouge pas : aucune animation, l'image nouvelle remplace l'ancienne. */
+::view-transition-group(barre),
+::view-transition-group(sommaire) {
+  animation: none;
+}
+::view-transition-old(barre),
+::view-transition-old(sommaire) {
+  display: none;
+}
+::view-transition-new(barre),
+::view-transition-new(sommaire) {
+  animation: none;
+}
+
+/* Le fond de page est identique d'une page à l'autre : pas de fondu visible. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.2s;
+}
+
+/* Le trait de l'onglet glisse vers l'onglet choisi. */
+::view-transition-group(trait) {
+  animation-duration: 0.32s;
+  animation-timing-function: var(--ease);
+}
+
+/* L'en-tête et les onglets se fondent sur place s'ils changent (autre chapitre). */
+::view-transition-group(entete),
+::view-transition-group(onglets) {
+  animation-duration: 0.26s;
+  animation-timing-function: var(--ease);
+}
+
+/* Le contenu : l'ancien s'efface vite, le nouveau arrive en douceur. */
+::view-transition-group(contenu) {
+  animation-duration: 0.3s;
+  animation-timing-function: var(--ease);
+}
+::view-transition-old(contenu) {
+  animation: passage-sortie 0.14s ease-in both;
+}
+::view-transition-new(contenu) {
+  animation: passage-entree 0.3s var(--ease) 0.04s both;
+}
+html:active-view-transition-type(avant) {
+  --passage-x: 22px;
+}
+html:active-view-transition-type(arriere) {
+  --passage-x: -22px;
+}
+
+@keyframes passage-sortie {
+  to {
+    opacity: 0;
+    transform: translateX(calc(-0.6 * var(--passage-x, 0px))) translateY(var(--passage-y, 0px));
+  }
+}
+@keyframes passage-entree {
+  from {
+    opacity: 0;
+    transform: translateX(var(--passage-x, 0px)) translateY(calc(-1 * var(--passage-y, 0px)));
+  }
+}
+/* Sans sens de parcours (accueil, glossaire…) : le nouveau contenu monte de quelques pixels. */
+html {
+  --passage-y: 0px;
+}
+html:active-view-transition:not(:active-view-transition-type(avant, arriere)) {
+  --passage-y: -8px;
+}

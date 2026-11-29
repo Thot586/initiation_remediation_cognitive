@@ -87,6 +87,40 @@
 .chead__status.is-done {
   color: var(--ok);
 }
+/* Repère : les douze chapitres en points, encrés quand ils sont terminés ; celui-ci cerclé. */
+.chead__meta .chead__repere {
+  gap: 4px;
+}
+.chead__repere i {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1.5px solid var(--rule-strong);
+  background: var(--paper);
+  transition:
+    background-color 0.3s,
+    border-color 0.3s;
+}
+.chead__repere i.is-part {
+  margin-left: 5px;
+}
+.chead__repere i[data-st="h"] {
+  border-color: var(--ink-3);
+  background: linear-gradient(90deg, var(--ink-3) 50%, var(--paper) 50%);
+}
+.chead__repere i[data-st="d"] {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+.chead__repere i.is-here {
+  width: 9px;
+  height: 9px;
+  margin-inline: 2px;
+  box-shadow:
+    0 0 0 2px var(--paper),
+    0 0 0 3.5px var(--pen);
+}
 /* Écran large : le jeton du chapitre en grand, à gauche du titre */
 @media (min-width: 720px) {
   .chead__token {
@@ -181,8 +215,8 @@
   white-space: nowrap;
   transition: color 0.15s ease-out;
 }
-.ctabs a::after {
-  content: "";
+/* Trait sous l'onglet actif : un élément à part, pour qu'il glisse d'un onglet à l'autre au changement de page. */
+.ctabs__mark {
   position: absolute;
   left: 0.4rem;
   right: 0.4rem;
@@ -190,8 +224,6 @@
   height: 3px;
   border-radius: 3px 3px 0 0;
   background: var(--pen);
-  transform: scaleX(0);
-  transition: transform 0.2s ease-out;
 }
 .ctabs a:hover {
   color: var(--ink);
@@ -199,9 +231,6 @@
 }
 .ctabs a[aria-current="page"] {
   color: var(--ink);
-}
-.ctabs a[aria-current="page"]::after {
-  transform: scaleX(1);
 }
 .ctabs__n {
   display: inline-grid;
@@ -246,11 +275,6 @@
     border-radius: 50%;
     background: var(--ok);
     vertical-align: 0.12em;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ctabs a::after {
-    transition: none;
   }
 }
 .stepnav {
@@ -1105,7 +1129,7 @@ table.data td:first-child {
 .trail-sheet__node:focus-visible .trail-sheet__tok {
   filter: url(#trail-tk-shadow-hi);
 }
-/* Arrivée sur l'accueil, une fois par visite : les jetons se posent un à un le long du trait. */
+/* Arrivée sur l'accueil, une fois par session (html[data-revu] ensuite) : les jetons se posent un à un le long du trait. */
 .trail-sheet.is-entering .trail-sheet__node {
   animation: token-in 0.3s ease-out backwards;
   animation-delay: calc(var(--i) * 16ms);
@@ -1113,10 +1137,25 @@ table.data td:first-child {
 .trail-sheet.is-entering .trail-sheet__lines {
   animation: fade-in 0.3s ease-out backwards;
 }
+html[data-revu] .trail-sheet.is-entering .trail-sheet__node,
+html[data-revu] .trail-sheet.is-entering .trail-sheet__lines {
+  animation: none;
+}
 @media (prefers-reduced-motion: reduce) {
   .trail-sheet.is-entering .trail-sheet__node,
   .trail-sheet.is-entering .trail-sheet__lines {
     animation: none;
+  }
+}
+/* Le point que le nouveau tronçon vient d'atteindre : un seul rebond, une fois le trait dessiné. */
+.trail-sheet__node.is-reached .trail-sheet__tok {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: reached 0.55s var(--ease) var(--after, 0.6s) both;
+}
+@keyframes reached {
+  45% {
+    transform: scale(1.18);
   }
 }
 @keyframes token-in {

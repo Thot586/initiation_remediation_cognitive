@@ -1,7 +1,8 @@
-import { searchIndex } from "../content";
+import { titleOf } from "../content";
 import type { SearchEntry } from "../types";
 
-/* Recherche plein texte dans tout le module (index construit à partir du contenu). */
+/* Recherche plein texte dans tout le module. L'index (construit à partir du contenu) est un fichier à part,
+   chargé la première fois que l'on ouvre la recherche : les pages s'ouvrent sans le télécharger ni le préparer. */
 
 /** Normalisation caractère pour caractère : la position d'un mot reste la même que dans le texte d'origine. */
 const fold = (s: string) =>
@@ -11,7 +12,45 @@ const fold = (s: string) =>
     .toLowerCase()
     .replace(/[’'  ]/g, " ");
 
-const folded = searchIndex.map((e) => fold(e.text));
+type RawEntry = Omit<SearchEntry, "title">;
+let searchIndex: SearchEntry[] = [];
+let folded: string[] = [];
+let loading: Promise<void> | null = null;
+
+const ready = (raw: RawEntry[]) => {
+  searchIndex = raw.map((e) => ({ ...e, title: titleOf(e.page) }));
+  folded = searchIndex.map((e) => fold(e.text));
+};
+
+/** Charge l'index une fois (script désigné par <html data-recherche>, ou déjà posé dans la page en développement). */
+export function loadSearch(): Promise<void> {
+  if (loading) return loading;
+  const w = window as unknown as { __rcRecherche?: RawEntry[] };
+  loading = new Promise<void>((resolve, reject) => {
+    if (w.__rcRecherche) {
+      ready(w.__rcRecherche);
+      resolve();
+      return;
+    }
+    const src = document.documentElement.dataset.recherche;
+    if (!src) {
+      reject(new Error("Index de recherche introuvable"));
+      return;
+    }
+    const tag = document.createElement("script");
+    tag.src = src;
+    tag.onload = () => {
+      ready(w.__rcRecherche ?? []);
+      resolve();
+    };
+    tag.onerror = () => reject(new Error("Index de recherche indisponible"));
+    document.head.appendChild(tag);
+  }).catch((e: unknown) => {
+    loading = null; // nouvel essai à la prochaine ouverture
+    throw e;
+  });
+  return loading;
+}
 
 export interface Hit {
   entry: SearchEntry;

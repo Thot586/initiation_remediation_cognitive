@@ -1,0 +1,60 @@
+/* ==================================================================
+   Matière du cahier
+   Un grain très léger sur le bureau (papier en clair, craie sur l'ardoise
+   en sombre) ; la feuille et les pièces posées dessus (étiquettes, cases
+   du tableau de bord, fiche « L'essentiel ») restent lisses.
+   Le grain est une petite image (scripts/make-grain.py), pas un filtre :
+   il ne coûte presque rien à peindre. Retiré en contraste renforcé et à
+   l'impression (voir impression.css).
+   ================================================================== */
+:root {
+  --grain: url("../assets/grain.png");
+}
+body {
+  background-image: var(--grain);
+}
+
+/* Une seconde feuille dépasse sous la page de cours, comme dans un cahier posé sur la pile.
+   Jamais inclinée (elle déborderait sur téléphone) ; seulement quand la page est une feuille détachée. */
+@media (min-width: 720px) {
+  .chapter,
+  .page {
+    position: relative;
+  }
+  .chapter::after,
+  .page::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 0.9rem;
+    right: 0.9rem;
+    bottom: -0.45rem;
+    height: 3rem;
+    border-radius: 0 0 var(--r-card) var(--r-card);
+    /* Un ton sous la feuille du dessus : plus bas, donc un peu plus sombre, en clair comme en sombre */
+    background: color-mix(in srgb, var(--paper) 82%, var(--desk));
+    border: 1px solid color-mix(in srgb, var(--rule) 70%, transparent);
+    box-shadow: var(--shadow-rest);
+  }
+}
+
+/* « L'essentiel » : une fiche bristol posée sur la page, lisse, avec sa ligne rouge sous le titre. */
+.essentiel {
+  border: 0;
+  border-radius: var(--r-sheet);
+  background: var(--label);
+  box-shadow: var(--shadow-label);
+}
+.essentiel::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 3.35rem;
+  height: 1.5px;
+  background: var(--margin);
+  opacity: 0.85;
+}
+.essentiel > h2:first-child + * {
+  margin-top: 1.15rem;
+}

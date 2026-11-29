@@ -1,4 +1,4 @@
-import { useId, useRef, useState, type PointerEvent as RPointerEvent } from "react";
+import { useId, useLayoutEffect, useRef, useState, type PointerEvent as RPointerEvent } from "react";
 import type { Answer, MatchQuestion, OrderQuestion, Question } from "../../types";
 import { matchChoices, TRUE_FALSE } from "../../lib/quiz";
 import { cx, stripTags } from "../../lib/text";
@@ -99,6 +99,29 @@ function OrderList({ q, value, onChange, locked, order }: QuestionViewProps & { 
   const list = useRef<HTMLOListElement>(null);
   const slots = useRef<{ top: number; bottom: number }[]>([]);
   const shown = preview ?? current;
+  const key = shown.join(",");
+
+  // Quand l'ordre change (glisser ou flèches), chaque étiquette glisse de son ancienne place à la nouvelle
+  // au lieu de sauter. Positions de mise en page (offsetTop) : indifférentes au défilement de la page.
+  const places = useRef(new Map<number, number>());
+  useLayoutEffect(() => {
+    const ol = list.current;
+    if (!ol) return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const next = new Map<number, number>();
+    Array.from(ol.children).forEach((el, i) => {
+      const li = el as HTMLElement;
+      const v = shown[i];
+      next.set(v, li.offsetTop);
+      const before = places.current.get(v);
+      if (still || before == null || Math.abs(before - li.offsetTop) < 1 || typeof li.animate !== "function") return;
+      li.animate([{ transform: `translateY(${before - li.offsetTop}px)` }, { transform: "none" }], {
+        duration: 220,
+        easing: "cubic-bezier(0.2, 0.7, 0.2, 1)"
+      });
+    });
+    places.current = next;
+  }, [key]);
 
   const move = (from: number, to: number) => {
     if (to < 0 || to >= current.length || from === to) return;

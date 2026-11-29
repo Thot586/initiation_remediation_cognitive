@@ -14,7 +14,8 @@ export function esbuildContent(root) {
       build.onLoad({ filter: /.*/, namespace: "contenu" }, () => {
         const r = compileContent(dir);
         if (r.errors.length) return { errors: r.errors.map((text) => ({ text })) };
-        return { contents: `export default ${JSON.stringify(r.content)};`, loader: "js", watchFiles: r.files };
+        // L'index de recherche n'est pas dans le script principal : fichier à part, chargé à la première recherche.
+        return { contents: `export default ${JSON.stringify({ ...r.content, search: [] })};`, loader: "js", watchFiles: r.files };
       });
     }
   };
@@ -33,7 +34,12 @@ export function viteContent(root) {
       if (id !== resolved) return null;
       const r = compileContent(dir);
       for (const e of r.errors) this.warn(e);
-      return `export default ${JSON.stringify(r.content)};`;
+      return `export default ${JSON.stringify({ ...r.content, search: [] })};`;
+    },
+    // En développement, l'index de recherche est posé directement dans la page.
+    transformIndexHtml() {
+      const r = compileContent(dir);
+      return [{ tag: "script", children: searchScript(r.content.search), injectTo: "head" }];
     },
     configureServer(server) {
       server.watcher.add(dir);
@@ -48,4 +54,9 @@ export function viteContent(root) {
       server.watcher.on("unlink", reload);
     }
   };
+}
+
+/** Script qui pose l'index de recherche sur window (JSON.parse : plus rapide à lire qu'un littéral d'objet). */
+export function searchScript(entries) {
+  return `window.__rcRecherche=JSON.parse(${JSON.stringify(JSON.stringify(entries)).replace(/</g, "\\u003c")});`;
 }

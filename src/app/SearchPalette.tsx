@@ -1,6 +1,6 @@
-import { useDeferredValue, useId, useMemo, useState, type ChangeEvent, type KeyboardEvent } from "react";
+import { useDeferredValue, useEffect, useId, useMemo, useState, type ChangeEvent, type KeyboardEvent } from "react";
 import { navigate } from "../lib/router";
-import { search, type Hit } from "../lib/search";
+import { loadSearch, search, type Hit } from "../lib/search";
 import { Icon } from "../components/ui/Icon";
 import { Modal } from "../components/ui/Modal";
 
@@ -19,7 +19,18 @@ function SearchBody({ onClose }: { onClose: () => void }) {
   const [q, setQ] = useState("");
   const [active, setActive] = useState(0);
   const deferred = useDeferredValue(q);
-  const hits = useMemo(() => search(deferred), [deferred]);
+  const [index, setIndex] = useState<"loading" | "ready" | "error">("loading");
+  useEffect(() => {
+    let live = true;
+    loadSearch().then(
+      () => live && setIndex("ready"),
+      () => live && setIndex("error")
+    );
+    return () => {
+      live = false;
+    };
+  }, []);
+  const hits = useMemo(() => (index === "ready" ? search(deferred) : []), [deferred, index]);
   const listId = useId();
   const go = (h: Hit) => {
     onClose();
@@ -59,7 +70,15 @@ function SearchBody({ onClose }: { onClose: () => void }) {
         />
       </div>
       <p className="small search__count" role="status">
-        {q.trim().length < 2 ? "Par exemple : transfert, PSI, emploi accompagné, ERF-CS." : hits.length ? `${hits.length}${hits.length === 40 ? " premiers" : ""} résultat(s).` : "Aucun résultat. Essayez un autre mot."}
+        {q.trim().length < 2
+          ? "Par exemple : transfert, PSI, emploi accompagné, ERF-CS."
+          : index === "loading"
+            ? "Préparation de la recherche…"
+            : index === "error"
+              ? "La recherche n’a pas pu se charger. Fermez puis rouvrez-la pour réessayer."
+              : hits.length
+                ? `${hits.length}${hits.length === 40 ? " premiers" : ""} résultat(s).`
+                : "Aucun résultat. Essayez un autre mot."}
       </p>
       <ul className="search__list" id={listId} role="listbox" aria-label="Résultats">
         {hits.map((h, i) => (

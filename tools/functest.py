@@ -113,6 +113,7 @@ with sync_playwright() as p:
     ta.fill("Une note de test")
     page.wait_for_timeout(300)  # l'enregistrement est différé de 150 ms
     page.reload()
+    page.wait_for_selector("html[data-ready]", state="attached")  # la note revient avec l'hydratation
     ok("note conservée après rechargement", page.locator("textarea.lined").first.input_value() == "Une note de test")
 
     go(page, "ch1-verifier")

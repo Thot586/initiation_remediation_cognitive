@@ -2,9 +2,10 @@ import { useMemo } from "react";
 import { chapters, selfItems } from "../../data";
 import { buildDeck, dueCards } from "../../lib/leitner";
 import { chapterStatus, firstScore, useAppState } from "../../lib/store";
-import { dateShort, pct, pctLabel } from "../../lib/text";
+import { cx, dateShort, pct, pctLabel } from "../../lib/text";
 import { Dumbbell, type DumbbellRow } from "../charts/Charts";
 import { ButtonLink } from "../ui/Button";
+import { Icon } from "../ui/Icon";
 import { Token } from "../ui/Token";
 import { SelfAssessment } from "./SelfAssessment";
 import { routeHref } from "../../lib/router";
@@ -39,6 +40,7 @@ export function ProgressHost() {
     before: s.self.before?.[i] ?? null,
     after: s.self.after?.[i] ?? null
   }));
+  const next = chapters.find((c) => chapterStatus(s, c.id) !== "done");
   const pos = firstScore(s, "pos");
   const bilan = s.quizzes.bilan1;
 
@@ -47,23 +49,57 @@ export function ProgressHost() {
       <dl className="kpis">
         <div>
           <dt>Chapitres terminés</dt>
-          <dd>
-            {done} <span>sur {chapters.length}</span>
+          <dd className="kpi__fig">
+            <Ring value={done / chapters.length} />
+            <b>{done}</b> <span>sur {chapters.length}</span>
+          </dd>
+          <dd className="kpi__next">
+            {next ? <a href={routeHref(`${next.id}-avant`)}>Continuer avec le chapitre {next.n}</a> : "Tous les chapitres sont terminés"}
           </dd>
         </div>
         <div>
-          <dt>Moyenne des quiz de fin de chapitre</dt>
-          <dd>{mean == null ? <span>pas encore</span> : pctLabel(mean)}</dd>
+          <dt>Quiz de fin de chapitre</dt>
+          <dd className="kpi__fig">
+            <Ring value={mean ?? 0} />
+            {mean == null ? (
+              <span className="kpi__none">Aucun score</span>
+            ) : (
+              <>
+                <b>{pctLabel(mean)}</b> <span>en moyenne</span>
+              </>
+            )}
+          </dd>
+          <dd className="kpi__next">
+            {mean == null && next ? <a href={routeHref(`${next.id}-verifier`)}>Faire le quiz du chapitre {next.n}</a> : `${postScores.length} quiz sur ${chapters.length}`}
+          </dd>
         </div>
         <div>
           <dt>Cartes à revoir aujourd’hui</dt>
-          <dd>
-            {due} <span>sur {deck.length}</span>
+          <dd className="kpi__fig">
+            <span className="kpi__glyph" aria-hidden="true">
+              <Icon name="cards" />
+            </span>
+            <b>{due}</b> <span>sur {deck.length}</span>
+          </dd>
+          <dd className="kpi__next">
+            {due > 0 ? <a href={routeHref("revisions")}>Réviser maintenant</a> : deck.length ? "Rien à revoir aujourd’hui" : <a href={routeHref("revisions")}>Voir les révisions</a>}
           </dd>
         </div>
         <div>
           <dt>Évaluation finale</dt>
-          <dd>{s.exam.best == null ? <span>pas encore</span> : `${pct(s.exam.best)} / 100`}</dd>
+          <dd className="kpi__fig">
+            <Ring value={s.exam.best ?? 0} />
+            {s.exam.best == null ? (
+              <span className="kpi__none">Aucun score</span>
+            ) : (
+              <>
+                <b>{pct(s.exam.best)}</b> <span>sur 100</span>
+              </>
+            )}
+          </dd>
+          <dd className="kpi__next">
+            {s.exam.best == null ? <a href={routeHref("final")}>Découvrir l’évaluation</a> : `${s.exam.history.length} passage(s)`}
+          </dd>
         </div>
       </dl>
 
@@ -96,5 +132,16 @@ export function ProgressHost() {
       <h3>Auto-évaluation de fin de module</h3>
       <SelfAssessment which="after" />
     </div>
+  );
+}
+
+/** Anneau de progression (décoratif : la valeur est écrite à côté). Il se remplit quand la valeur arrive. */
+function Ring({ value }: { value: number }) {
+  const v = Math.max(0, Math.min(1, value));
+  return (
+    <svg className="kpi__ring" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+      <circle className="kpi__track" cx="20" cy="20" r="16" />
+      <circle className={cx("kpi__fill", v > 0 && "is-on")} cx="20" cy="20" r="16" pathLength={100} style={{ strokeDashoffset: 100 - v * 100 }} />
+    </svg>
   );
 }

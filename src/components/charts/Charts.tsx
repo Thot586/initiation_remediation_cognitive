@@ -1,5 +1,5 @@
-import { useId, useState, type ReactNode } from "react";
-import { pct } from "../../lib/text";
+import { useId, useState, type CSSProperties, type ReactNode } from "react";
+import { cx, pct } from "../../lib/text";
 import { Icon } from "../ui/Icon";
 
 /* Graphiques simples, en SVG, à une seule échelle (0 à 100 %).
@@ -84,18 +84,18 @@ export function Dumbbell({ rows, beforeName, afterName, min = 0, max = 1, unit =
           ))}
         </span>
         <span className="db__spacer" />
-        {rows.map((r) => {
+        {rows.map((r, i) => {
           const gain = r.before != null && r.after != null ? r.after - r.before : null;
           const lo = r.before != null && r.after != null ? Math.min(r.before, r.after) : null;
           const hi = r.before != null && r.after != null ? Math.max(r.before, r.after) : null;
           return (
-            <div key={r.key} className="db__row">
+            <div key={r.key} className="db__row" style={{ "--i": i } as CSSProperties}>
               <span className="db__label">{r.label}</span>
               <span className="db__plot" role="img" aria-label={`${r.plain} : ${beforeName} ${fmt(r.before)}, ${afterName} ${fmt(r.after)}`}>
                 {ticks.map((t) => (
                   <span key={t} className="db__tick" style={{ left: pos(t) }} />
                 ))}
-                {lo != null && hi != null && <span className="db__link" style={{ left: pos(lo), width: `${((hi - lo) / (max - min)) * 95}%` }} />}
+                {lo != null && hi != null && <span className={cx("db__link", gain != null && gain < 0 && "is-down")} style={{ left: pos(lo), width: `${((hi - lo) / (max - min)) * 95}%` }} />}
                 {r.before != null && <span className="db__dot is-before" style={{ left: pos(r.before) }} title={`${beforeName} : ${fmt(r.before)}`} />}
                 {r.after != null && <span className="db__dot is-after" style={{ left: pos(r.after) }} title={`${afterName} : ${fmt(r.after)}`} />}
               </span>

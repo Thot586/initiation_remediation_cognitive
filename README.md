@@ -89,6 +89,10 @@ Le lecteur se pilote comme une vidéo : lecture et pause, barre de progression, 
 - Polices TeX Gyre Schola (lecture) et TeX Gyre Adventor (interface), licence GUST.
 - Couleurs des graphiques validées pour les daltonismes ; contrastes des textes au moins 4,5:1.
 - Accessibilité : navigation complète au clavier, éléments natifs (`<details>`, `<dialog>`), titres et descriptions des schémas pour les lecteurs d’écran, texte de chaque animation, mouvements réduits respectés.
+- Profondeur : le bureau porte un grain très léger (papier en clair, craie sur l’ardoise ; `python3 scripts/make-grain.py` régénère la tuile), la feuille et ce qui est posé dessus restent lisses. Une seconde feuille dépasse sous la page de cours ; « L’essentiel » est une fiche bristol à ligne rouge ; les exercices sont des plateaux creusés où les étiquettes sont en relief.
+- Mouvements, tous liés à une action et coupés si le système demande moins d’animations : passage d’une page à l’autre (`src/styles/passages.css`, le contenu glisse dans le sens du parcours, le trait de l’onglet se déplace), étiquette soulevée quand on la saisit et qui glisse à sa nouvelle place, anneaux du tableau de bord qui se remplissent, tronçon du parcours encré depuis la dernière visite de l’accueil, et lui seul.
+- Impression (`src/styles/impression.css`) : le chapitre sort comme des feuilles de cahier, volets ouverts, sans barre ni boutons, avec le titre du module et le numéro de page en pied. Contraste renforcé et couleurs forcées du système pris en compte.
+- Poids : polices en WOFF2 ; l’index de la recherche est un fichier à part (`assets/recherche.*.js`), chargé à la première ouverture de la recherche.
 
 ## Vérifier
 

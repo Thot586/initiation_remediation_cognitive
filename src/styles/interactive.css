@@ -59,9 +59,12 @@
 .qcard--activity {
   margin: 1rem 0 1.6rem;
   padding: 1rem 1.15rem 0.6rem;
-  border: 1px solid var(--rule-strong);
-  border-radius: var(--r-sheet);
-  background: var(--paper);
+  border-radius: var(--r-card);
+  background: var(--tray);
+  box-shadow: var(--tray-inset);
+}
+.qcard--activity .q__stem {
+  background: var(--label);
 }
 .qmeta {
   display: flex;
@@ -223,25 +226,35 @@
   display: grid;
   gap: 0.45rem;
 }
+/* Étiquettes en relief : saisies, elles se soulèvent et penchent un peu ; lâchées, elles se reposent. */
 .order__item {
+  position: relative;
   display: grid;
   grid-template-columns: auto auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 0.6rem;
   min-height: 3rem;
-  padding: 0.4rem 0.5rem 0.4rem 0.7rem;
+  padding: 0.45rem 0.55rem 0.45rem 0.75rem;
   margin: 0 !important;
-  border: 1.5px solid var(--rule-strong);
   border-radius: var(--r-ctrl);
-  background: var(--paper);
+  background: var(--label);
+  box-shadow: var(--shadow-label);
   font: 400 1rem/1.35 var(--f-ui);
-  transition: box-shadow 0.15s, border-color 0.15s;
+  transition:
+    box-shadow 0.22s var(--ease),
+    scale 0.22s var(--ease),
+    rotate 0.22s var(--ease),
+    background-color 0.15s;
+}
+.order__item:not(.is-dragging):has(.order__grip:hover) {
+  box-shadow: var(--shadow-label-hi);
 }
 .order__item.is-dragging {
-  border-color: var(--pen);
-  box-shadow: var(--shadow-float);
-  background: var(--pen-wash);
   z-index: 2;
+  scale: 1.02;
+  rotate: -0.7deg;
+  box-shadow: var(--shadow-grab);
+  transition-duration: 0.14s;
 }
 .order__n {
   display: grid;
@@ -264,7 +277,7 @@
   border-radius: 6px;
 }
 .order__grip:hover {
-  background: var(--sunk);
+  background: var(--tray);
   color: var(--ink);
 }
 .order__item.is-dragging .order__grip {
@@ -308,12 +321,12 @@
   }
 }
 .order__item[data-res="correct"] {
-  border-color: var(--ok);
   background: var(--ok-wash);
+  box-shadow: inset 0 0 0 1.5px var(--ok);
 }
 .order__item[data-res="wrong"] {
-  border-color: var(--ko);
   background: var(--ko-wash);
+  box-shadow: inset 0 0 0 1.5px var(--ko);
 }
 .order__res {
   font: 700 var(--fs-small) / 1.35 var(--f-ui);
@@ -337,18 +350,18 @@
   display: grid;
   gap: 0.45rem;
   margin: 0 !important;
-  padding: 0.7rem 0.85rem;
-  border: 1.5px solid var(--rule-strong);
+  padding: 0.75rem 0.9rem;
   border-radius: var(--r-ctrl);
-  background: var(--paper);
+  background: var(--label);
+  box-shadow: var(--shadow-label);
 }
 .match__row[data-res="correct"] {
-  border-color: var(--ok);
   background: var(--ok-wash);
+  box-shadow: inset 0 0 0 1.5px var(--ok);
 }
 .match__row[data-res="wrong"] {
-  border-color: var(--ko);
   background: var(--ko-wash);
+  box-shadow: inset 0 0 0 1.5px var(--ko);
 }
 .match__item {
   font: 600 1rem/1.35 var(--f-ui);
@@ -374,10 +387,22 @@
   min-height: 2.2rem;
   padding: 0.25rem 0.8rem;
   border: 1.5px solid var(--rule-strong);
-  border-radius: 999px;
-  background: var(--paper);
+  /* Pastille sur une ligne, coins arrondis sans « stade » quand le texte passe à la ligne */
+  border-radius: 1.1rem;
+  background: var(--label);
   font: 600 var(--fs-small) / 1.35 var(--f-ui);
   color: var(--ink-2);
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    color 0.15s,
+    scale 0.15s var(--ease);
+}
+.mchip:active span {
+  scale: 0.96;
+}
+.mchip input:disabled + span {
+  scale: none;
 }
 .mchip:hover span {
   border-color: var(--pen);
@@ -671,6 +696,29 @@
 .db__dot.is-before {
   background: var(--series-before);
 }
+/* À l'arrivée : point de départ, trait qui s'étire, point d'arrivée ; une ligne après l'autre. */
+.db__dot.is-before {
+  animation: db-dot 0.3s var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+.db__link {
+  transform-origin: left center;
+  animation: grow 0.5s var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 60ms + 0.15s);
+}
+.db__dot.is-after {
+  animation: db-dot 0.3s var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 60ms + 0.5s);
+}
+.db__link.is-down {
+  transform-origin: right center;
+}
+@keyframes db-dot {
+  from {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+}
 .db__dot.is-after {
   background: var(--series-after);
 }
@@ -888,29 +936,140 @@
 }
 
 /* ------------------------------------------------------------------ progrès */
+/* Tableau de bord : quatre cases sur une ligne en grand écran, deux par deux ailleurs.
+   Chiffres en gros, anneau qui se remplit à l'arrivée, et l'étape suivante à portée de clic. */
 .kpis {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
-  gap: 0.6rem;
-  margin: 0 0 1.6rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 0.7rem;
+  margin: 0 0 2rem;
+}
+@media (min-width: 1400px) {
+  .progress .kpis {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-right: calc(-1 * (var(--note-w) + 0.8rem));
+  }
 }
 .kpis > div {
-  padding: 0.8rem 1rem;
-  border: 1px solid var(--rule);
-  border-radius: var(--r-sheet);
-  background: var(--sunk);
+  display: grid;
+  /* Sous-grille : libellés, chiffres et liens alignés d'une case à l'autre, même si un libellé passe sur deux lignes. */
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  gap: 0.35rem;
+  min-width: 0;
+  margin-bottom: 0.7rem;
+  padding: 0.9rem 1rem 0.85rem;
+  border-radius: var(--r-card);
+  background: var(--label);
+  box-shadow: var(--shadow-label);
 }
 .kpis dt {
   font: 600 var(--fs-small) / 1.3 var(--f-ui);
   color: var(--ink-2);
 }
 .kpis dd {
-  margin: 0.25rem 0 0;
-  font: 700 1.6rem var(--f-text);
+  margin: 0;
 }
-.kpis dd span {
+.kpi__fig {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.1rem 0.4rem;
+  min-height: 2.9rem;
+  padding-right: 3.1rem;
+  position: relative;
+}
+.kpi__fig b {
+  font: 700 2.1rem / 1.1 var(--f-text);
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.kpi__fig span:not(.kpi__glyph),
+.kpi__none {
   font: 600 var(--fs-small) / 1.35 var(--f-ui);
   color: var(--ink-3);
+}
+.kpi__none {
+  align-self: center;
+}
+.kpi__ring,
+.kpi__glyph {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 2.6rem;
+  height: 2.6rem;
+  margin-top: -1.3rem;
+}
+.kpi__track,
+.kpi__fill {
+  fill: none;
+  stroke-width: 4.5;
+}
+.kpi__track {
+  stroke: var(--rule);
+}
+.kpi__fill {
+  stroke: var(--pen);
+  stroke-dasharray: 100;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+  opacity: 0;
+  transition:
+    stroke-dashoffset 0.9s var(--ease) 0.1s,
+    opacity 0.2s 0.1s;
+}
+/* Bouts arrondis seulement quand il y a quelque chose à montrer (sinon un point isolé apparaît). */
+.kpi__fill.is-on {
+  stroke-linecap: round;
+  opacity: 1;
+}
+.kpi__glyph {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--pen-wash);
+  color: var(--pen);
+}
+.kpi__glyph .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.kpi__next {
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--rule);
+  font: 600 var(--fs-small) / 1.35 var(--f-ui);
+  color: var(--ink-3);
+}
+.kpi__next a {
+  color: var(--pen);
+}
+@media (max-width: 30rem) {
+  .kpis {
+    gap: 0 0.5rem;
+  }
+  .kpis > div {
+    margin-bottom: 0.5rem;
+    padding: 0.75rem 0.8rem 0.7rem;
+  }
+  .kpi__fig {
+    padding-right: 0;
+    padding-top: 0;
+  }
+  .kpi__fig b {
+    font-size: 1.75rem;
+  }
+  .kpi__ring,
+  .kpi__glyph {
+    position: static;
+    order: -1;
+    width: 2rem;
+    height: 2rem;
+    margin: 0 0 0.2rem;
+    flex-basis: 100%;
+    max-width: 2rem;
+  }
 }
 .facts {
   padding-left: 1.2rem;
@@ -1428,4 +1587,10 @@
 }
 .filter-row .chips {
   margin-top: 0.3rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .order__item.is-dragging {
+    scale: none;
+    rotate: none;
+  }
 }

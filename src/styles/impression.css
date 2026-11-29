@@ -1,0 +1,178 @@
+/* ==================================================================
+   Impression : le chapitre comme des feuilles de cahier
+   Seul le contenu s'imprime (ni barre, ni sommaire, ni boutons) ; la
+   marge rose reste, le grain et les ombres disparaissent ; les volets
+   repliés s'ouvrent (main.tsx, avant l'impression) ; titre du module et
+   numéro de page en pied de feuille.
+   ================================================================== */
+@page {
+  margin: 16mm 15mm 18mm 15mm;
+  @bottom-left {
+    content: "Initiation à la remédiation cognitive";
+    font: 8.5pt / 1 "Adventor", sans-serif;
+    color: #5e6883;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font: 8.5pt / 1 "Adventor", sans-serif;
+    color: #5e6883;
+  }
+}
+
+@media print {
+  html {
+    font-size: 10.5pt;
+  }
+  body {
+    background: #fff;
+  }
+  .skip,
+  .topbar,
+  .sidebar,
+  .scrim,
+  .ctabs,
+  .stepnav,
+  .footer,
+  .course-tools,
+  .toast,
+  .modal,
+  .btn,
+  .iconbtn,
+  .qactions,
+  .anim__controls,
+  .anim__bar,
+  .fig__zoom,
+  .chart__data,
+  .chead__repere,
+  noscript {
+    display: none !important;
+  }
+  .layout,
+  .layout__main,
+  main {
+    display: block;
+    min-height: 0;
+    padding: 0;
+  }
+  .chapter,
+  .page,
+  .home__prose {
+    max-width: none;
+    margin: 0;
+    padding: 0 0 0 1.4rem;
+    border: 0;
+    /* La marge rose en filet : un dégradé s'imprime avec une frange grise */
+    border-left: 1.2pt solid var(--margin);
+    border-radius: 0;
+    box-shadow: none;
+    background: none;
+  }
+  .chapter::after,
+  .page::after {
+    display: none;
+  }
+  /* Pièces posées : un simple filet, pas d'ombre */
+  .essentiel,
+  .aretenir,
+  .qcard--activity,
+  .order__item,
+  .match__row,
+  .kpis > div {
+    box-shadow: none !important;
+    border: 0.75pt solid #b8c1d2;
+    break-inside: avoid;
+  }
+  .essentiel {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+  figure:not(.anim),
+  .fig,
+  table,
+  .chart,
+  blockquote {
+    break-inside: avoid;
+  }
+  summary {
+    break-after: avoid;
+  }
+  .acc__icon,
+  .anim__play,
+  .anim__poster {
+    display: none !important;
+  }
+  /* Animation non lancée : son image de départ, nette, plutôt qu'une affiche estompée */
+  .anim.is-poster .anim__stage > svg {
+    opacity: 1;
+  }
+  p,
+  li {
+    orphans: 3;
+    widows: 3;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+/* ==================================================================
+   Contraste renforcé (réglage du système)
+   Pas de grain, filets et encre plus marqués, pièces cernées d'un vrai trait.
+   ================================================================== */
+@media (prefers-contrast: more) {
+  :root {
+    --ink-2: #263555;
+    --ink-3: #333f5c;
+    --rule: #8e99ae;
+    --rule-strong: #4f5b75;
+    --tray-inset: inset 0 0 0 1.5px var(--rule-strong);
+    --shadow-label: 0 0 0 1.5px var(--rule-strong);
+    --shadow-label-hi: 0 0 0 2px var(--ink);
+  }
+  [data-theme="dark"] {
+    --ink-2: #d6d9df;
+    --ink-3: #c2c6ce;
+    --rule: #6b7280;
+    --rule-strong: #9aa1ad;
+    --tray-inset: inset 0 0 0 1.5px var(--rule-strong);
+    --shadow-label: 0 0 0 1.5px var(--rule-strong);
+    --shadow-label-hi: 0 0 0 2px var(--ink);
+  }
+  body {
+    background-image: none;
+  }
+  .chapter,
+  .page,
+  .home__prose {
+    border: 1.5px solid var(--rule-strong);
+  }
+  .chapter::after,
+  .page::after {
+    display: none;
+  }
+}
+
+/* Couleurs forcées (Windows contraste élevé) : les pièces gardent un contour visible. */
+@media (forced-colors: active) {
+  .order__item,
+  .match__row,
+  .essentiel,
+  .kpis > div,
+  .qcard--activity {
+    border: 1px solid CanvasText;
+  }
+  .kpi__fill {
+    stroke: Highlight;
+  }
+  .ctabs__mark,
+  .chead__repere i[data-st="d"] {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+}

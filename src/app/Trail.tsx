@@ -27,16 +27,23 @@ const NODES: [number, number][] = [
   [470, 392] // Fin : évaluation finale
 ];
 
-let animatedOnce = false;
+/* Tronçons déjà vus encrés lors de la dernière visite de l'accueil : seuls les nouveaux se dessinent. */
+const TRACE_KEY = "rc-trace";
+function readTrace(): Set<number> | null {
+  try {
+    const v = window.localStorage.getItem(TRACE_KEY);
+    return v ? new Set(JSON.parse(v) as number[]) : null;
+  } catch {
+    return null;
+  }
+}
 
 export function TrailSheet() {
   const s = useAppState((x) => x);
   const reduced = useReducedMotion();
-  const [animate] = useState(() => !animatedOnce);
+  // Lu une seule fois, avant toute écriture (null : première visite, tout le trait encré se dessine).
+  const [seenBefore] = useState(() => (typeof window === "undefined" ? null : readTrace()));
   const [hot, setHot] = useState<number | null>(null);
-  useEffect(() => {
-    animatedOnce = true;
-  }, []);
   const st: ChapterStatus[] = [
     s.quizzes.pos?.done ? "done" : "empty",
     ...chapters.map((c) => chapterStatus(s, c.id)),
@@ -47,15 +54,27 @@ export function TrailSheet() {
     const inked = st[i] === "done" && st[i + 1] === "done";
     return { a, b: p, inked, len: Math.hypot(p[0] - a[0], p[1] - a[1]) };
   });
-  let delay = 0;
+  const inkedKey = segs.flatMap((g, i) => (g.inked ? [i] : [])).join(",");
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(TRACE_KEY, JSON.stringify(inkedKey ? inkedKey.split(",").map(Number) : []));
+    } catch {
+      /* stockage indisponible : le trait se redessinera à la prochaine visite */
+    }
+  }, [inkedKey]);
+  const fresh = (i: number) => segs[i].inked && (seenBefore == null || !seenBefore.has(i));
+  const isNew = (i: number) => fresh(i) && !reduced;
+  const newest = segs.reduce((last, _g, i) => (fresh(i) ? i : last), -1);
+  let delay = 0.25;
   const labelFor = (i: number) =>
     i === 0 ? "Début : test de positionnement" : i === NODES.length - 1 ? "Fin : évaluation finale notée" : `Chapitre ${i} : ${chapters[i - 1].short}`;
   const hrefFor = (i: number) => routeHref(i === 0 ? "positionnement" : i === NODES.length - 1 ? "final" : `${chapters[i - 1].id}-avant`);
   const statusLabel = { done: "terminé", half: "commencé", empty: "à faire" };
-  const entering = animate && !reduced;
+  // Point atteint par le dernier tronçon encré depuis la dernière visite : il est salué d'un léger rebond.
+  const reached = newest >= 0 && seenBefore != null ? newest + 1 : null;
 
   return (
-    <figure className={cx("trail-sheet", entering && "is-entering")}>
+    <figure className="trail-sheet is-entering">
       <svg viewBox="16 26 600 430" role="group" aria-label="Le parcours du module, du test de positionnement à l’évaluation finale">
         <defs>
           {/* Jetons posés sur la page : ombre courte et nette, puis plus diffuse quand on les soulève */}
@@ -69,8 +88,9 @@ export function TrailSheet() {
         </defs>
         <g className="trail-sheet__lines" aria-hidden="true">
           {segs.map((g, i) => {
-            const d = g.inked && animate && !reduced ? delay : 0;
-            if (g.inked) delay += 0.18;
+            const drawing = isNew(i);
+            const d = drawing ? delay : 0;
+            if (drawing) delay += 0.18;
             return (
               <line
                 key={i}
@@ -78,8 +98,8 @@ export function TrailSheet() {
                 y1={g.a[1]}
                 x2={g.b[0]}
                 y2={g.b[1]}
-                className={cx("trail-sheet__seg", g.inked ? "is-inked" : "is-pencil", g.inked && animate && !reduced && "is-drawing")}
-                style={g.inked ? { strokeDasharray: g.len, strokeDashoffset: animate && !reduced ? g.len : 0, animationDelay: `${d}s` } : undefined}
+                className={cx("trail-sheet__seg", g.inked ? "is-inked" : "is-pencil", drawing && "is-drawing")}
+                style={g.inked ? { strokeDasharray: g.len, strokeDashoffset: drawing ? g.len : 0, animationDelay: `${d}s` } : undefined}
               />
             );
           })}
@@ -92,9 +112,9 @@ export function TrailSheet() {
             <a
               key={i}
               href={hrefFor(i)}
-              className="trail-sheet__node"
+              className={cx("trail-sheet__node", reached === i && !reduced && "is-reached")}
               aria-label={`${labelFor(i)}, ${statusLabel[state]}`}
-              style={{ ["--i" as string]: i }}
+              style={{ ["--i" as string]: i, ["--after" as string]: `${delay + 0.35}s` }}
               onMouseEnter={() => setHot(i)}
               onMouseLeave={() => setHot(null)}
               onFocus={() => setHot(i)}
@@ -124,7 +144,13 @@ export function TrailSheet() {
       </svg>
       <figcaption>
         {hot == null ? (
-          "Le trait s’encre à mesure que vous terminez les chapitres. Chaque point ouvre son chapitre."
+          reached != null ? (
+            <>
+              <b>{reached === NODES.length - 1 ? "Évaluation finale passée" : `Chapitre ${reached} terminé`}</b> : le trait s’encre jusqu’à son point. Chaque point ouvre son chapitre.
+            </>
+          ) : (
+            "Le trait s’encre à mesure que vous terminez les chapitres. Chaque point ouvre son chapitre."
+          )
         ) : (
           <>
             <b>{labelFor(hot)}</b>, {statusLabel[st[hot]]}
