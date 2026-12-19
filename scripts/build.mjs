@@ -88,6 +88,12 @@ const boot = `(function(){var d=document.documentElement;d.classList.add("js");t
 // Le script de l'application est chargé juste après le premier affichage : le texte apparaît sans attendre.
 const start = `requestAnimationFrame(function(){setTimeout(function(){var s=document.createElement("script");s.src="${jsFile}";document.body.appendChild(s)},0)});`;
 
+// Ces 2 scripts sont des fichiers, pas du code dans la page : la politique de sécurité du site refuse les scripts en ligne.
+const themeFile = "assets/theme.js";
+const startFile = `assets/demarrage.${hash(start)}.js`;
+await writeFile(path.join(out, themeFile), boot);
+await writeFile(path.join(out, startFile), start);
+
 const page = (id, r) => `<!DOCTYPE html>
 <html lang="fr" data-recherche="${searchFile}">
   <head>
@@ -96,14 +102,14 @@ const page = (id, r) => `<!DOCTYPE html>
     <meta name="description" content="${esc(r.description)}" />
     <meta name="color-scheme" content="light dark" />
     <title>${esc(r.title)}</title>
-    <script>${boot}</script>
+    <script src="${themeFile}"></script>
     <link rel="stylesheet" href="${cssFile}" />
     <link rel="preload" href="${jsFile}" as="script" />
   </head>
   <body>
     <noscript><p class="noscript">JavaScript est désactivé : le cours reste lisible, mais les quiz, les animations, la recherche et le suivi de votre progression ne fonctionnent pas.</p></noscript>
     <div id="root" data-route="${esc(id)}">${r.html}</div>
-    <script>${start}</script>
+    <script src="${startFile}"></script>
   </body>
 </html>
 `;
