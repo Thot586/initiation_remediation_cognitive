@@ -6,7 +6,7 @@
 - On termine toujours par des objectifs formulés avec la personne, et l’on refait les mêmes évaluations après le programme.
 :::
 
-:::accordeon[Trois niveaux d’évaluation]{#ch11-niveaux sous-titre="Performance, répercussions, vécu"}
+::::accordeon[Trois niveaux d’évaluation]{#ch11-niveaux sous-titre="Performance, répercussions, vécu"}
 :::figure{#trois-niveaux-evaluation}
 Trois regards complémentaires, croisés pour formuler les objectifs avec la personne.
 :::
@@ -18,7 +18,7 @@ Trois regards complémentaires, croisés pour formuler les objectifs avec la per
 | Vécu | Qu’est-ce qui la gêne, qu’est-ce qu’elle veut changer, qu’est-ce qui la motive ? | Entretien, auto-questionnaires (par exemple :sigle[ACSo]), échelle de satisfaction du PSI |
 
 L’:sigle[EPA] recommande d’évaluer la cognition de façon systématique, à toutes les phases du trouble, avec des outils validés, en tenant compte du retentissement fonctionnel[@epaAssess2022].
-:::
+::::
 
 ::::accordeon[Le bilan neuropsychologique]{#ch11-bilan sous-titre="Déroulement, domaines et précautions"}
 :::etapes
@@ -36,7 +36,7 @@ Pour le bilan complet, préférer la période stabilisée : en phase aiguë, les
 :::
 ::::
 
-:::accordeon[Lire les scores]{#ch11-scores sous-titre="Score z, percentile, note standard, note T"}
+::::accordeon[Lire les scores]{#ch11-scores sous-titre="Score z, percentile, note standard, note T"}
 Les comptes rendus expriment les résultats par rapport à une population de référence de même âge (et souvent de même niveau d’études). Toutes les échelles se convertissent les unes dans les autres :
 
 - **score z** : moyenne 0, écart-type 1 ;
@@ -64,7 +64,7 @@ Profil fictif. Le seuil de −1,65 est un repère : ce qui compte, c’est le li
 Convertir un score d’une échelle à l’autre :
 
 ::outil-interactif{#converter}
-:::
+::::
 
 :::accordeon[L’ERF : évaluation des répercussions fonctionnelles]{#ch11-erf sous-titre="Pascal Vianin, 2017 : la neurocognition au quotidien"}
 L’ERF est un entretien semi-structuré qui explore, domaine par domaine, la façon dont les troubles neurocognitifs se manifestent dans la vie quotidienne au cours du dernier mois. La cotation s’appuie sur les réponses de la personne et sur ce que l’évaluateur observe pendant l’entretien ; elle suppose de bien connaître les fonctions cognitives[@erfVianin; @vianinERF].
