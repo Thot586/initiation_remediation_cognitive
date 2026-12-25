@@ -98,7 +98,7 @@ L’ERF-CS évalue l’impact dans la vie quotidienne des troubles de la cogniti
 1. Présenter l’échelle et ses domaines avec le texte d’introduction.
 2. Lire chaque question avec la personne.
 3. Pour chaque réponse positive : demander des exemples concrets, les décrire précisément, et repérer les circonstances dans lesquelles les malentendus surviennent.
-4. Faire coter la **fréquence** (1 exceptionnellement, 2 rarement, 3 de temps en temps, 4 assez souvent, 5 presque quotidiennement) et la **pénibilité** (1 pas pénible du tout, 2 assez peu, 3 assez, 4 très, 5 extrêmement pénible).
+4. Faire coter la **fréquence** de la difficulté et la **pénibilité**, c’est-à-dire la gêne ressentie. Chacune se cote de 1 à 5, de la plus faible à la plus forte. Les libellés exacts figurent dans le [document officiel de l’ERF-CS](https://centre-ressource-rehabilitation.org/sites/centre-ressource-rehabilitation.org/IMG/pdf/erf-cs.pdf), à utiliser pour coter une vraie personne.
 5. Reporter les résultats dans la grille : nombre de réponses positives, somme des fréquences et des pénibilités par domaine.
 6. Noter précisément les exemples : ils serviront à formuler les objectifs de remédiation.
 
