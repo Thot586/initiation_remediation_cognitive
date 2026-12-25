@@ -812,16 +812,15 @@ export const questions: Question[] = [
     "set": "final",
     "ch": "ch11",
     "type": "single",
-    "q": "À l’ERF-CS, à quelle fréquence correspond la cote 3 ?",
+    "q": "À l’ERF-CS, comment se cote la fréquence d’une difficulté ?",
     "options": [
-      "Rarement",
-      "De temps en temps",
-      "Assez souvent",
-      "Presque quotidiennement"
+      "De 1 à 5, de la plus faible à la plus forte",
+      "De 1 à 5, la cote 1 désignant la fréquence la plus forte",
+      "De 0 à 10, sur une ligne continue",
+      "Par oui ou par non seulement"
     ],
-    "answer": 1,
-    "keepOrder": true,
-    "explain": "1 exceptionnellement, 2 rarement, 3 de temps en temps, 4 assez souvent, 5 presque quotidiennement.",
+    "answer": 0,
+    "explain": "La fréquence se cote de 1 à 5, de la plus faible à la plus forte. Les libellés exacts figurent dans le document officiel, à utiliser pour coter une vraie personne.",
     "ref": [
       "erfcs"
     ]

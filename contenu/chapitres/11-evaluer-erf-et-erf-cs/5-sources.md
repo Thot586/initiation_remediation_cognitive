@@ -3,7 +3,7 @@ references-complementaires: [franckCS]
 ---
 
 :::note-sources
-Les questions de l’ERF et de l’ERF-CS sont ici reformulées. Utilisez les versions originales pour toute passation.
+Les questions de l’ERF et de l’ERF-CS sont ici reformulées, et les libellés de cotation de l’ERF-CS ne sont pas reproduits. Utilisez les versions originales pour toute passation.
 :::
 
 ::sources

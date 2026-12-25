@@ -6,7 +6,7 @@
 - On termine toujours par des objectifs formulés avec la personne, et l’on refait les mêmes évaluations après le programme.
 :::
 
-:::accordeon[Trois niveaux d’évaluation]{#ch11-niveaux sous-titre="Performance, répercussions, vécu"}
+::::accordeon[Trois niveaux d’évaluation]{#ch11-niveaux sous-titre="Performance, répercussions, vécu"}
 :::figure{#trois-niveaux-evaluation}
 Trois regards complémentaires, croisés pour formuler les objectifs avec la personne.
 :::
@@ -18,7 +18,7 @@ Trois regards complémentaires, croisés pour formuler les objectifs avec la per
 | Vécu | Qu’est-ce qui la gêne, qu’est-ce qu’elle veut changer, qu’est-ce qui la motive ? | Entretien, auto-questionnaires (par exemple :sigle[ACSo]), échelle de satisfaction du PSI |
 
 L’:sigle[EPA] recommande d’évaluer la cognition de façon systématique, à toutes les phases du trouble, avec des outils validés, en tenant compte du retentissement fonctionnel[@epaAssess2022].
-:::
+::::
 
 ::::accordeon[Le bilan neuropsychologique]{#ch11-bilan sous-titre="Déroulement, domaines et précautions"}
 :::etapes
@@ -36,7 +36,7 @@ Pour le bilan complet, préférer la période stabilisée : en phase aiguë, les
 :::
 ::::
 
-:::accordeon[Lire les scores]{#ch11-scores sous-titre="Score z, percentile, note standard, note T"}
+::::accordeon[Lire les scores]{#ch11-scores sous-titre="Score z, percentile, note standard, note T"}
 Les comptes rendus expriment les résultats par rapport à une population de référence de même âge (et souvent de même niveau d’études). Toutes les échelles se convertissent les unes dans les autres :
 
 - **score z** : moyenne 0, écart-type 1 ;
@@ -64,7 +64,7 @@ Profil fictif. Le seuil de −1,65 est un repère : ce qui compte, c’est le li
 Convertir un score d’une échelle à l’autre :
 
 ::outil-interactif{#converter}
-:::
+::::
 
 :::accordeon[L’ERF : évaluation des répercussions fonctionnelles]{#ch11-erf sous-titre="Pascal Vianin, 2017 : la neurocognition au quotidien"}
 L’ERF est un entretien semi-structuré qui explore, domaine par domaine, la façon dont les troubles neurocognitifs se manifestent dans la vie quotidienne au cours du dernier mois. La cotation s’appuie sur les réponses de la personne et sur ce que l’évaluateur observe pendant l’entretien ; elle suppose de bien connaître les fonctions cognitives[@erfVianin; @vianinERF].
@@ -98,7 +98,7 @@ L’ERF-CS évalue l’impact dans la vie quotidienne des troubles de la cogniti
 1. Présenter l’échelle et ses domaines avec le texte d’introduction.
 2. Lire chaque question avec la personne.
 3. Pour chaque réponse positive : demander des exemples concrets, les décrire précisément, et repérer les circonstances dans lesquelles les malentendus surviennent.
-4. Faire coter la **fréquence** (1 exceptionnellement, 2 rarement, 3 de temps en temps, 4 assez souvent, 5 presque quotidiennement) et la **pénibilité** (1 pas pénible du tout, 2 assez peu, 3 assez, 4 très, 5 extrêmement pénible).
+4. Faire coter la **fréquence** de la difficulté et la **pénibilité**, c’est-à-dire la gêne ressentie. Chacune se cote de 1 à 5, de la plus faible à la plus forte. Les libellés exacts figurent dans le [document officiel de l’ERF-CS](https://centre-ressource-rehabilitation.org/sites/centre-ressource-rehabilitation.org/IMG/pdf/erf-cs.pdf), à utiliser pour coter une vraie personne.
 5. Reporter les résultats dans la grille : nombre de réponses positives, somme des fréquences et des pénibilités par domaine.
 6. Noter précisément les exemples : ils serviront à formuler les objectifs de remédiation.
 

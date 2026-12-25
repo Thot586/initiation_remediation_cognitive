@@ -132,8 +132,12 @@ export function ErfcsSimulator() {
         Cotez l’ERF-CS de M<sup>me</sup> L. (cas fictif)
       </h3>
       <p className="small">
-        Pour chaque thème, lisez ce que dit M<sup>me</sup> L. Indiquez si elle décrit une difficulté, puis cotez la fréquence (1 = exceptionnellement… 5 = presque
-        quotidiennement) et la pénibilité (1 = pas pénible du tout… 5 = extrêmement pénible). Elles ne se cotent que si la réponse est positive.
+        Pour chaque thème, lisez ce que dit M<sup>me</sup> L. Indiquez si elle décrit une difficulté, puis cotez la fréquence et la pénibilité de 1 à 5, du niveau le plus
+        faible au plus fort. Elles ne se cotent que si la réponse est positive. Pour coter une vraie personne, les libellés exacts sont ceux du{" "}
+        <a href="https://centre-ressource-rehabilitation.org/sites/centre-ressource-rehabilitation.org/IMG/pdf/erf-cs.pdf" target="_blank" rel="noopener noreferrer">
+          document officiel de l’ERF-CS
+        </a>
+        .
       </p>
       <ol className="erfcs">
         {erfcsCase.items.map((it, i) => {
