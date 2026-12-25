@@ -20,6 +20,14 @@
 }
 
 @media print {
+  :root {
+    --floor: 0px;
+    --fs-read: var(--fs-small);
+    --fs-h4: 1.08rem;
+    --fs-h3: 1.25rem;
+    --fs-h2: 1.56rem;
+    --fs-h1: 2.15rem;
+  }
   html {
     font-size: 10.5pt;
   }
@@ -90,6 +98,23 @@
   h2,
   h3 {
     break-after: avoid;
+  }
+  /* Le papier garde ses tailles d'avant l'agrandissement du téléphone. */
+  .chead h1 {
+    font-size: clamp(1.55rem, 1.15rem + 1.5vw, 2.3rem);
+  }
+  .pagehead h1 {
+    font-size: clamp(1.9rem, 1.3rem + 1.8vw, 2.6rem);
+  }
+  .anim__caption,
+  .erfcs__theme {
+    font-size: var(--fs-ui);
+  }
+  .plot__label {
+    font-size: 12px;
+  }
+  .trail-sheet__caption {
+    font-size: 16px;
   }
   figure:not(.anim),
   .fig,

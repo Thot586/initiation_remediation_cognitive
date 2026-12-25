@@ -6,7 +6,7 @@
 - Limites : effets moyens modestes, variabilité, transfert à organiser, usage encore limité.
 :::
 
-:::accordeon[Lire une taille d’effet]{#ch10-es sous-titre="Le d de Cohen, et comment l’expliquer simplement"}
+::::accordeon[Lire une taille d’effet]{#ch10-es sous-titre="Le d de Cohen, et comment l’expliquer simplement"}
 Le d de Cohen exprime l’écart entre deux groupes en nombre d’écarts-types. Par convention, 0,2 est un petit effet, 0,5 un effet moyen, 0,8 un grand effet. Ces seuils sont des repères, pas des verdicts : un effet de 0,3 sur un critère important, obtenu avec une intervention bien tolérée, peut être cliniquement précieux.
 
 Pour l’expliquer, la **probabilité de supériorité** est parlante : c’est la chance qu’une personne tirée au hasard dans le groupe traité ait un meilleur résultat qu’une personne tirée au hasard dans le groupe témoin. Elle vaut 50 % quand il n’y a aucun effet, environ 58 % pour d = 0,3 et environ 64 % pour d = 0,5.
@@ -18,9 +18,9 @@ La probabilité de supériorité vaut Φ(d / √2) : 50 % sans effet, 56 % pour 
 Faire varier la taille d’effet pour voir ce qu’elle signifie :
 
 ::outil-interactif{#effect}
-:::
+::::
 
-:::accordeon[Les grandes méta-analyses]{#ch10-meta sous-titre="Neurocognition, cognition sociale, biais, symptômes négatifs"}
+::::accordeon[Les grandes méta-analyses]{#ch10-meta sous-titre="Neurocognition, cognition sociale, biais, symptômes négatifs"}
 ### Remédiation de la neurocognition
 
 | Méta-analyse | Données | Cognition | Fonctionnement | À noter |
@@ -44,7 +44,7 @@ Les quatre méta-analyses du tableau : des effets petits à moyens, un peu plus 
 | Cella et al., 2017[@cella2017] | 45 études, 2 511 participants | Symptômes négatifs : 0,30 en fin de traitement, 0,36 au suivi |
 
 Sur la base de ces données, l’Association européenne de psychiatrie recommande la remédiation cognitive pour les troubles cognitifs de la schizophrénie[@vita2022].
-:::
+::::
 
 ::::accordeon[Ce qui rend la remédiation plus efficace]{#ch10-conditions sous-titre="Les modérateurs identifiés"}
 - **Un thérapeute actif et formé**, un **développement structuré de stratégies** et l’**intégration à la réhabilitation** psychosociale[@vita2021].

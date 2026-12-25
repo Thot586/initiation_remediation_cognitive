@@ -1,4 +1,4 @@
-import { Box, Label, Svg } from "../kit";
+import { Box, Label, Svg, boxH } from "../kit";
 
 /* Pictogrammes : barres qui montent, agenda, maison avec une clé (centres : 88,67 ; 280,67 ; 465,71). */
 const ICONS = [
@@ -25,14 +25,14 @@ const CENTERS: [number, number][] = [
 /** Chapitre 8 : trois façons d'agir sur une difficulté cognitive, avec un exemple pour la mémoire. */
 export function RestaurerCompenserAmenager() {
   return (
-    <Svg id="restaurer-compenser-amenager" w={560} h={300} narrow={{ h: 392, children: <Narrow /> }} title="Restaurer, compenser, aménager" desc="Restaurer : entraîner la fonction, par exemple catégoriser une liste pour mieux la retenir. Compenser : contourner la difficulté avec des aides externes, par exemple agenda et alarmes. Aménager : modifier l’environnement, par exemple toujours poser ses clés au même endroit.">
+    <Svg id="restaurer-compenser-amenager" w={560} h={300} narrow={{ h: 450, children: <Narrow /> }} title="Restaurer, compenser, aménager" desc="Restaurer : entraîner la fonction, par exemple catégoriser une liste pour mieux la retenir. Compenser : contourner la difficulté avec des aides externes, par exemple agenda et alarmes. Aménager : modifier l’environnement, par exemple toujours poser ses clés au même endroit.">
       {/* pictogrammes */}
       {ICONS[0]}
       {ICONS[1]}
       {ICONS[2]}
-      <Box x={10} y={120} w={170} h={164} tone="green" title={["Restaurer"]} lines={["entraîner la fonction,", "stratégies internes", "", "catégoriser une liste", "pour mieux la retenir"]} size={16} />
-      <Box x={195} y={120} w={170} h={164} tone="blue" title={["Compenser"]} lines={["aides externes,", "fonctions préservées", "", "agenda, alarmes,", "photos, listes"]} size={16} />
-      <Box x={380} y={120} w={170} h={164} tone="violet" title={["Aménager"]} lines={["réduire la charge", "de l’environnement", "", "poser ses clés", "au même endroit"]} size={16} />
+      <Box x={10} y={120} w={170} h={158} tone="green" title={["Restaurer"]} lines={["entraîner la fonction,", "stratégies internes", "", "catégoriser une liste", "pour mieux la retenir"]} size={16} />
+      <Box x={195} y={120} w={170} h={158} tone="blue" title={["Compenser"]} lines={["aides externes,", "fonctions préservées", "", "agenda, alarmes,", "photos, listes"]} size={16} />
+      <Box x={380} y={120} w={170} h={158} tone="violet" title={["Aménager"]} lines={["réduire la charge", "de l’environnement", "", "poser ses clés", "au même endroit"]} size={16} />
       <Label x={280} y={298} size={13} muted italic>
         Les trois se combinent souvent.
       </Label>
@@ -47,19 +47,20 @@ function Narrow() {
     { tone: "blue" as const, title: "Compenser", lines: ["aides externes,", "fonctions préservées", "ex. agenda, alarmes,", "photos, listes"] },
     { tone: "violet" as const, title: "Aménager", lines: ["réduire la charge", "de l’environnement", "ex. poser ses clés", "au même endroit"] }
   ];
+  const h = boxH(1, 4);
   return (
     <>
       {rows.map((r, i) => {
-        const y = i * 122;
+        const y = i * (h + 10);
         const [cx, cy] = CENTERS[i];
         return (
           <g key={r.title}>
-            <g transform={`translate(36 ${y + 56}) scale(0.62) translate(${-cx} ${-cy})`}>{ICONS[i]}</g>
-            <Box x={76} y={y} w={244} h={112} tone={r.tone} title={[r.title]} lines={r.lines} size={15} />
+            <g transform={`translate(28 ${y + h / 2}) scale(0.54) translate(${-cx} ${-cy})`}>{ICONS[i]}</g>
+            <Box x={60} y={y} w={260} h={h} tone={r.tone} title={[r.title]} lines={r.lines} />
           </g>
         );
       })}
-      <Label x={160} y={386} size={13} muted italic>
+      <Label x={160} y={3 * (h + 10) + 14} muted italic>
         Les trois se combinent souvent.
       </Label>
     </>

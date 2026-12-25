@@ -31,19 +31,21 @@ export function ScoreConverter() {
         </label>
         <input id={id} type="range" min={-3} max={3} step={0.05} value={z} onChange={(e: ChangeEvent<HTMLInputElement>) => setZ(+e.target.value)} />
       </div>
-      <svg className="plot" viewBox="0 0 600 150" role="img" aria-label={`Courbe de Gauss : score z ${frNumber(z)}, percentile ${Math.round(p)}`}>
-        <rect className="plot__zone" x={X(-3.3)} y="10" width={X(-1.65) - X(-3.3)} height="120" />
-        <path className="plot__area" d={area} />
-        <path className="plot__curve" d={curve} />
-        <line className="plot__mean" x1="300" x2="300" y1="20" y2="130" />
-        <line className="plot__cursor" x1={X(z)} x2={X(z)} y1="10" y2="130" />
-        <text x="300" y="146" textAnchor="middle" className="plot__label">
-          moyenne
-        </text>
-        <text x={X(-2.5)} y="24" textAnchor="middle" className="plot__label">
-          seuil
-        </text>
-      </svg>
+      <div className="plot-cadre">
+        <svg className="plot" viewBox="0 -14 600 192" role="img" aria-label={`Courbe de Gauss : score z ${frNumber(z)}, percentile ${Math.round(p)}`}>
+          <rect className="plot__zone" x={X(-3.3)} y="10" width={X(-1.65) - X(-3.3)} height="120" />
+          <path className="plot__area" d={area} />
+          <path className="plot__curve" d={curve} />
+          <line className="plot__mean" x1="300" x2="300" y1="20" y2="130" />
+          <line className="plot__cursor" x1={X(z)} x2={X(z)} y1="10" y2="130" />
+          <text x="300" y="170" textAnchor="middle" className="plot__label">
+            moyenne
+          </text>
+          <text x={X(-2.5)} y="24" textAnchor="middle" className="plot__label">
+            seuil
+          </text>
+        </svg>
+      </div>
       <dl className="out" aria-live="polite">
         <div>
           <dt>Percentile</dt>

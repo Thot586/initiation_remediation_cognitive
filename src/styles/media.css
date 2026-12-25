@@ -327,10 +327,10 @@ html:not(.js) .fig .fig__title {
 
 /*
  * Illustrations adaptées à l'écran.
- * 1. La version large s'affiche tant que son texte reste lisible : le cadre fait au moins
- *    544 px, soit une échelle de 0,97 pour un dessin de 560 unités (texte de 13 unités ≈ 12,6 px).
+ * 1. La version large s'affiche tant que son texte reste à 16 px au moins : cadre de 680 px,
+ *    soit une échelle de 1,16 pour un dessin de 560 unités et un texte de 14 unités au moins.
  * 2. En dessous, la version étroite prend le relais : la même figure recomposée en hauteur.
- * 3. Sur grand écran, le dessin ne dépasse pas la hauteur visible, sans descendre sous l'échelle 0,97.
+ * 3. Sur grand écran, le dessin ne dépasse pas la hauteur visible, sans descendre sous l'échelle 1,17.
  */
 .fig__scroll,
 .anim__stage {
@@ -340,7 +340,7 @@ html:not(.js) .fig .fig__title {
 .anim .anim__stage > svg.anim__svg--narrow {
   display: none;
 }
-@container (max-width: 543.98px) {
+@container (max-width: 679.98px) {
   .fig .fig__scroll > svg.fig-svg--wide.has-narrow,
   .anim .anim__stage > svg.anim__svg--wide.has-narrow {
     display: none;
@@ -363,12 +363,57 @@ html:not(.js) .fig .fig__title {
   }
 }
 .fig-svg--wide {
-  max-height: max(calc(100dvh - var(--stick, 4rem) - 7rem), calc(var(--vbh, 400) * 0.97px));
+  max-height: max(calc(100dvh - var(--stick, 4rem) - 7rem), calc(var(--vbh, 400) * 1.17px));
 }
 .anim__stage > .anim__svg--wide {
-  max-height: max(calc(100dvh - var(--stick, 4rem) - 12rem), calc(var(--vbh, 400) * 0.97px));
+  max-height: max(calc(100dvh - var(--stick, 4rem) - 12rem), calc(var(--vbh, 400) * 1.17px));
 }
 /* Le haut de page réserve déjà la barre collante (scroll-padding-top sur html). */
+.fig-svg--narrow,
+.anim__svg--narrow {
+  max-width: 420px;
+  margin-inline: auto;
+}
+@media screen {
+  .fig__scroll > svg.fig-svg--wide,
+  .anim__stage > svg.anim__svg--wide {
+    --fig-min: 14px;
+  }
+}
+/* L'impression garde la version large dès que la feuille le permet. */
+@media print {
+  @container (min-width: 544px) {
+    .fig .fig__scroll > svg.fig-svg--wide.has-narrow,
+    .anim .anim__stage > svg.anim__svg--wide.has-narrow {
+      display: block;
+    }
+    .fig .fig__scroll > svg.fig-svg--narrow,
+    .anim .anim__stage > svg.anim__svg--narrow {
+      display: none;
+    }
+  }
+}
+/* Téléphone : les schémas vont d'un bord à l'autre de l'écran. */
+@media screen and (max-width: 599.98px) {
+  .prose > .fig,
+  .acc__body > .fig,
+  .prose > .anim,
+  .acc__body > .anim {
+    margin-inline: calc(-1 * var(--pad-l, 0px)) calc(-1 * var(--pad-r, 0px));
+    border-inline: 0;
+    border-radius: 0;
+  }
+  .fig .fig__scroll,
+  .anim .anim__stage {
+    padding-inline: 4px;
+  }
+  .modal.figzoom {
+    width: 100vw;
+  }
+  .figzoom .modal__inner {
+    padding-inline: 4px;
+  }
+}
 
 /* ------------------------------------------------------------------ animations (lecteur) */
 .anim {
@@ -475,7 +520,7 @@ html:not(.js) .fig .fig__title {
   padding: 0.65rem 1rem;
   border-top: 1px solid var(--rule);
   background: var(--sunk);
-  font: 400 var(--fs-ui) / 1.5 var(--f-ui);
+  font: 400 var(--fs-read) / 1.5 var(--f-ui);
 }
 .anim__caption b {
   margin-right: 0.2rem;
@@ -523,8 +568,9 @@ html:not(.js) .fig .fig__title {
 }
 .anim__seglabel {
   display: flex;
-  align-items: baseline;
-  gap: 0.35rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.1rem;
   min-width: 0;
   font: 600 var(--fs-small) / 1.25 var(--f-ui);
 }
@@ -533,6 +579,9 @@ html:not(.js) .fig .fig__title {
   font-variant-numeric: tabular-nums;
 }
 .anim__seglabel span {
+  max-width: 100%;
+  overflow-wrap: break-word;
+  hyphens: auto;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -586,6 +635,7 @@ html:not(.js) .fig .fig__title {
   color: var(--ink);
 }
 .anim__dl {
+  min-height: var(--tap);
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
@@ -598,9 +648,10 @@ html:not(.js) .fig .fig__title {
 .anim__transcript {
   border-top: 1px solid var(--rule);
   padding: 0.5rem 1rem;
-  font: 400 var(--fs-small) / 1.5 var(--f-ui);
+  font: 400 var(--fs-read) / 1.5 var(--f-ui);
 }
 .anim__transcript summary {
+  padding-block: max(0px, (var(--tap) - 1.5em) / 2);
   cursor: pointer;
   font-weight: 700;
   color: var(--ink-2);
@@ -611,7 +662,7 @@ html:not(.js) .fig .fig__title {
 .anim figcaption {
   padding: 0.6rem 1rem 0.8rem;
   border-top: 1px solid var(--rule);
-  font: 400 var(--fs-small) / 1.5 var(--f-ui);
+  font: 400 var(--fs-read) / 1.5 var(--f-ui);
   color: var(--ink-2);
 }
 .anim:fullscreen {

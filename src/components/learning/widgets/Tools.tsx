@@ -83,7 +83,7 @@ function Totals({ t, title }: { t: ReturnType<typeof totals>; title: string }) {
     <>
       <h4>{title}</h4>
       <div className="tablewrap" role="region" aria-label={title} tabIndex={0}>
-        <table className="data">
+        <table className="data stack">
           <thead>
             <tr>
               <th scope="col">Domaine</th>
@@ -96,18 +96,18 @@ function Totals({ t, title }: { t: ReturnType<typeof totals>; title: string }) {
             {t.map((x, d) => (
               <tr key={d}>
                 <td>{ERFCS_DOMAINS[d]}</td>
-                <td>
+                <td data-l="Réponses positives">
                   {x.n} / {x.k}
                 </td>
-                <td>{x.f}</td>
-                <td>{x.p}</td>
+                <td data-l="Fréquence (somme)">{x.f}</td>
+                <td data-l="Pénibilité (somme)">{x.p}</td>
               </tr>
             ))}
             <tr className="data__total">
               <td>Total</td>
-              <td>{t.reduce((a, x) => a + x.n, 0)} / 14</td>
-              <td>{t.reduce((a, x) => a + x.f, 0)}</td>
-              <td>{t.reduce((a, x) => a + x.p, 0)}</td>
+              <td data-l="Réponses positives">{t.reduce((a, x) => a + x.n, 0)} / 14</td>
+              <td data-l="Fréquence (somme)">{t.reduce((a, x) => a + x.f, 0)}</td>
+              <td data-l="Pénibilité (somme)">{t.reduce((a, x) => a + x.p, 0)}</td>
             </tr>
           </tbody>
         </table>

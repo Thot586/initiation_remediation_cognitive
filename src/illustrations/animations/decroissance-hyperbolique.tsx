@@ -14,7 +14,7 @@ const DP = drop(PROP);
 // cadres : version large et version étroite (téléphone)
 type Geo = { X0: number; STEP: number; DOSE: [number, number]; BARS: [number, number]; bw: number; tick: number };
 const WIDE: Geo = { X0: 70, STEP: 44, DOSE: [56, 150], BARS: [246, 110], bw: 14, tick: 12.5 };
-const NARROW: Geo = { X0: 40, STEP: 27, DOSE: [92, 120], BARS: [276, 96], bw: 10.5, tick: 13 };
+const NARROW: Geo = { X0: 40, STEP: 27, DOSE: [128, 130], BARS: [330, 110], bw: 10.5, tick: 13 };
 
 function geo(g: Geo) {
   const xs = (k: number) => g.X0 + k * g.STEP;
@@ -51,7 +51,7 @@ export const decroissanceHyperbolique: Scene = {
   }
 };
 
-decroissanceHyperbolique.narrow = { w: 320, h: 418, Frame: ({ t }) => <Draw t={t} narrow /> };
+decroissanceHyperbolique.narrow = { w: 320, h: 492, Frame: ({ t }) => <Draw t={t} narrow /> };
 
 function Draw({ t, narrow }: { t: number; narrow: boolean }) {
   const g = narrow ? NARROW : WIDE;
@@ -67,7 +67,8 @@ function Draw({ t, narrow }: { t: number; narrow: boolean }) {
   const lastHi = fade(t, s[1].at + 2.2, 0.8) * (cur === 1 ? 1 : 0.5);
   const tail = fade(t, s[4].at, 0.8);
   const lx = narrow ? 0 : 214;
-  const ly = narrow ? 32 : 14;
+  const ly = narrow ? 42 : 14;
+  const pas = narrow ? 30 : 22;
   return (
     <>
       {/* légende */}
@@ -81,13 +82,13 @@ function Draw({ t, narrow }: { t: number; narrow: boolean }) {
         {narrow ? "10 % de la dose de départ" : "à chaque palier, −10 % de la dose de départ"}
       </Label>
       <g opacity={showP ? 1 : 0.25}>
-        <line x1={lx} y1={ly + 22} x2={lx + 22} y2={ly + 22} className="fig-stroke fig-after" strokeWidth={4} />
-        <Label x={lx + 28} y={ly + 27} size={13} anchor="start">
+        <line x1={lx} y1={ly + pas} x2={lx + 22} y2={ly + pas} className="fig-stroke fig-after" strokeWidth={4} />
+        <Label x={lx + 28} y={ly + pas + 5} size={13} anchor="start">
           {narrow ? "25 % de la dose en cours" : "à chaque palier, −25 % de la dose en cours"}
         </Label>
       </g>
       {/* graphique des doses */}
-      <Label x={narrow ? 0 : 10} y={narrow ? DOSE[0] - 14 : 30} size={13.5} weight={700} anchor="start">
+      <Label x={narrow ? 0 : 10} y={narrow ? DOSE[0] - 16 : 30} size={13.5} weight={700} anchor="start">
         dose d’antipsychotique
       </Label>
       <line x1={X0} y1={DOSE[0] + DOSE[1]} x2={xs(N)} y2={DOSE[0] + DOSE[1]} className="fig-line" />
@@ -103,18 +104,16 @@ function Draw({ t, narrow }: { t: number; narrow: boolean }) {
       {showP && <path d={stairs(PROP, prop)} className="fig-stroke fig-after" strokeWidth={3.2} />}
       <g opacity={tail}>
         <circle cx={xs(N)} cy={r2(yDose(PROP[N]))} r={6} className="fig-dot fig-after" />
-        <line x1={xs(N) - 4} y1={r2(yDose(38) + 6)} x2={xs(N)} y2={r2(yDose(PROP[N]) - 8)} className="fig-line" />
+        <line x1={xs(N) - 4} y1={r2(yDose(narrow ? 80 : 38) + 6)} x2={xs(N)} y2={r2(yDose(PROP[N]) - 8)} className="fig-line" />
         <g className="fig-halo">
-          <Label x={xs(N) + 2} y={r2(yDose(38))} size={13} weight={700} anchor="end">
+          <Label x={xs(N) + 2} y={r2(yDose(narrow ? 80 : 38))} size={13} weight={700} anchor="end">
             encore 6 % de la dose
           </Label>
         </g>
       </g>
 
       {/* graphique des pertes d'occupation */}
-      <Label x={narrow ? 0 : 10} y={BARS[0] - 14} size={13.5} weight={700} anchor="start">
-        {narrow ? "récepteurs D2 : points perdus par palier" : "récepteurs D2 : points d’occupation perdus à chaque palier"}
-      </Label>
+      <Label x={narrow ? 0 : 10} y={BARS[0] - (narrow ? 40 : 14)} size={13.5} weight={700} anchor="start" lines={narrow ? ["récepteurs D2 :", "points perdus par palier"] : ["récepteurs D2 : points d’occupation perdus à chaque palier"]} />
       <line x1={X0} y1={BARS[0] + BARS[1]} x2={xs(N)} y2={BARS[0] + BARS[1]} className="fig-line" />
       {[10, 20, 30].map((v) => (
         <g key={v}>
@@ -135,11 +134,11 @@ function Draw({ t, narrow }: { t: number; narrow: boolean }) {
         return <rect key={`p${k}`} x={r2(bx)} y={r2(yBar(h))} width={bw} height={r2(yBar(0) - yBar(h))} rx={2} className="fig-fill fig-after" strokeWidth={1.6} />;
       })}
       {Array.from({ length: N }, (_, k) => (
-        <Label key={k} x={xs(k + 1) - 3} y={BARS[0] + BARS[1] + 16} size={g.tick} muted>
+        <Label key={k} x={xs(k + 1) - 3} y={BARS[0] + BARS[1] + (narrow ? 20 : 16)} size={g.tick} muted>
           {String(k + 1)}
         </Label>
       ))}
-      <Label x={xs(N / 2)} y={BARS[0] + BARS[1] + 32} size={13} muted>
+      <Label x={xs(N / 2)} y={BARS[0] + BARS[1] + (narrow ? 42 : 32)} size={13} muted>
         paliers
       </Label>
       <g opacity={lastHi} className="fig-halo">

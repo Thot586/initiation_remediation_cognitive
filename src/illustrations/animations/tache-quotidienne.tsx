@@ -1,4 +1,5 @@
-import { Box, fade, Label } from "../kit";
+import { useContext } from "react";
+import { Box, fade, Label, TextMin } from "../kit";
 import { stepIndex, type Scene } from "./types";
 
 /* Chapitre 7 : une tâche ordinaire (aller à un rendez-vous en bus) sollicite presque toutes les fonctions cognitives. */
@@ -17,6 +18,8 @@ function Person({ x, y, tone }: { x: number; y: number; tone: "plain" | "blue" }
 }
 
 function Picture({ i }: { i: number }) {
+  // Téléphone : les lettres grossissent, les bulles de la dernière image aussi.
+  const etroit = useContext(TextMin) > 0;
   switch (i) {
     case 0:
       return (
@@ -95,12 +98,12 @@ function Picture({ i }: { i: number }) {
         <g>
           <Person x={318} y={150} tone="plain" />
           <Person x={442} y={150} tone="blue" />
-          <rect x={262} y={58} width={156} height={44} rx={18} className="fig-box fig-plain" />
+          <rect x={etroit ? 250 : 262} y={58} width={etroit ? 180 : 156} height={44} rx={18} className="fig-box fig-plain" />
           <path d="M312 100 L326 100 L318 112" className="fig-box fig-plain" />
           <Label x={340} y={85} size={13.5}>
             Pour aller au CMP ?
           </Label>
-          <rect x={352} y={196} width={190} height={44} rx={18} className="fig-box fig-blue" />
+          <rect x={etroit ? 335 : 352} y={196} width={etroit ? 224 : 190} height={44} rx={18} className="fig-box fig-blue" />
           <path d="M440 198 L454 198 L448 188" className="fig-box fig-blue" />
           <Label x={447} y={223} size={13.5}>
             Tout droit, puis à gauche.
@@ -164,22 +167,22 @@ function NarrowFrame({ t }: { t: number }) {
       <g key={cur} opacity={fade(t, s[cur].at, 0.6)} transform="translate(-245 -50)">
         <Picture i={cur} />
       </g>
-      <Box x={0} y={204} w={320} h={38} tone="plain" title={[s[cur].title]} size={15} r={19} opacity={fade(t, s[cur].at, 0.5)} />
+      <Box x={0} y={204} w={320} h={40} tone="plain" title={[s[cur].title]} r={20} opacity={fade(t, s[cur].at, 0.5)} />
       {FUNCS.map((f, i) => {
         const active = now.has(i);
         const on = used.has(i);
-        const x = (i % 2) * 164;
-        const y = 254 + Math.floor(i / 2) * 42;
+        const x = (i % 2) * 162;
+        const y = 254 + Math.floor(i / 2) * 60;
+        const mots = f.split(" ");
+        const lines = mots.length > 1 ? [mots.slice(0, -1).join(" "), mots[mots.length - 1]] : mots;
         return (
           <g key={f}>
-            <rect x={x} y={y} width={156} height={34} rx={17} className={`fig-box fig-${active ? "violet" : on ? "blue" : "plain"}${active ? " is-strong" : ""}`} opacity={on ? 1 : 0.55} />
-            <Label x={x + 78} y={y + 22} size={13} weight={active ? 700 : 400}>
-              {f}
-            </Label>
+            <rect x={x} y={y} width={158} height={54} rx={20} className={`fig-box fig-${active ? "violet" : on ? "blue" : "plain"}${active ? " is-strong" : ""}`} opacity={on ? 1 : 0.55} />
+            <Label x={x + 79} y={y + (lines.length > 1 ? 23 : 33)} weight={active ? 700 : 400} lines={lines} />
           </g>
         );
       })}
     </>
   );
 }
-tacheQuotidienne.narrow = { w: 320, h: 384, Frame: NarrowFrame };
+tacheQuotidienne.narrow = { w: 320, h: 430, Frame: NarrowFrame };

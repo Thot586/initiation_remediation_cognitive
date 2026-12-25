@@ -6,7 +6,7 @@
 - On choisit à partir des fonctions altérées qui retentissent au quotidien, des objectifs et des préférences de la personne, puis selon les ressources disponibles.
 :::
 
-:::accordeon[Panorama des programmes]{#ch9-panorama sous-titre="Cible, format, support et données disponibles"}
+::::accordeon[Panorama des programmes]{#ch9-panorama sous-titre="Cible, format, support et données disponibles"}
 :::figure{#carte-programmes}
 Les programmes selon leur cible principale et leur format ; IPT couvre la neurocognition et la cognition sociale.
 :::
@@ -26,9 +26,9 @@ Les programmes selon leur cible principale et leur format ; IPT couvre la neuroc
 | Cognitus & Moi | Attention, fonctions visuo-spatiales, chez l’enfant | Individuel, papier et écran | Conçu pour les enfants de 5 à 13 ans, avec ou sans déficience intellectuelle ; efficacité à l’étude[@demily2016; @favre2018] |
 
 Le livret de l’association francophone de remédiation cognitive présente ces programmes et les formations associées[@afrc2023].
-:::
+::::
 
-:::accordeon[Zoom sur RECOS]{#ch9-recos sous-titre="Un programme individualisé, guidé par l’ERF"}
+::::accordeon[Zoom sur RECOS]{#ch9-recos sous-titre="Un programme individualisé, guidé par l’ERF"}
 Conçu à Lausanne par Pascal Vianin, RECOS oriente la personne vers un ou plusieurs de ses six modules : mémoire et compréhension verbales, mémoire et attention visuo-spatiales, raisonnement, attention, fonctions exécutives, vitesse de traitement[@vianinItw]. Des essais publiés en décrivaient cinq[@cervello2021]. Le choix s’appuie à la fois sur le bilan neuropsychologique et sur l’:sigle[ERF], qui explore les mêmes domaines dans la vie quotidienne (chapitre 11). Le programme associe exercices papier-crayon, logiciel et tâches à domicile, et emprunte de nombreux outils aux thérapies cognitives et comportementales[@vianin2012].
 
 :::animation{#recos-modules}
@@ -36,7 +36,7 @@ Profil fictif, pour illustrer la logique du choix des modules.
 :::
 
 Dans un essai multicentrique franco-suisse de 138 personnes, RECOS et CRT ont montré une efficacité globalement comparable, avec des progrès dans les deux groupes sur plusieurs fonctions cognitives et sur la conscience des difficultés au quotidien[@franck2013].
-:::
+::::
 
 ::::accordeon[Zoom sur la cognition sociale : Gaïa, RC2S, ToMRemed]{#ch9-cs sous-titre="Trois programmes francophones, trois logiques"}
 :::definitions

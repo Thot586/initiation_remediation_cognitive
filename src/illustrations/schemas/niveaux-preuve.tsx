@@ -34,37 +34,41 @@ export function NiveauxPreuve() {
   );
 }
 
-/** Téléphone : un groupe sous l'autre, ses outils sur deux colonnes. */
+/** Téléphone : un groupe sous l'autre, un outil par cadre. */
 const groups = (() => {
   let y = 0;
   return COLS.map((c) => {
     const top = y;
-    y += 42 + Math.ceil(c.items.length / 2) * 54 + 16;
-    return { c, top };
+    y += 44;
+    const items = c.items.map((it) => {
+      const court = it.join(" ");
+      const lines = court.length > 28 ? [...it] : [court];
+      const item = { lines, y, h: lines.length * 22 + 14 };
+      y += item.h + 6;
+      return item;
+    });
+    y += 14;
+    return { c, top, items };
   });
 })();
-const last = groups[groups.length - 1];
-const narrowH = last.top + 42 + Math.ceil(last.c.items.length / 2) * 54 + 4;
+const last = groups[groups.length - 1].items.slice(-1)[0];
+const narrowH = last.y + last.h + 4;
 
 function Narrow() {
   return (
     <>
-      {groups.map(({ c, top }) => (
+      {groups.map(({ c, top, items }) => (
         <g key={c.head}>
-          <rect x={0} y={top} width={320} height={32} rx={16} className={`fig-box fig-${c.tone}`} strokeWidth={2} />
-          <Label x={160} y={top + 22} size={15} weight={700}>
+          <rect x={0} y={top} width={320} height={36} rx={18} className={`fig-box fig-${c.tone}`} strokeWidth={2} />
+          <Label x={160} y={top + 24} weight={700} size={18}>
             {c.head}
           </Label>
-          {c.items.map((it, j) => {
-            const x = (j % 2) * 164;
-            const y = top + 42 + Math.floor(j / 2) * 54;
-            return (
-              <g key={j}>
-                <rect x={x} y={y} width={156} height={46} rx={9} className={`fig-box fig-${c.tone} fig-soft`} strokeWidth={1.3} />
-                <Label x={x + 78} y={y + (it.length === 1 ? 28 : 19)} size={13.5} lines={[...it]} />
-              </g>
-            );
-          })}
+          {items.map((it) => (
+            <g key={it.y}>
+              <rect x={8} y={it.y} width={304} height={it.h} rx={9} className={`fig-box fig-${c.tone} fig-soft`} strokeWidth={1.3} />
+              <Label x={160} y={it.y + 24} lines={it.lines} />
+            </g>
+          ))}
         </g>
       ))}
     </>

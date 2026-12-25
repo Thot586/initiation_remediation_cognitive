@@ -25,7 +25,7 @@ export function CourbeZ() {
   const base = sy(0);
   const zl = (z: number) => (z === 0 ? "0" : z > 0 ? `+${z}` : `−${String(-z).replace(".", ",")}`);
   return (
-    <Svg id="courbe-z" w={560} h={360} narrow={{ h: 392, children: <Narrow /> }} title="Score z, percentile et autres échelles" desc="Courbe en cloche des scores. Zone grisée sous z égal à moins 1,65, soit les 5 % les plus bas, seuil souvent retenu pour parler de déficit. Correspondances : z moins 2, 2e percentile, note standard 4, indice composite 70, note T 30 ; z moins 1,65, 5e percentile ; z moins 1, 16e percentile, note standard 7, indice 85, note T 40 ; z 0, 50e percentile, 10, 100, 50 ; z plus 1, 84e percentile, 13, 115, 60.">
+    <Svg id="courbe-z" w={560} h={360} narrow={{ h: 492, children: <Narrow /> }} title="Score z, percentile et autres échelles" desc="Courbe en cloche des scores. Zone grisée sous z égal à moins 1,65, soit les 5 % les plus bas, seuil souvent retenu pour parler de déficit. Correspondances : z moins 2, 2e percentile, note standard 4, indice composite 70, note T 30 ; z moins 1,65, 5e percentile ; z moins 1, 16e percentile, note standard 7, indice 85, note T 40 ; z 0, 50e percentile, 10, 100, 50 ; z plus 1, 84e percentile, 13, 115, 60.">
       <path d={all.d} className="fig-fill fig-after" />
       <path d={tail.d} className="fig-fill fig-before" />
       <line x1={BOX[0]} y1={base} x2={BOX[0] + BOX[2]} y2={base} className="fig-line" />
@@ -57,50 +57,54 @@ export function CourbeZ() {
   );
 }
 
-/** Téléphone : la courbe en haut, puis une ligne par score z (le tableau est retourné). */
+/** Téléphone : la courbe en haut, puis les échelles l'une sous l'autre, une colonne par score z. */
 function Narrow() {
-  const box: [number, number, number, number] = [0, 26, 320, 104];
+  const box: [number, number, number, number] = [0, 52, 320, 104];
   const all = curvePath((x) => normalPdf(x), DOM, RANGE, box, 120, true);
   const tail = curvePath((x) => normalPdf(x), [DOM[0], -1.65], RANGE, [box[0], box[1], ((-1.65 - DOM[0]) / (DOM[1] - DOM[0])) * box[2], box[3]], 40, true);
   const { sx, sy } = all;
   const base = sy(0);
-  const COLS: { head: string[]; x: number; k: "z" | keyof (typeof MARKS)[number] }[] = [
-    { head: ["score", "z"], x: 26, k: "z" },
-    { head: ["rang", "percentile"], x: 94, k: "pc" },
-    { head: ["note", "standard"], x: 164, k: "ns" },
-    { head: ["indice", "composite"], x: 236, k: "ic" },
-    { head: ["note", "T"], x: 298, k: "t" }
-  ];
   const zl = (z: number) => (z === 0 ? "0" : z > 0 ? `+${z}` : `−${String(-z).replace(".", ",")}`);
-  const top = base + 70;
+  const col = (i: number) => 32 + i * 64;
+  const top = base + 56;
   return (
     <>
       <path d={all.d} className="fig-fill fig-after" />
       <path d={tail.d} className="fig-fill fig-before" />
       <line x1={box[0]} y1={base} x2={box[0] + box[2]} y2={base} className="fig-line" />
-      <line x1={sx(-1.65)} y1={base} x2={sx(-1.65)} y2={sy(0.3) + 22} className="fig-line" />
-      <Label x={0} y={sy(0.3)} size={13} weight={700} anchor="start" lines={["5 % les plus bas", "(z ≤ −1,65)"]} />
+      <line x1={sx(-1.65)} y1={base} x2={sx(-1.65)} y2={48} className="fig-line" />
+      <Label x={0} y={18} weight={700} anchor="start" lines={["5 % les plus bas", "(z ≤ −1,65)"]} />
       {[-2, -1, 0, 1, 2].map((z) => (
-        <Label key={z} x={sx(z)} y={base + 20} size={13} muted>
+        <Label key={z} x={sx(z)} y={base + 22} muted>
           {zl(z)}
         </Label>
       ))}
-      {COLS.map((c) => (
-        <Label key={c.k} x={c.x} y={top - 14} size={13} weight={700} muted lines={c.head} />
+      {/* La colonne du seuil : une case par valeur, pour ne pas passer sous les noms de ligne. */}
+      {[top + 9, ...ROWS.map((_, r) => top + 60 + r * 50)].map((y) => (
+        <rect key={y} x={col(1) - 30} y={y} width={60} height={26} rx={8} className="fig-box fig-before" strokeWidth={1.2} />
       ))}
-      {MARKS.map((m, i) => {
-        const y = top + 30 + i * 32;
-        return (
-          <g key={m.z}>
-            {m.z === -1.65 && <rect x={0} y={y - 21} width={320} height={30} rx={8} className="fig-box fig-before" strokeWidth={1.2} />}
-            {COLS.map((c) => (
-              <Label key={c.k} x={c.x} y={y} size={14} weight={c.k === "z" ? 700 : 400}>
-                {c.k === "z" ? zl(m.z) : (m[c.k] as string)}
-              </Label>
-            ))}
+      <Label x={0} y={top} weight={700} anchor="start" muted>
+        score z
+      </Label>
+      {MARKS.map((m, i) => (
+        <Label key={m.z} x={col(i)} y={top + 28} weight={700}>
+          {zl(m.z)}
+        </Label>
+      ))}
+      {ROWS.map(([name, k], r) => (
+        <g key={name}>
+          <g className="fig-halo">
+            <Label x={0} y={top + 54 + r * 50} weight={700} anchor="start" muted>
+              {name === "percentile" ? "rang percentile" : name}
+            </Label>
           </g>
-        );
-      })}
+          {MARKS.map((m, i) => (
+            <Label key={m.z} x={col(i)} y={top + 78 + r * 50}>
+              {m[k] as string}
+            </Label>
+          ))}
+        </g>
+      ))}
     </>
   );
 }

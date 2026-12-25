@@ -47,14 +47,20 @@
   /* Typographie : Schola (manuel scolaire) pour lire, Adventor (géométrique) pour agir */
   --f-text: "Schola", "Century Schoolbook", "TeX Gyre Schola", Georgia, serif;
   --f-ui: "Adventor", "Century Gothic", "Avant Garde", "Futura", system-ui, sans-serif;
-  --fs-root: calc(clamp(1.0625rem, 0.9rem + 0.32vw, 1.375rem) * var(--user-scale));
-  --fs-small: 0.84rem;
-  --fs-ui: 0.92rem;
-  --fs-h4: 1.08rem;
-  --fs-h3: 1.25rem;
-  --fs-h2: 1.56rem;
-  --fs-h1: 2.15rem;
-  --fs-display: clamp(2.3rem, 1.6rem + 2.6vw, 3.6rem);
+  --fs-root: calc(clamp(1.1875rem, 0.9rem + 0.32vw, 1.375rem) * var(--user-scale));
+  /* Plancher à l'écran : aucun texte sous 16 px. L'impression le met à 0. */
+  --floor: 16px;
+  --fs-small: max(var(--floor), 0.84rem);
+  --fs-ui: max(var(--floor), 0.92rem);
+  --fs-h4: 1.05rem;
+  --fs-h3: 1.15rem;
+  --fs-h2: 1.4rem;
+  --fs-h1: 1.92rem;
+  --fs-display: clamp(2.05rem, 1.45rem + 2.5vw, 3.5rem);
+  /* Texte lu dans les composants (tableaux, légendes, transcriptions) */
+  --fs-read: 1rem;
+  /* Cible minimale au doigt */
+  --tap: 44px;
   --lh-text: 1.62;
   --lh-tight: 1.15;
 
@@ -62,7 +68,7 @@
   --measure: 40rem;
   --note-w: 13rem;
   --side-w: 18.5rem;
-  --top-h: 3.6rem;
+  --top-h: 3.3rem;
   --gap: 1.25rem;
   --r-sheet: 12px;
   --r-card: 14px;
@@ -142,7 +148,7 @@
   --sunk: #17191e;
   --ink: #e6e8ec;
   --ink-2: #b4b9c3;
-  --ink-3: #8b919c;
+  --ink-3: #959ba6;
   --rule: #2b2f37;
   --rule-strong: #3d424c;
   --seyes: #262a32;

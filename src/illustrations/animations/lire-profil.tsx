@@ -1,4 +1,4 @@
-import { Arrow, Box, ease, fade, Label, prog } from "../kit";
+import { Arrow, Box, ease, fade, Label, prog, boxH } from "../kit";
 import type { Scene } from "./types";
 
 /* Chapitre 11 : lire un profil de scores z, avec le seuil de −1,65 et les ressources (profil fictif). */
@@ -100,23 +100,23 @@ function NarrowFrame({ t }: { t: number }) {
     <>
       {[-3, -2, -1, 0, 1].map((z) => (
         <g key={z}>
-          <line x1={zn(z)} y1={28} x2={zn(z)} y2={318} className="fig-grid" strokeWidth={z === 0 ? 2 : 1} />
-          <Label x={zn(z)} y={336} size={13} muted>
+          <line x1={zn(z)} y1={28} x2={zn(z)} y2={382} className="fig-grid" strokeWidth={z === 0 ? 2 : 1} />
+          <Label x={zn(z)} y={402} size={13} muted>
             {z === 0 ? "0" : z > 0 ? `+${z}` : `−${-z}`}
           </Label>
         </g>
       ))}
-      <Label x={zn(-1)} y={354} size={13} muted>
+      <Label x={zn(-1)} y={426} size={13} muted>
         score z
       </Label>
       <g opacity={thr}>
-        <line x1={zn(-1.65)} y1={20} x2={zn(-1.65)} y2={320} className="fig-stroke fig-before" strokeWidth={2.4} strokeDasharray="6 5" />
-        <Label x={zn(-1.65) + 6} y={14} size={13} weight={700} anchor="start">
+        <line x1={zn(-1.65)} y1={20} x2={zn(-1.65)} y2={384} className="fig-stroke fig-before" strokeWidth={2.4} strokeDasharray="6 5" />
+        <Label x={zn(-1.65) - 6} y={15} size={13} weight={700} anchor="start">
           seuil de déficit : −1,65
         </Label>
       </g>
       {DOMAINS.map((d, i) => {
-        const y = 46 + i * 46;
+        const y = 44 + i * 58;
         const grow = ease(prog(t, 0.6 + i * 0.4, 1.2));
         const x = zn(d.z * grow);
         const deficit = d.z <= -1.65;
@@ -127,7 +127,7 @@ function NarrowFrame({ t }: { t: number }) {
         return (
           <g key={d.name} opacity={goal > 0.5 && !d.goal ? 0.45 + 0.55 * (1 - goal) : 1}>
             <g className="fig-halo">
-              <text x={2} y={y} fontSize={13.5} className="fig-text">
+              <text x={2} y={y} fontSize={17} className="fig-text">
                 <tspan fontWeight={highlight ? 700 : 400}>{d.name}</tspan>
                 {note && (
                   <tspan className="fig-sub" opacity={note.o}>
@@ -136,17 +136,17 @@ function NarrowFrame({ t }: { t: number }) {
                 )}
               </text>
             </g>
-            <rect x={Math.min(x, XN)} y={y + 6} width={Math.abs(x - XN)} height={20} rx={4} className={`fig-fill fig-${tone}`} strokeWidth={highlight ? 3 : 2} />
+            <rect x={Math.min(x, XN)} y={y + 9} width={Math.abs(x - XN)} height={20} rx={4} className={`fig-fill fig-${tone}`} strokeWidth={highlight ? 3 : 2} />
           </g>
         );
       })}
       <g opacity={goal}>
-        <Box x={0} y={368} w={320} h={80} tone="red" strong title={["Objectif de la personne"]} lines={["« tenir un poste à mi-temps » :", "on cible la vitesse et l’attention"]} size={15} />
+        <Box x={0} y={442} w={320} h={boxH(1, 4)} tone="red" strong title={["Objectif de la personne"]} lines={["« tenir un poste", "à mi-temps » :", "on cible la vitesse", "et l’attention"]} />
       </g>
-      <Label x={316} y={466} size={13} anchor="end" muted italic>
+      <Label x={316} y={592} size={13} anchor="end" muted italic>
         profil fictif
       </Label>
     </>
   );
 }
-lireProfil.narrow = { w: 320, h: 472, Frame: NarrowFrame };
+lireProfil.narrow = { w: 320, h: 598, Frame: NarrowFrame };

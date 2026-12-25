@@ -41,7 +41,7 @@ export function Home() {
                 {posDone ? "Commencer le chapitre 1" : "Commencer par le test de positionnement"}
               </ButtonLink>
             )}
-            <ButtonLink variant="ghost" href={resumeCh ? "#progres" : "#ch1-avant"}>
+            <ButtonLink variant="ghost" href={routeHref(resumeCh ? "progres" : "ch1-avant")}>
               {resumeCh ? "Voir mes progrès" : "Aller au chapitre 1"}
             </ButtonLink>
           </ButtonRow>

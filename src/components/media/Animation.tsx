@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { scenes } from "../../illustrations/animations";
+import { NARROW_MIN, TextMin } from "../../illustrations/kit";
 import { clock, stepEnd, stepIndex, type Scene } from "../../illustrations/animations/types";
 import { VIDEOS } from "../../illustrations/animations/videos";
 import { useReducedMotion } from "../../lib/hooks";
@@ -118,7 +119,9 @@ function Player({ scene, caption }: { scene: Scene; caption?: ReactNode }) {
         </svg>
         {Narrow && scene.narrow && (
           <svg viewBox={`0 0 ${scene.narrow.w} ${scene.narrow.h}`} role="img" aria-label={`${scene.title}. ${scene.desc}`} className="anim__svg anim__svg--narrow">
-            <Narrow t={shown} />
+            <TextMin.Provider value={NARROW_MIN}>
+              <Narrow t={shown} />
+            </TextMin.Provider>
           </svg>
         )}
         {!started && (

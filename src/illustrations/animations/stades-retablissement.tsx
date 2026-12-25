@@ -104,10 +104,10 @@ export const stadesRetablissement: Scene = {
 
 /* Téléphone : le chemin monte en lacets, chaque stade nommé à droite ; les processus en dessous. */
 const NODES: [number, number][] = [
-  [34, 300],
-  [58, 232],
-  [34, 164],
-  [58, 96],
+  [34, 352],
+  [58, 272],
+  [34, 192],
+  [58, 112],
   [40, 30]
 ];
 function onPath(u: number): [number, number] {
@@ -121,11 +121,12 @@ function onPath(u: number): [number, number] {
   }
   return NODES[4];
 }
+const GISTS_N = [["retrait, impasse"], ["une vie meilleure", "est possible"], ["faire le point,", "s’informer"], ["se fixer des objectifs"], ["une vie pleine"]];
 const PROC_N = [
-  { label: ["retrouver l’espoir"], x: 0, y: 356, w: 152 },
-  { label: ["trouver un sens"], x: 160, y: 356, w: 160 },
-  { label: ["redéfinir son identité"], x: 0, y: 392, w: 200 },
-  { label: ["prendre la responsabilité", "de son rétablissement"], x: 0, y: 428, w: 240 }
+  { label: ["retrouver l’espoir"], y: 444, h: 34 },
+  { label: ["trouver un sens"], y: 484, h: 34 },
+  { label: ["redéfinir son identité"], y: 524, h: 34 },
+  { label: ["prendre la responsabilité", "de son rétablissement"], y: 564, h: 54 }
 ];
 function NarrowFrame({ t }: { t: number }) {
   const s = stadesRetablissement.steps;
@@ -148,32 +149,28 @@ function NarrowFrame({ t }: { t: number }) {
         const active = (i === cur && i < 4) || (i === 4 && cur === 5) || (cur === 4 && i === (again > 0.5 ? 3 : 2));
         return (
           <g key={st.name} opacity={0.25 + 0.75 * on}>
-            <Badge x={x} y={y} n={i + 1} r={12} tone={active ? "yellow" : "ink"} />
-            <Label x={92} y={y - 2} size={15} weight={700} anchor="start">
+            <Badge x={x} y={y} n={i + 1} r={13} tone={active ? "yellow" : "ink"} />
+            <Label x={94} y={y - 4} size={18} weight={700} anchor="start">
               {st.name}
             </Label>
-            <Label x={92} y={y + 16} size={13} muted anchor="start">
-              {st.gist}
-            </Label>
+            <Label x={94} y={y + 19} muted anchor="start" lines={GISTS_N[i]} />
           </g>
         );
       })}
       <g opacity={fade(t, s[4].at + 0.4, 0.5) * (1 - fade(t, s[5].at + 2, 0.8) * 0.6)}>
-        <Label x={204} y={132} size={13} weight={700} anchor="start" lines={["un pas en arrière :", "pas un échec"]} />
+        <Label x={320} y={155} weight={700} anchor="end" lines={["un pas en arrière :", "pas un échec"]} />
       </g>
-      <Glyph shape="triangle" x={px + 22} y={py - 4} size={22} tone="yellow" />
+      <Glyph shape="triangle" x={px + 24} y={py - 4} size={22} tone="yellow" />
       <g opacity={fade(t, 0.8, 0.8)}>
-        <Label x={0} y={344} size={13} anchor="start" muted>
-          Tout au long du chemin, quatre processus :
-        </Label>
+        <Label x={0} y={408} anchor="start" muted lines={["Tout au long du chemin,", "quatre processus :"]} />
         {PROC_N.map((p) => (
           <g key={p.label.join(" ")}>
-            <rect x={p.x} y={p.y} width={p.w} height={p.label.length > 1 ? 44 : 28} rx={14} className="fig-box fig-yellow" strokeWidth={1.4} />
-            <Label x={p.x + p.w / 2} y={p.y + 19} size={13.5} weight={700} lines={p.label} />
+            <rect x={0} y={p.y} width={280} height={p.h} rx={17} className="fig-box fig-yellow" strokeWidth={1.4} />
+            <Label x={140} y={p.y + 23} weight={700} lines={p.label} />
           </g>
         ))}
       </g>
     </>
   );
 }
-stadesRetablissement.narrow = { w: 320, h: 476, Frame: NarrowFrame };
+stadesRetablissement.narrow = { w: 320, h: 624, Frame: NarrowFrame };
