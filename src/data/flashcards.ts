@@ -168,7 +168,7 @@ export const flashcards: Flashcard[] = [
     "id": "f6-3",
     "ch": "ch6",
     "q": "Que montrent les essais sur la réduction des antipsychotiques ?",
-    "a": "Plus de rechutes dans les mois qui suivent ; après un premier épisode, un meilleur fonctionnement à long terme a été observé (Wunderink, HAMLETT), pas dans les psychoses récurrentes (RADAR)."
+    "a": "Plus de rechutes dans les mois qui suivent ; après un premier épisode, un meilleur fonctionnement à long terme a été observé (Wunderink ; HAMLETT sur l’évaluation par les chercheurs, pas sur le critère principal), pas dans les psychoses récurrentes (RADAR)."
   },
   {
     "id": "f6-4",
@@ -192,7 +192,7 @@ export const flashcards: Flashcard[] = [
     "id": "f7-2",
     "ch": "ch7",
     "q": "Les troubles cognitifs sont-ils présents dès le premier épisode ?",
-    "a": "Oui, et un fléchissement est souvent présent avant (QI prémorbide légèrement plus bas)."
+    "a": "Oui, et des performances un peu plus faibles existent souvent des années avant (QI prémorbide légèrement plus bas)."
   },
   {
     "id": "f7-3",
@@ -359,7 +359,7 @@ export const flashcards: Flashcard[] = [
   {
     "id": "f12-5",
     "ch": "ch12",
-    "q": "Quel est le piège le plus fréquent en remédiation cognitive ?",
+    "q": "Quel est un piège majeur en remédiation cognitive ?",
     "a": "Faire des exercices sans objectif fonctionnel ni travail de transfert."
   }
 ];

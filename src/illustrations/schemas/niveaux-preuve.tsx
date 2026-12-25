@@ -2,14 +2,14 @@ import { Label, Svg } from "../kit";
 
 /** Chapitre 4 : les outils de la boîte, rangés par niveau de preuve (d'après les fiches du chapitre). */
 const COLS = [
-  { head: "Preuves solides", tone: "green", items: [["Remédiation", "cognitive"], ["Emploi accompagné", "(IPS)"], ["Logement d’abord"], ["Suivi intensif dans", "le milieu de vie"], ["Interventions", "auprès des proches"], ["Plans de crise,", "directives anticipées"]] },
-  { head: "Preuves modérées", tone: "yellow", items: [["Psychoéducation"], ["Compétences", "sociales"], ["Pair-aidance"], ["Plans d’autogestion", "(WRAP, IMR)"], ["Thérapies cognitives", "des psychoses (TCC)"], ["Activité physique"]] },
+  { head: "Preuves solides", tone: "green", items: [["Remédiation", "cognitive"], ["Emploi accompagné", "(IPS)"], ["Logement d’abord"], ["Interventions", "auprès des proches"], ["Plans de crise,", "directives anticipées"]] },
+  { head: "Preuves modérées", tone: "yellow", items: [["Suivi intensif dans", "le milieu de vie"], ["Psychoéducation"], ["Compétences", "sociales"], ["Pair-aidance"], ["Plans d’autogestion", "(WRAP, IMR)"], ["Thérapies cognitives", "des psychoses (TCC)"], ["Activité physique"]] },
   { head: "En construction", tone: "plain", items: [["Lutte contre", "l’autostigmatisation"], ["Collèges", "de rétablissement"]] }
 ] as const;
 
 export function NiveauxPreuve() {
   return (
-    <Svg id="niveaux-preuve" w={560} h={388} narrow={{ h: narrowH, children: <Narrow /> }} title="Les outils et leur niveau de preuve" desc="Preuves solides : remédiation cognitive, emploi accompagné, logement d’abord, suivi intensif dans le milieu de vie, interventions auprès des proches, plans de crise et directives anticipées. Preuves modérées : psychoéducation, compétences sociales, pair-aidance, plans d’autogestion, thérapie cognitive et comportementale des psychoses, activité physique. En construction : lutte contre l’autostigmatisation, collèges de rétablissement.">
+    <Svg id="niveaux-preuve" w={560} h={443} narrow={{ h: narrowH, children: <Narrow /> }} title="Les outils et leur niveau de preuve" desc="Preuves solides : remédiation cognitive, emploi accompagné, logement d’abord, interventions auprès des proches, plans de crise et directives anticipées. Preuves modérées : suivi intensif dans le milieu de vie, psychoéducation, compétences sociales, pair-aidance, plans d’autogestion, thérapie cognitive et comportementale des psychoses, activité physique. En construction : lutte contre l’autostigmatisation, collèges de rétablissement.">
       {COLS.map((c, i) => {
         const x = 12 + i * 184;
         return (

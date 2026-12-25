@@ -1,7 +1,7 @@
 :::essentiel
 - Un outil se choisit à partir d’un besoin du PSI, jamais l’inverse.
 - Quatre familles d’outils : comprendre (psychoéducation), entraîner et compenser (remédiation cognitive, compétences sociales), agir dans la cité (emploi accompagné, logement d’abord, suivi intensif), soutenir et anticiper (familles, pairs, plans de crise, autogestion).
-- Les niveaux de preuve sont inégaux : très solides pour l’emploi accompagné, les interventions familiales ou le logement d’abord, plus modestes pour la pair-aidance, encore en construction pour les collèges de rétablissement.
+- Les niveaux de preuve sont inégaux : très solides pour l’emploi accompagné, les interventions familiales ou le logement d’abord, plus modestes pour le suivi intensif ou la pair-aidance, encore en construction pour les collèges de rétablissement.
 - Chaque outil a des limites : accès, assiduité, transfert vers la vie réelle, effet sur certains critères seulement.
 - Les outils se combinent : par exemple remédiation cognitive et emploi accompagné.
 :::
@@ -38,10 +38,10 @@ Filtrez les fiches selon le besoin de la personne :
 :::outil[Psychoéducation et éducation thérapeutique]{jeton="rond bleu" filtres="comprendre crise" besoin="Comprendre son trouble et ses traitements, repérer les signes d’alerte"}
 - **Pour quoi faire ?** Comprendre le trouble, les traitements et leurs effets, repérer ses signes précoces de rechute et savoir comment réagir ; participer aux décisions en connaissance de cause.
 - **Pourquoi ça marche** L’information réduit l’incertitude et la peur. Connaître ses signes d’alerte permet d’agir tôt. Comprendre un traitement permet de le discuter plutôt que de le subir. En groupe, on partage aussi l’expérience des autres participants.
-- **Ce que disent les études** :preuve[Preuves modérées]{niveau=moyen} Dans la revue Cochrane (44 essais, 5 142 participants), moins d’arrêts de traitement, moins de rechutes (une rechute évitée pour environ neuf personnes) et moins de réhospitalisations ; qualité des preuves faible à modérée[@xia2011].
+- **Ce que disent les études** :preuve[Preuves modérées]{niveau=moyen} Dans la revue Cochrane (44 essais, 5 142 participants), moins d’arrêts de traitement, moins de rechutes (une rechute évitée pour environ neuf personnes) et moins de réhospitalisations, surtout chez des patients hospitalisés au départ ; qualité des études limitée[@xia2011].
 - **Avantages** Peu coûteuse, réalisable en groupe par des soignants formés, complémentaire de tous les autres outils.
 - **Limites** Savoir ne suffit pas à changer ses habitudes. Le risque est un enseignement descendant. Il faut adapter les supports aux difficultés cognitives (visuels, répétition, petits groupes) et éviter de centrer le discours sur les déficits.
-- **En pratique** Programmes d’éducation thérapeutique autorisés par l’:sigle[ARS], souvent une dizaine de séances interactives, idéalement coanimées avec un pair.
+- **En pratique** Programmes d’éducation thérapeutique déclarés auprès de l’:sigle[ARS] (la déclaration a remplacé l’autorisation en 2021), souvent une dizaine de séances interactives, idéalement coanimées avec un pair.
 :::
 
 :::outil[Remédiation cognitive]{jeton="rond jaune" filtres="cognition emploi" besoin="Réduire l’impact des troubles de l’attention, de la mémoire, des fonctions exécutives ou de la cognition sociale"}
@@ -65,16 +65,16 @@ Filtrez les fiches selon le besoin de la personne :
 :::outil[Emploi accompagné (:sigle[IPS])]{jeton="carré vert" filtres=emploi besoin="Obtenir et garder un emploi en milieu ordinaire, ou reprendre des études"}
 - **Pour quoi faire ?** Accéder rapidement à un emploi en milieu ordinaire choisi par la personne, et s’y maintenir.
 - **Pourquoi ça marche** « Placer puis former » : on apprend un travail en le faisant, avec un soutien continu, plutôt qu’en s’entraînant longuement dans des situations protégées qui transfèrent mal. Les principes : pas de critère d’exclusion autre que le souhait de travailler, emploi ordinaire, recherche rapide, préférences de la personne, conseil sur les prestations sociales, soutien sans limite de durée, travail avec les employeurs, intégration avec l’équipe de soins.
-- **Ce que disent les études** :preuve[Preuves solides]{niveau=fort} 17 essais dans de nombreux pays : environ 2,4 fois plus de chances d’obtenir un emploi ordinaire[@modini2016] ; c’est l’approche la plus efficace dans la méta-analyse en réseau Cochrane[@suijkerbuijk2017].
+- **Ce que disent les études** :preuve[Preuves solides]{niveau=fort} 17 essais dans de nombreux pays : environ 2,4 fois plus de chances d’obtenir un emploi ordinaire qu’avec les services de réinsertion classiques[@modini2016]. Dans la méta-analyse en réseau Cochrane, l’emploi accompagné, seul ou renforcé par une autre intervention, arrive en tête ; qualité des preuves faible à modérée[@suijkerbuijk2017].
 - **Avantages** Revenu, rôle social, estime de soi ; résultats robustes d’un contexte à l’autre.
-- **Limites** Fidélité au modèle variable ; emplois parfois courts ou à temps partiel ; crainte de perdre ses allocations ; les troubles cognitifs réduisent les chances de maintien : associer la remédiation cognitive améliore les résultats[@mcgurk2005].
-- **En pratique** En France, dispositif d’emploi accompagné créé en 2016, accessible sur décision de la MDPH ; à articuler avec l’équipe de soins.
+- **Limites** Fidélité au modèle variable ; emplois parfois courts ou à temps partiel ; crainte de perdre ses allocations ; les troubles cognitifs réduisent les chances de maintien : dans un essai de petite taille, associer la remédiation cognitive a amélioré les résultats[@mcgurk2005].
+- **En pratique** En France, dispositif d’emploi accompagné créé en 2016, accessible sur décision de la commission des droits de la :sigle[MDPH] ou sur prescription de France Travail, de Cap emploi ou d’une mission locale ; à articuler avec l’équipe de soins.
 :::
 
 :::outil[Logement d’abord (« Un chez-soi d’abord »)]{jeton="losange bleu" filtres=logement besoin="Accéder à un logement ordinaire sans condition préalable"}
 - **Pour quoi faire ?** Permettre à des personnes sans abri vivant avec un trouble psychique sévère d’accéder directement à un logement ordinaire, avec un accompagnement intensif.
 - **Pourquoi ça marche** Un logement stable est la base de tout le reste. On ne l’exige pas comme récompense d’un traitement ou d’une abstinence : la personne choisit, l’équipe pluridisciplinaire va vers elle et applique la réduction des risques.
-- **Ce que disent les études** :preuve[Preuves solides]{niveau=fort} À New York, accès plus rapide et plus stable au logement, sans aggravation des symptômes ni des consommations[@tsemberis2004]. En France (703 personnes, quatre villes) : meilleure stabilité dans le logement, séjours hospitaliers plus courts, meilleure qualité de vie, sans surcoût global[@tinland2020].
+- **Ce que disent les études** :preuve[Preuves solides]{niveau=fort} À New York, accès plus rapide et plus stable au logement, sans aggravation des symptômes ni des consommations[@tsemberis2004]. En France (703 personnes, quatre villes) : meilleure stabilité dans le logement, moins de journées d’hospitalisation, meilleure qualité de vie sur certaines dimensions (bien-être psychologique, autonomie), sans surcoût global ; pas de différence sur les symptômes ni sur les consommations[@tinland2020].
 - **Avantages** Rompt le cercle rue, urgences, hôpital ; restaure la dignité et la citoyenneté.
 - **Limites** Dépend des logements disponibles ; risque d’isolement ; demande des équipes intensives.
 - **En pratique** Dispositifs « Un chez-soi d’abord » pérennisés par décret[@ucsda2016] ; pour d’autres publics, logement accompagné et résidences accueil.
@@ -83,7 +83,7 @@ Filtrez les fiches selon le besoin de la personne :
 :::outil[Suivi intensif dans le milieu de vie]{jeton="hexagone violet" filtres="crise logement" besoin="Garder le lien quand venir au CMP est difficile et que les hospitalisations se répètent"}
 - **Pour quoi faire ?** Maintenir des soins et un accompagnement pour des personnes qui décrochent des consultations, avec des hospitalisations fréquentes.
 - **Pourquoi ça marche** L’équipe va vers la personne, chez elle ; chaque intervenant suit peu de personnes, avec une grande disponibilité, et s’occupe de tous les aspects de la vie[@stein1980].
-- **Ce que disent les études** :preuve[Preuves solides]{niveau=fort} Revue Cochrane (40 essais, 7 524 participants) : un peu moins de jours d’hospitalisation et un meilleur maintien dans les soins qu’avec un suivi standard ; bénéfice plus net quand le recours à l’hôpital est élevé au départ et le modèle respecté ; qualité des preuves faible[@dieterich2017].
+- **Ce que disent les études** :preuve[Preuves modérées]{niveau=moyen} Revue Cochrane (40 essais, 7 524 participants) : un peu moins de jours d’hospitalisation et un meilleur maintien dans les soins qu’avec un suivi standard ; bénéfice plus net quand le recours à l’hôpital est élevé au départ et le modèle respecté ; qualité des preuves faible[@dieterich2017].
 - **Avantages** Réduit les ruptures de soins ; approche globale.
 - **Limites** Coûteux ; risque de paternalisme si l’équipe décide à la place de la personne.
 - **En pratique** Équipes mobiles, :sigle[SAMSAH], équipes de logement d’abord.
@@ -110,7 +110,7 @@ Filtrez les fiches selon le besoin de la personne :
 :::outil[Mesures d’anticipation : plans de crise et directives anticipées]{jeton="triangle violet" filtres=crise besoin="Préparer à froid ce qui devra se passer en cas de crise"}
 - **Pour quoi faire ?** Consigner avec la personne ses signes d’alerte, ce qui l’aide et ce qui ne l’aide pas, les personnes à prévenir et ses préférences de soins en cas de crise.
 - **Pourquoi ça marche** Les choix sont faits quand la personne peut les exprimer ; ils guident ensuite les équipes. La démarche renforce l’alliance et le sentiment de contrôle.
-- **Ce que disent les études** :preuve[Preuves solides]{niveau=fort} Plans de crise conjoints : 13 % d’hospitalisations sans consentement contre 27 % dans un premier essai[@henderson2004], résultat non retrouvé dans un essai plus large qui note une meilleure relation thérapeutique et des difficultés de mise en œuvre[@thornicroft2013]. Méta-analyse : environ un quart d’hospitalisations sans consentement en moins avec des directives anticipées[@dejong2016]. En France, des directives rédigées avec des pairs : 27 % contre 40 % d’hospitalisations sans consentement, et plus de pouvoir d’agir[@tinland2022].
+- **Ce que disent les études** :preuve[Preuves solides]{niveau=fort} Plans de crise conjoints : 13 % d’hospitalisations sans consentement contre 27 % dans un premier essai[@henderson2004], résultat non retrouvé dans un essai plus large qui note une meilleure relation thérapeutique et des difficultés de mise en œuvre[@thornicroft2013]. Deux méta-analyses : environ un quart d’hospitalisations sans consentement en moins avec des directives anticipées ou des plans de crise[@dejong2016; @molyneaux2019]. En France, des directives rédigées avec des pairs : 27 % contre 40 % d’hospitalisations sans consentement, et plus de pouvoir d’agir[@tinland2022].
 - **Avantages** Peu coûteux, respectueux des droits, utile aux équipes de crise.
 - **Limites** Pas de valeur juridique contraignante en France à ce jour ; le document doit être accessible et consulté au moment de la crise ; la rédaction demande du temps et un accompagnement.
 - **En pratique** L’outil « mon GPS » du Psycom[@gpsNotice; @gpsGuide] ; travaux de la HAS en cours[@hasanticip].
@@ -119,7 +119,7 @@ Filtrez les fiches selon le besoin de la personne :
 :::outil[Plans d’autogestion : WRAP et IMR]{jeton="carré jaune" filtres="crise comprendre espoir" besoin="Devenir acteur de la gestion de sa santé au quotidien"}
 - **Pour quoi faire ?** Identifier ses outils de bien-être, ses déclencheurs, ses signes d’alerte et son plan d’action ; se fixer des objectifs personnels.
 - **Pourquoi ça marche** Des savoir-faire concrets et un sentiment d’efficacité personnelle accru ; souvent animé ou coanimé par des pairs.
-- **Ce que disent les études** :preuve[Preuves modérées]{niveau=moyen} :sigle[WRAP] animé par des pairs (519 adultes, huit séances) : moins de symptômes, plus d’espoir et de qualité de vie[@cook2012]. Programme :sigle[IMR][@mueser2006]. Méta-analyse de l’autogestion : effets petits à moyens sur les symptômes, le fonctionnement et la qualité de vie[@lean2019].
+- **Ce que disent les études** :preuve[Preuves modérées]{niveau=moyen} :sigle[WRAP] animé par des pairs (519 adultes, huit séances, comparé à une liste d’attente) : moins de symptômes, plus d’espoir, et une qualité de vie améliorée sur une de ses dimensions[@cook2012]. Programme :sigle[IMR] : sa description initiale ne rapporte que des données pilotes (24 personnes)[@mueser2006]. Méta-analyse de l’autogestion : effets petits à moyens sur les symptômes, le fonctionnement et la qualité de vie[@lean2019].
 - **Avantages** Place la personne au centre ; se combine avec les plans de crise.
 - **Limites** Demande un engagement régulier ; à adapter en cas de difficultés cognitives.
 - **En pratique** Groupes ou accompagnement individuel, supports écrits que la personne garde.
@@ -136,8 +136,8 @@ Filtrez les fiches selon le besoin de la personne :
 
 :::outil[Activité physique et santé somatique]{jeton="losange vert" filtres="sante cognition" besoin="Réduire le risque cardiovasculaire, gagner en énergie, et aider la cognition"}
 - **Pour quoi faire ?** Prévenir les complications métaboliques, améliorer la forme physique et le bien-être, soutenir la cognition.
-- **Pourquoi ça marche** L’espérance de vie des personnes vivant avec une schizophrénie est réduite d’environ quinze ans, en grande partie pour des causes somatiques[@hjorthoj2017]. L’exercice aérobie agit sur le métabolisme et sur le cerveau.
-- **Ce que disent les études** :preuve[Preuves modérées]{niveau=moyen} Dix essais : amélioration de la cognition globale (g = 0,33), plus marquée avec un encadrement[@firth2017] ; l’EPA recommande l’exercice physique pour la cognition[@vita2022].
+- **Pourquoi ça marche** L’espérance de vie des personnes vivant avec une schizophrénie est réduite d’environ quinze ans, en grande partie pour des causes somatiques[@hjorthoj2017; @dehert2011]. L’exercice aérobie agit sur le métabolisme et sur le cerveau.
+- **Ce que disent les études** :preuve[Preuves modérées]{niveau=moyen} Dix essais contrôlés, 385 personnes : amélioration de la cognition globale (g = 0,33), plus marquée avec un encadrement par des professionnels de l’activité physique[@firth2017] ; l’EPA recommande l’exercice physique pour la cognition[@vita2022].
 - **Avantages** Bénéfices multiples, peu coûteux, valorisant.
 - **Limites** Motivation et régularité difficiles à maintenir ; il faut un encadrement.
 - **En pratique** Activité physique adaptée, suivi diététique, dépistage métabolique et accès à un médecin généraliste.
@@ -146,7 +146,7 @@ Filtrez les fiches selon le besoin de la personne :
 :::outil[Lutte contre l’autostigmatisation]{jeton="carré violet" filtres=espoir besoin="Ne plus se définir par le diagnostic, retrouver confiance en ses projets"}
 - **Pour quoi faire ?** Aider la personne à ne pas faire siens les préjugés, à décider à qui et comment parler de son trouble, et à renouer avec ses objectifs.
 - **Pourquoi ça marche** L’autostigmatisation entraîne l’effet « à quoi bon » : on renonce à ses projets[@corrigan2009]. Travailler les croyances, partager entre pairs et préparer le dévoilement redonnent du pouvoir d’agir.
-- **Ce que disent les études** :preuve[Preuves en construction]{niveau=faible} Le programme *Coming Out Proud* a réduit le stress lié à la stigmatisation dans un essai pilote[@rusch2014]. Contre la stigmatisation du public, le contact social est l’approche la mieux étayée[@thornicroft2022].
+- **Ce que disent les études** :preuve[Preuves en construction]{niveau=faible} Le programme *Coming Out Proud* (devenu *Honest, Open, Proud*) a réduit le stress lié à la stigmatisation dans un essai pilote, sans effet sur l’autostigmatisation[@rusch2014]. Une méta-analyse de cinq essais confirme l’effet sur ce stress ; l’effet sur l’autostigmatisation reste petit et inconstant[@rusch2021]. Contre la stigmatisation du public, le contact social est l’approche la mieux étayée[@thornicroft2022].
 - **Avantages** Agit sur un frein majeur à tous les autres soins.
 - **Limites** Peu d’essais ; la stigmatisation structurelle demande aussi des actions collectives.
 - **En pratique** Groupes animés par des pairs, psychoéducation non stigmatisante, travail du récit de soi.
@@ -155,7 +155,7 @@ Filtrez les fiches selon le besoin de la personne :
 :::outil[Collèges de rétablissement]{jeton="étoile bleu" filtres="espoir comprendre" besoin="Apprendre ensemble, usagers, proches et professionnels"}
 - **Pour quoi faire ?** Proposer des formations sur le rétablissement et la vie avec un trouble, coconstruites et coanimées par des pairs et des professionnels, ouvertes à tous.
 - **Pourquoi ça marche** On y est étudiant, pas patient : le cadre éducatif change le rapport à soi et aux autres.
-- **Ce que disent les études** :preuve[Preuves en construction]{niveau=faible} Une revue de dix ans de recherche décrit des bénéfices rapportés (espoir, connaissances, confiance), mais peu d’essais contrôlés[@theriault2020].
+- **Ce que disent les études** :preuve[Preuves en construction]{niveau=faible} Une revue de dix ans de recherche décrit des bénéfices rapportés (satisfaction, objectifs de rétablissement atteints, moindre recours aux soins), mais peu d’études de haut niveau de preuve[@theriault2020]. Une étude néerlandaise contrôlée, non randomisée, n’a pas trouvé de différence sur deux ans[@vanwezel2026].
 - **Avantages** Décloisonne usagers, proches et soignants.
 - **Limites** Encore peu développés en France ; évaluation limitée.
 - **En pratique** Cours courts, inscription libre, catalogue construit avec les usagers.

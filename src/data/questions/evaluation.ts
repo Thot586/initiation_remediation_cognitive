@@ -521,7 +521,7 @@ export const questions: Question[] = [
       "Davantage d’hospitalisations"
     ],
     "answer": 0,
-    "explain": "703 personnes dans quatre villes : stabilité du logement, qualité de vie et durée d’hospitalisation améliorées.",
+    "explain": "703 personnes dans quatre villes : stabilité du logement, certaines dimensions de la qualité de vie et durée d’hospitalisation améliorées.",
     "ref": [
       "tinland2020"
     ]
@@ -611,7 +611,7 @@ export const questions: Question[] = [
       "Trois écarts-types sous la moyenne"
     ],
     "answer": 0,
-    "explain": "Un léger fléchissement précède souvent la maladie, avec une grande variabilité.",
+    "explain": "Des performances un peu plus faibles existent souvent des années avant la maladie, avec une grande variabilité.",
     "ref": [
       "woodberry2008"
     ]
@@ -773,15 +773,15 @@ export const questions: Question[] = [
     "set": "final",
     "ch": "ch10",
     "type": "single",
-    "q": "Qu’a montré la méta-analyse de Lejeune et al. (2021) au sujet de la dose de remédiation ?",
+    "q": "Qu’a montré la méta-analyse de Lejeune et al. (2021) au sujet de la dose de médicament ?",
     "options": [
-      "La dose n’est pas un frein à l’efficacité",
-      "Il faut au moins cent séances",
-      "Moins de dix séances sont plus efficaces",
-      "La dose est le seul facteur qui compte"
+      "Une dose de médicament plus élevée n’empêche pas d’en bénéficier",
+      "Elle annule les effets de la remédiation",
+      "Il faut arrêter le traitement avant la remédiation",
+      "C’est le seul facteur qui compte"
     ],
     "answer": 0,
-    "explain": "Âge, sexe, sévérité des symptômes et dose ne limitaient pas l’efficacité ; les groupes de liens avec le quotidien l’augmentaient.",
+    "explain": "Âge, sexe, sévérité des symptômes et dose de médicament ne limitaient pas l’efficacité ; les groupes de liens avec le quotidien l’augmentaient.",
     "ref": [
       "lejeune2021"
     ]
@@ -794,7 +794,7 @@ export const questions: Question[] = [
     "stem": "Un cadre de santé vous dit : « La remédiation, c’est 0,2 d’effet. Ça ne vaut pas le coup. »",
     "q": "Quel argument est le plus juste ?",
     "options": [
-      "Les effets sont petits à moyens, durables, sans effet indésirable, et plus nets sur le fonctionnement quand la remédiation est intégrée à la réhabilitation",
+      "Les effets sont petits à moyens, durables, obtenus avec une intervention bien tolérée, et plus nets sur le fonctionnement quand la remédiation est intégrée à la réhabilitation",
       "Les effets sont en réalité supérieurs à 1",
       "Les chiffres ne comptent pas, seul le ressenti importe",
       "Il a raison, mieux vaut y renoncer"

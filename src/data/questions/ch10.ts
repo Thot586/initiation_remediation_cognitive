@@ -54,7 +54,7 @@ export const questions: Question[] = [
     "set": "pre",
     "ch": "ch10",
     "type": "single",
-    "q": "Selon une enquête française publiée en 2026, quelle part des professionnels interrogés déclare pouvoir proposer une remédiation cognitive ?",
+    "q": "Selon une enquête française publiée en 2026, quelle part des professionnels interrogés déclare utiliser la remédiation cognitive ?",
     "options": [
       "Environ un tiers",
       "Presque tous",
@@ -62,7 +62,7 @@ export const questions: Question[] = [
       "Environ neuf sur dix"
     ],
     "answer": 0,
-    "explain": "36,5 % déclarent pouvoir la proposer, alors que 89 % jugent l’évaluation cognitive importante : l’accès reste une limite majeure.",
+    "explain": "36,5 % déclarent l’utiliser, alors que 89 % jugent l’évaluation cognitive pertinente. L’enquête, en ligne, compte 104 réponses, surtout de psychiatres.",
     "ref": [
       "amp2026"
     ]
@@ -130,7 +130,7 @@ export const questions: Question[] = [
       2,
       3
     ],
-    "explain": "La dose n’est pas un facteur déterminant ; la qualité des ingrédients et le contexte, si.",
+    "explain": "Un très grand nombre de séances n’est pas la condition mise en avant : le thérapeute, les stratégies, l’intégration aux soins et la stabilité le sont. La durée en semaines est toutefois liée aux gains de fonctionnement.",
     "ref": [
       "vita2021",
       "wykes2011",
@@ -161,7 +161,7 @@ export const questions: Question[] = [
     "options": [
       "Des effets moyens modestes et variables",
       "Un transfert qui n’est pas automatique",
-      "Un accès encore insuffisant",
+      "Un usage encore limité",
       "Des effets indésirables graves fréquents",
       "Une inefficacité démontrée en cognition sociale"
     ],

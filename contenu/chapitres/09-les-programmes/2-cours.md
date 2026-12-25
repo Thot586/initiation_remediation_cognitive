@@ -14,22 +14,22 @@ Les programmes selon leur cible principale et leur format ; IPT couvre la neuroc
 | Programme | Cible | Format et support | Repères |
 | --- | --- | --- | --- |
 | :sigle[CRT] | Flexibilité, mémoire, planification | Individuel, papier-crayon | Environ quarante séances ; amélioration durable de la mémoire de travail[@wykes2007] |
-| :sigle[RECOS] | Six modules au choix selon le profil | Individuel, papier-crayon et logiciel | Trois à quatre mois, deux séances par semaine et une tâche à domicile hebdomadaire[@vianin2012; @vianinItw; @parisRPS] |
-| :sigle[NEAR] | Neurocognition, motivation | Groupe, logiciels éducatifs | Motivation intrinsèque, choix, groupes de liens avec le quotidien[@medalia2011] |
-| :sigle[CIRCuiTS] | Neurocognition, métacognition | Individuel, informatisé avec thérapeute | Essai randomisé : mémoire visuelle et fonctionnement améliorés[@reeder2017] |
+| :sigle[RECOS] | Six modules au choix selon le profil | Individuel, papier-crayon et logiciel | Trois à quatre mois, deux séances par semaine et une tâche à domicile hebdomadaire[@vianin2012; @cervello2021; @parisRPS] |
+| :sigle[NEAR] | Neurocognition, motivation | Groupe, logiciels éducatifs | Motivation intrinsèque, choix, groupes de liens avec le quotidien[@medalia2011; @tan2024] |
+| :sigle[CIRCuiTS] | Neurocognition, métacognition | Individuel, informatisé avec thérapeute | Essai randomisé : mémoire visuelle améliorée ; fonctionnement meilleur en fin de traitement, mais pas trois mois après[@reeder2017] |
 | :sigle[IPT] | Neurocognition, cognition sociale, compétences sociales | Groupe | 30 études : effets sur la neurocognition, le fonctionnement et les symptômes[@roder2006] |
 | Gaïa | Reconnaissance des émotions faciales | Individuel | Étude contrôlée ; animé par des infirmiers formés[@gaudelus2016] |
 | :sigle[RC2S] | Plusieurs processus de cognition sociale | Individuel, informatisé, situations simulées | Programme flexible, personnalisé selon le bilan[@peyroux2014; @peyroux2016] |
 | ToMRemed | Théorie de l’esprit, attribution d’intentions | Groupe, courtes vidéos | Dix séances hebdomadaires ; étude de 110 personnes en soins courants[@tomremed2017] |
-| :sigle[SCIT] | Émotions, attributions, intégration | Groupe | Une vingtaine de séances en trois phases[@combs2007] |
+| :sigle[SCIT] | Émotions, attributions, intégration | Groupe | Une vingtaine de séances en trois phases ; résultats des essais contrastés[@combs2007; @roberts2014; @fiszdon2023] |
 | :sigle[MCT] | Biais de raisonnement | Groupe, diaporamas gratuits | 43 études : effets sur les idées délirantes, maintenus jusqu’à un an[@penney2022; @mctDownload] |
-| Cognitus & Moi | Attention, fonctions visuo-spatiales, chez l’enfant | Individuel, papier et écran | Enfants de 5 à 13 ans avec une déficience intellectuelle[@demily2016] |
+| Cognitus & Moi | Attention, fonctions visuo-spatiales, chez l’enfant | Individuel, papier et écran | Conçu pour les enfants de 5 à 13 ans, avec ou sans déficience intellectuelle ; efficacité à l’étude[@demily2016; @favre2018] |
 
 Le livret de l’association francophone de remédiation cognitive présente ces programmes et les formations associées[@afrc2023].
 :::
 
 :::accordeon[Zoom sur RECOS]{#ch9-recos sous-titre="Un programme individualisé, guidé par l’ERF"}
-Conçu à Lausanne par Pascal Vianin, RECOS oriente la personne vers un ou plusieurs de ses six modules : mémoire et compréhension verbales, mémoire et attention visuo-spatiales, raisonnement, attention, fonctions exécutives, vitesse de traitement[@vianinItw]. Le choix s’appuie à la fois sur le bilan neuropsychologique et sur l’:sigle[ERF], qui explore les mêmes domaines dans la vie quotidienne (chapitre 11). Le programme associe exercices papier-crayon, logiciel et tâches à domicile, et emprunte de nombreux outils aux thérapies cognitives et comportementales[@vianin2012].
+Conçu à Lausanne par Pascal Vianin, RECOS oriente la personne vers un ou plusieurs de ses six modules : mémoire et compréhension verbales, mémoire et attention visuo-spatiales, raisonnement, attention, fonctions exécutives, vitesse de traitement[@vianinItw]. Des essais publiés en décrivaient cinq[@cervello2021]. Le choix s’appuie à la fois sur le bilan neuropsychologique et sur l’:sigle[ERF], qui explore les mêmes domaines dans la vie quotidienne (chapitre 11). Le programme associe exercices papier-crayon, logiciel et tâches à domicile, et emprunte de nombreux outils aux thérapies cognitives et comportementales[@vianin2012].
 
 :::animation{#recos-modules}
 Profil fictif, pour illustrer la logique du choix des modules.
@@ -49,9 +49,9 @@ Les méta-analyses montrent des effets nets sur la reconnaissance des émotions 
 ::::
 
 :::accordeon[Zoom sur l’entraînement métacognitif]{#ch9-mct sous-titre="Prendre conscience de ses biais, en groupe"}
-Le MCT, conçu à Hambourg, propose une dizaine de modules en groupe : saut aux conclusions, attributions, théorie de l’esprit, excès de confiance dans les erreurs de mémoire, changement de croyances, humeur et estime de soi[@moritz2007]. La démarche est ludique et non confrontante : on fait l’expérience des biais sur des exemples neutres, avant de faire le lien avec sa propre vie. Les supports sont téléchargeables gratuitement, en français[@mctDownload].
+Le MCT, conçu à Hambourg, propose une dizaine de modules en groupe : saut aux conclusions, attributions, théorie de l’esprit, excès de confiance dans les erreurs de mémoire, changement de croyances, humeur et estime de soi[@moritz2007; @moritz2023]. La démarche est ludique et non confrontante : on fait l’expérience des biais sur des exemples neutres, avant de faire le lien avec sa propre vie. Les supports sont téléchargeables gratuitement, en français[@mctDownload].
 
-Une méta-analyse de 43 études retrouve des effets sur les symptômes positifs (0,50) et les idées délirantes (0,69), plus modestes sur les biais eux-mêmes, avec un maintien jusqu’à un an[@penney2022].
+Une méta-analyse portant sur 43 études, dont certaines non randomisées, retrouve des effets sur les symptômes positifs (0,50) et les idées délirantes (0,69), plus modestes sur les biais eux-mêmes, avec un maintien jusqu’à un an[@penney2022].
 :::
 
 ::::accordeon[Choisir avec la personne]{#ch9-choisir sous-titre="Une démarche en cinq questions"}
@@ -59,13 +59,13 @@ Une méta-analyse de 43 études retrouve des effets sur les symptômes positifs 
 1. **Quelles fonctions sont altérées et gênent au quotidien ?** : Croiser le bilan neuropsychologique et l’ERF ou l’ERF-CS : une fonction altérée sans retentissement n’est pas forcément une priorité.
 2. **Quels sont ses objectifs ?** : Reprendre une formation, garder un emploi, se faire des amis : la cible du programme en découle.
 3. **Quelles sont ses préférences ?** : Groupe ou individuel, papier ou écran, horaires, lieu.
-4. **Quel est le contexte clinique ?** : Idées délirantes persistantes (le MCT a du sens), anxiété sociale, fatigue, autres soins en cours.
+4. **Quel est le contexte clinique ?** : Idées délirantes persistantes d’intensité légère à modérée (le MCT en groupe a du sens[@moritz2023]), anxiété sociale, fatigue, autres soins en cours.
 5. **Quelles ressources sont disponibles ?** : Thérapeutes formés, délais, transport. Mieux vaut un programme bien conduit qu’un programme idéal inaccessible.
 :::
 
 L’ordre des programmes se discute au cas par cas. Une méta-analyse en réseau suggère qu’ajouter une remédiation neurocognitive n’augmente pas l’effet d’un entraînement de la cognition sociale sur la cognition sociale[@nijman2020] ; à l’inverse, une attention très fragile peut gêner l’apprentissage en groupe et justifier de commencer par elle.
 
 :::idee-recue[Il existe un programme meilleur que tous les autres.]
-Les programmes comparés directement ont souvent une efficacité proche[@franck2013]. Ce qui compte : l’adéquation au besoin, les ingrédients essentiels et le travail de transfert.
+Comparés directement dans un essai, RECOS et CRT ont eu une efficacité proche[@franck2013]. Ce qui compte : l’adéquation au besoin, les ingrédients essentiels et le travail de transfert.
 :::
 ::::

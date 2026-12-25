@@ -46,7 +46,7 @@ export const questions: Question[] = [
     "set": "pre",
     "ch": "ch12",
     "type": "single",
-    "q": "Quel est le piège le plus fréquent en remédiation cognitive ?",
+    "q": "Lequel de ces choix est un piège majeur en remédiation cognitive ?",
     "options": [
       "Enchaîner des exercices sans objectif fonctionnel ni travail de transfert",
       "Fixer des objectifs avec la personne",

@@ -77,7 +77,7 @@ export const programs: Program[] = [
         "psy"
       ]
     },
-    "desc": "Programme informatisé de nouvelle génération (Reeder, Wykes) qui met l’accent sur les stratégies, la métacognition et le transfert. Essai randomisé de 93 personnes : amélioration de la mémoire visuelle et du fonctionnement dans la communauté (Reeder et al., 2017)."
+    "desc": "Programme informatisé de nouvelle génération (Reeder, Wykes) qui met l’accent sur les stratégies, la métacognition et le transfert. Essai randomisé de 93 personnes : amélioration de la mémoire visuelle, maintenue trois mois après, et du fonctionnement dans la communauté en fin de traitement seulement (Reeder et al., 2017)."
   },
   {
     "name": "IPT",
@@ -174,7 +174,7 @@ export const programs: Program[] = [
         "psy"
       ]
     },
-    "desc": "Social Cognition and Interaction Training (Penn, Roberts, Combs) : une vingtaine de séances de groupe en trois phases, émotions, compréhension des situations et des attributions, puis intégration dans des situations réelles (Combs et al., 2007)."
+    "desc": "Social Cognition and Interaction Training (Penn, Roberts, Combs) : une vingtaine de séances de groupe en trois phases, émotions, compréhension des situations et des attributions, puis intégration dans des situations réelles (Combs et al., 2007). Les essais randomisés publiés ensuite donnent des résultats contrastés (Roberts et al., 2014 ; Fiszdon et al., 2023)."
   },
   {
     "name": "MCT",
@@ -193,7 +193,7 @@ export const programs: Program[] = [
         "psy"
       ]
     },
-    "desc": "Entraînement métacognitif (Moritz) : une dizaine de modules sur les biais (saut aux conclusions, excès de confiance, attributions, théorie de l’esprit, changement de croyances, humeur), disponibles en français. Méta-analyse de 43 études : effets sur les symptômes positifs et les idées délirantes, maintenus jusqu’à un an (Penney et al., 2022)."
+    "desc": "Entraînement métacognitif (Moritz) : une dizaine de modules sur les biais (saut aux conclusions, excès de confiance, attributions, théorie de l’esprit, changement de croyances, humeur), disponibles en français. Méta-analyse de 43 études, randomisées ou non : effets sur les symptômes positifs et les idées délirantes, maintenus jusqu’à un an (Penney et al., 2022)."
   },
   {
     "name": "Cognitus & Moi",
@@ -214,7 +214,7 @@ export const programs: Program[] = [
         "di"
       ]
     },
-    "desc": "Développé à Lyon (GénoPsy) pour les enfants de 5 à 13 ans avec une déficience intellectuelle : exercices papier-crayon et informatisés accompagnés d’un personnage, coaching de stratégies et activités à la maison avec les parents (Demily et al., 2016)."
+    "desc": "Développé à Lyon (GénoPsy) pour les enfants de 5 à 13 ans, avec ou sans déficience intellectuelle : exercices papier-crayon et informatisés accompagnés d’un personnage, coaching de stratégies et activités à la maison avec les parents (Demily et al., 2016). Son efficacité reste à établir."
   },
   {
     "name": "Remédiation fonctionnelle",
@@ -233,6 +233,6 @@ export const programs: Program[] = [
         "bip"
       ]
     },
-    "desc": "Programme de groupe développé à Barcelone pour les troubles bipolaires : information sur la cognition, stratégies pour l’attention, la mémoire et les fonctions exécutives, appliquées aux situations de la vie quotidienne. Essai multicentrique : meilleur fonctionnement psychosocial qu’avec les soins habituels (Torrent et al., 2013)."
+    "desc": "Programme de groupe développé à Barcelone pour les troubles bipolaires : information sur la cognition, stratégies pour l’attention, la mémoire et les fonctions exécutives, appliquées aux situations de la vie quotidienne. Essai multicentrique : meilleur fonctionnement psychosocial qu’avec les soins habituels, sans différence nette avec la psychoéducation (Torrent et al., 2013)."
   }
 ];

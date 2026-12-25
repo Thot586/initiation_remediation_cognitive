@@ -52,7 +52,7 @@ export const glossary: Record<string, GlossaryEntry> = {
   },
   "CRT": {
     "x": "Cognitive Remediation Therapy (thérapie par remédiation cognitive)",
-    "d": "Programme individuel papier-crayon en trois modules : flexibilité, mémoire, planification."
+    "d": "Programme individuel papier-crayon en trois modules : flexibilité, mémoire de travail, planification."
   },
   "CREW": {
     "x": "Cognitive Remediation Experts Workshop",
@@ -134,7 +134,7 @@ export const glossary: Record<string, GlossaryEntry> = {
   },
   "ETP": {
     "x": "Éducation thérapeutique du patient",
-    "d": "Programmes encadrés par la loi HPST de 2009 et autorisés par l’ARS."
+    "d": "Programmes encadrés depuis la loi HPST de 2009 et déclarés auprès de l’ARS (depuis 2021, ils ne sont plus soumis à autorisation)."
   },
   "FE": {
     "x": "Fonctions exécutives"
@@ -266,7 +266,7 @@ export const glossary: Record<string, GlossaryEntry> = {
   },
   "ECAB": {
       "x": "Échelle cognitive d’attachement aux benzodiazépines",
-      "d": "Questionnaire en 10 items proposé par la HAS pour évaluer la dépendance avant un arrêt."
+      "d": "Questionnaire en 10 items, proposé par la HAS pour évaluer l’attachement au médicament avant un arrêt."
   },
   "ACB": {
       "x": "Anticholinergic Cognitive Burden (charge anticholinergique cognitive)",

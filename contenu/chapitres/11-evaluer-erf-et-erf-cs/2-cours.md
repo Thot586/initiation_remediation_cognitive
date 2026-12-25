@@ -1,6 +1,6 @@
 :::essentiel
 - On évalue à trois niveaux : les performances (bilan neuropsychologique), les répercussions au quotidien (:sigle[ERF], :sigle[ERF-CS], mises en situation) et le vécu de la personne (plainte, priorités, motivation).
-- Le bilan se fait en période stabilisée ; on lit un profil de forces et de faiblesses plutôt que des scores isolés.
+- Le bilan complet se fait de préférence en période stabilisée ; on lit un profil de forces et de faiblesses plutôt que des scores isolés.
 - L’ERF (Vianin, 2017) explore, par un entretien semi-structuré, les répercussions des troubles neurocognitifs dans six domaines, ceux des modules de RECOS.
 - L’ERF-CS (Peyroux et Gaudelus) explore en 14 questions et 4 domaines les répercussions des troubles de la cognition sociale ; chaque réponse positive est illustrée d’exemples et cotée en fréquence et en pénibilité, de 1 à 5.
 - On termine toujours par des objectifs formulés avec la personne, et l’on refait les mêmes évaluations après le programme.
@@ -17,7 +17,7 @@ Trois regards complémentaires, croisés pour formuler les objectifs avec la per
 | Répercussions | Comment les difficultés se manifestent-elles dans sa vie quotidienne ? | ERF, ERF-CS, mises en situation, :sigle[ERC] |
 | Vécu | Qu’est-ce qui la gêne, qu’est-ce qu’elle veut changer, qu’est-ce qui la motive ? | Entretien, auto-questionnaires (par exemple :sigle[ACSo]), échelle de satisfaction du PSI |
 
-L’:sigle[EPA] recommande d’évaluer la cognition de façon systématique, avec des outils validés, en tenant compte du retentissement fonctionnel[@epaAssess2022].
+L’:sigle[EPA] recommande d’évaluer la cognition de façon systématique, à toutes les phases du trouble, avec des outils validés, en tenant compte du retentissement fonctionnel[@epaAssess2022].
 :::
 
 ::::accordeon[Le bilan neuropsychologique]{#ch11-bilan sous-titre="Déroulement, domaines et précautions"}
@@ -32,7 +32,7 @@ L’:sigle[EPA] recommande d’évaluer la cognition de façon systématique, av
 Les domaines explorés : vitesse de traitement, attention, mémoire de travail, mémoire épisodique, fonctions exécutives, et cognition sociale (reconnaissance des émotions, théorie de l’esprit, attributions). Des épreuves classiques : empans, codes, Trail Making Test, Stroop, fluences, apprentissage de listes de mots, batterie :sigle[BADS], tâches de reconnaissance des émotions et de compréhension des intentions. La présentation détaillée des fonctions et de leur évaluation figure dans les supports du centre ressource[@crrFonctions].
 
 :::encadre[Précautions]{ton=attention}
-Évaluer en période stabilisée, jamais en phase aiguë. Tenir compte de la fatigue, de la motivation, de la sédation, du niveau d’études et de la langue. En cas de réévaluation, attention aux effets d’apprentissage (utiliser des versions parallèles). Et garder à l’esprit la validité écologique limitée des tests : un score normal n’exclut pas une gêne dans la vie réelle.
+Pour le bilan complet, préférer la période stabilisée : en phase aiguë, les scores sont plus difficiles à interpréter. Tenir compte de la fatigue, de la motivation, de la sédation, du niveau d’études et de la langue. En cas de réévaluation, attention aux effets d’apprentissage (utiliser des versions parallèles). Et garder à l’esprit la validité écologique limitée des tests : un score normal n’exclut pas une gêne dans la vie réelle.
 :::
 ::::
 
@@ -112,7 +112,7 @@ L’ERF-CS s’inscrit dans le parcours de remédiation de la cognition sociale 
 ::::accordeon[Autres outils utiles]{#ch11-autres sous-titre="ERC, ACSo, mises en situation"}
 :::definitions
 - **ERC, échelle de réhabilitation cognitive** Hétéro-évaluation du fonctionnement, avant et après une remédiation, par un professionnel qui connaît bien la personne mais n’est pas son thérapeute. Huit sous-échelles en quatre domaines (compétences métacognitives, nouvelles activités, autonomie, pouvoir d’agir), chacune cotée de 1 (fonctionnement élevé) à 6, sur le dernier mois[@vianinERC].
-- **ACSo** Auto-questionnaire de cognition sociale, utilisable quel que soit le diagnostic, qui recueille le point de vue de la personne sur ses difficultés[@graux2019].
+- **ACSo** Auto-questionnaire de cognition sociale conçu pour plusieurs diagnostics, avec de premières données dans la schizophrénie, le trouble schizo-affectif, le trouble bipolaire et l’autisme sans déficience intellectuelle. Il recueille le point de vue de la personne sur ses difficultés et ne remplace pas les tests[@graux2019].
 - **Mises en situation** Courses, préparation d’un repas, trajet, tâche professionnelle : l’observation en situation réelle, souvent par l’ergothérapeute, montre les stratégies spontanées et les points de rupture. Des tâches écologiques standardisées existent, comme le test des commissions pour la planification.
 :::
 ::::

@@ -11,5 +11,5 @@ Un proche vous demande : « La remédiation, ça marche vraiment ? » Écrivez v
 
 ---
 
-« Oui : des centaines d’études montrent des progrès de l’attention, de la mémoire ou de l’organisation, qui durent dans le temps. Les progrès sont en général modestes et varient selon les personnes, mais ils se voient davantage dans la vie de tous les jours quand on relie les exercices à des objectifs concrets, comme reprendre un travail. C’est un soin sans effet indésirable, qui s’ajoute aux autres. »
+« Oui : plus d’une centaine d’essais montrent des progrès de l’attention, de la mémoire ou de l’organisation, qui durent dans le temps. Les progrès sont en général modestes et varient selon les personnes, mais ils se voient davantage dans la vie de tous les jours quand on relie les exercices à des objectifs concrets, comme reprendre un travail. C’est un soin bien toléré, qui s’ajoute aux autres. »
 :::

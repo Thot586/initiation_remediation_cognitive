@@ -270,7 +270,8 @@ export const refs: Record<string, Reference> = {
     "cat": "rc",
     "type": "Article",
     "short": "Vianin, 2012 (RECOS et ERF)",
-    "cite": "Vianin P. Des outils de thérapie cognitivo-comportementale pour la remédiation cognitive (programme RECOS, évaluation des répercussions fonctionnelles). Journal de thérapie comportementale et cognitive. 2012.",
+    "cite": "Vianin P. Des outils de thérapie cognitivo-comportementale pour la remédiation cognitive (programme RECOS, évaluation des répercussions fonctionnelles). Journal de thérapie comportementale et cognitive. 2012;22(3):97-103.",
+    "doi": "10.1016/j.jtcc.2012.06.004",
     "url": "https://www.em-consulte.com/article/753576/des-outils-de-therapie-cognitivo-comportementale-p",
     "urlLabel": "EM-Consulte"
   },
@@ -328,13 +329,14 @@ export const refs: Record<string, Reference> = {
     "type": "Article",
     "short": "Demily et al., 2016 (Cognitus & Moi)",
     "cite": "Demily C, Rigard C, Peyroux E, Chesnoy-Servanin G, Morel A, Franck N. « Cognitus & Moi » : a computer-based cognitive remediation program for children with intellectual disability. Front Psychiatry. 2016;7:10.",
-    "doi": "10.3389/fpsyt.2016.00010"
+    "doi": "10.3389/fpsyt.2016.00010",
+    "pmid": "26869942"
   },
   "amp2026": {
     "cat": "rc",
     "type": "Enquête",
     "short": "Enquête française, 2026",
-    "cite": "Enquête française sur la prise en compte des troubles cognitifs associés à la schizophrénie. Annales médico-psychologiques. 2026 (en ligne le 27 octobre 2026).",
+    "cite": "Schandrin A, Tournier C, Bousquet D, et al. Enquête française sur la prise en compte des troubles cognitifs associés à la schizophrénie. Annales médico-psychologiques. 2026 (en ligne le 27 octobre 2026).",
     "doi": "10.1016/j.amp.2026.09.008",
     "url": "https://www.em-consulte.com/article/1848016",
     "urlLabel": "EM-Consulte"
@@ -487,12 +489,83 @@ export const refs: Record<string, Reference> = {
     "cite": "Thornicroft G, Sunkel C, Alikhon Aliev A, et al. The Lancet Commission on ending stigma and discrimination in mental health. Lancet. 2022;400(10361):1438-80.",
     "pmid": "36223799"
   },
+  "thornicroft2016": {
+    "cat": "rps",
+    "type": "Revue",
+    "short": "Thornicroft et al., 2016",
+    "cite": "Thornicroft G, Mehta N, Clement S, et al. Evidence for effective interventions to reduce mental-health-related stigma and discrimination. Lancet. 2016;387(10023):1123-32.",
+    "doi": "10.1016/S0140-6736(15)00298-6",
+    "pmid": "26410341"
+  },
+  "kvaale2013": {
+    "cat": "rps",
+    "type": "Méta-analyse",
+    "short": "Kvaale et al., 2013",
+    "cite": "Kvaale EP, Haslam N, Gottdiener WH. The “side effects” of medicalization: a meta-analytic review of how biogenetic explanations affect stigma. Clin Psychol Rev. 2013;33(6):782-94.",
+    "doi": "10.1016/j.cpr.2013.06.002",
+    "pmid": "23831861"
+  },
+  "lysaker2007": {
+    "cat": "rps",
+    "type": "Étude",
+    "short": "Lysaker et al., 2007",
+    "cite": "Lysaker PH, Roe D, Yanos PT. Toward understanding the insight paradox: internalized stigma moderates the association between insight and social functioning, hope, and self-esteem among people with schizophrenia spectrum disorders. Schizophr Bull. 2007;33(1):192-9.",
+    "doi": "10.1093/schbul/sbl016",
+    "pmid": "16894025"
+  },
+  "rock2014": {
+    "cat": "rc",
+    "type": "Méta-analyse",
+    "short": "Rock et al., 2014",
+    "cite": "Rock PL, Roiser JP, Riedel WJ, Blackwell AD. Cognitive impairment in depression: a systematic review and meta-analysis. Psychol Med. 2014;44(10):2029-40.",
+    "doi": "10.1017/S0033291713002535",
+    "pmid": "24168753"
+  },
+  "lee2024": {
+    "cat": "rc",
+    "type": "Méta-analyse",
+    "short": "Lee et al., 2024",
+    "cite": "Lee M, Cernvall M, Borg J, et al. Cognitive function and variability in antipsychotic drug-naive patients with first-episode psychosis: a systematic review and meta-analysis. JAMA Psychiatry. 2024;81(5):468-76.",
+    "doi": "10.1001/jamapsychiatry.2024.0016",
+    "pmid": "38416480"
+  },
   "rusch2014": {
     "cat": "rps",
     "type": "Essai randomisé",
     "short": "Rüsch et al., 2014",
     "cite": "Rüsch N, Abbruzzese E, Hagedorn E, et al. Efficacy of Coming Out Proud to reduce stigma’s impact among people with mental illness: pilot randomised controlled trial. Br J Psychiatry. 2014;204(5):391-7.",
     "pmid": "24434073"
+  },
+  "rusch2021": {
+    "cat": "rps",
+    "type": "Méta-analyse",
+    "short": "Rüsch & Kösters, 2021",
+    "cite": "Rüsch N, Kösters M. Honest, Open, Proud to support disclosure decisions and to decrease stigma’s impact among people with mental illness: conceptual review and meta-analysis of program efficacy. Soc Psychiatry Psychiatr Epidemiol. 2021;56(9):1513-1526.",
+    "doi": "10.1007/s00127-021-02076-y",
+    "pmid": "33893512"
+  },
+  "dehert2011": {
+    "cat": "rps",
+    "type": "Revue",
+    "short": "De Hert et al., 2011",
+    "cite": "De Hert M, Correll CU, Bobes J, et al. Physical illness in patients with severe mental disorders. I. Prevalence, impact of medications and disparities in health care. World Psychiatry. 2011;10(1):52-77.",
+    "doi": "10.1002/j.2051-5545.2011.tb00014.x",
+    "pmid": "21379357"
+  },
+  "molyneaux2019": {
+    "cat": "rps",
+    "type": "Méta-analyse",
+    "short": "Molyneaux et al., 2019",
+    "cite": "Molyneaux E, Turner A, Candy B, Landau S, Johnson S, Lloyd-Evans B. Crisis-planning interventions for people with psychotic illness or bipolar disorder: systematic review and meta-analyses. BJPsych Open. 2019;5(4):e53.",
+    "doi": "10.1192/bjo.2019.28",
+    "pmid": "31530302"
+  },
+  "vanwezel2026": {
+    "cat": "rps",
+    "type": "Essai non randomisé",
+    "short": "van Wezel et al., 2026",
+    "cite": "van Wezel MMC, Smits RLA, Muusse C, et al. Effectiveness of Recovery Colleges: a nonrandomised clinical trial across two years using propensity score matching. Can J Psychiatry. 2026.",
+    "doi": "10.1177/07067437261449914"
   },
   "morin2017": {
     "cat": "rps",
@@ -725,7 +798,8 @@ export const refs: Record<string, Reference> = {
     "cat": "rc",
     "type": "Recommandation (EPA)",
     "short": "EPA, évaluation cognitive, 2022",
-    "cite": "European Psychiatric Association guidance on assessment of cognitive impairment in schizophrenia. Eur Psychiatry. 2022.",
+    "cite": "Vita A, Gaebel W, Mucci A, et al. European Psychiatric Association guidance on assessment of cognitive impairment in schizophrenia. Eur Psychiatry. 2022;65(1):e58.",
+    "doi": "10.1192/j.eurpsy.2022.2316",
     "pmid": "36059109"
   },
   "bowie2020": {
@@ -789,6 +863,7 @@ export const refs: Record<string, Reference> = {
     "type": "Études de cas",
     "short": "Peyroux & Franck, 2016",
     "cite": "Peyroux E, Franck N. Improving social cognition in people with schizophrenia with RC2S: two single-case studies. Front Psychiatry. 2016;7:66.",
+    "doi": "10.3389/fpsyt.2016.00066",
     "pmid": "27199776"
   },
   "gaudelus2016": {
@@ -835,6 +910,7 @@ export const refs: Record<string, Reference> = {
     "type": "Essai randomisé",
     "short": "McGurk et al., 2005",
     "cite": "McGurk SR, Mueser KT, Pascaris A. Cognitive training and supported employment for persons with severe mental illness: one-year results from a randomized controlled trial. Schizophr Bull. 2005;31(4):898-909.",
+    "doi": "10.1093/schbul/sbi037",
     "pmid": "16079391"
   },
   "cervello2021": {
@@ -850,6 +926,7 @@ export const refs: Record<string, Reference> = {
     "type": "Méta-analyse",
     "short": "Chan et al., 2015",
     "cite": "Chan JY, Hirai HW, Tsoi KK. Can computer-assisted cognitive remediation improve employment and productivity outcomes of patients with severe mental illness? A meta-analysis of prospective controlled trials. J Psychiatr Res. 2015;68:293-300.",
+    "doi": "10.1016/j.jpsychires.2015.05.010",
     "pmid": "26028551"
   },
   "combs2007": {
@@ -857,6 +934,7 @@ export const refs: Record<string, Reference> = {
     "type": "Étude",
     "short": "Combs et al., 2007 (SCIT)",
     "cite": "Combs DR, Adams SD, Penn DL, et al. Social Cognition and Interaction Training (SCIT) for inpatients with schizophrenia spectrum disorders: preliminary findings. Schizophr Res. 2007;91(1-3):112-6.",
+    "doi": "10.1016/j.schres.2006.12.010",
     "pmid": "17293083"
   },
   "moritz2007": {
@@ -864,6 +942,7 @@ export const refs: Record<string, Reference> = {
     "type": "Revue",
     "short": "Moritz & Woodward, 2007 (MCT)",
     "cite": "Moritz S, Woodward TS. Metacognitive training in schizophrenia: from basic research to knowledge translation and intervention. Curr Opin Psychiatry. 2007;20(6):619-25.",
+    "doi": "10.1097/YCO.0b013e3282f0b8ed",
     "pmid": "17921766"
   },
   "twamley2012": {
@@ -878,7 +957,72 @@ export const refs: Record<string, Reference> = {
     "type": "Essai randomisé",
     "short": "Torrent et al., 2013",
     "cite": "Torrent C, Bonnin CM, Martínez-Arán A, et al. Efficacy of functional remediation in bipolar disorder: a multicenter randomized controlled study. Am J Psychiatry. 2013;170(8):852-9.",
+    "doi": "10.1176/appi.ajp.2012.12070971",
     "pmid": "23511717"
+  },
+  "tan2024": {
+    "cat": "rc",
+    "type": "Protocole d’essai",
+    "short": "Tan et al., 2024 (NEAR)",
+    "cite": "Tan BL, Tan N, Koh V, Poh L, Medalia A. Integrative Neuro-social cognitive Strategy Programme for Instilling REcovery (INSPIRE): a community-based cognitive remediation trial-study protocol. BMC Psychiatry. 2024;24(1):621.",
+    "doi": "10.1186/s12888-024-06070-x",
+    "pmid": "39300363"
+  },
+  "favre2018": {
+    "cat": "rc",
+    "type": "Protocole d’essai",
+    "short": "Favre et al., 2018 (Cognitus & Moi)",
+    "cite": "Favre E, Peyroux E, Babinet MN, Poisson A, Demily C. Computer-based cognitive remediation program for the treatment of behavioral problems in children with intellectual disability: the « COGNITUS & MOI » study protocol for a randomized controlled trial. BMC Psychiatry. 2018;18(1):235.",
+    "doi": "10.1186/s12888-018-1810-z",
+    "pmid": "30029627"
+  },
+  "roberts2014": {
+    "cat": "rc",
+    "type": "Essai randomisé",
+    "short": "Roberts et al., 2014 (SCIT)",
+    "cite": "Roberts DL, Combs DR, Willoughby M, et al. A randomized, controlled trial of Social Cognition and Interaction Training (SCIT) for outpatients with schizophrenia spectrum disorders. Br J Clin Psychol. 2014;53(3):281-298.",
+    "doi": "10.1111/bjc.12044",
+    "pmid": "24417608"
+  },
+  "fiszdon2023": {
+    "cat": "rc",
+    "type": "Essai randomisé",
+    "short": "Fiszdon et al., 2023 (SCIT)",
+    "cite": "Fiszdon JM, Dixon HD, Davidson CA, Roberts DL, Penn DL, Bell MD. Efficacy of social cognition and interaction training in outpatients with schizophrenia spectrum disorders: randomized controlled trial. Front Psychiatry. 2023;14:1217735.",
+    "doi": "10.3389/fpsyt.2023.1217735",
+    "pmid": "37599886"
+  },
+  "moritz2023": {
+    "cat": "rc",
+    "type": "Revue",
+    "short": "Moritz et al., 2023 (MCT)",
+    "cite": "Moritz S, Menon M, Balzan R, Woodward TS. Metacognitive training for psychosis (MCT): past, present, and future. Eur Arch Psychiatry Clin Neurosci. 2023;273(4):811-817.",
+    "doi": "10.1007/s00406-022-01394-9",
+    "pmid": "35338378"
+  },
+  "samame2023": {
+    "cat": "rc",
+    "type": "Méta-analyse",
+    "short": "Samamé et al., 2023",
+    "cite": "Samamé C, Durante P, Cattaneo B, Aprahamian I, Strejilevich S. Efficacy of cognitive remediation in bipolar disorder: systematic review and meta-analysis of randomized controlled trials. Psychol Med. 2023;53(12):5361-5373.",
+    "doi": "10.1017/S0033291723001897",
+    "pmid": "37485698"
+  },
+  "petkari2023": {
+    "cat": "rc",
+    "type": "Méta-analyse",
+    "short": "Petkari et al., 2023",
+    "cite": "Petkari E, Martín-María N, Sánchez-Gutiérrez T, Fernández-Castilla B, Calvo A. A meta-analysis of cognitive interventions for patients with recent onset psychosis: are they effective for improving functioning? Psychol Med. 2023;53(8):3306-3321.",
+    "doi": "10.1017/S0033291723001198",
+    "pmid": "37161705"
+  },
+  "vita2023accept": {
+    "cat": "rc",
+    "type": "Méta-analyse",
+    "short": "Vita et al., 2023",
+    "cite": "Vita A, Barlati S, Ceraso A, Deste G, Nibbio G, Wykes T. Acceptability of cognitive remediation for schizophrenia: a systematic review and meta-analysis of randomized controlled trials. Psychol Med. 2023;53(8):3661-3671.",
+    "doi": "10.1017/S0033291722000319",
+    "pmid": "35257646"
   },
   "green1996": {
     "cat": "rc",
@@ -962,6 +1106,7 @@ export const refs: Record<string, Reference> = {
     "type": "Essai randomisé",
     "short": "Eack et al., 2010",
     "cite": "Eack SM, Hogarty GE, Cho RY, et al. Neuroprotective effects of cognitive enhancement therapy against gray matter loss in early schizophrenia: results from a 2-year randomized controlled trial. Arch Gen Psychiatry. 2010;67(7):674-82.",
+    "doi": "10.1001/archgenpsychiatry.2010.63",
     "pmid": "20439824"
   },
   "ramsay2015": {
@@ -969,6 +1114,7 @@ export const refs: Record<string, Reference> = {
     "type": "Méta-analyse",
     "short": "Ramsay & MacDonald, 2015",
     "cite": "Ramsay IS, MacDonald AW 3rd. Brain correlates of cognitive remediation in schizophrenia: activation likelihood analysis shows preliminary evidence of neural target engagement. Schizophr Bull. 2015;41(6):1276-84.",
+    "doi": "10.1093/schbul/sbv025",
     "pmid": "25800249"
   },
   "medalia2011": {
@@ -976,6 +1122,7 @@ export const refs: Record<string, Reference> = {
     "type": "Revue",
     "short": "Medalia & Saperstein, 2011",
     "cite": "Medalia A, Saperstein A. The role of motivation for treatment success. Schizophr Bull. 2011;37 Suppl 2:S122-8.",
+    "doi": "10.1093/schbul/sbr063",
     "pmid": "21860041"
   },
   "baddeley1994": {

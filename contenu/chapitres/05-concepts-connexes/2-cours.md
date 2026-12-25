@@ -1,5 +1,5 @@
 :::essentiel
-- La stigmatisation (stéréotypes, préjugés, discriminations) retarde l’accès aux soins et ferme des portes ; le contact avec des personnes concernées est l’approche la mieux étayée pour la réduire.
+- La stigmatisation (stéréotypes, préjugés, discriminations) retarde l’accès aux soins et ferme des portes ; le contact avec des personnes concernées est l’approche la mieux étayée pour la réduire, surtout à court terme.
 - Intériorisée, elle devient autostigmatisation et produit l’effet « à quoi bon » : on renonce à ses projets.
 - Le handicap psychique naît de l’interaction entre la personne et son environnement : on peut agir sur les deux.
 - Pouvoir d’agir, autodétermination et décision partagée sont à la fois des valeurs et des leviers de motivation.
@@ -16,7 +16,7 @@ On distingue trois niveaux : les **stéréotypes** (« les personnes avec une sc
 La commission du *Lancet* consacrée à la stigmatisation souligne ses conséquences sur la santé, l’emploi et la vie sociale, et recommande de s’appuyer sur le contact social avec des personnes ayant vécu un trouble, en les associant à la conception des actions[@thornicroft2022].
 
 :::idee-recue[Expliquer que les troubles psychiques sont des maladies du cerveau réduit la stigmatisation.]
-L’information biomédicale seule a des effets limités, voire inverses (le trouble semble plus durable et la personne plus « différente »). Le contact direct, en situation d’égalité, est plus efficace[@thornicroft2022].
+Les explications biologiques réduisent un peu le blâme, mais renforcent l’idée que le trouble est durable, voire que la personne est dangereuse, et ne diminuent pas la distance que l’on met avec elle[@kvaale2013]. Le contact direct, en situation d’égalité, est plus efficace, surtout à court terme ; ses effets à long terme sont moins bien établis[@thornicroft2016; @thornicroft2022].
 :::
 ::::
 
@@ -35,7 +35,7 @@ Corrigan et ses collègues décrivent une progression[@corrigan2009] :
 D’après la progression décrite par Corrigan et ses collègues.
 :::
 
-L’effet « à quoi bon » peut ressembler à des symptômes négatifs ou à un manque de motivation : le repérer change la réponse. On le mesure par exemple avec l’:sigle[ISMI]. Les leviers : rencontrer des pairs, travailler ses croyances, préparer le dévoilement (à qui, quoi, comment dire), comme dans le programme *Coming Out Proud*[@rusch2014].
+L’effet « à quoi bon » peut ressembler à des symptômes négatifs ou à un manque de motivation : le repérer change la réponse. L’autostigmatisation se mesure par exemple avec l’:sigle[ISMI]. Les leviers : rencontrer des pairs, travailler ses croyances, préparer le dévoilement (à qui, quoi, comment dire), comme dans le programme *Honest, Open, Proud* (d’abord appelé *Coming Out Proud*)[@rusch2014]. Les essais montrent surtout une baisse du stress lié à la stigmatisation ; l’effet sur l’autostigmatisation est faible et ses suites à long terme ne sont pas connues[@rusch2021].
 ::::
 
 ::::accordeon[Le handicap psychique]{#ch5-handicap sous-titre="Une interaction entre la personne et son environnement"}
@@ -43,10 +43,10 @@ L’effet « à quoi bon » peut ressembler à des symptômes négatifs ou à un
 Dans la CIF, le fonctionnement résulte d’interactions dans les deux sens entre l’état de santé, les activités, la participation et le contexte[@icf].
 :::
 
-La loi du 11 février 2005 définit le handicap comme une limitation d’activité ou une restriction de participation subie dans son environnement, en raison notamment d’une altération des fonctions psychiques ou cognitives[@loi2005]. Conséquence pratique : un même trouble peut être très handicapant dans un environnement et peu dans un autre. La réhabilitation agit donc sur la personne (compétences, stratégies) et sur l’environnement (aménagements, accompagnement, droits).
+La loi du 11 février 2005 définit le handicap comme une limitation d’activité ou une restriction de participation subie dans son environnement, en raison d’une altération substantielle, durable ou définitive d’une ou plusieurs fonctions, dont les fonctions psychiques et cognitives[@loi2005]. Conséquence pratique : un même trouble peut être très handicapant dans un environnement et peu dans un autre. La réhabilitation agit donc sur la personne (compétences, stratégies) et sur l’environnement (aménagements, accompagnement, droits).
 
 :::voir-plus[Voir les principales aides et structures]
-- :sigle[MDPH] : évalue les besoins et ouvre les droits (:sigle[AAH], :sigle[RQTH], orientation vers un service ou un dispositif d’emploi accompagné).
+- :sigle[MDPH] : évalue les besoins et ouvre les droits (:sigle[AAH], :sigle[RQTH], orientation vers un service, vers un :sigle[ESAT] sur préconisation de France Travail, ou vers un dispositif d’emploi accompagné).
 - :sigle[SAVS] et :sigle[SAMSAH] : accompagnement à domicile, avec une composante de soins pour le second.
 - :sigle[GEM] : associations d’entraide entre pairs, lieux de lien et d’activités.
 - :sigle[ESAT] : travail en milieu protégé, à distinguer de l’emploi accompagné en milieu ordinaire.
@@ -82,7 +82,7 @@ L’insight recouvre plusieurs dimensions, mesurées par exemple par l’échell
 
 - Un défaut d’insight n’est pas de la mauvaise volonté : il peut avoir des composantes cognitives et métacognitives.
 - L’insight n’est pas l’adhésion au point de vue de l’équipe : une personne peut comprendre son trouble autrement que nous.
-- Prendre conscience de son trouble dans un climat de stigmatisation peut décourager : l’insight se travaille avec l’espoir, pas contre lui[@corrigan2009].
+- Prendre conscience de son trouble dans un climat de stigmatisation peut décourager : l’insight se travaille avec l’espoir, pas contre lui[@lysaker2007].
 :::
 
 ::::accordeon[Savoir expérientiel, qualité de vie, santé physique, droits]{#ch5-autres sous-titre="Quatre repères complémentaires"}
@@ -90,7 +90,7 @@ L’insight recouvre plusieurs dimensions, mesurées par exemple par l’échell
 - **Savoir expérientiel** Le savoir tiré de l’expérience vécue du trouble et du rétablissement. Il fonde la pair-aidance et le partenariat avec les usagers dans la formation, la recherche et l’organisation des services.
 - **Qualité de vie et bien-être** Des critères subjectifs indispensables, mesurés par exemple par la :sigle[S-QoL] ou la :sigle[WEMWBS] : ce sont souvent eux qui comptent le plus pour la personne.
 - **Santé physique** Environ quinze années d’espérance de vie en moins dans la schizophrénie[@hjorthoj2017] : l’accès aux soins somatiques est l’une des six priorités des PTSM[@decretptsm].
-- **Droits et contrainte** La convention de l’ONU affirme l’égalité des droits[@crpd]. Les soins sans consentement restent encadrés par la loi ; un objectif national « zéro contention » a été fixé pour 2030[@annonces2026], notamment grâce aux mesures d’anticipation.
+- **Droits et contrainte** La convention de l’ONU affirme l’égalité des droits[@crpd]. Les soins sans consentement restent encadrés par la loi ; un objectif national « zéro contention » d’ici 2030 a été annoncé en juin 2026, avec plusieurs moyens : formation à la désescalade, espaces d’apaisement, pair-aidance et mesures d’anticipation[@annonces2026].
 :::
 ::::
 

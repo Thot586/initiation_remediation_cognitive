@@ -26,7 +26,7 @@ Ces ensembles interagissent : on ne peut pas lire une émotion sur un visage si 
 
 ::animation{#tache-quotidienne}
 
-Le centre ressource propose un support de formation qui relie chaque fonction à ses répercussions dans la vie quotidienne[@crrFonctions].
+Le centre ressource propose un support de formation qui relie la mémoire, l’attention et les fonctions exécutives à leurs répercussions dans la vie quotidienne[@crrFonctions].
 :::
 
 ::::accordeon[La cognition sociale]{#ch7-cs sous-titre="Comprendre les autres et les situations sociales"}
@@ -53,7 +53,7 @@ La métacognition intervient aussi dans la remédiation elle-même : prédire sa
 | --- | --- |
 | Fréquence | Environ quatre personnes sur cinq vivant avec une schizophrénie ont des troubles cognitifs[@franckSM2018]. |
 | Ampleur | En moyenne, les performances se situent environ un écart-type sous celles de la population générale, avec les écarts les plus nets pour la mémoire verbale[@heinrichs1998]. |
-| Précocité | Les difficultés sont présentes dès le premier épisode, d’ampleur moyenne à forte[@mesholam2009], et un léger fléchissement existe souvent avant (QI prémorbide en moyenne un demi écart-type plus bas)[@woodberry2008]. Certains auteurs voient la schizophrénie d’abord comme une maladie cognitive[@kahn2013]. |
+| Précocité | Les difficultés sont présentes dès le premier épisode, d’ampleur moyenne à forte[@mesholam2009], et des performances un peu plus faibles existent souvent des années avant (QI prémorbide en moyenne un demi écart-type plus bas)[@woodberry2008]. Certains auteurs voient la schizophrénie d’abord comme une maladie cognitive[@kahn2013]. |
 | Variabilité | Une partie non négligeable des personnes, de l’ordre d’un quart dans une étude ancienne, a des performances dans la norme[@palmer1997]. D’où l’intérêt d’un bilan individuel. |
 
 :::figure{#ecart-type}
@@ -61,7 +61,7 @@ Schéma de principe : un décalage moyen d’environ un écart-type n’empêche
 :::
 
 :::idee-recue[Les troubles cognitifs sont dus aux médicaments.]
-Ils sont présents avant tout traitement et dès le premier épisode. Certains médicaments peuvent les aggraver, mais ils n’en sont pas la cause principale[@mesholam2009; @joshi2021].
+Ils sont présents dès le premier épisode, avant tout traitement antipsychotique[@lee2024]. Certains médicaments peuvent les aggraver, mais ils n’en sont pas la cause principale[@lee2024; @joshi2021].
 :::
 ::::
 
@@ -73,32 +73,32 @@ Les travaux de Green ont montré que la mémoire verbale, la vigilance et les fo
 - les relations (suivre une conversation, comprendre les intentions) ;
 - les soins eux-mêmes (oublier un traitement, ne pas retenir les informations d’une consultation).
 
-Ils réduisent aussi l’efficacité d’autres outils : sans aide, le maintien dans l’emploi est plus difficile, ce que la remédiation cognitive peut améliorer[@mcgurk2005].
+Ils peuvent aussi freiner d’autres outils : dans un petit essai (44 personnes), ajouter un entraînement cognitif à l’emploi accompagné a nettement augmenté la part des personnes ayant travaillé[@mcgurk2005].
 :::
 
 :::accordeon[La plainte ne suffit pas]{#ch7-plainte sous-titre="Pourquoi il faut évaluer objectivement"}
-Ce que la personne rapporte de sa cognition correspond souvent mal à ses performances : certaines personnes très gênées se plaignent peu, d’autres se plaignent beaucoup avec des tests normaux (anxiété, dépression, fatigue). La plainte reste précieuse, car elle dit ce qui gêne la personne, mais elle doit être complétée par :
+Ce que la personne rapporte de sa cognition correspond souvent mal à ses performances[@epaAssess2022] : certaines personnes très gênées se plaignent peu, d’autres se plaignent beaucoup avec des tests normaux (anxiété, dépression, fatigue). La plainte reste précieuse, car elle dit ce qui gêne la personne, mais elle doit être complétée par :
 
 - des exemples concrets de la vie quotidienne (c’est le principe de l’ERF et de l’ERF-CS) ;
 - les observations des proches et des soignants ;
 - un bilan neuropsychologique standardisé.
 
-L’:sigle[EPA] a publié des recommandations sur l’évaluation de la cognition dans la schizophrénie[@epaAssess2022]. Une enquête française récente montre que si presque tous les psychiatres jugent cette évaluation importante, la moitié seulement disposent des moyens de la réaliser[@amp2026].
+L’:sigle[EPA] a publié des recommandations sur l’évaluation de la cognition dans la schizophrénie[@epaAssess2022]. Dans une enquête menée en 2023 auprès de 104 professionnels français, surtout des psychiatres, 89 % jugeaient cette évaluation pertinente, mais environ la moitié seulement disaient avoir les moyens de la réaliser dans la durée ; l’enquête était financée par un laboratoire pharmaceutique[@amp2026].
 :::
 
 :::accordeon[Ce qui aggrave la cognition, et sur quoi on peut agir]{#ch7-aggrav sous-titre="Avant même de proposer une remédiation"}
 - **La charge anticholinergique** (correcteurs, certains antipsychotiques et antidépresseurs) est associée à de moins bonnes performances : la réduire est recommandé[@joshi2021; @vita2022].
-- **Les benzodiazépines** au long cours, et toute sédation excessive, à limiter[@vita2022].
+- **Les benzodiazépines** au long cours, à limiter[@vita2022], comme toute sédation excessive.
 - **Le sommeil**, la dépression, l’anxiété, la fatigue, les douleurs.
 - **Le cannabis et l’alcool**.
 - **La sédentarité** : l’activité physique aérobie améliore la cognition[@firth2017].
 
-Les recommandations européennes associent donc l’optimisation du traitement (antipsychotiques de deuxième génération, réduction des charges anticholinergique et benzodiazépinique), la remédiation cognitive et l’exercice physique[@vita2022]. Comme le rappelle le manuel de référence, la remédiation intervient après un bilan, quand les troubles sont stabilisés et le traitement réduit à la dose minimale efficace[@franckRC].
+Les recommandations européennes associent donc l’optimisation du traitement (antipsychotiques de deuxième génération, réduction des charges anticholinergique et benzodiazépinique), la remédiation cognitive et l’exercice physique[@vita2022]. La remédiation intervient après un bilan, quand l’état clinique est stable[@wykes2011], avec un traitement stable à la dose minimale efficace[@franckRCnf].
 :::
 
 :::accordeon[Au-delà de la schizophrénie]{#ch7-autres sous-titre="Troubles bipolaires, dépression, troubles du neurodéveloppement"}
-- **Troubles bipolaires** : des difficultés cognitives persistent souvent en dehors des épisodes, d’ampleur plus modeste que dans la schizophrénie[@bourne2013] ; une remédiation fonctionnelle a montré son intérêt[@torrent2013].
-- **Dépression** : attention, mémoire et fonctions exécutives peuvent rester altérées après l’amélioration de l’humeur et gêner la reprise du travail.
+- **Troubles bipolaires** : des difficultés cognitives persistent souvent en dehors des épisodes, d’ampleur plus modeste que dans la schizophrénie[@bourne2013] ; une remédiation fonctionnelle a amélioré le fonctionnement davantage que le suivi habituel, sans différence nette avec la psychoéducation[@torrent2013].
+- **Dépression** : des difficultés d’attention et de fonctions exécutives persistent en moyenne après la rémission (pour la mémoire, le résultat est moins net) et peuvent gêner la reprise du travail[@rock2014].
 - **Troubles du spectre de l’autisme** : la cognition sociale est souvent au premier plan ; la formation universitaire française les inclut désormais[@duRC].
 - **Déficience intellectuelle** : des programmes adaptés existent, y compris chez l’enfant[@demily2016].
 :::

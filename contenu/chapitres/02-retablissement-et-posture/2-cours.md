@@ -66,7 +66,7 @@ Le modèle sert de grille pour examiner un service : que fait-on, concrètement,
 :::
 
 ::::accordeon[Un chemin par étapes, rarement en ligne droite]{#ch2-etapes sous-titre="Le modèle en cinq stades d’Andresen et collègues"}
-À partir de témoignages de personnes vivant avec une schizophrénie, Andresen et ses collègues ont décrit cinq stades, traversés par quatre processus : retrouver l’espoir, redéfinir son identité, trouver un sens, prendre la responsabilité de son rétablissement[@andresen2003].
+À partir de récits publiés par des personnes vivant avec une schizophrénie ou un autre trouble psychique sévère, et d’études qualitatives, Andresen et ses collègues ont décrit cinq stades, traversés par quatre processus : retrouver l’espoir, redéfinir son identité, trouver un sens, prendre la responsabilité de son rétablissement[@andresen2003].
 
 :::animation{#stades-retablissement}
 D’après le modèle en cinq stades d’Andresen et collègues.
@@ -118,15 +118,15 @@ C’est accompagner activement : informer, y compris sur les risques, proposer d
 ::::
 
 :::accordeon[Intérêts : ce que l’on sait]{#ch2-interets sous-titre="Des effets démontrés, souvent modestes mais réels"}
-- **Décider ensemble** renforce le sentiment de pouvoir d’agir des personnes vivant avec une psychose (11 essais, effet modeste)[@stovell2016].
+- **Décider ensemble** renforce le sentiment de pouvoir d’agir des personnes vivant avec une psychose : effet modeste, mesuré dans 6 des 11 essais retenus[@stovell2016].
 - **L’autogestion** (plans de bien-être, gestion de la maladie) réduit les symptômes et la durée des hospitalisations, et améliore le fonctionnement, la qualité de vie, l’espoir et le sentiment d’efficacité personnelle (37 essais, 5 790 participants, effets petits à moyens)[@lean2019].
-- **Le soutien par les pairs** améliore modestement le rétablissement personnel, l’espoir et le pouvoir d’agir, sans effet démontré sur les symptômes ni sur le recours aux soins[@white2020; @lloydevans2014].
-- **Les directives anticipées** réduisent d’environ un quart les hospitalisations sans consentement[@dejong2016] ; rédigées avec des pairs, elles ont fait leurs preuves en France[@tinland2022].
+- **Le soutien par les pairs** peut améliorer modestement le rétablissement personnel, l’espoir et le pouvoir d’agir, avec des résultats inconstants et sans effet démontré sur les symptômes ni sur le recours aux soins[@white2020; @lloydevans2014].
+- **Les directives anticipées** réduisent d’environ un quart les hospitalisations sans consentement[@dejong2016] ; rédigées avec l’aide de pairs, elles ont réduit ces hospitalisations dans un essai français[@tinland2022].
 - **L’emploi accompagné et le logement d’abord**, deux pratiques directement issues de cette approche, ont un haut niveau de preuve[@modini2016; @tinland2020].
 
 Slade et ses collègues recensent dix interventions validées qui soutiennent les processus CHIME : travailleurs pairs, directives anticipées, plans d’action pour le bien-être (:sigle[WRAP]), programme de gestion de la maladie (:sigle[IMR]), :sigle[REFOCUS], modèle des forces, collèges de rétablissement, :sigle[IPS], logement accompagné et « trialogues » réunissant usagers, proches et professionnels[@slade2014].
 
-Enfin, cette approche découle d’un cadre de droits : la convention de l’ONU et le guide de l’OMS en font une exigence, pas seulement une option clinique[@crpd; @whoguidance].
+Enfin, cette approche rejoint un cadre de droits. La convention de l’ONU, qui engage les États signataires, exige l’autonomie de décision et l’inclusion. Le guide de l’OMS recommande des services fondés sur les droits et tournés vers le rétablissement[@crpd; @whoguidance].
 :::
 
 ::::accordeon[Limites et points de vigilance]{#ch2-limites sous-titre="Les sept mauvais usages, et quelques questions ouvertes"}
