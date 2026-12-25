@@ -120,6 +120,8 @@ export function TrailSheet() {
               onFocus={() => setHot(i)}
               onBlur={() => setHot(null)}
             >
+              {/* Zone touchée plus large que le jeton : 44 px sur les petits écrans. */}
+              <circle cx={x} cy={y} r="56" fill="transparent" />
               <g className="trail-sheet__tok" filter="url(#trail-tk-shadow)">
                 {c ? (
                   <g transform={`translate(${x - 30} ${y - 30}) scale(1.875)`} style={{ fill: tokenFill(c.color, state), stroke: tokenStroke(c.color, state) }} strokeWidth="1.6" strokeDasharray={state === "empty" ? "3 3" : undefined}>

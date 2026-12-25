@@ -6,7 +6,7 @@
 - Les outils se combinent : par exemple remédiation cognitive et emploi accompagné.
 :::
 
-:::accordeon[Comment lire les fiches]{#ch4-lire sous-titre="Six rubriques pour chaque outil, et un repère sur le niveau de preuve"}
+::::accordeon[Comment lire les fiches]{#ch4-lire sous-titre="Six rubriques pour chaque outil, et un repère sur le niveau de preuve"}
 Chaque fiche répond aux mêmes questions : pour quoi faire, pourquoi ça marche, ce que disent les études, avantages, limites et mise en pratique. Le repère coloré résume le niveau de preuve :
 
 :preuve[Preuves solides]{niveau=fort} plusieurs essais randomisés et méta-analyses concordants ;\
@@ -18,7 +18,7 @@ Les quatorze outils des fiches ci-dessous, rangés selon leur niveau de preuve.
 :::
 
 Filtrez les fiches selon le besoin de la personne :
-:::
+::::
 
 :::filtres[Filtrer les outils par besoin]{groupe=tools}
 - all : Tous les outils

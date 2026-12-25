@@ -18,7 +18,7 @@ Les exercices, sur papier ou sur écran, ne sont qu’un des ingrédients. Sans 
 :::
 ::::
 
-:::accordeon[Restaurer, compenser, aménager]{#ch8-approches sous-titre="Trois façons d’agir, souvent combinées"}
+::::accordeon[Restaurer, compenser, aménager]{#ch8-approches sous-titre="Trois façons d’agir, souvent combinées"}
 :::figure{#restaurer-compenser-amenager}
 Trois façons d’agir sur une difficulté de mémoire ; elles se combinent souvent.
 :::
@@ -30,7 +30,7 @@ Trois façons d’agir sur une difficulté de mémoire ; elles se combinent souv
 | Aménager | Modifier l’environnement pour réduire la charge cognitive | Toujours poser ses clés au même endroit | Routines fixes, plan de travail rangé |
 
 La compensation est parfois perçue comme un renoncement : c’est au contraire ce que tout le monde fait (agenda, liste de courses). Des programmes de compensation ont d’ailleurs montré des bénéfices dans des essais[@twamley2012].
-:::
+::::
 
 ::::accordeon[Les quatre ingrédients essentiels]{#ch8-ingredients sous-titre="Ce qui fait vraiment l’efficacité"}
 :::figure{#les-quatre-ingredients-de-la-remediation-cognitive}

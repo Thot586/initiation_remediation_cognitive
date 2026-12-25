@@ -62,7 +62,7 @@
 }
 .chead h1 {
   margin: 0.1rem 0 0.45rem;
-  font-size: clamp(1.55rem, 1.15rem + 1.5vw, 2.3rem);
+  font-size: clamp(1.4rem, 1.05rem + 1.5vw, 2.25rem);
   line-height: 1.12;
   hyphens: auto;
   hyphenate-limit-chars: 10 4 4;
@@ -239,7 +239,7 @@
   height: 1.45rem;
   border-radius: 50%;
   border: 1.5px solid var(--rule-strong);
-  font: 700 0.76rem / 1 var(--f-ui);
+  font: 700 max(var(--floor), 0.76rem) / 1 var(--f-ui);
   font-variant-numeric: tabular-nums;
   color: var(--ink-3);
 }
@@ -259,19 +259,28 @@
 }
 /* Téléphone : les cinq libellés tiennent sur une ligne, les numéros se replient */
 @media (max-width: 30rem) {
+  .ctabs {
+    padding-inline: 4px;
+  }
+  .ctabs ol {
+    grid-template-columns: repeat(5, auto);
+    justify-content: space-between;
+  }
   .ctabs a {
-    padding: 0 0.3rem;
-    font-size: 0.82rem;
+    padding: 0 1px;
+    font-size: var(--fs-small);
+    letter-spacing: -0.015em;
   }
   .ctabs__n {
     display: none;
   }
   .ctabs a[data-seen] .ctabs__label::before {
     content: "";
-    display: inline-block;
-    width: 0.4rem;
-    height: 0.4rem;
-    margin-right: 0.3rem;
+    position: absolute;
+    top: 6px;
+    left: calc(50% - 4px);
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
     background: var(--ok);
     vertical-align: 0.12em;
@@ -319,7 +328,7 @@
   hyphenate-limit-chars: 10 4 4;
   overflow-wrap: break-word;
   margin: 0 0 0.6rem;
-  font-size: clamp(1.9rem, 1.3rem + 1.8vw, 2.6rem);
+  font-size: clamp(1.7rem, 1.2rem + 1.8vw, 2.55rem);
 }
 .lede {
   font-size: 1.1rem;
@@ -361,7 +370,7 @@
 
 /* ------------------------------------------------------------------ références et sigles */
 .cite {
-  font: 700 0.68em/0 var(--f-ui);
+  font: 700 max(var(--floor), 0.68em)/0 var(--f-ui);
   margin-left: 0.08em;
   white-space: nowrap;
 }
@@ -443,7 +452,7 @@
     margin: 0.25rem calc(-1 * (var(--note-w) + 2.6rem)) 0.6rem 0;
     padding-left: 0.7rem;
     border-left: 2px solid var(--margin);
-    font: 400 0.76rem/1.45 var(--f-ui);
+    font: 400 max(var(--floor), 0.76rem)/1.45 var(--f-ui);
     color: var(--ink-3);
     text-indent: 0;
   }
@@ -498,6 +507,7 @@
 }
 .acc__head {
   flex: 1;
+  min-width: 0;
   display: grid;
   gap: 0.2rem;
 }
@@ -506,7 +516,7 @@
   color: var(--ink);
 }
 .acc__sub {
-  font: 400 var(--fs-small) / 1.4 var(--f-ui);
+  font: 400 var(--fs-read) / 1.4 var(--f-ui);
   color: var(--ink-3);
 }
 .acc__icon {
@@ -599,7 +609,7 @@
   height: 1.75rem;
   border: 2px solid var(--ink);
   border-radius: 50%;
-  font: 700 0.85rem / 1.35 var(--f-ui);
+  font: 700 max(var(--floor), 0.85rem) / 1.35 var(--f-ui);
 }
 .myth {
   margin: 1.3rem 0;
@@ -685,7 +695,7 @@
   margin: 0;
   padding: 0.6rem 1rem 0.8rem;
   border-top: 1px solid var(--rule);
-  font: 400 var(--fs-small) / 1.5 var(--f-ui);
+  font: 400 var(--fs-read) / 1.5 var(--f-ui);
   color: var(--ink-2);
 }
 .svg-text {
@@ -693,13 +703,14 @@
   fill: var(--ink);
 }
 .tablewrap {
+  container: tableau / inline-size;
   overflow-x: auto;
   margin: 1.2rem 0;
 }
 table.data {
   width: 100%;
   border-collapse: collapse;
-  font: 400 var(--fs-small) / 1.45 var(--f-ui);
+  font: 400 var(--fs-read) / 1.4 var(--f-ui);
 }
 table.data th,
 table.data td {
@@ -741,8 +752,48 @@ table.data td:first-child {
   table.stack td[data-l]::before {
     content: attr(data-l);
     display: block;
-    font: 700 0.72rem / 1.35 var(--f-ui);
+    font: 700 max(var(--floor), 0.72rem) / 1.35 var(--f-ui);
     color: var(--ink-3);
+  }
+}
+/* Grand écran : colonnes un peu plus serrées, texte jamais sous 16 px. */
+@media screen {
+  @container tableau (min-width: 700px) {
+    table.data {
+      font-size: max(var(--floor), 0.9rem);
+    }
+    table.data th,
+    table.data td {
+      padding-inline: 0.5rem;
+    }
+  }
+}
+/* Colonne étroite à côté du sommaire : mêmes fiches empilées que sur téléphone. */
+@media screen {
+  @container tableau (max-width: 699.98px) {
+    table.stack thead {
+      display: none;
+    }
+    table.stack,
+    table.stack tbody,
+    table.stack tr,
+    table.stack td {
+      display: block;
+    }
+    table.stack tr {
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    table.stack td {
+      border: 0;
+      padding: 0.2rem 0;
+    }
+    table.stack td[data-l]::before {
+      content: attr(data-l);
+      display: block;
+      font: 700 max(var(--floor), 0.72rem) / 1.35 var(--f-ui);
+      color: var(--ink-3);
+    }
   }
 }
 .more {
@@ -778,7 +829,7 @@ table.data td:first-child {
 }
 .say__tag {
   display: block;
-  font: 700 0.72rem / 1.35 var(--f-ui);
+  font: 700 max(var(--floor), 0.72rem) / 1.35 var(--f-ui);
   color: var(--ink-3);
 }
 .steps {
@@ -805,7 +856,7 @@ table.data td:first-child {
   border-radius: 50%;
   background: var(--ink);
   color: var(--paper);
-  font: 700 0.9rem / 1.35 var(--f-ui);
+  font: 700 max(var(--floor), 0.9rem) / 1.35 var(--f-ui);
 }
 .steps li:not(:last-child)::after {
   content: "";
@@ -835,7 +886,7 @@ table.data td:first-child {
   font: 700 1.05rem / 1.35 var(--f-ui);
 }
 .fictif {
-  font: 700 0.7rem / 1.35 var(--f-ui);
+  font: 700 max(var(--floor), 0.7rem) / 1.35 var(--f-ui);
   color: var(--ink-3);
   border: 1px dashed var(--ink-3);
   border-radius: 999px;
@@ -861,7 +912,7 @@ table.data td:first-child {
 }
 .pill {
   display: inline-block;
-  font: 700 0.72rem / 1.35 var(--f-ui);
+  font: 700 max(var(--floor), 0.72rem) / 1.35 var(--f-ui);
   padding: 0.1rem 0.55rem;
   border-radius: 999px;
   vertical-align: 0.1em;
@@ -905,7 +956,7 @@ table.data td:first-child {
 }
 .timeline__item {
   display: grid;
-  grid-template-columns: 3.6rem 1.5rem 1fr;
+  grid-template-columns: 3.6rem 1.5rem minmax(0, 1fr);
   align-items: start;
   margin: 0 !important;
 }
@@ -938,10 +989,24 @@ table.data td:first-child {
 .timeline__body .acc > summary {
   padding-block: 0.75rem;
 }
+/* Très petit écran : colonne des années plus étroite, les longs mots se coupent. */
+@media screen and (max-width: 359.98px) {
+  .timeline__item {
+    grid-template-columns: 3.3rem 1rem minmax(0, 1fr);
+  }
+  .timeline::before {
+    left: 3.8rem;
+  }
+  .timeline__body {
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+}
 
 /* ------------------------------------------------------------------ boîte à outils */
 .toolgrid {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.7rem;
   margin: 1rem 0;
 }
@@ -956,7 +1021,7 @@ table.data td:first-child {
 .tool > summary {
   list-style: none;
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto minmax(0, 1fr);
   column-gap: 0.8rem;
   padding: 0.85rem 1rem;
   cursor: pointer;
@@ -974,7 +1039,7 @@ table.data td:first-child {
   font: 700 1.05rem var(--f-text);
 }
 .tool__need {
-  font: 400 var(--fs-small) / 1.35 var(--f-ui);
+  font: 400 var(--fs-read) / 1.35 var(--f-ui);
   color: var(--ink-3);
 }
 .tool[open] {
@@ -1026,6 +1091,7 @@ table.data td:first-child {
 }
 .hero {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
   align-items: center;
   padding: 0.5rem 1.1rem 2rem;
@@ -1060,6 +1126,7 @@ table.data td:first-child {
   }
 }
 .trail-sheet {
+  container: trail / inline-size;
   --line-x: 2.4rem;
   margin: 0;
   padding: 1rem 1rem 0;
@@ -1089,7 +1156,7 @@ table.data td:first-child {
   min-height: calc(2 * 1.4em + 1.45rem);
   background: var(--paper);
   border-top: 1px solid var(--rule);
-  font: 400 var(--fs-small) / 1.4 var(--f-ui);
+  font: 400 var(--fs-read) / 1.4 var(--f-ui);
   color: var(--ink-2);
 }
 .trail-sheet figcaption b {
@@ -1201,8 +1268,72 @@ html[data-revu] .trail-sheet.is-entering .trail-sheet__lines {
   fill: var(--paper);
 }
 .trail-sheet__caption {
-  font: 700 16px var(--f-ui);
+  font: 700 19px var(--f-ui);
   fill: var(--ink-2);
+}
+/* Les jetons grandissent avec leurs chiffres, sinon ceux-ci débordent des formes. */
+.trail-sheet__tok {
+  transform-box: fill-box;
+  transform-origin: center;
+  scale: var(--jeton, 1);
+}
+.trail-sheet__tok:has(.trail-sheet__end) {
+  scale: var(--bout, 1);
+}
+/* La feuille rapetisse avec l'écran : ses chiffres et ses mots grandissent pour rester à 16 px affichés. */
+@media screen {
+  @container trail (max-width: 560px) {
+    .trail-sheet__node {
+      --jeton: 1.12;
+      --bout: 1.05;
+    }
+    .trail-sheet__num,
+    .trail-sheet__caption {
+      font-size: 25px;
+    }
+    .trail-sheet__caption {
+      transform: translateY(5px);
+    }
+  }
+  @container trail (max-width: 440px) {
+    .trail-sheet__node {
+      --jeton: 1.25;
+      --bout: 1.05;
+    }
+    .trail-sheet__num,
+    .trail-sheet__caption {
+      font-size: 30px;
+    }
+    .trail-sheet__caption {
+      transform: translateY(9px);
+    }
+  }
+  @container trail (max-width: 370px) {
+    .trail-sheet__node {
+      --jeton: 1.4;
+      --bout: 1.05;
+    }
+    .trail-sheet__num,
+    .trail-sheet__caption {
+      font-size: 35px;
+    }
+    .trail-sheet__caption {
+      transform: translateY(13px);
+    }
+  }
+  @container trail (max-width: 310px) {
+    .trail-sheet__node {
+      --jeton: 1.55;
+      --bout: 1.05;
+    }
+    .trail-sheet__num,
+    .trail-sheet__caption {
+      font-size: 42px;
+    }
+    .trail-sheet__caption {
+      transform: translateY(18px);
+    }
+  }
 }
 .sheet {
   margin: 0 0 2rem;
@@ -1282,7 +1413,7 @@ html[data-revu] .trail-sheet.is-entering .trail-sheet__lines {
 }
 .pathmap__link {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto minmax(0, 1fr);
   gap: 0.9rem;
   padding: 0.85rem 0.6rem;
   border-radius: var(--r-ctrl);
@@ -1323,7 +1454,7 @@ html[data-revu] .trail-sheet.is-entering .trail-sheet__lines {
   color: var(--ink-3);
 }
 .pathmap__desc {
-  font: 400 var(--fs-small) / 1.45 var(--f-ui);
+  font: 400 var(--fs-read) / 1.45 var(--f-ui);
   color: var(--ink-2);
 }
 .pathmap__meta {
@@ -1332,7 +1463,7 @@ html[data-revu] .trail-sheet.is-entering .trail-sheet__lines {
   align-items: center;
   gap: 0.3rem 0.7rem;
   margin-top: 0.15rem;
-  font: 600 0.74rem / 1.35 var(--f-ui);
+  font: 600 max(var(--floor), 0.74rem) / 1.35 var(--f-ui);
   color: var(--ink-3);
 }
 .pathmap__status {
@@ -1360,10 +1491,25 @@ html[data-revu] .trail-sheet.is-entering .trail-sheet__lines {
 }
 .sheet__head .small {
   margin: 0;
-  font: 400 var(--fs-small) / 1.5 var(--f-ui);
+  font: 400 var(--fs-read) / 1.5 var(--f-ui);
   color: var(--ink-2);
   max-width: 44rem;
 }
 .parcours-sheet .pathmap {
   margin-bottom: 0.4rem;
+}
+
+/* Téléphone : le texte est plus grand, les marges et l'interligne se resserrent. */
+@media screen and (max-width: 599.98px) {
+  :root {
+    --lh-text: 1.52;
+  }
+  .chapter,
+  .page,
+  .home__prose {
+    --pad-l: 1.15rem;
+    --pad-r: 0.75rem;
+    --line-x: 0.5rem;
+    padding-block: 1.1rem 1.5rem;
+  }
 }

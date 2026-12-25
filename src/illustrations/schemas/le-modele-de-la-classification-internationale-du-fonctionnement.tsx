@@ -1,4 +1,4 @@
-import { Arrow, Box, Label, Svg } from "../kit";
+import { Arrow, Box, Label, Svg, boxH } from "../kit";
 
 /** Chapitre 5 : le modèle de la Classification internationale du fonctionnement (CIF), avec un exemple par case. */
 const MID = [
@@ -16,7 +16,7 @@ export function LeModeleDeLaClassificationInternationaleDuFonctionnement() {
       w={560}
       h={352}
       title="Le modèle de la Classification internationale du fonctionnement (CIF)"
-      narrow={{ h: 500, children: <Narrow /> }}
+      narrow={{ h: 590, children: <Narrow /> }}
       desc="En haut, le problème de santé. Au milieu, trois niveaux qui interagissent : les fonctions du corps (par exemple l’attention et la mémoire), les activités (par exemple préparer un repas) et la participation (par exemple travailler, voir des amis). En bas, le contexte : les facteurs environnementaux (transports, regard des autres, aides) et les facteurs personnels (âge, histoire, motivation). Toutes les flèches vont dans les deux sens."
     >
       <Box x={170} y={6} w={220} h={62} tone="red" title={["Problème de santé"]} lines={["trouble, maladie"]} size={16} />
@@ -51,25 +51,26 @@ function Narrow() {
     { title: "Activités", line: "ex. préparer un repas", tone: "yellow" as const },
     { title: "Participation", line: "ex. travailler, voir des amis", tone: "green" as const }
   ];
+  const h = boxH(1, 1);
+  const contexte = 88 + 3 * (h + 22) + 14;
+  const env = boxH(1, 2);
   return (
     <>
-      <Box x={40} y={4} w={240} h={58} tone="red" title={["Problème de santé"]} lines={["trouble, maladie"]} size={15} />
+      <Box x={30} y={0} w={260} h={h} tone="red" title={["Problème de santé"]} lines={["trouble, maladie"]} />
       {levels.map((l, i) => {
-        const y = 88 + i * 84;
+        const y = 88 + i * (h + 22);
         return (
           <g key={l.title}>
-            <Arrow from={[160, y - 22]} to={[160, y - 4]} both width={2} size={7} />
-            <Box x={0} y={y} w={320} h={62} tone={l.tone} title={[l.title]} lines={[l.line]} size={15} />
+            <Arrow from={[160, y - 20]} to={[160, y - 4]} both width={2} size={7} />
+            <Box x={0} y={y} w={320} h={h} tone={l.tone} title={[l.title]} lines={[l.line]} />
           </g>
         );
       })}
-      <Arrow from={[80, 366]} to={[80, 342]} both width={2} size={7} />
-      <Arrow from={[240, 366]} to={[240, 342]} both width={2} size={7} />
-      <Box x={0} y={370} w={154} h={86} tone="violet" title={["Facteurs", "environnementaux"]} lines={["transports, regard", "des autres, aides"]} size={15} />
-      <Box x={166} y={370} w={154} h={86} tone="blue" title={["Facteurs", "personnels"]} lines={["âge, histoire,", "motivation"]} size={15} />
-      <Label x={160} y={484} size={13} muted italic>
-        Tout interagit, dans les deux sens.
-      </Label>
+      <Arrow from={[160, contexte - 34]} to={[160, contexte - 4]} both width={2} size={7} />
+      <rect x={0} y={contexte} width={320} height={env + boxH(1, 1) + 24} rx={14} className="fig-grid" strokeDasharray="5 4" />
+      <Box x={8} y={contexte + 8} w={304} h={env} tone="violet" title={["Facteurs environnementaux"]} lines={["transports, regard", "des autres, aides"]} />
+      <Box x={8} y={contexte + 16 + env} w={304} h={boxH(1, 1)} tone="blue" title={["Facteurs personnels"]} lines={["âge, histoire, motivation"]} />
+      <Label x={160} y={contexte + env + boxH(1, 1) + 50} muted italic lines={["Tout interagit,", "dans les deux sens."]} />
     </>
   );
 }

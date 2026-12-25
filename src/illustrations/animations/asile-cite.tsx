@@ -92,7 +92,7 @@ export const asileCite: Scene = {
           <Label x={464} y={24} size={17} weight={700}>
             Aujourd’hui
           </Label>
-          <circle cx={464} cy={76} r={42} className="fig-box fig-green" strokeWidth={2.4} />
+          <circle cx={464} cy={76} r={48} className="fig-box fig-green" strokeWidth={2.4} />
           <Glyph shape="circle" x={464} y={62} size={18} tone="green" />
           <Label x={464} y={95} size={12.5} weight={700}>
             la personne
@@ -129,16 +129,16 @@ const PEOPLE_N: [number, number][] = [
   [26, 88], [40, 88], [56, 88], [70, 88]
 ];
 const SECTOR_N: [number, number][] = [
-  [16, 172], [30, 160], [36, 182],
-  [62, 172], [76, 160], [82, 182],
-  [36, 214], [62, 214]
+  [16, 190], [30, 178], [36, 200],
+  [62, 190], [76, 178], [82, 200],
+  [36, 232], [62, 232]
 ];
 const LIFE_N = [
-  { label: "logement", x: 108, y: 322, w: 74 },
-  { label: "travail", x: 186, y: 322, w: 64 },
-  { label: "soins", x: 254, y: 322, w: 52 },
-  { label: "proches, pairs", x: 108, y: 350, w: 116 },
-  { label: "loisirs", x: 228, y: 350, w: 62 }
+  { label: "logement", x: 4, y: 388, w: 104 },
+  { label: "travail", x: 114, y: 388, w: 92 },
+  { label: "soins", x: 212, y: 388, w: 76 },
+  { label: "proches, pairs", x: 4, y: 424, w: 160 },
+  { label: "loisirs", x: 172, y: 424, w: 92 }
 ];
 function NarrowFrame({ t }: { t: number }) {
   const s = asileCite.steps;
@@ -158,22 +158,22 @@ function NarrowFrame({ t }: { t: number }) {
         <rect x={2} y={8} width={94} height={96} rx={10} className="fig-box fig-plain" strokeWidth={3.4} />
         <path d="M18 60 L49 32 L80 60 Z" className="fig-box fig-ink" />
         <rect x={18} y={60} width={62} height={36} className="fig-box fig-ink" />
-        <Label x={110} y={26} size={15} weight={700} anchor="start">
+        <Label x={108} y={28} size={18} weight={700} anchor="start">
           1838 : l’asile
         </Label>
-        <Label x={110} y={46} size={13} muted anchor="start" lines={["on soigne à l’écart", "de la cité"]} />
+        <Label x={108} y={54} muted anchor="start" lines={["on soigne à l’écart", "de la cité"]} />
       </g>
       {/* 1960 */}
       <g opacity={a2 * w2}>
-        <rect x={2} y={124} width={94} height={104} rx={10} className="fig-box fig-blue" />
-        <path d="M49 124 V176 M2 200 L49 176 L96 200" className="fig-line" strokeWidth={2} strokeDasharray="5 4" />
-        {[[26, 146], [72, 146], [49, 206]].map(([x, y], i) => (
+        <rect x={2} y={142} width={94} height={104} rx={10} className="fig-box fig-blue" />
+        <path d="M49 142 V194 M2 218 L49 194 L96 218" className="fig-line" strokeWidth={2} strokeDasharray="5 4" />
+        {[[26, 164], [72, 164], [49, 224]].map(([x, y], i) => (
           <path key={i} d={`M${x - 9} ${y} l9 -8 l9 8 v9 h-18z`} className="fig-box fig-plain" strokeWidth={1.4} />
         ))}
-        <Label x={110} y={142} size={15} weight={700} anchor="start">
+        <Label x={108} y={136} size={18} weight={700} anchor="start">
           1960 : le secteur
         </Label>
-        <Label x={110} y={162} size={13} muted anchor="start" lines={["une équipe par territoire,", "des centres de proximité", "(futurs CMP)"]} />
+        <Label x={108} y={162} muted anchor="start" lines={["une équipe par", "territoire, des", "centres de proximité", "(futurs CMP)"]} />
       </g>
       {PEOPLE_N.map((p, i) => {
         const q = SECTOR_N[i];
@@ -181,19 +181,17 @@ function NarrowFrame({ t }: { t: number }) {
       })}
       {/* aujourd'hui */}
       <g opacity={a3}>
-        <circle cx={49} cy={290} r={38} className="fig-box fig-green" strokeWidth={2.4} />
-        <Glyph shape="circle" x={49} y={290} size={18} tone="green" />
-        <Label x={49} y={346} size={13} weight={700}>
+        <circle cx={52} cy={302} r={38} className="fig-box fig-green" strokeWidth={2.4} />
+        <Glyph shape="circle" x={52} y={302} size={18} tone="green" />
+        <Label x={55} y={362} weight={700}>
           la personne
         </Label>
-        <Label x={110} y={266} size={15} weight={700} anchor="start">
-          Aujourd’hui : le parcours
-        </Label>
-        <Label x={110} y={286} size={13} muted anchor="start" lines={["les soins au service", "de la vie choisie"]} />
+        <Label x={108} y={270} size={18} weight={700} anchor="start" lines={["Aujourd’hui :", "le parcours"]} />
+        <Label x={108} y={316} muted anchor="start" lines={["les soins au service", "de la vie choisie"]} />
         {LIFE_N.map((l, i) => (
           <g key={l.label} opacity={fade(t, s[2].at + 0.8 + i * 0.35, 0.5)}>
-            <rect x={l.x} y={l.y - 12} width={l.w} height={24} rx={12} className="fig-box fig-plain" strokeWidth={1.4} />
-            <Label x={l.x + l.w / 2} y={l.y + 5} size={13} weight={700}>
+            <rect x={l.x} y={l.y - 15} width={l.w} height={30} rx={15} className="fig-box fig-plain" strokeWidth={1.4} />
+            <Label x={l.x + l.w / 2} y={l.y + 6} weight={700}>
               {l.label}
             </Label>
           </g>
@@ -201,13 +199,13 @@ function NarrowFrame({ t }: { t: number }) {
       </g>
       {/* la question */}
       <g opacity={fade(t, s[3].at, 0.7)}>
-        <Box x={0} y={384} w={320} h={32} tone="plain" title={["« Où soigner ? »"]} size={15} r={16} />
+        <Box x={0} y={448} w={320} h={38} tone="plain" title={["« Où soigner ? »"]} r={19} />
       </g>
-      <Arrow from={[160, 418]} to={[160, 432]} size={7} progress={prog(t, s[3].at + 1, 0.6)} />
+      <Arrow from={[160, 489]} to={[160, 505]} size={7} progress={prog(t, s[3].at + 1, 0.6)} />
       <g opacity={fade(t, s[3].at + 1.4, 0.7)}>
-        <Box x={0} y={436} w={320} h={32} tone="green" strong title={["« Pour quelle vie ? »"]} size={15} r={16} />
+        <Box x={0} y={508} w={320} h={38} tone="green" strong title={["« Pour quelle vie ? »"]} r={19} />
       </g>
     </>
   );
 }
-asileCite.narrow = { w: 320, h: 472, Frame: NarrowFrame };
+asileCite.narrow = { w: 320, h: 550, Frame: NarrowFrame };

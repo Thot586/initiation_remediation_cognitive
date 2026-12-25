@@ -1,4 +1,4 @@
-import { Box, Label, Svg } from "../kit";
+import { Box, Label, Svg, boxH } from "../kit";
 
 /** Chapitre 8 : les quatre ingrédients de la remédiation cognitive, au service des objectifs de la personne. */
 const C: [number, number] = [280, 152];
@@ -18,7 +18,7 @@ export function LesQuatreIngredientsDeLaRemediationCognitive() {
       w={560}
       h={308}
       title="Les quatre ingrédients de la remédiation cognitive"
-      narrow={{ h: 324, children: <Narrow /> }}
+      narrow={{ h: 360, children: <Narrow /> }}
       desc="Au centre, les objectifs choisis par la personne. Autour, quatre ingrédients : un thérapeute formé, actif, qui questionne ; des exercices répétés, de difficulté progressive ; des stratégies explicites et réutilisables ; le transfert vers la vie quotidienne."
     >
       {ITEMS.map((it) => {
@@ -37,22 +37,25 @@ export function LesQuatreIngredientsDeLaRemediationCognitive() {
 
 /** Téléphone : deux ingrédients au-dessus, deux en dessous, les objectifs au milieu. */
 function Narrow() {
+  const h = boxH(1, 3);
+  const bas = h + 144;
   const items = [
     { x: 0, y: 0, tone: "blue" as const, title: "Un thérapeute", lines: ["formé, actif,", "qui questionne"] },
-    { x: 166, y: 0, tone: "yellow" as const, title: "Des exercices", lines: ["répétés, de", "difficulté", "progressive"] },
-    { x: 0, y: 224, tone: "red" as const, title: "Des stratégies", lines: ["explicites,", "réutilisables"] },
-    { x: 166, y: 224, tone: "violet" as const, title: "Le transfert", lines: ["vers la vie", "quotidienne"] }
+    { x: 162, y: 0, tone: "yellow" as const, title: "Des exercices", lines: ["répétés, de", "difficulté", "progressive"] },
+    { x: 0, y: bas, tone: "red" as const, title: "Des stratégies", lines: ["explicites,", "réutilisables"] },
+    { x: 162, y: bas, tone: "violet" as const, title: "Le transfert", lines: ["vers la vie", "quotidienne"] }
   ];
+  const c = h + 72;
   return (
     <>
-      <line x1={120} y1={100} x2={136} y2={120} className="fig-line" strokeWidth={2} />
-      <line x1={200} y1={100} x2={184} y2={120} className="fig-line" strokeWidth={2} />
-      <line x1={120} y1={224} x2={136} y2={204} className="fig-line" strokeWidth={2} />
-      <line x1={200} y1={224} x2={184} y2={204} className="fig-line" strokeWidth={2} />
-      <circle cx={160} cy={162} r={58} className="fig-box fig-green is-strong" />
-      <Label x={160} y={148} size={15} weight={700} lines={["Objectifs", "choisis par", "la personne"]} />
+      <line x1={80} y1={h} x2={122} y2={c - 40} className="fig-line" strokeWidth={2} />
+      <line x1={240} y1={h} x2={198} y2={c - 40} className="fig-line" strokeWidth={2} />
+      <line x1={80} y1={bas} x2={122} y2={c + 40} className="fig-line" strokeWidth={2} />
+      <line x1={240} y1={bas} x2={198} y2={c + 40} className="fig-line" strokeWidth={2} />
+      <circle cx={160} cy={c} r={64} className="fig-box fig-green is-strong" />
+      <Label x={160} y={c - 16} weight={700} lines={["Objectifs", "choisis par", "la personne"]} />
       {items.map((it) => (
-        <Box key={it.title} x={it.x} y={it.y} w={154} h={100} tone={it.tone} title={[it.title]} lines={it.lines} size={15} />
+        <Box key={it.title} x={it.x} y={it.y} w={158} h={h} tone={it.tone} title={[it.title]} lines={it.lines} />
       ))}
     </>
   );

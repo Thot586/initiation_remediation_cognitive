@@ -72,7 +72,7 @@ export const tailleEffet: Scene = {
 };
 
 /* Téléphone : les deux lectures en haut, côte à côte, les courbes en dessous. */
-const BOXN: [number, number, number, number] = [0, 112, 320, 132];
+const BOXN: [number, number, number, number] = [0, 156, 320, 132];
 function NarrowFrame({ t }: { t: number }) {
   const s = tailleEffet.steps;
   const cur = stepIndex(tailleEffet, t);
@@ -84,12 +84,12 @@ function NarrowFrame({ t }: { t: number }) {
   const { sx, sy } = ctl;
   return (
     <>
-      <Label x={0} y={14} size={13} anchor="start" muted lines={["taille d’effet,", "en écarts-types"]} />
-      <Label x={0} y={68} size={26} weight={700} anchor="start">
+      <Label x={0} y={18} anchor="start" muted lines={["taille d’effet,", "en écarts-types"]} />
+      <Label x={0} y={88} size={28} weight={700} anchor="start">
         d = {fr(d, 2)}
       </Label>
-      <Label x={320} y={14} size={13} anchor="end" muted lines={["chances que le traité", "fasse mieux que le témoin"]} />
-      <Label x={320} y={68} size={26} weight={700} anchor="end">
+      <Label x={320} y={18} anchor="end" muted lines={["chances que", "le traité fasse", "mieux que", "le témoin"]} />
+      <Label x={320} y={118} size={28} weight={700} anchor="end">
         {Math.round(ps * 100)} %
       </Label>
       <path d={ctl.d} className="fig-fill fig-before" />
@@ -98,20 +98,16 @@ function NarrowFrame({ t }: { t: number }) {
       <line x1={sx(0)} y1={sy(0)} x2={sx(0)} y2={sy(0.4)} className="fig-line" strokeDasharray="5 4" />
       <line x1={sx(d)} y1={sy(0)} x2={sx(d)} y2={sy(0.4)} className="fig-stroke fig-after" strokeWidth={2} strokeDasharray="5 4" />
       <g className="fig-halo">
-        <Label x={sx(0) - 8} y={sy(0.43)} size={13.5} weight={700} anchor="end">
-          groupe témoin
-        </Label>
-        <Label x={sx(d) + 8} y={sy(0.43)} size={13.5} weight={700} anchor="start">
-          groupe traité
-        </Label>
+        <Label x={sx(0) - 8} y={sy(0.45)} weight={700} anchor="end" lines={["groupe", "témoin"]} />
+        <Label x={sx(d) + 8} y={sy(0.45)} weight={700} anchor="start" lines={["groupe", "traité"]} />
       </g>
-      <Label x={320} y={sy(0) + 18} size={13} anchor="end" muted>
+      <Label x={320} y={sy(0) + 22} anchor="end" muted>
         meilleur résultat →
       </Label>
       {[0.2, 0.5, 0.8].map((v, i) => (
         <g key={v} opacity={cur >= [1, 3, 4][i] ? 1 : 0.35}>
-          <rect x={6 + i * 106} y={288} width={98} height={26} rx={13} className={`fig-box fig-${cur === [1, 3, 4][i] ? "after" : "plain"}`} strokeWidth={1.4} />
-          <Label x={55 + i * 106} y={306} size={13} weight={700}>
+          <rect x={1 + i * 107} y={336} width={104} height={34} rx={17} className={`fig-box fig-${cur === [1, 3, 4][i] ? "after" : "plain"}`} strokeWidth={1.4} />
+          <Label x={53 + i * 107} y={359} weight={700}>
             {["petit", "moyen", "grand"][i]} {fr(v)}
           </Label>
         </g>
@@ -119,4 +115,4 @@ function NarrowFrame({ t }: { t: number }) {
     </>
   );
 }
-tailleEffet.narrow = { w: 320, h: 320, Frame: NarrowFrame };
+tailleEffet.narrow = { w: 320, h: 376, Frame: NarrowFrame };

@@ -1,4 +1,4 @@
-import { Arrow, Box, Label, Svg } from "../kit";
+import { Arrow, Box, Label, Svg, boxH } from "../kit";
 
 /** Chapitre 6 : les quatre temps de la décision partagée appliquée au traitement. */
 export function DeciderEnsemble() {
@@ -8,7 +8,7 @@ export function DeciderEnsemble() {
       w={560}
       h={360}
       title="Décider ensemble du traitement"
-      narrow={{ h: 290, children: <Narrow /> }}
+      narrow={{ h: 466, children: <Narrow /> }}
       desc="Quatre temps en boucle. Informer : les options, les bénéfices, les risques et ce que l’on ne sait pas. Explorer : les préférences, les craintes et les projets de la personne. Décider ensemble : un accord et un plan écrit. Suivre : les signes à surveiller et les ajustements, puis on informe à nouveau."
     >
       <Box x={170} y={8} w={220} h={78} tone="blue" title={["Informer"]} lines={["options, bénéfices, risques,", "ce que l’on ne sait pas"]} size={16} />
@@ -24,22 +24,22 @@ export function DeciderEnsemble() {
   );
 }
 
-/** Téléphone : les quatre temps en carré, dans le sens des aiguilles d'une montre. */
+/** Téléphone : les quatre temps de haut en bas, puis le retour au premier. */
 function Narrow() {
-  const W = 148;
-  const H = 106;
+  const W = 276;
+  const milieu = W / 2;
   return (
     <>
-      <Box x={0} y={0} w={W} h={H} tone="blue" title={["Informer"]} lines={["options, bénéfices,", "risques, inconnues"]} size={15} />
-      <Box x={172} y={0} w={W} h={H} tone="yellow" title={["Explorer"]} lines={["préférences,", "craintes, projets"]} size={15} />
-      <Box x={172} y={180} w={W} h={H} tone="green" strong title={["Décider", "ensemble"]} lines={["un accord,", "un plan écrit"]} size={15} />
-      <Box x={0} y={180} w={W} h={H} tone="violet" title={["Suivre"]} lines={["signes à", "surveiller,", "ajustements"]} size={15} />
-      <Arrow from={[150, 53]} to={[170, 53]} width={2.4} size={7} />
-      <Arrow from={[246, 110]} to={[246, 176]} width={2.4} />
-      <Arrow from={[170, 233]} to={[150, 233]} width={2.4} size={7} />
-      <Arrow from={[74, 176]} to={[74, 110]} width={2.4} />
-      <rect x={100} y={125} width={120} height={36} rx={18} className="fig-box fig-plain" strokeWidth={1.4} />
-      <Label x={160} y={148} size={13} weight={700}>
+      <Box x={0} y={0} w={W} h={boxH(1, 2)} tone="blue" title={["Informer"]} lines={["options, bénéfices,", "risques, inconnues"]} />
+      <Arrow from={[milieu, 92]} to={[milieu, 112]} width={2.4} size={8} />
+      <Box x={0} y={116} w={W} h={boxH(1, 2)} tone="yellow" title={["Explorer"]} lines={["préférences,", "craintes, projets"]} />
+      <Arrow from={[milieu, 208]} to={[milieu, 228]} width={2.4} size={8} />
+      <Box x={0} y={232} w={W} h={boxH(1, 1)} tone="green" strong title={["Décider ensemble"]} lines={["un accord, un plan écrit"]} />
+      <Arrow from={[milieu, 298]} to={[milieu, 318]} width={2.4} size={8} />
+      <Box x={0} y={322} w={W} h={boxH(1, 2)} tone="violet" title={["Suivre"]} lines={["signes à surveiller,", "ajustements"]} />
+      <Arrow from={[W + 4, 366]} to={[W + 4, 44]} bend={70} width={2.4} />
+      <rect x={38} y={424} width={200} height={38} rx={19} className="fig-box fig-plain" strokeWidth={1.4} />
+      <Label x={milieu} y={449} weight={700}>
         avec la personne
       </Label>
     </>

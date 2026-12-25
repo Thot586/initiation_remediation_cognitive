@@ -2,7 +2,7 @@ import { Arrow, curvePath, Label, r2, Svg } from "../kit";
 
 /** Chapitre 6 : relation hyperbolique entre dose et occupation des récepteurs D2 (courbe théorique). */
 const BOX: [number, number, number, number] = [78, 30, 440, 246];
-const BOX_N: [number, number, number, number] = [50, 96, 258, 190];
+const BOX_N: [number, number, number, number] = [58, 128, 236, 210];
 const K = 25; // dose (en % de la dose habituelle) qui occupe la moitié des récepteurs
 export const occ = (d: number) => (100 * d) / (d + K);
 const THRESHOLDS: [number, string][] = [
@@ -17,7 +17,7 @@ export function OccupationD2() {
       id="occupation-d2"
       w={560}
       h={360}
-      narrow={{ h: 354, children: <Plot narrow /> }}
+      narrow={{ h: 414, children: <Plot narrow /> }}
       title="Dose et occupation des récepteurs D2 : une courbe hyperbolique"
       desc="Courbe théorique. En abscisse, la dose en pourcentage de la dose habituelle ; en ordonnée, la part des récepteurs D2 occupés. La courbe monte vite aux faibles doses puis s’aplatit. Seuils repérés en imagerie : réponse clinique au-delà d’environ 65 %, élévation de la prolactine au-delà de 72 %, effets moteurs au-delà de 78 %. Passer de 100 % à 75 % de la dose ne fait perdre qu’environ 5 points d’occupation ; passer de 25 % à zéro en fait perdre 50."
     >
@@ -34,7 +34,7 @@ function Plot({ narrow }: { narrow?: boolean }) {
   const y0 = box[1] + box[3];
   return (
     <>
-      {narrow && <Label x={0} y={14} size={13} anchor="start" muted lines={["En pointillé, les seuils d’occupation :", "65 % réponse clinique, 72 % prolactine,", "78 % effets moteurs."]} />}
+      {narrow && <Label x={0} y={14} size={13} anchor="start" muted lines={["En pointillé, les seuils", "d’occupation : 65 % réponse", "clinique, 72 % prolactine,", "78 % effets moteurs."]} />}
       {THRESHOLDS.map(([v, name]) => (
         <g key={v}>
           <line x1={x0} y1={sy(v)} x2={x0 + box[2]} y2={sy(v)} className="fig-grid" strokeDasharray="4 4" />
@@ -59,9 +59,7 @@ function Plot({ narrow }: { narrow?: boolean }) {
           </Label>
         </g>
       ))}
-      <Label x={x0 + box[2] / 2} y={y0 + 44} size={14} weight={700}>
-        dose, en % de la dose habituelle
-      </Label>
+      <Label x={x0 + box[2] / 2} y={y0 + 48} size={14} weight={700} lines={narrow ? ["dose, en % de la", "dose habituelle"] : ["dose, en % de la dose habituelle"]} />
       <Label x={narrow ? 0 : 14} y={box[1] - (narrow ? 20 : 8)} size={14} weight={700} anchor="start">
         récepteurs D2 occupés
       </Label>
