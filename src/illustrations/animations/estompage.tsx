@@ -1,4 +1,4 @@
-import { Arrow, Box, Glyph, Label, ease, fade, lerp, prog } from "../kit";
+import { Arrow, Box, Glyph, Label, ease, fade, lerp, prog, boxH } from "../kit";
 import { stepIndex, type Scene } from "./types";
 
 /* Chapitre 8 : apprendre un trajet avec l'apprentissage sans erreur, l'étayage puis l'estompage, et la verbalisation. */
@@ -166,27 +166,27 @@ function NarrowFrame({ t }: { t: number }) {
   const d = ROUTE_N.map((p, i) => `${i ? "L" : "M"}${p[0]} ${p[1]}`).join(" ");
   return (
     <>
-      <Label x={0} y={16} size={13} anchor="start" muted>
+      <Label x={0} y={18} anchor="start" muted>
         aide du thérapeute :
       </Label>
-      <rect x={0} y={26} width={150} height={10} rx={5} className="fig-grid" />
-      {cur < 4 && <rect x={0} y={26} width={150 * (cur <= 1 ? 1 : cur === 2 ? 0.55 : 0.3)} height={10} rx={5} className="fig-fill fig-blue" />}
-      <Label x={160} y={36} size={13} anchor="start" weight={700}>
+      <rect x={0} y={32} width={150} height={10} rx={5} className="fig-grid" />
+      {cur < 4 && <rect x={0} y={32} width={150 * (cur <= 1 ? 1 : cur === 2 ? 0.55 : 0.3)} height={10} rx={5} className="fig-fill fig-blue" />}
+      <Label x={160} y={43} anchor="start" weight={700}>
         {cur <= 1 ? "toute l’aide" : cur === 2 ? "moins d’aide" : cur === 3 ? "un peu" : "aucune"}
       </Label>
       <path d={d} className="fig-road" strokeWidth={24} strokeLinejoin="round" strokeLinecap="round" />
       <path d="M18 362 v-24 l22 -18 l22 18 v24z" className="fig-box fig-plain" />
-      <Label x={76} y={360} size={13} weight={700} anchor="start">
+      <Label x={76} y={360} weight={700} anchor="start">
         maison
       </Label>
       <rect x={268} y={76} width={50} height={48} rx={8} className="fig-box fig-green" />
-      <Label x={293} y={142} size={13} weight={700}>
+      <Label x={286} y={146} weight={700}>
         centre
       </Label>
       {LANDMARKS_N.map((l) => (
         <g key={l.name}>
           <rect x={l.x - 12} y={l.y - 12} width={24} height={24} rx={6} className="fig-box fig-yellow" />
-          <Label x={l.x + 20} y={l.y - 18} size={13.5} weight={700} anchor="start" opacity={labels}>
+          <Label x={l.x + 20} y={l.y - 18} weight={700} anchor="start" opacity={labels}>
             {l.name}
           </Label>
         </g>
@@ -204,10 +204,10 @@ function NarrowFrame({ t }: { t: number }) {
         </g>
       ))}
       <g opacity={fade(t, s[3].at + 0.4, 0.6) * (1 - fade(t, s[4].at, 0.6))}>
-        <Box x={76} y={236} w={244} h={62} tone="plain" title={["« À la boulangerie, à droite ;", "à la pharmacie, je monte. »"]} size={14} r={20} />
+        <Box x={72} y={228} w={248} h={boxH(3)} tone="plain" title={["« À la boulangerie,", "à droite ; à la", "pharmacie, je monte. »"]} r={20} />
       </g>
       <g opacity={fade(t, s[4].at + 0.6, 0.6)}>
-        <Box x={96} y={246} w={200} h={42} tone="green" title={["Seule, sans aide"]} size={15} r={21} />
+        <Box x={96} y={246} w={200} h={42} tone="green" title={["Seule, sans aide"]} r={21} />
       </g>
       {visible && <Glyph shape="circle" x={px} y={py} size={20} tone="violet" />}
     </>

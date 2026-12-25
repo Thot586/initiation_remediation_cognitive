@@ -47,7 +47,7 @@ Une personne peut mener la vie qu’elle a choisie tout en ayant encore des symp
 :::
 ::::
 
-:::accordeon[Les cinq processus du rétablissement : le modèle CHIME]{#ch2-chime sous-titre="Une synthèse de 97 publications, utile pour orienter les soins"}
+::::accordeon[Les cinq processus du rétablissement : le modèle CHIME]{#ch2-chime sous-titre="Une synthèse de 97 publications, utile pour orienter les soins"}
 :::figure{#chime}
 Les initiales anglaises des cinq processus forment le mot CHIME : *Connectedness* (lien), *Hope* (espoir), *Identity* (identité), *Meaning* (sens), *Empowerment* (pouvoir d’agir).
 :::
@@ -63,7 +63,7 @@ En 2011, une revue systématique a rassemblé ce que disent les personnes concer
 | Pouvoir d’agir | Responsabilité personnelle, contrôle sur sa vie, appui sur ses forces | Décider ensemble, rédiger des plans de crise, donner accès à l’information et au dossier |
 
 Le modèle sert de grille pour examiner un service : que fait-on, concrètement, pour chacun de ces cinq processus[@slade2014] ?
-:::
+::::
 
 ::::accordeon[Un chemin par étapes, rarement en ligne droite]{#ch2-etapes sous-titre="Le modèle en cinq stades d’Andresen et collègues"}
 À partir de récits publiés par des personnes vivant avec une schizophrénie ou un autre trouble psychique sévère, et d’études qualitatives, Andresen et ses collègues ont décrit cinq stades, traversés par quatre processus : retrouver l’espoir, redéfinir son identité, trouver un sens, prendre la responsabilité de son rétablissement[@andresen2003].

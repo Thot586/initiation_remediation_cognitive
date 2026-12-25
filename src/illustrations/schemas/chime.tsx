@@ -1,4 +1,4 @@
-import { Badge, Box, Label, r2, Svg } from "../kit";
+import { Badge, Box, Label, r2, Svg, boxH } from "../kit";
 
 /** Chapitre 2 : les cinq processus du rétablissement (modèle CHIME). */
 const ITEMS = [
@@ -13,7 +13,7 @@ const R = 158;
 
 export function Chime() {
   return (
-    <Svg id="chime" w={540} h={436} narrow={{ h: 470, children: <Narrow /> }} title="Le modèle CHIME : cinq processus du rétablissement" desc="Cinq processus autour du rétablissement personnel : lien, espoir, identité, sens et pouvoir d’agir. Les initiales anglaises forment le mot CHIME.">
+    <Svg id="chime" w={540} h={436} narrow={{ h: 68 + 4 * 106 + 98, children: <Narrow /> }} title="Le modèle CHIME : cinq processus du rétablissement" desc="Cinq processus autour du rétablissement personnel : lien, espoir, identité, sens et pouvoir d’agir. Les initiales anglaises forment le mot CHIME.">
       {ITEMS.map((_, i) => {
         const a = ((-90 + i * 72) * Math.PI) / 180;
         return <line key={i} x1={C[0]} y1={C[1]} x2={r2(C[0] + R * Math.cos(a))} y2={r2(C[1] + R * Math.sin(a))} className="fig-line" />;
@@ -37,22 +37,22 @@ export function Chime() {
 
 /** Téléphone : les cinq processus en liste, reliés au rétablissement personnel. */
 function Narrow() {
-  const top = 70;
-  const step = 80;
+  const top = 68;
+  const step = 106;
   return (
     <>
       <rect x={0} y={4} width={320} height={46} rx={23} className="fig-box fig-yellow is-strong" />
-      <Label x={160} y={33} size={16} weight={700}>
+      <Label x={160} y={33} size={18} weight={700}>
         Rétablissement personnel
       </Label>
-      <line x1={16} y1={50} x2={16} y2={top + 4 * step + 36} className="fig-line" strokeWidth={2} />
+      <line x1={14} y1={50} x2={14} y2={top + 4 * step + 43} className="fig-line" strokeWidth={2} />
       {ITEMS.map((it, i) => {
         const y = top + i * step;
         return (
           <g key={it.k}>
-            <line x1={16} y1={y + 36} x2={34} y2={y + 36} className="fig-line" strokeWidth={2} />
-            <Box x={34} y={y} w={286} h={72} title={[it.title]} lines={[it.line]} foot={[it.en]} size={15} />
-            <Badge x={34} y={y} n={it.k} r={13} tone="yellow" />
+            <line x1={14} y1={y + 43} x2={32} y2={y + 43} className="fig-line" strokeWidth={2} />
+            <Box x={32} y={y} w={288} h={boxH(1, 1, 1)} title={[it.title]} lines={[it.line]} foot={[it.en]} />
+            <Badge x={32} y={y} n={it.k} r={14} tone="yellow" />
           </g>
         );
       })}

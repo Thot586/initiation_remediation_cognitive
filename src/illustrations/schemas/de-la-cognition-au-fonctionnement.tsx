@@ -1,4 +1,4 @@
-import { Arrow, Box, Label, Svg } from "../kit";
+import { Arrow, Box, Label, Svg, boxH } from "../kit";
 
 /** Chapitre 5 : un modèle simplifié du lien entre cognition et fonctionnement. */
 export function DeLaCognitionAuFonctionnement() {
@@ -8,7 +8,7 @@ export function DeLaCognitionAuFonctionnement() {
       w={560}
       h={318}
       title="De la cognition au fonctionnement"
-      narrow={{ h: 440, children: <Narrow /> }}
+      narrow={{ h: 480, children: <Narrow /> }}
       desc="La neurocognition (attention, mémoire, vitesse) agit sur le fonctionnement dans la vie réelle, directement et à travers la cognition sociale (comprendre les émotions et les intentions). La motivation et les symptômes négatifs, l’environnement et le soutien modulent ces liens."
     >
       <Box x={170} y={8} w={220} h={56} tone="plain" dashed title={["Motivation,"]} lines={["symptômes négatifs"]} size={15} />
@@ -35,18 +35,18 @@ export function DeLaCognitionAuFonctionnement() {
 function Narrow() {
   return (
     <>
-      <Box x={0} y={4} w={226} h={76} tone="blue" title={["Neurocognition"]} lines={["attention, mémoire,", "vitesse"]} size={15} r={22} />
-      <Arrow from={[113, 84]} to={[113, 104]} width={2.6} size={8} />
-      <Box x={0} y={108} w={226} h={62} tone="red" title={["Cognition sociale"]} lines={["émotions, intentions"]} size={15} r={22} />
-      <Arrow from={[113, 174]} to={[113, 194]} width={2.6} size={8} />
-      <Box x={0} y={198} w={226} h={96} tone="green" strong title={["Fonctionnement", "dans la vie réelle"]} lines={["travail, logement,", "relations"]} size={15} />
-      <Arrow from={[230, 42]} to={[230, 246]} bend={-56} width={2.6} />
-      <Label x={290} y={140} size={13} weight={700} muted lines={["effet", "direct"]} />
-      <Arrow from={[75, 334]} to={[75, 300]} width={2} dashed />
-      <Arrow from={[245, 334]} to={[190, 300]} bend={-10} width={2} dashed />
-      <Box x={0} y={338} w={152} h={66} tone="plain" dashed title={["Motivation,"]} lines={["symptômes", "négatifs"]} size={15} />
-      <Box x={168} y={338} w={152} h={66} tone="plain" dashed title={["Environnement,"]} lines={["soutien,", "aménagements"]} size={15} />
-      <Label x={160} y={430} size={13} muted italic>
+      <Box x={0} y={4} w={214} h={boxH(1, 2)} tone="blue" title={["Neurocognition"]} lines={["attention, mémoire,", "vitesse"]} r={22} />
+      <Arrow from={[107, 92]} to={[107, 112]} width={2.6} size={8} />
+      <Box x={0} y={116} w={214} h={boxH(1, 1)} tone="red" title={["Cognition sociale"]} lines={["émotions, intentions"]} r={22} />
+      <Arrow from={[107, 182]} to={[107, 202]} width={2.6} size={8} />
+      <Box x={0} y={206} w={214} h={boxH(2, 2)} tone="green" strong title={["Fonctionnement", "dans la vie réelle"]} lines={["travail, logement,", "relations"]} />
+      <Arrow from={[218, 46]} to={[218, 260]} bend={-64} width={2.6} />
+      <Label x={286} y={146} weight={700} muted lines={["effet", "direct"]} />
+      <Arrow from={[75, 354]} to={[75, 318]} width={2} dashed />
+      <Arrow from={[238, 354]} to={[190, 318]} bend={-10} width={2} dashed />
+      <Box x={0} y={358} w={150} h={boxH(1, 2)} tone="plain" dashed title={["Motivation,"]} lines={["symptômes", "négatifs"]} />
+      <Box x={156} y={358} w={164} h={boxH(1, 2)} tone="plain" dashed title={["Environnement,"]} lines={["soutien,", "aménagements"]} />
+      <Label x={160} y={470} muted italic>
         en pointillé : ce qui module
       </Label>
     </>

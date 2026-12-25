@@ -57,9 +57,7 @@ export const seance: Scene = {
         <Label x={C[0]} y={C[1] + 4} size={30} weight={700}>
           {Math.round(minutes)} min
         </Label>
-        <Label x={C[0]} y={C[1] + 28} size={13} muted>
-          sur une heure environ
-        </Label>
+        <Label x={C[0]} y={C[1] + 28} size={13} muted lines={["sur une heure", "environ"]} />
         {PARTS.map((p, i) => {
           const y = 52 + i * 54;
           const active = i === cur;
@@ -82,9 +80,9 @@ export const seance: Scene = {
 };
 
 /* Téléphone : le cadran en haut, la liste des cinq temps en dessous. */
-const CN: [number, number] = [160, 112];
-const RN1 = 104;
-const RN0 = 60;
+const CN: [number, number] = [160, 116];
+const RN1 = 110;
+const RN0 = 70;
 function arcN(a0: number, a1: number) {
   const p = (r: number, a: number) => [CN[0] + r * Math.sin(a), CN[1] - r * Math.cos(a)].map((v) => v.toFixed(1)).join(" ");
   const large = a1 - a0 > Math.PI ? 1 : 0;
@@ -108,23 +106,21 @@ function NarrowFrame({ t }: { t: number }) {
     <>
       <circle cx={CN[0]} cy={CN[1]} r={(RN0 + RN1) / 2} className="fig-grid" strokeWidth={RN1 - RN0} style={{ stroke: "var(--sunk)" }} />
       {pieces.map(({ p, i, a0, a1, k }) => k > 0 && <path key={p.name} d={arcN(a0, a1)} className={`fig-box fig-${p.tone}${i === cur ? " is-strong" : ""}`} strokeWidth={i === cur ? 3 : 1.6} />)}
-      <Label x={CN[0]} y={CN[1] + 4} size={26} weight={700}>
+      <Label x={CN[0]} y={CN[1]} size={28} weight={700}>
         {Math.round(minutes)} min
       </Label>
-      <Label x={CN[0]} y={CN[1] + 24} size={13} muted>
-        sur une heure
-      </Label>
+      <Label x={CN[0]} y={CN[1] + 24} muted lines={["sur une", "heure"]} />
       {PARTS.map((p, i) => {
-        const y = 248 + i * 40;
+        const y = 256 + i * 44;
         const active = i === cur;
         return (
           <g key={p.name} opacity={0.35 + 0.65 * fade(t, s[i].at, 0.5)}>
-            <rect x={0} y={y - 17} width={320} height={34} rx={10} className={`fig-box fig-${active ? p.tone : "plain"}${active ? " is-strong" : ""}`} />
+            <rect x={0} y={y - 19} width={320} height={38} rx={10} className={`fig-box fig-${active ? p.tone : "plain"}${active ? " is-strong" : ""}`} />
             <rect x={12} y={y - 7} width={14} height={14} rx={3} className={`fig-box fig-${p.tone}`} strokeWidth={1.2} style={{ fill: `var(--tk-${p.tone})` }} />
-            <Label x={36} y={y + 5} size={14.5} weight={active ? 700 : 400} anchor="start">
+            <Label x={36} y={y + 6} weight={active ? 700 : 400} anchor="start">
               {p.name}
             </Label>
-            <Label x={308} y={y + 5} size={14} weight={700} anchor="end">
+            <Label x={308} y={y + 6} weight={700} anchor="end">
               {p.min}′
             </Label>
           </g>
@@ -133,4 +129,4 @@ function NarrowFrame({ t }: { t: number }) {
     </>
   );
 }
-seance.narrow = { w: 320, h: 440, Frame: NarrowFrame };
+seance.narrow = { w: 320, h: 454, Frame: NarrowFrame };

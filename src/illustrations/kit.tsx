@@ -1,9 +1,10 @@
 /*
  * Petit nécessaire de dessin pour les schémas et les animations.
  * Les couleurs passent par les variables CSS du thème (clair ou sombre) : voir styles/media.css.
- * Repère : unités du viewBox ; le texte courant fait 15 à 17 unités pour rester lisible sur téléphone.
+ * Repère : unités du viewBox. Variantes étroites : 17 unités au moins, soit 16 px à 320 px de large.
+ * Variantes larges : la feuille de style pose --fig-min à l'écran (ni l'impression ni les vidéos).
  */
-import type { CSSProperties, ReactNode } from "react";
+import { createContext, useContext, type CSSProperties, type ReactNode } from "react";
 import type { Shape } from "../types";
 import { shapeElement } from "../components/ui/Token";
 
@@ -23,6 +24,14 @@ export const fade = (t: number, start: number, dur = 0.6) => ease(prog(t, start,
 export const lerp = (a: number, b: number, p: number) => a + (b - a) * p;
 /** Apparition puis disparition : visible entre `a` et `b`. */
 export const window01 = (t: number, a: number, b: number, dur = 0.5) => Math.min(fade(t, a, dur), 1 - fade(t, b - dur, dur));
+
+/* ---------------------------------------------------------------- tailles du texte */
+/** Plancher du texte des variantes étroites (0 : version large). */
+export const TextMin = createContext(0);
+export const NARROW_MIN = 17;
+const textSize = (v: number) => ({ fontSize: r2(v), style: { fontSize: `max(var(--fig-min, 0px), ${r2(v)}px)` } });
+/** Hauteur d'un cadre étroit selon ses lignes de titre, de texte et de pied. */
+export const boxH = (titles: number, lines = 0, foot = 0) => titles * 23 + lines * 22 + (foot ? foot * 22 + 10 : 0) + 18;
 
 /* ---------------------------------------------------------------- formes */
 interface BoxProps {
@@ -51,34 +60,36 @@ interface BoxProps {
 export function Box({ x: x0, y: y0, w, h, tone = "plain", title = [], lines = [], size = 16, r = 12, dashed, opacity = 1, strong, align = "middle", className, foot = [] }: BoxProps) {
   const x = r2(x0);
   const y = r2(y0);
-  const lh = size * 1.28;
-  const sub = size * 0.86;
+  const min = useContext(TextMin);
+  const big = min ? Math.max(size, min + 1) : size;
+  const lh = big * 1.28;
+  const sub = Math.max(big * 0.86, min);
   const slh = sub * 1.3;
-  const fs = Math.max(sub * 0.94, 13);
+  const fs = min ? sub : Math.max(sub * 0.94, 13);
   const flh = fs * 1.28;
   const footH = foot.length ? foot.length * flh + 10 : 0;
   const total = title.length * lh + lines.length * slh;
-  let cy = r2(y + (h - footH) / 2 - total / 2 + size * 0.82 + (foot.length ? 4 : 0));
-  const tx = align === "middle" ? x + w / 2 : x + 16;
+  let cy = r2(y + (h - footH) / 2 - total / 2 + big * 0.82 + (foot.length ? 4 : 0));
+  const tx = align === "middle" ? x + w / 2 : x + (min ? 12 : 16);
   return (
     <g opacity={opacity} className={className}>
       <rect x={x} y={y} width={w} height={h} rx={r} className={`fig-box fig-${tone}${strong ? " is-strong" : ""}`} strokeDasharray={dashed ? "6 5" : undefined} />
       <g className={`fig-text fig-boxtext fig-${tone}`} textAnchor={align}>
         {title.map((l, i) => (
-          <text key={`t${i}`} x={tx} y={r2((cy += i === 0 ? 0 : lh))} fontSize={size} fontWeight={700}>
+          <text key={`t${i}`} x={tx} y={r2((cy += i === 0 ? 0 : lh))} {...textSize(big)} fontWeight={700}>
             {l}
           </text>
         ))}
         {lines.map((l, i) => {
           cy += i === 0 && title.length ? lh * 0.95 : i === 0 ? 0 : slh;
           return (
-            <text key={`l${i}`} x={tx} y={r2(cy)} fontSize={sub} className="fig-sub">
+            <text key={`l${i}`} x={tx} y={r2(cy)} {...textSize(sub)} className="fig-sub">
               {l}
             </text>
           );
         })}
         {foot.map((l, i) => (
-          <text key={`f${i}`} x={tx} y={r2(y + h - 12 - (foot.length - 1 - i) * flh)} fontSize={r2(fs)} fontStyle="italic" className="fig-sub fig-foot">
+          <text key={`f${i}`} x={tx} y={r2(y + h - 12 - (foot.length - 1 - i) * flh)} {...textSize(fs)} fontStyle="italic" className="fig-sub fig-foot">
             {l}
           </text>
         ))}
@@ -111,6 +122,7 @@ export function Label({
   opacity?: number;
   italic?: boolean;
 }) {
+  const big = Math.max(size, useContext(TextMin));
   const cls = `fig-text${muted ? " fig-sub" : ""}`;
   const x = r2(x0);
   const y = r2(y0);
@@ -118,14 +130,14 @@ export function Label({
     return (
       <g className={cls} opacity={opacity} textAnchor={anchor} fontStyle={italic ? "italic" : undefined}>
         {lines.map((l, i) => (
-          <text key={i} x={x} y={r2(y + i * size * 1.3)} fontSize={size} fontWeight={weight}>
+          <text key={i} x={x} y={r2(y + i * big * 1.3)} {...textSize(big)} fontWeight={weight}>
             {l}
           </text>
         ))}
       </g>
     );
   return (
-    <text x={x} y={y} fontSize={size} fontWeight={weight} textAnchor={anchor} className={cls} opacity={opacity} fontStyle={italic ? "italic" : undefined}>
+    <text x={x} y={y} {...textSize(big)} fontWeight={weight} textAnchor={anchor} className={cls} opacity={opacity} fontStyle={italic ? "italic" : undefined}>
       {children}
     </text>
   );
@@ -133,12 +145,14 @@ export function Label({
 
 /** Pastille ronde numérotée. */
 export function Badge({ x: x0, y: y0, n, r = 14, tone = "ink", opacity = 1 }: { x: number; y: number; n: ReactNode; r?: number; tone?: Tone; opacity?: number }) {
+  const min = useContext(TextMin);
   const x = r2(x0);
   const y = r2(y0);
+  const fs = Math.max(r * 1.05, 13, min);
   return (
     <g opacity={opacity} className={`fig-badgeg fig-${tone}`}>
-      <circle cx={x} cy={y} r={r} className="fig-badge" />
-      <text x={x} y={r2(y + Math.max(r * 1.05, 13) * 0.34)} fontSize={r2(Math.max(r * 1.05, 13))} fontWeight={700} textAnchor="middle" className="fig-badge__t">
+      <circle cx={x} cy={y} r={min ? Math.max(r, 13) : r} className="fig-badge" />
+      <text x={x} y={r2(y + fs * 0.34)} {...textSize(fs)} fontWeight={700} textAnchor="middle" className="fig-badge__t">
         {n}
       </text>
     </g>
@@ -218,7 +232,7 @@ export function Arrow({
   );
 }
 
-/** Largeur des variantes étroites (téléphone) : à cette largeur, le texte de 13 unités reste à 12 px environ. */
+/** Largeur des variantes étroites (téléphone). */
 export const NARROW_W = 320;
 
 /**
@@ -258,7 +272,7 @@ export function Svg({
           <svg viewBox={`0 0 ${narrow.w ?? NARROW_W} ${narrow.h}`} role="img" aria-labelledby={`${id}-nt ${id}-nd`} className="fig-svg fig-svg--narrow">
             <title id={`${id}-nt`}>{title}</title>
             <desc id={`${id}-nd`}>{desc}</desc>
-            {narrow.children}
+            <TextMin.Provider value={NARROW_MIN}>{narrow.children}</TextMin.Provider>
           </svg>
         )}
       </div>
