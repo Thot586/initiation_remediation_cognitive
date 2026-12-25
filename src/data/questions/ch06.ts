@@ -51,7 +51,7 @@ export const questions: Question[] = [
     type: "tf",
     q: "Avant une remédiation cognitive, il est utile de revoir les médicaments qui pèsent sur la cognition.",
     answer: 0,
-    explain: "Les charges anticholinergique et benzodiazépinique aggravent les troubles et réduisent le bénéfice de l’entraînement cognitif.",
+    explain: "Les charges anticholinergique et benzodiazépinique peuvent aggraver les troubles ; la charge anticholinergique est aussi liée à des progrès moindres en entraînement cognitif. Les recommandations européennes conseillent de réduire les deux.",
     ref: ["vita2022", "vinogradov2009"]
   },
   {
@@ -126,7 +126,7 @@ export const questions: Question[] = [
     type: "tf",
     q: "Après un premier épisode, des essais ont observé un meilleur fonctionnement à long terme dans le groupe qui avait réduit le traitement, malgré plus de rechutes au début.",
     answer: 0,
-    explain: "Wunderink (suivi à 7 ans) et HAMLETT (4 ans) vont dans ce sens ; dans HAMLETT, les doses étaient pourtant comparables après la première année.",
+    explain: "Wunderink (suivi à 7 ans) et HAMLETT (4 ans) vont dans ce sens. Dans HAMLETT, ce résultat porte sur un critère secondaire (le fonctionnement évalué par les chercheurs) : le critère principal, évalué par la personne, n’a pas différé, et les doses étaient comparables après la première année.",
     ref: ["wunderink2013", "sommer2026"]
   },
   {
@@ -207,7 +207,7 @@ export const questions: Question[] = [
       ["Méfiance et repli qui s’installent quatre mois après une baisse d’antipsychotique", "Signes précoces de rechute"],
       ["Moins de somnolence le matin un mois après l’arrêt du correcteur", "Bénéfice attendu"]
     ],
-    explain: "Le sevrage survient dans les jours qui suivent une baisse ; les rechutes se regroupent plutôt dans les mois qui suivent. Les signes propres à chaque personne sont notés dans son plan.",
+    explain: "Le sevrage commence le plus souvent dans les jours qui suivent une baisse ; les rechutes se regroupent plutôt dans les mois qui suivent. La distinction n’est pas toujours facile : les signes propres à chaque personne sont notés dans son plan.",
     ref: ["horowitz2021", "hasBzd2015"]
   },
   {
@@ -265,7 +265,7 @@ export const questions: Question[] = [
     type: "tf",
     q: "Une charge anticholinergique élevée est associée à un moindre bénéfice de l’entraînement cognitif.",
     answer: 0,
-    explain: "L’activité anticholinergique sanguine expliquait à elle seule 20 % des différences de gain cognitif après entraînement.",
+    explain: "Dans un petit essai, l’activité anticholinergique mesurée dans le sang expliquait à elle seule 20 % des différences de gain cognitif après entraînement.",
     ref: ["vinogradov2009"]
   }
 ];

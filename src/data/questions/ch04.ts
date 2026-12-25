@@ -15,7 +15,7 @@ export const questions: Question[] = [
       "L’entraînement des compétences sociales"
     ],
     "answer": 0,
-    "explain": "L’IPS multiplie par environ 2,4 les chances d’obtenir un emploi ordinaire, avec des résultats concordants dans de nombreux pays.",
+    "explain": "L’IPS multiplie par environ 2,4 les chances d’obtenir un emploi ordinaire par rapport aux services de réinsertion classiques, avec des résultats concordants dans de nombreux pays.",
     "ref": [
       "modini2016"
     ]

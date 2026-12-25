@@ -5,5 +5,5 @@
 - Neurocognition : cognition 0,29 à 0,45, fonctionnement 0,22 à 0,42 ; effets durables (Wykes 2011, Vita 2021).
 - Cognition sociale : émotions 0,7 à 1, théorie de l’esprit ≈ 0,4 ; MCT : idées délirantes 0,69 ; symptômes négatifs 0,30.
 - Meilleure efficacité : thérapeute actif, stratégies, intégration à la réhabilitation, stabilité clinique, liens avec le quotidien.
-- Limites : effets modestes et variables, transfert à organiser, accès insuffisant.
+- Limites : effets modestes et variables, transfert à organiser, usage encore limité.
 :::

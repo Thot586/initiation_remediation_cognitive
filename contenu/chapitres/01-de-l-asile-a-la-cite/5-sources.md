@@ -1,5 +1,5 @@
 ---
-references-complementaires: [crrmooc]
+references-complementaires: [crrmooc, crilly2007]
 ---
 
 :::note-sources

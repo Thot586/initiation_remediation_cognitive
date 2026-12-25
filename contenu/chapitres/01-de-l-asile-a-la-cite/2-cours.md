@@ -17,13 +17,13 @@ D’après Shorter (1997) et les textes cités dans ce chapitre : chaque époque
 
 | Époque | Ce que l’on propose | Ce que cela permet | Ce que cela coûte ou laisse de côté |
 | --- | --- | --- | --- |
-| Jusqu’aux années 1950 | Asile, travail, contention ; comas insuliniques (1933), lobotomie (1936), électrochocs, alors sans anesthésie (1938) | Un abri et une surveillance | L’exclusion de la cité, des traitements risqués et peu évalués |
-| À partir de 1952 | Chlorpromazine puis autres antipsychotiques ; secteur et CMP à partir de 1960 | Sortir de l’hôpital, être soigné près de chez soi | Effets moteurs marqués, correcteurs au long cours |
+| Jusqu’aux années 1950 | Asile, travail, contention ; comas insuliniques (1933), lobotomie (1935), électrochocs, alors sans anesthésie (1938) | Un abri et une surveillance | L’exclusion de la cité, des traitements risqués et peu évalués |
+| À partir de 1952 | Chlorpromazine puis autres antipsychotiques ; secteur à partir de 1960 | Sortir de l’hôpital, être soigné près de chez soi | Effets moteurs marqués, correcteurs au long cours |
 | Années 1990 | Retour de la clozapine (1991 en France) ; antipsychotiques de deuxième génération | Choisir le médicament selon son profil d’effets indésirables | Effets métaboliques (poids, diabète) |
 | Années 2000-2010 | Psychoéducation, éducation thérapeutique (inscrite dans la loi en 2009), entraînement aux habiletés sociales, remédiation cognitive | Agir sur le fonctionnement et l’autonomie au quotidien | Une offre encore inégale selon les territoires |
 | Aujourd’hui | Pair-aidance, emploi accompagné (loi de 2016), plan de crise conjoint, réduction concertée des traitements | Construire les soins autour du projet de la personne | Des moyens et des formations à étendre |
 
-Les traitements de choc ont été proposés faute de mieux et avec peu de preuves ; l’électroconvulsivothérapie, réalisée aujourd’hui sous anesthésie, garde des indications précises[@shorter1997]. Les antipsychotiques diffèrent davantage par leurs effets indésirables que par leur efficacité, d’où l’importance de choisir avec la personne[@huhn2019; @crilly2007]. L’éducation thérapeutique entre dans le code de la santé publique en 2009[@loiHpst2009] et l’emploi accompagné dans le code du travail en 2016[@loiTravail2016].
+Les traitements de choc ont été proposés faute de mieux et avec peu de preuves ; l’électroconvulsivothérapie, réalisée aujourd’hui sous anesthésie, garde des indications précises[@shorter1997]. Les antipsychotiques diffèrent davantage par leurs effets indésirables que par leur efficacité, d’où l’importance de choisir avec la personne[@huhn2019]. L’éducation thérapeutique entre dans le code de la santé publique en 2009[@loiHpst2009] et l’emploi accompagné dans le code du travail en 2016[@loiTravail2016].
 ::::
 
 :::::accordeon[Une frise, de 1793 à aujourd’hui]{#ch1-frise sous-titre="Les dates qui ont changé la façon de soigner, en France et ailleurs"}
@@ -53,7 +53,7 @@ Jean Delay et Pierre Deniker décrivent à Sainte-Anne l’effet de la chlorprom
 :::
 
 :::accordeon[La politique de secteur]{date=1960 filtres=fr}
-La circulaire du 15 mars 1960 découpe le territoire en secteurs : une même équipe suit la population d’une zone géographique, à l’hôpital et dans la cité. Le :sigle[CMP] en devient le pivot. Sa mise en œuvre sera longue et inégale selon les territoires[@irdes; @igas2017].
+La circulaire du 15 mars 1960 découpe le territoire en secteurs : une même équipe suit la population d’une zone géographique, à l’hôpital et dans la cité. Le relais dans la cité est alors le dispensaire d’hygiène mentale, devenu ensuite le :sigle[CMP]. Sa mise en œuvre sera longue et inégale selon les territoires[@irdes; @igas2017].
 :::
 
 :::accordeon[Goffman et les « institutions totales »]{date=1961 filtres=int}
@@ -139,7 +139,7 @@ Les annonces ministérielles du 2 juin 2026 fixent un objectif « zéro contenti
 Les objectifs du soin se sont élargis sans que les précédents disparaissent : réduire les symptômes reste utile, mais ne suffit plus. D’après le support de formation « Réhabilitation psychosociale » du CH Le Vinatier.
 :::
 
-L’escalier se lit comme une histoire, pas comme un ordre obligatoire. On peut travailler l’insertion professionnelle alors que des symptômes persistent : l’emploi accompagné recommande justement de chercher un emploi sans attendre une stabilisation complète[@modini2016]. Et une personne peut se sentir rétablie, au sens personnel, sans être en rémission.
+L’escalier se lit comme une histoire, pas comme un ordre obligatoire. On peut travailler l’insertion professionnelle alors que des symptômes persistent : le modèle de l’emploi accompagné n’exige justement pas une stabilisation complète avant de chercher un emploi[@modini2016]. Et une personne peut se sentir rétablie, au sens personnel, sans être en rémission.
 
 :::idee-recue[La réhabilitation, c’est pour plus tard, une fois que la personne est stabilisée.]
 Elle peut commencer tôt, y compris dès un premier épisode : les programmes d’intervention précoce associent soins, soutien à l’emploi et aux études, et accompagnement des familles[@kane2016]. Attendre « d’être prêt » retarde souvent le retour à une vie active.
@@ -160,7 +160,7 @@ La réhabilitation est une démarche des soignants et des services ; le rétabli
 Retenez la formule souvent utilisée dans les équipes : la réhabilitation est une démarche, pas un lieu. Elle peut se pratiquer à l’hôpital, au CMP, au domicile ou dans un centre spécialisé.
 
 :::idee-recue[La réhabilitation est réservée à la schizophrénie.]
-Elle s’adresse aux personnes vivant avec un trouble psychique sévère et persistant qui retentit sur leur vie quotidienne : troubles schizophréniques, troubles bipolaires, dépressions sévères, mais aussi, selon les centres, troubles du spectre de l’autisme sans déficience intellectuelle[@dgos2019].
+Elle s’adresse aux personnes vivant avec un trouble psychique sévère et persistant qui retentit sur leur vie quotidienne : troubles schizophréniques avant tout, mais aussi troubles bipolaires, certaines formes de dépression, troubles obsessionnels compulsifs sévères et certains troubles du spectre de l’autisme[@dgos2019].
 :::
 ::::
 

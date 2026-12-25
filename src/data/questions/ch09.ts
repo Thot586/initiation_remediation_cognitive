@@ -141,7 +141,7 @@ export const questions: Question[] = [
     "set": "post",
     "ch": "ch9",
     "type": "single",
-    "q": "Dans la méta-analyse en réseau sur l’entraînement de la cognition sociale, quel format semble le plus efficace ?",
+    "q": "Dans la méta-analyse en réseau sur l’entraînement de la cognition sociale, quel format donne les meilleurs effets sur le fonctionnement ?",
     "options": [
       "Le groupe",
       "Le travail seul sur ordinateur",
@@ -149,7 +149,7 @@ export const questions: Question[] = [
       "Aucun format n’a d’effet"
     ],
     "answer": 0,
-    "explain": "Les formats de groupe sont associés à de meilleurs résultats, ce qui s’explique en partie par les interactions sociales réelles qu’ils offrent.",
+    "explain": "Le groupe fait mieux sur le fonctionnement. Pour la reconnaissance des émotions, en revanche, l’individuel fait mieux.",
     "ref": [
       "nijman2020"
     ]
@@ -258,9 +258,10 @@ export const questions: Question[] = [
       "SCIT"
     ],
     "answer": 0,
-    "explain": "Cognitus & Moi a été conçu pour les enfants de 5 à 13 ans avec une déficience intellectuelle, avec des activités à la maison.",
+    "explain": "Cognitus & Moi a été conçu pour les enfants de 5 à 13 ans, avec ou sans déficience intellectuelle, avec des activités à la maison. Son efficacité reste à établir.",
     "ref": [
-      "demily2016"
+      "demily2016",
+      "favre2018"
     ]
   }
 ];

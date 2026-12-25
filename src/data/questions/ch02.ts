@@ -145,7 +145,7 @@ export const questions: Question[] = [
       "Une absence d’effet sur tous les critères"
     ],
     "answer": 0,
-    "explain": "Onze essais : effet modeste mais significatif sur le pouvoir d’agir ; la baisse des soins sans consentement n’atteint pas la significativité.",
+    "explain": "Onze essais, dont six mesurent le pouvoir d’agir : effet modeste mais significatif ; la baisse des soins sans consentement n’atteint pas la significativité.",
     "ref": [
       "stovell2016"
     ]

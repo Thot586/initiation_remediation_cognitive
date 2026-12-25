@@ -149,7 +149,7 @@ export const questions: Question[] = [
     ],
     "answer": 0,
     "keepOrder": true,
-    "explain": "Environ 14,5 années de vie potentielles perdues, en grande partie pour des causes somatiques évitables.",
+    "explain": "Environ 14,5 années de vie potentielles perdues, ce qui justifie de suivre aussi la santé physique.",
     "ref": [
       "hjorthoj2017"
     ]

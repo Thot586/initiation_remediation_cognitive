@@ -1,7 +1,7 @@
 ::quiz{#ch5-post}
 
 :::a-retenir
-- Stigmatisation : stéréotypes, préjugés, discriminations ; le contact social est l’approche la mieux étayée.
+- Stigmatisation : stéréotypes, préjugés, discriminations ; le contact social est l’approche la mieux étayée, surtout à court terme.
 - Autostigmatisation : connaître, adhérer, s’appliquer, perdre confiance, renoncer (« à quoi bon »).
 - Handicap psychique (loi de 2005, CIF) : interaction personne-environnement ; agir sur les deux.
 - Autodétermination : autonomie, compétence, appartenance nourrissent la motivation intrinsèque.

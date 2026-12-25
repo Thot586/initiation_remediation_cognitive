@@ -27,7 +27,7 @@ L’essentiel est en haut de chaque cours ; les détails sont repliés et s’ou
 :::
 
 :::accordeon[Apprendre en faisant, avec un guidage]{sous-titre="Apprentissage actif, cas guidés, idées reçues"}
-Les activités, cas à embranchements et questions de réflexion rendent l’apprentissage actif, ce qui améliore les performances[@freeman2014]. Pour des débutants, un guidage explicite est plus efficace que la découverte libre[@kirschner2006] : les cas proposent donc un retour argumenté à chaque choix. Les encadrés « Idée reçue / Ce que l’on sait » confrontent directement les conceptions erronées fréquentes.
+Les activités, cas à embranchements et questions de réflexion rendent l’apprentissage actif, ce qui améliore les résultats dans les études menées à l’université en sciences[@freeman2014]. Pour des débutants, un guidage explicite est plus efficace que la découverte libre[@kirschner2006] : les cas proposent donc un retour argumenté à chaque choix. Les encadrés « Idée reçue / Ce que l’on sait » confrontent directement les conceptions erronées fréquentes.
 :::
 
 :::accordeon[Mesurer le chemin parcouru]{sous-titre="Positionnement, évaluation finale, sentiment de compétence"}

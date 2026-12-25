@@ -2,8 +2,8 @@
 - Dix étapes, de l’indication à la réévaluation : la remédiation s’inscrit toujours dans le PSI.
 - Une séance type dure environ une heure : retour sur la tâche à domicile, rappel des objectifs, exercices avec stratégies, lien avec la vie réelle, nouvelle tâche.
 - Chaque fonction a ses stratégies internes et ses aides externes, à expliciter et à réutiliser.
-- Les tâches à domicile sont le principal moteur du transfert : écologiques, réalisables, liées aux objectifs, choisies et reprises avec la personne.
-- Le piège principal : faire des exercices sans objectif fonctionnel ni travail de transfert.
+- Les tâches à domicile sont un moyen important du transfert : écologiques, réalisables, liées aux objectifs, choisies et reprises avec la personne.
+- Un piège majeur : faire des exercices sans objectif fonctionnel ni travail de transfert.
 :::
 
 ::::accordeon[Le déroulé en dix étapes]{#ch12-etapes sous-titre="De la demande à l’intégration dans le PSI"}
@@ -53,7 +53,7 @@ La posture compte autant que le contenu : bienveillance, valorisation précise d
 | Théorie de l’esprit et attributions | Distinguer faits et interprétations, chercher au moins deux autres explications | Demander, noter ses hypothèses et les vérifier après coup |
 :::
 
-:::accordeon[Les tâches à domicile]{#ch12-tad sous-titre="Le principal moteur du transfert"}
+:::accordeon[Les tâches à domicile]{#ch12-tad sous-titre="Un levier important du transfert"}
 Une bonne tâche à domicile est **écologique** (une vraie situation de la vie de la personne), **réalisable** (réussite probable), **liée à un objectif**, **choisie ensemble**, **écrite** et **reprise** à la séance suivante. Elle devient de plus en plus proche des situations visées au fil du programme[@crrTransfert].
 
 - **Attention** : lire un article de presse dans un lieu calme puis en résumer trois idées ; augmenter progressivement le bruit ambiant.
@@ -74,6 +74,8 @@ Beaucoup de jeux du commerce sollicitent des fonctions précises. Utilisés en s
 - jeux de logique et de casse-tête à étapes : planification ;
 - jeux de mémoire et de mots : mémoire de travail et épisodique ;
 - jeux d’association d’idées, de mimes ou d’interprétation d’images : théorie de l’esprit, compréhension des intentions d’autrui.
+
+Ces jeux ne remplacent pas un programme structuré de remédiation : leur effet propre n’est pas établi. La recommandation européenne retient ainsi que les jeux vidéo n’ont pas montré d’effet sur la cognition, à la différence de la remédiation cognitive[@vita2022].
 :::
 
 :::accordeon[Le compte rendu de fin de programme]{#ch12-cr sous-titre="Une structure simple, une version pour la personne"}
@@ -103,9 +105,9 @@ C’est une information : la tâche avait-elle du sens pour lui, était-elle tro
 ::::
 
 :::accordeon[Situations particulières]{#ch12-particulier sous-titre="Premier épisode, troubles bipolaires, autisme, déficience intellectuelle, addictions"}
-- **Premier épisode** : intervenir tôt est pertinent ; un essai suggère même un effet protecteur sur la substance grise[@eack2010]. Les objectifs sont souvent les études et le premier emploi.
-- **Troubles bipolaires** : en période d’euthymie, une remédiation centrée sur le fonctionnement a fait ses preuves[@torrent2013].
-- **Troubles du spectre de l’autisme** : la cognition sociale est souvent la cible principale ; le diplôme universitaire inclut désormais ces situations[@duRC].
-- **Déficience intellectuelle** : supports concrets, séances courtes, implication des proches[@demily2016].
+- **Premier épisode** : intervenir tôt est pertinent ; un essai de 53 personnes suggère un effet protecteur sur la substance grise, à confirmer[@eack2010]. Quand le trouble est récent, une méta-analyse ne retrouve pas d’effet des interventions cognitives seules sur le fonctionnement[@petkari2023] : les associer aux autres soins. Les objectifs sont souvent les études et le premier emploi.
+- **Troubles bipolaires** : en période d’euthymie, une remédiation centrée sur le fonctionnement a fait mieux que les soins habituels sur le fonctionnement, sans différence nette avec la psychoéducation[@torrent2013]. Une méta-analyse retrouve des effets cognitifs petits et pas d’effet sur le fonctionnement[@samame2023].
+- **Troubles du spectre de l’autisme** : la cognition sociale est souvent la cible principale ; le programme du diplôme universitaire aborde ces situations[@duRC].
+- **Déficience intellectuelle** : supports concrets, séances découpées en courtes activités, implication des parents ; chez l’enfant, l’efficacité du programme « Cognitus & Moi » est à l’étude[@demily2016; @favre2018].
 - **Addictions** : les troubles cognitifs liés aux consommations peuvent gêner les soins ; des approches spécifiques se développent[@duRC].
 :::

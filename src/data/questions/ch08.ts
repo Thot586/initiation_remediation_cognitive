@@ -80,7 +80,7 @@ export const questions: Question[] = [
       1,
       2
     ],
-    "explain": "Ce sont les trois ingrédients retrouvés par Vita et ses collègues ; la dose n’est pas déterminante.",
+    "explain": "Ce sont les trois ingrédients retrouvés par Vita et ses collègues ; le nombre de séances par semaine n’a pas modifié les résultats, et une durée plus longue était associée à de meilleurs gains de fonctionnement.",
     "ref": [
       "vita2021"
     ]
@@ -112,7 +112,7 @@ export const questions: Question[] = [
       "La pause entre deux séances"
     ],
     "answer": 0,
-    "explain": "Les groupes de liens avec la vie quotidienne renforcent l’effet de la remédiation.",
+    "explain": "Dans une méta-analyse, les programmes avec un groupe de liens avec la vie quotidienne obtenaient de meilleurs progrès cognitifs, en particulier en mémoire verbale.",
     "ref": [
       "lejeune2021"
     ]
@@ -130,7 +130,7 @@ export const questions: Question[] = [
       "les personnes sont hospitalisées"
     ],
     "answer": 0,
-    "explain": "Ni l’ordinateur ni la durée ne prédisent l’effet ; l’association stratégies et réhabilitation, si.",
+    "explain": "En 2011, ni l’ordinateur ni la durée ne prédisaient les gains cognitifs ; pour le fonctionnement, l’association des stratégies et de la réhabilitation comptait nettement.",
     "ref": [
       "wykes2011"
     ]

@@ -15,7 +15,7 @@ export function ChargesCognitives() {
       h={372}
       title="Trois charges qui pèsent sur la cognition"
       narrow={{ h: 424, children: <Narrow /> }}
-      desc="À gauche, trois charges médicamenteuses : les correcteurs anticholinergiques, à réduire sur quelques semaines ; les benzodiazépines et hypnotiques, à réduire au rythme de la personne ; un antipsychotique au-delà de la dose utile, pour lequel on cherche la dose minimale efficace. À droite, leurs effets : attention, mémoire et vitesse diminuées, s’ajoutant aux troubles liés à la maladie, et un moindre bénéfice de la remédiation cognitive."
+      desc="À gauche, trois charges médicamenteuses : les correcteurs anticholinergiques, à réduire sur quelques semaines ; les benzodiazépines et hypnotiques, à réduire au rythme de la personne ; un antipsychotique au-delà de la dose utile, pour lequel on cherche la dose minimale efficace. À droite, leurs effets : attention, mémoire et vitesse diminuées, s’ajoutant aux troubles liés à la maladie. La charge anticholinergique est aussi liée à des progrès moindres en remédiation cognitive."
     >
       {CHARGES.map((c, i) => {
         const y = 10 + i * 122;
@@ -31,7 +31,7 @@ export function ChargesCognitives() {
       })}
       <Box x={328} y={86} w={222} h={128} tone="red" strong title={["Attention, mémoire", "et vitesse en baisse"]} lines={["s’ajoutent aux troubles", "liés à la maladie"]} size={16} />
       <Arrow from={[439, 218]} to={[439, 258]} width={2.4} />
-      <Box x={328} y={262} w={222} h={72} tone="plain" dashed title={["Moins de bénéfice de la", "remédiation cognitive"]} size={15} />
+      <Box x={328} y={262} w={222} h={72} tone="plain" dashed title={["Anticholinergiques : moins de", "progrès en remédiation"]} size={14} />
     </Svg>
   );
 }
@@ -54,7 +54,7 @@ function Narrow() {
       <Arrow from={[160, 212]} to={[160, 238]} width={2.6} />
       <Box x={0} y={242} w={320} h={86} tone="red" strong title={["Attention, mémoire et", "vitesse en baisse"]} lines={["s’ajoute aux troubles liés à la maladie"]} size={15} />
       <Arrow from={[160, 332]} to={[160, 356]} width={2.4} />
-      <Box x={0} y={360} w={320} h={60} tone="plain" dashed title={["Moins de bénéfice de la", "remédiation cognitive"]} size={15} />
+      <Box x={0} y={360} w={320} h={60} tone="plain" dashed title={["Anticholinergiques : moins de", "progrès en remédiation"]} size={14} />
     </>
   );
 }

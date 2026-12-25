@@ -11,10 +11,10 @@ Un groupe d’experts réuni en 2010 a défini la remédiation cognitive comme u
 
 Elle hérite de la rééducation neuropsychologique des lésions cérébrales. Les grands jalons : la thérapie psychologique intégrée de Brenner à Berne[@brenner1992], le programme CRT au Royaume-Uni[@wykes2007], puis les programmes francophones comme RECOS à Lausanne et ceux développés à Lyon. En France, un diplôme universitaire forme les professionnels depuis 2009[@afrc2023; @duRC].
 
-Les gains s’accompagnent de modifications cérébrales : activation accrue des régions préfrontales[@ramsay2015], et préservation de la substance grise dans un essai mené au début de la maladie[@eack2010].
+Des travaux encore préliminaires associent ces programmes à des modifications cérébrales : activation accrue des régions préfrontales[@ramsay2015], et meilleure préservation de la substance grise dans un essai mené au début de la maladie[@eack2010].
 
 :::idee-recue[La remédiation cognitive, ce sont des jeux sur ordinateur.]
-Les exercices, sur papier ou sur écran, ne sont qu’un des ingrédients. Sans thérapeute, sans stratégies et sans travail de transfert, l’effet est nettement moindre[@vita2021].
+Les exercices, sur papier ou sur écran, ne sont qu’un des ingrédients. Sans thérapeute actif, sans travail des stratégies et sans lien avec la réhabilitation, l’effet est moindre[@vita2021].
 :::
 ::::
 
@@ -29,7 +29,7 @@ Trois façons d’agir sur une difficulté de mémoire ; elles se combinent souv
 | Compenser | Contourner la difficulté grâce à des aides externes ou à d’autres fonctions préservées | Agenda, alarmes, photos, listes | Listes d’étapes à cocher, minuteur |
 | Aménager | Modifier l’environnement pour réduire la charge cognitive | Toujours poser ses clés au même endroit | Routines fixes, plan de travail rangé |
 
-La compensation est parfois perçue comme un renoncement : c’est au contraire ce que tout le monde fait (agenda, liste de courses). Les programmes de compensation ont d’ailleurs fait leurs preuves[@twamley2012].
+La compensation est parfois perçue comme un renoncement : c’est au contraire ce que tout le monde fait (agenda, liste de courses). Des programmes de compensation ont d’ailleurs montré des bénéfices dans des essais[@twamley2012].
 :::
 
 ::::accordeon[Les quatre ingrédients essentiels]{#ch8-ingredients sous-titre="Ce qui fait vraiment l’efficacité"}
@@ -37,7 +37,7 @@ La compensation est parfois perçue comme un renoncement : c’est au contraire 
 Les quatre ingrédients identifiés par un groupe d’experts, au service d’objectifs choisis par la personne.
 :::
 
-Un groupe de travail international a identifié ces quatre ingrédients communs aux programmes efficaces[@bowie2020]. La plus grande méta-analyse à ce jour confirme qu’un thérapeute actif et formé, un développement structuré de stratégies et l’intégration à la réhabilitation psychosociale sont associés à de meilleurs résultats[@vita2021]. Déjà en 2011, l’effet sur le fonctionnement était nettement plus fort quand une approche fondée sur les stratégies était associée à d’autres soins de réhabilitation[@wykes2011].
+Un groupe de travail international a identifié ces quatre ingrédients communs aux programmes efficaces[@bowie2020]. Une grande méta-analyse de 130 essais (8 851 personnes) confirme qu’un thérapeute actif et formé, un développement structuré de stratégies et l’intégration à la réhabilitation psychosociale sont associés à de meilleurs résultats[@vita2021]. Déjà en 2011, l’effet sur le fonctionnement était nettement plus fort quand une approche fondée sur les stratégies était associée à d’autres soins de réhabilitation[@wykes2011].
 ::::
 
 ::::accordeon[Les techniques d’apprentissage]{#ch8-techniques sous-titre="Ce que fait le thérapeute en séance"}
@@ -79,8 +79,8 @@ Le transfert lointain, vers la vie quotidienne, n’est jamais automatique : il 
 - **Partir d’objectifs fonctionnels**, définis avant le programme.
 - **Expliciter les stratégies** pour qu’elles puissent être réutilisées ailleurs.
 - **Proposer des tâches à domicile écologiques**, de plus en plus proches des situations réelles.
-- **Faire des liens en séance** (le *bridging*) : « où pourriez-vous utiliser cette stratégie cette semaine ? ». Les groupes de liens avec la vie quotidienne renforcent l’effet du programme[@lejeune2021].
-- **Associer d’autres soins** : emploi accompagné, ergothérapie, compétences sociales. Dans un essai français, une remédiation associée au parcours d’insertion professionnelle a amélioré l’assiduité au travail[@cervello2021].
+- **Faire des liens en séance** (le *bridging*) : « où pourriez-vous utiliser cette stratégie cette semaine ? ». Les programmes qui comportent un groupe consacré à ces liens obtiennent de meilleurs progrès cognitifs, en particulier en mémoire verbale[@lejeune2021].
+- **Associer d’autres soins** : emploi accompagné, ergothérapie, compétences sociales. Dans un essai français, une remédiation proposée avant l’entrée en travail protégé a été suivie d’une meilleure assiduité pendant les premiers mois[@cervello2021].
 - **Impliquer l’entourage et l’équipe**, pour que les stratégies soient soutenues hors des séances.
 
 Le support du centre ressource consacré au transfert au quotidien donne de nombreux exemples[@crrTransfert].
@@ -91,7 +91,7 @@ Réussir un exercice ne garantit pas de mieux s’organiser chez soi. Sans trava
 ::::
 
 :::accordeon[La motivation, un ingrédient à part entière]{#ch8-motivation sous-titre="Pourquoi et comment la soutenir"}
-La motivation intrinsèque prédit l’engagement et les progrès en remédiation[@medalia2011]. Plusieurs leviers sont recommandés[@vianinERF] :
+La motivation intrinsèque prédit l’engagement et les progrès en remédiation[@medalia2011]. Plusieurs leviers aident ; les quatre premiers sont proposés dans un support de formation du centre ressource[@vianinERF] :
 
 - **personnaliser** : objectifs et exemples tirés de la vie de la personne ;
 - **contextualiser** : expliquer à quoi sert chaque exercice dans la vie réelle ;
@@ -112,10 +112,10 @@ Programme ajusté au profil et aux objectifs, rythme personnalisé ; plus coûte
 
 #### Groupe
 
-Émulation, partage de stratégies, situations sociales réelles ; moins individualisé. En cognition sociale, le format de groupe semble particulièrement efficace[@nijman2020].
+Émulation, partage de stratégies, situations sociales réelles ; moins individualisé. En cognition sociale, le format de groupe est associé à de meilleurs effets sur le fonctionnement, le format individuel à de meilleurs effets sur la reconnaissance des émotions[@nijman2020].
 :::
 
-- **Rythme et durée** : souvent une à trois séances par semaine pendant deux à quatre mois, avec des tâches à domicile. Ni la durée ni l’usage de l’ordinateur ne prédisent à eux seuls les gains cognitifs[@wykes2011], et la dose n’est pas un frein selon une méta-analyse récente[@lejeune2021].
+- **Rythme et durée** : en France, souvent une à trois séances d’une heure à une heure et demie par semaine pendant un à trois mois[@franckRCnf] ; dans les essais, les programmes duraient en moyenne une quinzaine de semaines, avec de grands écarts[@vita2021]. Des tâches à domicile les complètent. Ni la durée ni l’usage de l’ordinateur ne prédisent les gains cognitifs[@wykes2011; @vita2021] ; une durée plus longue est en revanche associée à de meilleurs gains de fonctionnement[@vita2021].
 - **Qui ?** Psychologues, neuropsychologues, infirmiers, ergothérapeutes, formés à la remédiation et au programme utilisé, avec une supervision. Des infirmiers formés peuvent animer efficacement certains programmes[@gaudelus2016].
-- **Quand ?** En période stabilisée, avec un traitement à la dose minimale efficace[@franckRC].
+- **Quand ?** En période de stabilité clinique, avec un traitement stable à la dose minimale efficace[@franckRCnf]. La remédiation est plus efficace quand la personne est stabilisée[@wykes2011].
 ::::

@@ -57,7 +57,7 @@ export const scenarios: Record<string, Scenario> = {
       },
       "s3": {
         "step": "Anticiper",
-        "text": "<p>Thomas accepte d’essayer une dose plus faible, avec un suivi rapproché. Que proposer pour la suite ?</p>",
+        "text": "<p>Informé que la rechute est plus probable s’il baisse le traitement dans l’année qui suit un premier épisode, Thomas choisit avec son psychiatre d’essayer une dose un peu plus faible, avec un suivi rapproché. Que proposer pour la suite ?</p>",
         "choices": [
           {
             "t": "Rédiger avec lui un plan de crise (signes d’alerte, personnes à prévenir, ce qui aide) et lui proposer de rencontrer un pair-aidant.",
@@ -133,7 +133,7 @@ export const scenarios: Record<string, Scenario> = {
           {
             "t": "Des exercices sur ordinateur à faire seule chez elle.",
             "q": "bad",
-            "fb": "Sans thérapeute ni travail sur les stratégies, les effets sont nettement moindres.",
+            "fb": "Sans thérapeute ni travail sur les stratégies, les effets sont moindres.",
             "next": "s3"
           }
         ]

@@ -23,13 +23,13 @@ const LIFE: { label: string; x: number; y: number; w?: number }[] = [
 export const asileCite: Scene = {
   id: "asile-cite",
   title: "De l’asile à la cité",
-  desc: "Trois époques côte à côte : l’asile de 1838, à l’écart de la cité ; le secteur de 1960, où une équipe suit la population d’un territoire avec le CMP pour pivot ; le parcours orienté rétablissement, où la personne est au centre de sa vie, logement, travail, proches, soins, loisirs. La question est passée de « où soigner ? » à « pour quelle vie ? ».",
+  desc: "Trois époques côte à côte : l’asile de 1838, à l’écart de la cité ; le secteur de 1960, où une équipe suit la population d’un territoire, à l’hôpital et dans la cité ; le parcours orienté rétablissement, où la personne est au centre de sa vie, logement, travail, proches, soins, loisirs. La question est passée de « où soigner ? » à « pour quelle vie ? ».",
   w: 560,
   h: 372,
   duration: 30,
   steps: [
     { at: 0, title: "1838, l’asile", caption: "La loi du 30 juin 1838 prévoit un asile par département : on soigne à l’écart de la cité, souvent pour très longtemps." },
-    { at: 7, title: "1960, le secteur", caption: "La circulaire du 15 mars 1960 découpe le territoire en secteurs : une même équipe suit la population d’une zone, à l’hôpital et dans la cité, avec le CMP pour pivot." },
+    { at: 7, title: "1960, le secteur", caption: "La circulaire du 15 mars 1960 découpe le territoire en secteurs : une même équipe suit la population d’une zone, à l’hôpital et dans la cité. Le dispensaire d’hygiène mentale deviendra le CMP." },
     { at: 15, title: "Aujourd’hui, le parcours", caption: "Avec le rétablissement, puis l’instruction de 2019 sur la réhabilitation psychosociale, on soutient la vie que la personne choisit, les soins servant d’appui." },
     { at: 23, title: "La question a changé", caption: "De « où soigner ? » à « pour quelle vie ? » : les objectifs se sont ajoutés les uns aux autres, sans que les précédents disparaissent." }
   ],
@@ -78,7 +78,7 @@ export const asileCite: Scene = {
           <Label x={262} y={254} size={16} weight={700}>
             Le secteur
           </Label>
-          <Label x={262} y={274} size={13.5} muted lines={["une équipe par territoire,", "des centres de proximité", "(CMP)"]} />
+          <Label x={262} y={274} size={13.5} muted lines={["une équipe par territoire,", "des centres de proximité", "(futurs CMP)"]} />
         </g>
         {/* personnes : de l'asile vers les secteurs */}
         {PEOPLE.map((p, i) => {
@@ -173,7 +173,7 @@ function NarrowFrame({ t }: { t: number }) {
         <Label x={110} y={142} size={15} weight={700} anchor="start">
           1960 : le secteur
         </Label>
-        <Label x={110} y={162} size={13} muted anchor="start" lines={["une équipe par territoire,", "des centres de proximité", "(CMP)"]} />
+        <Label x={110} y={162} size={13} muted anchor="start" lines={["une équipe par territoire,", "des centres de proximité", "(futurs CMP)"]} />
       </g>
       {PEOPLE_N.map((p, i) => {
         const q = SECTOR_N[i];

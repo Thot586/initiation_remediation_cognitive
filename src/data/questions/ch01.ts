@@ -24,7 +24,7 @@ export const questions: Question[] = [
     "type": "tf",
     "q": "La politique de secteur consiste à confier à une même équipe le suivi de la population d’une zone géographique, à l’hôpital comme dans la cité.",
     "answer": 0,
-    "explain": "C’est le principe de la circulaire de 1960 : continuité des soins par une même équipe, avec le CMP comme pivot ambulatoire.",
+    "explain": "C’est le principe de la circulaire de 1960 : continuité des soins par une même équipe, à l’hôpital et dans la cité. Le relais dans la cité, le dispensaire d’hygiène mentale, est devenu ensuite le CMP.",
     "ref": [
       "irdes"
     ]
