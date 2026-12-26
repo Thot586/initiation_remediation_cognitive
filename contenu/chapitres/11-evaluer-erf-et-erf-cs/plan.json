@@ -1,0 +1,77 @@
+{
+  "nom": "L’évaluation",
+  "question": "Qu’est-ce qui gêne au quotidien ?",
+  "accroche": "Bilan, ERF et ERF-CS. Qu’est-ce qui gêne au quotidien ?",
+  "piece": "loupe",
+  "cle": "Les tests mesurent des performances. L’ERF et l’ERF-CS disent ce qui gêne dans la vie.",
+  "points": [
+    {
+      "terme": "Performance",
+      "texte": "le bilan neuropsychologique"
+    },
+    {
+      "terme": "Répercussions",
+      "texte": "l’ERF et l’ERF-CS"
+    },
+    {
+      "terme": "Vécu",
+      "texte": "la plainte, les priorités, la motivation"
+    },
+    {
+      "terme": "Objectifs",
+      "texte": "formulés avec la personne"
+    }
+  ],
+  "groupes": [
+    {
+      "titre": "Préparer",
+      "fiches": [
+        {
+          "id": "ch11-niveaux",
+          "titre": "3 niveaux d’évaluation",
+          "resume": "La performance, les répercussions, le vécu."
+        },
+        {
+          "id": "ch11-bilan",
+          "titre": "Le bilan neuropsychologique",
+          "resume": "Son déroulement, ses domaines et ses précautions."
+        },
+        {
+          "id": "ch11-scores",
+          "titre": "Lire les scores",
+          "resume": "Score z, percentile, note standard, note T."
+        }
+      ]
+    },
+    {
+      "titre": "Faire passer",
+      "fiches": [
+        {
+          "id": "ch11-erf",
+          "titre": "L’ERF",
+          "resume": "Pascal Vianin, 2017 : la neurocognition au quotidien, dans 6 domaines."
+        },
+        {
+          "id": "ch11-erfcs",
+          "titre": "L’ERF-CS",
+          "resume": "Peyroux et Gaudelus : la cognition sociale en 14 questions et 4 domaines."
+        },
+        {
+          "id": "ch11-autres",
+          "titre": "Les autres outils",
+          "resume": "ERC, ACSo, mises en situation."
+        }
+      ]
+    },
+    {
+      "titre": "Décider",
+      "fiches": [
+        {
+          "id": "ch11-objectifs",
+          "titre": "Formuler des objectifs",
+          "resume": "3 exemples complets, de l’évaluation à l’objectif."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "nom": "Le traitement",
+  "question": "Le traitement pèse-t-il sur la cognition ?",
+  "accroche": "Ce qui pèse sur la cognition, et la dose décidée ensemble.",
+  "piece": "medicaments",
+  "cle": "La bonne dose est la plus faible qui protège. Elle se décide avec la personne.",
+  "points": [
+    {
+      "terme": "Correcteurs",
+      "texte": "une charge pour la mémoire"
+    },
+    {
+      "terme": "Benzodiazépines",
+      "texte": "sédation et ralentissement"
+    },
+    {
+      "terme": "Dose trop forte",
+      "texte": "plus élevée que nécessaire"
+    },
+    {
+      "terme": "Rechute",
+      "texte": "le risque augmente quand on réduit"
+    }
+  ],
+  "groupes": [
+    {
+      "titre": "Comprendre",
+      "fiches": [
+        {
+          "id": "ch6-outil",
+          "titre": "Un outil au service du projet",
+          "resume": "La décision partagée, appliquée au traitement."
+        },
+        {
+          "id": "ch6-charges",
+          "titre": "3 charges sur la cognition",
+          "resume": "On peut souvent les alléger."
+        },
+        {
+          "id": "ch6-hyperbole",
+          "titre": "Une courbe hyperbolique",
+          "resume": "La même baisse en milligrammes n’a pas le même effet à forte et à faible dose."
+        }
+      ]
+    },
+    {
+      "titre": "Savoir",
+      "fiches": [
+        {
+          "id": "ch6-preuves",
+          "titre": "Réduire un antipsychotique",
+          "resume": "Plus de rechutes dans les mois qui suivent. À long terme, un bénéfice possible après un premier épisode.",
+          "visible": true
+        },
+        {
+          "id": "ch6-bzd",
+          "titre": "Benzodiazépines et correcteurs",
+          "resume": "Réduire peu à peu, jamais d’un coup, un médicament à la fois.",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "titre": "Décider",
+      "fiches": [
+        {
+          "id": "ch6-plan",
+          "titre": "Décider et suivre ensemble",
+          "resume": "Un plan écrit, des signes connus de tous, un filet de sécurité.",
+          "visible": true
+        }
+      ]
+    }
+  ]
+}

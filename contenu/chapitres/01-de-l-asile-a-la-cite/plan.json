@@ -1,0 +1,72 @@
+{
+  "nom": "L’histoire",
+  "question": "Pourquoi les soins ont-ils changé ?",
+  "accroche": "De l’asile à la cité : pourquoi les soins ont changé.",
+  "piece": "maison",
+  "cle": "On est passé de soigner en isolant à aider la personne à vivre la vie qu’elle a choisie.",
+  "points": [
+    {
+      "terme": "L’asile",
+      "texte": "soigner en isolant"
+    },
+    {
+      "terme": "Le secteur",
+      "texte": "soigner dans la cité"
+    },
+    {
+      "terme": "La réhabilitation",
+      "texte": "retrouver les rôles sociaux que l’on souhaite"
+    },
+    {
+      "terme": "Le rétablissement",
+      "texte": "vivre une vie choisie"
+    }
+  ],
+  "groupes": [
+    {
+      "titre": "Retenir",
+      "fiches": [
+        {
+          "id": "ch1-epoques",
+          "titre": "5 époques",
+          "resume": "De l’isolement à la décision partagée : ce que l’on pouvait proposer à chaque époque."
+        },
+        {
+          "id": "ch1-desinst",
+          "titre": "3 leçons de l’histoire",
+          "resume": "Fermer des lits ne suffit pas. L’institution façonne les comportements. Les usagers ont changé la question."
+        }
+      ]
+    },
+    {
+      "titre": "Comprendre",
+      "fiches": [
+        {
+          "id": "ch1-escalier",
+          "titre": "Les objectifs du soin",
+          "resume": "Réduire les symptômes, puis prévenir les rechutes, gagner en autonomie, s’insérer. Chaque marche s’ajoute aux autres."
+        },
+        {
+          "id": "ch1-defs",
+          "titre": "3 mots proches",
+          "resume": "Réhabilitation, réadaptation, rétablissement : 3 points de vue différents."
+        }
+      ]
+    },
+    {
+      "titre": "Se repérer",
+      "fiches": [
+        {
+          "id": "ch1-cadre",
+          "titre": "Les textes français",
+          "resume": "Les lois et les plans à connaître, et ce qu’ils changent."
+        },
+        {
+          "id": "ch1-frise",
+          "titre": "La frise, de 1793 à aujourd’hui",
+          "resume": "Les dates qui ont changé la façon de soigner, en France et ailleurs."
+        }
+      ]
+    }
+  ]
+}

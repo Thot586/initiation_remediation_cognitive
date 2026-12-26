@@ -1,0 +1,67 @@
+{
+  "nom": "Les programmes",
+  "question": "Quel programme choisir avec la personne ?",
+  "accroche": "CRT, RECOS, Gaïa, MCT… Lequel choisir avec la personne ?",
+  "piece": "tableau-de-choix",
+  "cle": "Aucun programme n’est « le meilleur ». On part de ce qui gêne la personne et de ses objectifs.",
+  "points": [
+    {
+      "terme": "Neurocognition",
+      "texte": "CRT, RECOS, NEAR, CIRCuiTS"
+    },
+    {
+      "terme": "Cognition sociale",
+      "texte": "Gaïa, RC2S, ToMRemed, SCIT"
+    },
+    {
+      "terme": "Biais de raisonnement",
+      "texte": "MCT"
+    },
+    {
+      "terme": "Tout à la fois",
+      "texte": "IPT"
+    }
+  ],
+  "groupes": [
+    {
+      "titre": "Voir l’ensemble",
+      "fiches": [
+        {
+          "id": "ch9-panorama",
+          "titre": "Le panorama",
+          "resume": "Cible, format, support et données disponibles pour chaque programme."
+        }
+      ]
+    },
+    {
+      "titre": "Connaître",
+      "fiches": [
+        {
+          "id": "ch9-recos",
+          "titre": "RECOS",
+          "resume": "6 modules, choisis d’après le bilan et l’ERF."
+        },
+        {
+          "id": "ch9-cs",
+          "titre": "Gaïa, RC2S, ToMRemed",
+          "resume": "3 programmes francophones pour la cognition sociale, 3 logiques."
+        },
+        {
+          "id": "ch9-mct",
+          "titre": "L’entraînement métacognitif",
+          "resume": "En groupe, prendre conscience de ses biais."
+        }
+      ]
+    },
+    {
+      "titre": "Choisir",
+      "fiches": [
+        {
+          "id": "ch9-choisir",
+          "titre": "Choisir avec la personne",
+          "resume": "5 questions : fonctions, objectifs, préférences, contexte, ressources."
+        }
+      ]
+    }
+  ]
+}

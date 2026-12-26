@@ -1,0 +1,77 @@
+{
+  "nom": "Le parcours et le PSI",
+  "question": "Comment construire un parcours avec la personne ?",
+  "accroche": "6 étapes, du premier contact au plan de suivi individualisé.",
+  "piece": "calendrier",
+  "cle": "On évalue, on explique, puis on écrit le plan avec la personne. Ce plan se révise.",
+  "points": [
+    {
+      "terme": "Évaluer",
+      "texte": "les capacités autant que les difficultés"
+    },
+    {
+      "terme": "Expliquer",
+      "texte": "en commençant par les ressources"
+    },
+    {
+      "terme": "Écrire ensemble",
+      "texte": "2 ou 3 priorités, avec ses mots"
+    },
+    {
+      "terme": "Réviser",
+      "texte": "le plan est un outil de travail"
+    }
+  ],
+  "groupes": [
+    {
+      "titre": "Évaluer",
+      "fiches": [
+        {
+          "id": "ch3-parcours",
+          "titre": "Les 6 étapes",
+          "resume": "Qui fait quoi, et pourquoi dans cet ordre."
+        },
+        {
+          "id": "ch3-eval",
+          "titre": "Les 4 volets de l’évaluation",
+          "resume": "Clinique, neuropsychologique, fonctionnel, social, avec des outils pour chacun."
+        },
+        {
+          "id": "ch3-auto",
+          "titre": "Le regard de la personne",
+          "resume": "Ses besoins, ses ressources, sa satisfaction : ELADEB, AERES et l’échelle du PSI."
+        }
+      ]
+    },
+    {
+      "titre": "Décider",
+      "fiches": [
+        {
+          "id": "ch3-restitution",
+          "titre": "La restitution",
+          "resume": "Dire les résultats simplement, et les relier à la vie quotidienne."
+        },
+        {
+          "id": "ch3-psi",
+          "titre": "Le plan de suivi individualisé",
+          "resume": "Sa structure, ses règles de formulation et un exemple complet."
+        }
+      ]
+    },
+    {
+      "titre": "Adapter",
+      "fiches": [
+        {
+          "id": "ch3-hospi",
+          "titre": "Pendant une hospitalisation",
+          "resume": "La réhabilitation commence aussi à l’hôpital, dès que l’état clinique le permet."
+        },
+        {
+          "id": "ch3-pieges",
+          "titre": "Les pièges fréquents",
+          "resume": "Un plan écrit sans la personne, trop d’objectifs, des objectifs flous."
+        }
+      ]
+    }
+  ]
+}

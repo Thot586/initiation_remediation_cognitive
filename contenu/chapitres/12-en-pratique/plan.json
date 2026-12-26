@@ -1,0 +1,82 @@
+{
+  "nom": "Les séances",
+  "question": "Comment se passe une remédiation ?",
+  "accroche": "De la demande au bilan final. Comment se passe une séance ?",
+  "piece": "entretien",
+  "cle": "Chaque séance part d’un objectif de la personne et y revient.",
+  "points": [
+    {
+      "terme": "Avant",
+      "texte": "une demande, un bilan, 2 ou 3 objectifs"
+    },
+    {
+      "terme": "Pendant",
+      "texte": "des exercices et des stratégies"
+    },
+    {
+      "terme": "Entre les séances",
+      "texte": "une tâche dans la vie réelle"
+    },
+    {
+      "terme": "Après",
+      "texte": "refaire les évaluations"
+    }
+  ],
+  "groupes": [
+    {
+      "titre": "Dérouler",
+      "fiches": [
+        {
+          "id": "ch12-etapes",
+          "titre": "Les 10 étapes",
+          "resume": "De la demande à l’intégration dans le PSI."
+        },
+        {
+          "id": "ch12-seance",
+          "titre": "Une séance type",
+          "resume": "Environ 1 heure, en 5 temps."
+        }
+      ]
+    },
+    {
+      "titre": "Aider",
+      "fiches": [
+        {
+          "id": "ch12-strat",
+          "titre": "Les stratégies",
+          "resume": "Fonction par fonction : stratégies internes et aides externes."
+        },
+        {
+          "id": "ch12-tad",
+          "titre": "Les tâches à domicile",
+          "resume": "Un levier important du transfert."
+        },
+        {
+          "id": "ch12-jeux",
+          "titre": "Les jeux de société",
+          "resume": "Varier les supports, sans remplacer un programme."
+        }
+      ]
+    },
+    {
+      "titre": "Suivre",
+      "fiches": [
+        {
+          "id": "ch12-cr",
+          "titre": "Le compte rendu",
+          "resume": "Une structure simple, et une version pour la personne."
+        },
+        {
+          "id": "ch12-pieges",
+          "titre": "Les pièges fréquents",
+          "resume": "Des exercices sans but, des tâches jamais reprises, une difficulté mal ajustée."
+        },
+        {
+          "id": "ch12-particulier",
+          "titre": "Les situations particulières",
+          "resume": "Premier épisode, troubles bipolaires, autisme, déficience intellectuelle, addictions."
+        }
+      ]
+    }
+  ]
+}
