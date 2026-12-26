@@ -1,24 +1,32 @@
+import { useEffect } from "react";
 import { madagascar, outils } from "../../content";
 import type { LigneMadagascar, Outil } from "../../content/types";
 import { chapterById } from "../../data";
+import { choisir, choixActuel, demanderPublication, usePublication, versionsDe } from "../../lib/publication";
+import type { VersionEnLigne } from "../../lib/publication-forme";
 import { pageFile, routeHref } from "../../lib/router";
 
 const parId = new Map(outils.map((o) => [o.id, o]));
 const minuscule = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
 const ancreOutil = (id: string) => `droits-${id}`;
 
+/** Le lien vers une version en ligne ouvre la fiche sur elle, sauf si une de ses versions est déjà choisie. */
+const voirLaVersion = (versions: VersionEnLigne[]) => () => {
+  if (!versions.some((v) => v.langue === choixActuel())) choisir(versions[0].langue);
+};
+
 /** Une chose à traduire ou à adapter : son état en un mot, ses droits, sa fiche et ses outils. */
-function Ligne({ ligne }: { ligne: LigneMadagascar }) {
+function Ligne({ ligne, versions }: { ligne: LigneMadagascar; versions?: VersionEnLigne[] }) {
   const fiche = routeHref(`${ligne.chapitre}#${ligne.fiche}`);
   // Deux outils de même sigle ne sont nommés qu'une fois.
   const lies = new Map(ligne.outils.map((id) => [parId.get(id)?.sigle ?? parId.get(id)?.nom, id]));
-  const etat = madagascar.etats[ligne.etat];
+  const etat = madagascar.etats[versions ? "adapte" : ligne.etat];
   return (
     <li id={ligne.id}>
       <h3>{ligne.nom}</h3>
       <p className="mada__etat">
-        {ligne.etat === "adapte" ? (
-          <a href={fiche}>
+        {versions ? (
+          <a href={fiche} onClick={voirLaVersion(versions)}>
             {etat}
             <span className="visually-hidden"> : {ligne.nom}</span>
           </a>
@@ -85,6 +93,9 @@ function LigneOutil({ outil: o }: { outil: Outil }) {
 export function Madagascar() {
   const { titre, chapo, groupes, exemple, tests } = madagascar;
   const ligne = groupes.flatMap((g) => g.lignes).find((l) => l.id === exemple.ligne);
+  const enLigne = usePublication();
+  const adaptee = ligne && versionsDe(enLigne, ligne.fiche);
+  useEffect(demanderPublication, []);
   return (
     <article className="page mada-page">
       <p className="retour">
@@ -98,7 +109,7 @@ export function Madagascar() {
           <h2>{g.titre}</h2>
           <ul className="mada">
             {g.lignes.map((l) => (
-              <Ligne key={l.id} ligne={l} />
+              <Ligne key={l.id} ligne={l} versions={versionsDe(enLigne, l.fiche)} />
             ))}
           </ul>
         </section>
@@ -113,9 +124,11 @@ export function Madagascar() {
           </div>
           <div>
             <h3>{exemple.adaptee.titre}</h3>
-            {ligne?.etat === "adapte" ? (
+            {ligne && adaptee ? (
               <p>
-                <a href={routeHref(`${ligne.chapitre}#${ligne.fiche}`)}>{exemple.adaptee.lien}</a>
+                <a href={routeHref(`${ligne.chapitre}#${ligne.fiche}`)} onClick={voirLaVersion(adaptee)}>
+                  {exemple.adaptee.lien}
+                </a>
               </p>
             ) : (
               <p className="mada__attente">{exemple.adaptee.attente}</p>

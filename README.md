@@ -23,7 +23,7 @@ Prérequis : Node.js 20 ou plus récent.
 ```bash
 npm install          # React, TypeScript, Vite, analyseur Markdown
 npm run dev          # serveur de développement, rechargé à chaque modification (code ou contenu)
-npm run check        # vérifie le contenu, les données, les adaptations et le format
+npm run check        # vérifie le contenu, les données et le format
 npm run typecheck    # vérification des types (TypeScript strict)
 npm run build        # vérifie, puis produit le site dans dist/
 npm run videos       # exporte les animations en MP4 (Python, Playwright, ffmpeg)
@@ -44,7 +44,16 @@ Le mode d’emploi est dans [`contenu/LISEZMOI.md`](contenu/LISEZMOI.md). En bre
 | une question de quiz | `contenu/donnees/questions/<chapitre>.json` |
 | une référence, un sigle | `contenu/donnees/refs.json`, `glossary.json` |
 | les droits d’un outil | `contenu/outils.json` |
-| ajouter une adaptation | `contenu/adaptations/madagascar/<id-fiche>.md` |
+| adapter une fiche pour Madagascar | dans l’atelier du portail (voir plus bas) |
+
+## Les versions de Madagascar
+
+Les collègues adaptent les fiches dans l’atelier du portail (`espace.fenohasina.fr/adaptations/`). Le cours lit les versions en ligne.
+
+- `node tools/adaptations/originaux.mjs <sortie>` écrit les textes d’origine, à copier dans le portail (`adaptations/originaux.json`). À refaire après un changement du contenu.
+- Une page de chapitre et la page Madagascar demandent une fois `https://espace.fenohasina.fr/adaptations/publication.json`, sans témoin, 3 secondes au plus. La dernière réponse bonne reste dans le navigateur et sert si le portail ne répond pas. Ce qui n’a pas la forme attendue est ignoré, et le texte reçu reste du texte.
+- L’adresse est écrite dans `src/lib/publication.ts`. Pour un essai : `RC_ADAPTATIONS=http://… npm run build`.
+- Sans version en ligne ou sans JavaScript, la page est celle du cours.
 
 ## Ce qui a guidé l’architecture
 
@@ -59,7 +68,7 @@ contenu/                     le texte du cours (voir contenu/LISEZMOI.md)
 markdown/
   compile.mjs                compilation du contenu en données : blocs, références, recherche
   donnees.mjs                plan des chapitres, accueil et outils : forme et rangement
-  adaptations.mjs            versions adaptées d’une fiche et empreinte du texte d’origine
+  textes.mjs                 textes adaptables d’une fiche : leur clé et leur remplacement
   table.mjs                  tableaux
 scripts/
   build.mjs                  construction : vérification, script, rendu de chaque page, fichiers
@@ -77,8 +86,8 @@ src/
 public/                      images, logos et vidéos, copiés dans dist/
 tools/
   check/content.mjs          le contrôle lancé par npm run check et npm run build
-  check/essais/              essais du format (plan et adaptations) sur un faux cours
-  check/empreinte.mjs        empreinte d’une fiche, pour son adaptation
+  check/essais/              essais du format (plan, textes et versions en ligne) sur un faux cours
+  adaptations/originaux.mjs  textes d’origine pour l’atelier du portail
   check/rien-de-perdu.mjs    compare un ancien site construit avec le nouveau
   functest.py                parcours complet dans un navigateur (Playwright)
   videos/                    export MP4 et aperçus des dessins

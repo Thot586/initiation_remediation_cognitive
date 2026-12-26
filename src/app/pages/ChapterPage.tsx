@@ -4,6 +4,7 @@ import { chapterContent } from "../../content";
 import { MdContent } from "../../content/render";
 import type { Fiche, MdNode, Plan } from "../../content/types";
 import { chapterById } from "../../data";
+import { demanderPublication } from "../../lib/publication";
 import { getState, markTab, setResume, useAppState } from "../../lib/store";
 import { pageFile, parseRoute } from "../../lib/router";
 import type { TabKey } from "../../types";
@@ -131,9 +132,7 @@ function CarteFiche({ fiche, onLire }: { fiche: Fiche; onLire: () => void }) {
           <MdContent nodes={fiche.titreLong} />
         </p>
         <NiveauContext value={4}>
-          <Versions adaptations={fiche.adaptations}>
-            <MdContent nodes={fiche.corps} />
-          </Versions>
+          <MdContent nodes={fiche.corps} />
         </NiveauContext>
       </div>
     );
@@ -152,9 +151,7 @@ function CarteFiche({ fiche, onLire }: { fiche: Fiche; onLire: () => void }) {
           {fiche.sousTitre}
         </p>
       )}
-      <Versions adaptations={fiche.adaptations}>
-        <MdContent nodes={fiche.corps} />
-      </Versions>
+      <Versions id={fiche.id} corps={fiche.corps} />
     </NiveauContext>
   );
   return (
@@ -186,6 +183,7 @@ export function ChapterPage({ id }: { id: string }) {
   const ids = useMemo(() => entrees.flatMap((e) => e.liens.map((l) => l.id)), [entrees]);
   const ici = usePartieEnCours(ids);
   usePartiesLues(id);
+  useEffect(demanderPublication, []);
   // Ouvrir le chapitre suffit pour y reprendre ; la partie déjà retenue pour lui reste.
   useEffect(() => {
     if (parseRoute(getState().resume ?? "").page !== id) setResume(id);

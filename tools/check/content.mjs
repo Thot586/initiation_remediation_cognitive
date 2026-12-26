@@ -1,4 +1,4 @@
-// Vérifie le contenu : syntaxe Markdown, plan des chapitres et adaptations (markdown/compile.mjs), forme des données,
+// Vérifie le contenu : syntaxe Markdown et plan des chapitres (markdown/compile.mjs), forme des données,
 // identifiants (références, sigles, quiz, fiches, schémas, animations, liens), nombres de questions annoncés,
 // images des pièces et tirets cadratins.
 // Usage : node tools/check/content.mjs ; appelé aussi par npm run build.

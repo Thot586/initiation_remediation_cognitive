@@ -11,7 +11,6 @@ import { directiveFromMarkdown } from "mdast-util-directive";
 import { gfmTable } from "micromark-extension-gfm-table";
 import { gfmTableFromMarkdown } from "./table.mjs";
 import { OUTILS, buildAccueil, buildMadagascar, buildOutils, buildPlan } from "./donnees.mjs";
-import { empreinte, listAdaptations, readAdaptation } from "./adaptations.mjs";
 import { typo } from "./typo.mjs";
 
 /** Étapes d'un chapitre, dans l'ordre, et le fichier correspondant. Le cours est rangé par le plan du chapitre. */
@@ -75,9 +74,8 @@ const isLabel = (n) => n.type === "paragraph" && n.data && n.data.directiveLabel
 
 /* ------------------------------------------------------------------ compilateur d'un fichier */
 class FileCompiler {
-  constructor(file, shared, source) {
+  constructor(file, shared) {
     this.file = file;
-    this.source = source; // texte Markdown, pour l'empreinte de chaque fiche
     this.shared = shared; // { citeOrder, seenRefs, seenTerms, search, page, tab, errors }
     this.stack = []; // contextes englobants
   }
@@ -100,11 +98,11 @@ class FileCompiler {
     }
   }
 
-  /** Contenu d'une fiche à identifiant : la recherche y mène, et son empreinte sert aux adaptations. */
+  /** Contenu d'une fiche à identifiant : la recherche y mène. */
   anchored(n, id, fn) {
     if (!id) return fn();
-    if (this.shared.hashes.has(id)) this.fail(n, `identifiant en double : ${id}`);
-    this.shared.hashes.set(id, empreinte(this.source.slice(n.position.start.offset, n.position.end.offset)));
+    if (this.shared.ids.has(id)) this.fail(n, `identifiant en double : ${id}`);
+    this.shared.ids.add(id);
     const outer = this.anchor;
     this.anchor = id;
     try {
@@ -807,7 +805,7 @@ function newShared(page) {
     links: [],
     ancres: [], // cas et outils interactifs, où un lien peut mener
     takeaways: [],
-    hashes: new Map(),
+    ids: new Set(),
     search: [],
     errors: []
   };
@@ -833,7 +831,7 @@ function splitCourse(nodes, where, errors) {
     if (n.k === "Essentiel") essentiel = n.c;
     else if (n.k === "Accordion") {
       if (!n.p.id) errors.push(`${where} : chaque section du cours demande un identifiant : :::accordeon[Titre]{#…}`);
-      else fiches.set(n.p.id, { titreLong: n.p.title.$, ...(n.p.sub ? { sousTitre: n.p.sub } : {}), corps: n.c, adaptations: [] });
+      else fiches.set(n.p.id, { titreLong: n.p.title.$, ...(n.p.sub ? { sousTitre: n.p.sub } : {}), corps: n.c });
       runs.push([]);
     } else runs[runs.length - 1].push(n);
   }
@@ -843,50 +841,10 @@ function splitCourse(nodes, where, errors) {
   if (tools >= 0) {
     const [first, ...rest] = runs[tools];
     const titled = first.t === "h2";
-    fiches.set(OUTILS, { titreLong: titled ? first.c : [], corps: titled ? rest : runs[tools], adaptations: [] });
+    fiches.set(OUTILS, { titreLong: titled ? first.c : [], corps: titled ? rest : runs[tools] });
     runs[tools] = [];
   }
   return { essentiel: essentiel ?? [], fiches, coursReste: runs.flat() };
-}
-
-/** Ajoute à la fiche (ou à la carte d'outil) son adaptation publiée ; contrôle aussi les brouillons. */
-function compileAdaptation({ root, file, pays }, ficheId, chapter, collect, search) {
-  const where = rel(root, file);
-  const shared = newShared(chapter.id);
-  const { front, body } = readAdaptation(file, readFront, where, shared.errors);
-  const published = front.etat === "publiee";
-  if (published) shared.citeOrder = chapter.citeOrder;
-  const corps = new FileCompiler(where, shared, body).blocks(parseMarkdown(body).children);
-  collect(shared);
-  if (!published) return;
-  const adaptation = {
-    pays,
-    langue: front.langue,
-    auteur: typo(front.auteur || ""),
-    ...(front.relecteur ? { relecteur: typo(front.relecteur) } : {}),
-    date: front.date,
-    etat: front.etat,
-    aRevoir: front.empreinte !== chapter.hashes.get(ficheId),
-    corps
-  };
-  chapter.adaptees.add(ficheId);
-  const fiche = chapter.fiches.get(ficheId);
-  if (fiche) fiche.adaptations.push(adaptation);
-  else {
-    const card = findNode([...chapter.fiches.values()].flatMap((f) => f.corps), (n) => n.p?.id === ficheId);
-    if (card) (card.p.adaptations ??= []).push(adaptation);
-  }
-  for (const e of shared.search) search.push({ page: chapter.id, tab: "cours", ancre: ficheId, text: e.text });
-}
-
-function findNode(nodes, test) {
-  for (const n of nodes) {
-    if (typeof n === "string") continue;
-    if (test(n)) return n;
-    const found = n.c && findNode(n.c, test);
-    if (found) return found;
-  }
-  return null;
 }
 
 /**
@@ -900,10 +858,7 @@ export function compileContent(root) {
   const errors = [];
   const usage = { refs: new Set(), terms: [], quizzes: [], activities: [], scenarios: [], figures: [], animations: [], links: [] };
   const files = [];
-  const adaptations = listAdaptations(root);
-  const hashes = new Map(); // empreinte de chaque fiche
   const ficheChapters = new Map(); // chapitre de chaque fiche
-  const adaptees = new Set(); // fiches qui ont une adaptation publiée
   const ancres = new Map(); // ancres de chaque chapitre
 
   const collect = (s) => {
@@ -934,7 +889,7 @@ export function compileContent(root) {
       }
       const { front, body } = readFront(src);
       if (tab === "sources" && front["references-complementaires"]) extraRefs = [].concat(front["references-complementaires"]);
-      const fc = new FileCompiler(rel(root, file), shared, body);
+      const fc = new FileCompiler(rel(root, file), shared);
       shared.tab = tab;
       const before = shared.search.length;
       tabs[tab] = fc.blocks(parseMarkdown(body).children);
@@ -948,24 +903,13 @@ export function compileContent(root) {
     const where = rel(root, planFile);
     const { essentiel, fiches, coursReste } = splitCourse(tabs.cours, rel(root, path.join(chapDir, d, TAB_FILES.cours)), errors);
     delete tabs.cours;
-    ancres.set(id, new Set(["avant", "cours", "outils", "exercer", "verifier", "sources", ...shared.ancres, ...shared.hashes.keys()]));
-    const chapter = { id, citeOrder: shared.citeOrder, fiches, hashes: shared.hashes, adaptees };
-    for (const [ficheId, hash] of shared.hashes) {
-      hashes.set(ficheId, hash);
-      ficheChapters.set(ficheId, id);
-      for (const a of adaptations.get(ficheId) ?? []) {
-        files.push(a.file);
-        compileAdaptation({ root, ...a }, ficheId, chapter, collect, search);
-      }
-    }
+    ancres.set(id, new Set(["avant", "cours", "outils", "exercer", "verifier", "sources", ...shared.ancres, ...shared.ids]));
+    for (const ficheId of shared.ids) ficheChapters.set(ficheId, id);
     const plan = buildPlan(readJson(planFile, where, errors), fiches, typo, where, errors);
     for (const fiche of plan.groupes.flatMap((g) => g.fiches)) if (fiche.titre) sansRedite(fiche);
     search.push({ page: id, tab: "cours", text: `${plan.question} ${plan.cle}` });
     for (const f of plan.groupes.flatMap((g) => g.fiches)) if (f.titre) search.push({ page: id, tab: "cours", ancre: f.id, text: `${f.titre}. ${f.resume}` });
     chapters[id] = { id, citeOrder: shared.citeOrder, extraRefs, takeaways: shared.takeaways, tabs, plan, essentiel, coursReste };
-  }
-  for (const [ficheId, list] of adaptations) {
-    if (!hashes.has(ficheId)) for (const a of list) errors.push(`${rel(root, a.file)} : aucune fiche « ${ficheId} » dans le cours`);
   }
 
   const pageDir = path.join(root, "pages");
@@ -975,7 +919,7 @@ export function compileContent(root) {
     files.push(file);
     const { front, body } = readFront(readFileSync(file, "utf8"));
     const shared = newShared(id);
-    const fc = new FileCompiler(rel(root, file), shared, body);
+    const fc = new FileCompiler(rel(root, file), shared);
     const tree = parseMarkdown(body);
     const nodes = fc.pageBody(tree.children, id);
     for (const entry of shared.search) search.push({ page: id, ...entry });
@@ -994,9 +938,9 @@ export function compileContent(root) {
   };
   const accueil = buildAccueil(readJson(accueilFile, "accueil.json", errors), chapters, existe, typo, "accueil.json", errors);
   const outils = buildOutils(readJson(outilsFile, "outils.json", errors) ?? [], ficheChapters, typo, "outils.json", errors);
-  const madagascar = buildMadagascar(readJson(madagascarFile, "madagascar.json", errors), { outils, ficheChapters, adaptees }, typo, "madagascar.json", errors);
+  const madagascar = buildMadagascar(readJson(madagascarFile, "madagascar.json", errors), { outils, ficheChapters }, typo, "madagascar.json", errors);
 
   // La recherche compare des mots tapés au clavier : sans les gluons posés par la typographie.
   for (const e of search) e.text = e.text.replaceAll("\u2060", "");
-  return { content: { chapters, pages, accueil, outils, madagascar, search }, errors, usage, files, hashes };
+  return { content: { chapters, pages, accueil, outils, madagascar, search }, errors, usage, files };
 }

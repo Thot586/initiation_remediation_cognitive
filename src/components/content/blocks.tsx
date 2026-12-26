@@ -145,7 +145,7 @@ export function TableWrap({ nom, children }: { nom?: string; children: ReactNode
   );
 }
 
-export function SeeMore({ label, children }: { label: string; children: ReactNode }) {
+export function SeeMore({ label, children }: { label: ReactNode; children: ReactNode }) {
   return (
     <details className="more">
       <summary className="lx-touche lx-touche--petite">{label}</summary>
@@ -173,7 +173,7 @@ export function Say({ no, yes }: { no: ReactNode; yes: ReactNode }) {
 export function Steps({ children }: { children: ReactNode }) {
   return <ol className="steps">{children}</ol>;
 }
-export function Step({ title, children }: { title: string; children: ReactNode }) {
+export function Step({ title, children }: { title: ReactNode; children: ReactNode }) {
   return (
     <li>
       <span className="steps__t">{title}</span>

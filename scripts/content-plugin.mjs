@@ -26,7 +26,7 @@ export function esbuildContent(root) {
 
 /** Contenu commun à toutes les pages : les plans sans le texte des fiches, les titres des pages. */
 function commun({ chapters, pages }) {
-  const vide = (fiche) => ({ ...fiche, titreLong: [], sousTitre: undefined, corps: [], adaptations: [] });
+  const vide = (fiche) => ({ ...fiche, titreLong: [], sousTitre: undefined, corps: [] });
   return {
     chapters: Object.fromEntries(
       Object.values(chapters).map((c) => [

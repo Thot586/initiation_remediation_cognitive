@@ -23,7 +23,7 @@ function needList(obj, key, where, errors) {
 /**
  * Plan d'un chapitre : mots de plan.json et corps des fiches tirés du cours.
  * @param raw contenu de plan.json
- * @param fiches Map identifiant → { titreLong, sousTitre?, corps, adaptations }, dans l'ordre du cours
+ * @param fiches Map identifiant → { titreLong, sousTitre?, corps }, dans l'ordre du cours
  */
 export function buildPlan(raw, fiches, typo, where, errors) {
   need(raw, ["nom", "question", "accroche", "piece", "cle"], where, errors);
@@ -44,7 +44,7 @@ export function buildPlan(raw, fiches, typo, where, errors) {
         if (!found) errors.push(`${where} : la fiche « ${f.id} » n'existe pas dans le cours`);
         if (placed.has(f.id)) errors.push(`${where} : la fiche « ${f.id} » est placée deux fois`);
         placed.add(f.id);
-        const fiche = { id: f.id, titre: typo(f.titre || ""), resume: typo(f.resume || ""), ...(found ?? { titreLong: [], corps: [], adaptations: [] }) };
+        const fiche = { id: f.id, titre: typo(f.titre || ""), resume: typo(f.resume || ""), ...(found ?? { titreLong: [], corps: [] }) };
         if (f.visible) fiche.visible = true;
         return fiche;
       })
@@ -112,15 +112,14 @@ export function buildAccueil(raw, chapters, existe, typo, where, errors) {
   };
 }
 
-/** État saisi d'une ligne ; « adapte » ne se saisit pas, il vient d'une adaptation publiée. */
+/** État saisi d'une ligne ; « adapte » ne se saisit pas, la page l'affiche quand le portail a une version en ligne. */
 const ETATS_SAISIS = ["a-traduire", "a-adapter"];
 
 /**
  * Page de Madagascar : lignes à traduire ou à adapter, exemple à 2 versions, droits des outils.
  * @param ficheChapters Map identifiant de fiche → chapitre
- * @param adaptees identifiants des fiches qui ont une adaptation publiée
  */
-export function buildMadagascar(raw, { outils, ficheChapters, adaptees }, typo, where, errors) {
+export function buildMadagascar(raw, { outils, ficheChapters }, typo, where, errors) {
   need(raw, ["titre", "chapo"], where, errors);
   needList(raw, "groupes", where, errors);
   need(raw?.etats, [...ETATS_SAISIS, "adapte"], `${where} : etats`, errors);
@@ -142,7 +141,7 @@ export function buildMadagascar(raw, { outils, ficheChapters, adaptees }, typo, 
           id: l.id,
           nom: typo(l.nom || ""),
           texte: typo(l.texte || ""),
-          etat: adaptees.has(l.fiche) ? "adapte" : l.etat,
+          etat: l.etat,
           droits: typo(l.droits || ""),
           chapitre: ficheChapters.get(l.fiche) ?? "",
           fiche: l.fiche,

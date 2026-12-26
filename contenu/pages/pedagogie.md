@@ -40,3 +40,7 @@ Le test de positionnement et l’auto-évaluation du sentiment de compétence so
 - Quatre tailles de texte, animations réduites si votre système le demande.
 - Copie en un clic des douze fiches « À retenir » et de vos résultats (dans les réglages et en fin d’évaluation).
 :::
+
+:::accordeon[Les versions de Madagascar]{sous-titre="Ce que la page demande au portail"}
+Les pages des chapitres et la page Madagascar demandent au portail fenohasina.fr les versions de Madagascar, sans rien envoyer sur vous : ni compte, ni témoin, ni ce que vous faites dans le cours.
+:::

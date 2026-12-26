@@ -10,7 +10,7 @@ export function Reflection({
   answerLabel = "Voir une proposition de réponse",
   children
 }: {
-  title?: string;
+  title?: ReactNode;
   prompt: ReactNode;
   noteId?: string;
   answer?: ReactNode;

@@ -1,5 +1,5 @@
 import { useEffect, useId, type ReactNode } from "react";
-import type { Adaptation } from "../../content/types";
+import type { MdNode } from "../../content/types";
 import { useFilterMatch, useFilters } from "./contexts";
 import { Versions } from "./Versions";
 
@@ -59,16 +59,14 @@ export function ToolCard({
   tags,
   name,
   need,
-  adaptations = [],
-  children
+  corps
 }: {
-  id?: string;
+  id: string;
   group: string;
   tags: string;
   name: ReactNode;
   need?: ReactNode;
-  adaptations?: Adaptation[];
-  children: ReactNode;
+  corps: MdNode[];
 }) {
   const visible = useFilterMatch(group, tags);
   const nom = useId();
@@ -82,7 +80,7 @@ export function ToolCard({
           En savoir plus<span className="visually-hidden"> :</span>
         </summary>
         <div className="fiche__corps">
-          <Versions adaptations={adaptations}>{children}</Versions>
+          <Versions id={id} corps={corps} />
         </div>
       </details>
     </article>

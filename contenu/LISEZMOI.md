@@ -17,7 +17,6 @@ contenu/
       5-sources.md      références du chapitre
     …
   donnees/              questions, références, sigles, cartes de révision, cas, programmes
-  adaptations/          les versions adaptées des fiches, par pays
   pages/                accueil, positionnement, bilan, évaluation finale, révisions, progrès, glossaire, bibliographie, pédagogie
 ```
 
@@ -25,7 +24,7 @@ Le numéro au début du dossier d’un chapitre donne son numéro.
 
 ## Les identifiants
 
-Chaque fiche, question ou référence a un identifiant, par exemple `ch8-transfert`. Il ne change jamais : le plan, les adaptations et la progression des visiteurs s’en servent. On change le texte, pas l’identifiant.
+Chaque fiche, question ou référence a un identifiant, par exemple `ch8-transfert`. Il ne change jamais : le plan, les versions de Madagascar et la progression des visiteurs s’en servent. On change le texte, pas l’identifiant.
 
 ## Changer une fiche
 
@@ -37,7 +36,7 @@ Texte de la fiche.
 ::::
 ```
 
-Modifiez le texte entre la première et la dernière ligne. Si la fiche a une adaptation, le site signalera que l’original a changé.
+Modifiez le texte entre la première et la dernière ligne. Si un texte changé avait une version de Madagascar, le site affiche le nouveau texte d’origine et dit que l’original a changé.
 
 ## Les fichiers en `.json`
 
@@ -85,7 +84,7 @@ Pour une nouvelle fiche : ajoutez son bloc dans `2-cours.md` avec un identifiant
 | `groupes` | les tableaux de la page : un `titre` et des `lignes` |
 | `id` d’une ligne | son identifiant (ne pas changer) |
 | `nom`, `texte` d’une ligne | ce qui est à traduire ou à adapter |
-| `etat` d’une ligne | `a-traduire` ou `a-adapter`. `adapte` s’affiche tout seul quand une version adaptée est publiée |
+| `etat` d’une ligne | `a-traduire` ou `a-adapter`. `adapte` s’affiche tout seul quand une version de la fiche est en ligne |
 | `droits` d’une ligne | une phrase libre, par exemple « À demander » |
 | `fiche` d’une ligne | l’identifiant de la fiche du cours qui en parle |
 | `outils` d’une ligne | les identifiants des outils concernés, pris dans `outils.json` |
@@ -111,7 +110,19 @@ Les autres fichiers de `donnees/` se modifient de la même façon : on change le
 
 ## Adapter une fiche pour Madagascar
 
-On ne modifie pas le texte d’origine. On ajoute un fichier dans `adaptations/madagascar/`. Le modèle et la marche à suivre sont dans `adaptations/madagascar/LISEZMOI.md`.
+Aucun fichier de ce dossier ne contient de version adaptée. Les collègues les écrivent dans l’atelier du portail, à l’adresse `espace.fenohasina.fr/adaptations/`. Un collègue écrit, un autre relit et met en ligne. Le cours lit ensuite les versions en ligne : il n’est pas reconstruit.
+
+L’atelier montre les textes d’origine. Le cours les lui donne dans un fichier, à refaire après chaque changement d’une fiche ou de `madagascar.json` :
+
+```
+node tools/adaptations/originaux.mjs originaux.json
+```
+
+Copiez ce fichier dans le portail, à `adaptations/originaux.json`.
+
+Une version ne garde que les textes changés : un paragraphe, un élément de liste, une case de tableau ou un titre. Chaque texte est reconnu par son contenu. Si le texte d’origine change, sa version ne s’applique plus : le site affiche le nouveau texte d’origine. Les autres textes de la fiche restent adaptés.
+
+Les schémas, les animations, les quiz et les références restent ceux du cours. Les références se lisent dans la version d’origine.
 
 ## Les outils et leurs droits
 
