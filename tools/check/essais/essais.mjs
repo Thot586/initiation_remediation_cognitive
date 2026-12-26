@@ -1,18 +1,23 @@
-// Essais du format : rangement des fiches et adaptations, sur un faux cours écrit dans un dossier temporaire.
+// Essais du format : rangement des fiches, textes adaptables et versions en ligne, sur un faux cours écrit dans un
+// dossier temporaire.
+import { transform } from "esbuild";
 import assert from "node:assert/strict";
-import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { compileContent, sansRedite } from "../../../markdown/compile.mjs";
+import { adapter, cle, sha256, textesDe } from "../../../markdown/textes.mjs";
 import { typo } from "../../../markdown/typo.mjs";
+import { originaux } from "../../adaptations/originaux.mjs";
 
 const cours = (texte) => `:::essentiel
 - Un point.
 :::
 
-::::accordeon[Fausse fiche]{#ch1-essai}
+::::::accordeon[Fausse fiche]{#ch1-essai}
 ${texte}
-::::
+::::::
 
 ::::::outils{groupe=tools}
 :::outil[Faux outil]{#ch1-outil jeton="rond bleu" besoin="Essayer"}
@@ -31,17 +36,6 @@ const plan = {
   points: [{ terme: "Terme", texte: "texte" }],
   groupes: [{ titre: "Groupe", fiches: [fiche("ch1-essai"), { id: "@outils" }] }]
 };
-
-const adaptation = (etat, empreinte) => `---
-langue: fr-MG
-auteur: Personne fictive
-date: 2027-01-15
-etat: ${etat}
-empreinte: ${empreinte}
----
-
-Texte adapté de la fausse fiche, pour l’essai.
-`;
 
 const accueil = {
   titre: "T",
@@ -66,10 +60,117 @@ async function write(root, file, text) {
   await writeFile(path.join(root, file), text);
 }
 
+/* ------------------------------------------------------------------ textes adaptables et versions en ligne */
+/** Module TypeScript sans import, lu seul. */
+async function lireModule(fichier) {
+  const { code } = await transform(await readFile(new URL(fichier, import.meta.url), "utf8"), { loader: "ts" });
+  return import(`data:text/javascript,${encodeURIComponent(code)}`);
+}
+
+function essaiCle() {
+  for (const t of ["", "a", "é".repeat(27), "x".repeat(55), "x".repeat(56), "x".repeat(64), "Malagasy : «\u202Ffanofanana » 🌿".repeat(40)])
+    assert.equal(sha256(t), createHash("sha256").update(t).digest("hex"), `SHA-256 de ${t.length} signes`);
+  assert.equal(cle("abc"), "ba7816bf8f01cfea");
+}
+
+const RICHE = `Un :sigle[PSI] **écrit avec la personne**[@x]. Peut-on le relire ?
+
+- **Mémoire** : faire le total de ses courses.
+- **Mémoire** : faire le total de ses courses.
+
+| Volet | Qui ? |
+| --- | --- |
+| Clinique | Psychologue |
+
+:::figure{#schema}
+Légende du schéma.
+:::
+
+::quiz{#ch1-pre}
+
+::::voir-plus[Voir la suite]
+:::etapes
+1. **Choisir** : avec la personne.
+:::
+::::`;
+
+async function essaiTextes(corps) {
+  const textes = textesDe(corps);
+  assert.deepEqual(
+    textes.map((t) => [t.sorte, t.texte]),
+    [
+      ["paragraphe", "Un PSI **écrit avec la personne**. Peut-on le relire ?"],
+      ["liste", "**Mémoire** : faire le total de ses courses."],
+      ["liste", "**Mémoire** : faire le total de ses courses."],
+      ["cellule", "Volet"],
+      ["cellule", "Qui ?"],
+      ["cellule", "Clinique"],
+      ["cellule", "Psychologue"],
+      ["titre", "Voir la suite"],
+      ["titre", "Choisir"],
+      ["liste", "avec la personne."]
+    ],
+    "textes dans l’ordre, sans références ni schéma ni quiz"
+  );
+  assert.equal(textes[1].titre, "Mémoire");
+  assert.equal(textes[0].titre, undefined);
+  assert.equal(textes[1].cle, textes[2].cle, "2 textes identiques ont la même clé");
+  for (const t of textes) assert.equal(t.cle, createHash("sha256").update(t.texte).digest("hex").slice(0, 16));
+  assert.deepEqual(adapter(corps, {}, "mg"), { nodes: corps, orphelins: 0 }, "sans texte adapté, le même arbre");
+
+  const version = {
+    [textes[1].cle]: "**Fahatsiarovana** : <script>alert(1)</script> [lien](https://exemple.invalid)",
+    [textes[4].cle]: "Iza ?",
+    [textes[8].cle]: "Misafidy",
+    "0000000000000000": "Texte dont l’original n’existe plus."
+  };
+  const { nodes, orphelins } = adapter(corps, version, "mg");
+  assert.equal(orphelins, 1);
+  assert.deepEqual(
+    textesDe(nodes).map((t) => t.texte),
+    textes.map((t) => version[t.cle] ?? t.texte),
+    "les textes adaptés remplacent les originaux, les autres restent"
+  );
+  const json = JSON.stringify(nodes);
+  assert.ok(json.includes('{"t":"b","c":["Fahatsiarovana"]}'), "**gras** devient du gras");
+  assert.ok(!/"t":"(script|a)"/.test(json), "le texte reçu ne crée ni script ni lien");
+  assert.ok(json.includes('"<script>alert(1)</script> [lien]') || json.includes("<script>alert(1)</script>"), "le script reste un texte");
+  assert.ok(json.includes('"data-l":"Iza\u202f?"'), "la colonne adaptée nomme ses cellules");
+  assert.ok(json.includes('{"t":"span","a":{"lang":"mg"}'), "la langue est posée sur le texte adapté");
+  assert.ok(json.includes('"k":"Figure"') && json.includes("Légende du schéma.") && json.includes('"k":"QuizBlock"'), "schéma et quiz restent");
+}
+
+async function essaiPublication() {
+  const { lirePublication } = await lireModule("../../../src/lib/publication-forme.ts");
+  const bonne = { langue: "mg", auteur: "Infirmière", relecteur: "Psychologue", date: "2027-01-15", textes: { "0123456789abcdef": "Teny" } };
+  const fichier = (liste) => ({ format: 1, cours: "remediation-cognitive", pays: "madagascar", fiches: { "ch1-essai": liste } });
+  const lues = (liste) => lirePublication(fichier(liste))["ch1-essai"];
+  assert.deepEqual(lues([bonne]), [bonne]);
+  assert.deepEqual(lues([bonne, { ...bonne, langue: "fr-MG" }]).map((v) => v.langue), ["fr-MG", "mg"], "une version par langue, dans l’ordre");
+  assert.equal(lues([bonne, { ...bonne, auteur: "Autre" }]).length, 1);
+  for (const mauvaise of [
+    { ...bonne, langue: "fr" },
+    { ...bonne, auteur: "" },
+    { ...bonne, relecteur: 3 },
+    { ...bonne, date: "2027-02-31" },
+    { ...bonne, date: "hier" },
+    { ...bonne, textes: ["Teny"] },
+    { ...bonne, textes: { court: "Teny" } },
+    { ...bonne, textes: { "0123456789abcdef": { html: "<b>" } } },
+    { ...bonne, textes: { "0123456789abcdef": "x".repeat(5001) } },
+    null
+  ])
+    assert.equal(lues([mauvaise]), undefined, `forme refusée : ${JSON.stringify(mauvaise)?.slice(0, 80)}`);
+  for (const faux of [null, [], "<html>", { ...fichier([bonne]), format: 2 }, { ...fichier([bonne]), cours: "autre" }, { ...fichier([bonne]), pays: "ailleurs" }, { ...fichier([bonne]), fiches: [] }])
+    assert.equal(lirePublication(faux), null);
+  assert.deepEqual(lirePublication(JSON.parse(JSON.stringify(fichier([bonne])).replace("ch1-essai", "__proto__"))), {});
+}
+
 export async function runEssais() {
   const root = await mkdtemp(path.join(os.tmpdir(), "essais-contenu-"));
   const chapter = "chapitres/01-essai";
-  const adapt = (id) => `adaptations/madagascar/${id}.md`;
+  essaiCle();
+  await essaiPublication();
   try {
     for (const f of ["1-avant.md", "3-exercer.md", "4-verifier.md", "5-sources.md"]) await write(root, `${chapter}/${f}`, "Texte.\n");
     await write(root, `${chapter}/2-cours.md`, cours("Texte d’origine de la fausse fiche."));
@@ -81,35 +182,31 @@ export async function runEssais() {
 
     let r = compileContent(root);
     assert.deepEqual(r.errors, []);
-    const hash = r.hashes.get("ch1-essai");
-    const fiches = () => compileContent(root).content.chapters.ch1.plan.groupes[0].fiches;
 
-    for (const etat of ["brouillon", "a-relire"]) {
-      await write(root, adapt("ch1-essai"), adaptation(etat, hash));
-      assert.deepEqual(fiches()[0].adaptations, [], `une adaptation « ${etat} » n’est pas publiée`);
-    }
-    const etat = () => compileContent(root).content.madagascar.groupes[0].lignes[0].etat;
-    assert.equal(etat(), "a-adapter");
-    await write(root, adapt("ch1-essai"), adaptation("publiee", hash));
-    assert.equal(etat(), "adapte", "l’état « adapté » vient de l’adaptation publiée");
-    let [a] = fiches()[0].adaptations;
-    assert.equal(a.aRevoir, false);
-    assert.equal(a.pays, "madagascar");
+    // originaux.json : les fiches et les cartes d'outils, les lignes et leur accord, le même fichier à chaque fois.
+    const avecOutils = structuredClone(madagascar);
+    avecOutils.groupes[0].lignes.push({ ...avecOutils.groupes[0].lignes[0], id: "l2", outils: ["libre"] }, { ...avecOutils.groupes[0].lignes[0], id: "l3", outils: ["libre", "ferme"] });
+    avecOutils.outils.types = { test: "Test" };
+    const outil = (id, droits) => ({ id, nom: id, type: "test", chapitre: "ch1", fiche: "ch1-essai", droits, condition: "Aucune.", etatMadagascar: null });
+    await write(root, "madagascar.json", JSON.stringify(avecOutils));
+    await write(root, "outils.json", JSON.stringify([outil("libre", "libre"), outil("ferme", "a-obtenir")]));
+    const sortie = await originaux(root);
+    assert.deepEqual(sortie.lignes.map((l) => [l.id, l.groupe, l.accord]), [["l1", "G", false], ["l2", "G", false], ["l3", "G", true]]);
+    assert.deepEqual(sortie.fiches.map((f) => [f.id, f.titre, f.chapitre, f.nom_du_chapitre]), [["ch1-essai", "Titre", 1, "Essai"], ["ch1-outil", "Faux outil", 1, "Essai"]]);
+    assert.deepEqual(sortie.fiches[1].textes.map((t) => t.texte), ["Pour quoi faire ?", "Essayer le format."]);
+    assert.equal(JSON.stringify(await originaux(root)), JSON.stringify(sortie));
 
+    // L'original change : le texte adapté n'a plus d'original, le reste de la fiche suit.
+    const corps = () => compileContent(root).content.chapters.ch1.plan.groupes[0].fiches[0].corps;
+    const ancienne = { [textesDe(corps())[0].cle]: "Version de l’ancien texte." };
+    assert.equal(adapter(corps(), ancienne, "fr-MG").orphelins, 0);
     await write(root, `${chapter}/2-cours.md`, cours("Texte d’origine changé après l’adaptation."));
-    [a] = fiches()[0].adaptations;
-    assert.equal(a.aRevoir, true, "le texte d’origine a changé");
+    assert.deepEqual(adapter(corps(), ancienne, "fr-MG"), { nodes: corps(), orphelins: 1 });
 
-    await write(root, adapt("ch1-outil"), adaptation("publiee", r.hashes.get("ch1-outil")));
-    const card = fiches()[1].corps.find((n) => n.k === "ToolGrid").c[0];
-    assert.equal(card.p.adaptations.length, 1, "une carte d’outil peut être adaptée");
-
-    await write(root, adapt("ch1-inconnue"), adaptation("publiee", hash));
-    await write(root, adapt("ch1-essai"), adaptation("finie", hash));
-    r = compileContent(root);
-    assert.match(r.errors.join("\n"), /aucune fiche « ch1-inconnue »/);
-    assert.match(r.errors.join("\n"), /etat « finie »/);
-    await rm(path.join(root, "adaptations"), { recursive: true });
+    await write(root, `${chapter}/2-cours.md`, cours(RICHE));
+    await essaiTextes(corps());
+    await write(root, `${chapter}/2-cours.md`, cours("Texte d’origine de la fausse fiche."));
+    await write(root, "outils.json", "[]");
 
     await write(root, "accueil.json", JSON.stringify(accueil).replace("ch1#ch1-essai", "ch1#cas-absent"));
     await write(root, "madagascar.json", JSON.stringify(madagascar).replace('"ch1-essai","outils":[]', '"ch1-absente","outils":["absent"]'));

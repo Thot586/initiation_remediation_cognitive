@@ -15,18 +15,6 @@ export interface MdComponent {
   p?: Record<string, unknown>;
   c?: MdNode[];
 }
-/** Version d'une fiche adaptée à un pays ; seules les adaptations publiées sont compilées. */
-export interface Adaptation {
-  pays: "madagascar";
-  langue: string;
-  auteur: string;
-  relecteur?: string;
-  date: string;
-  etat: "brouillon" | "a-relire" | "publiee";
-  /** Le texte d'origine a changé depuis que l'adaptation a été écrite. */
-  aRevoir: boolean;
-  corps: MdNode[];
-}
 export interface Fiche {
   /** Identifiant de la section du cours ; « @outils » réunit les familles d'outils (chapitre 4). */
   id: string;
@@ -38,9 +26,8 @@ export interface Fiche {
   /** Titre et sous-titre d'origine de la section, gardés s'ils ajoutent au titre et au résumé. */
   titreLong: MdNode[];
   sousTitre?: string;
-  /** Contenu de la section, sans son enveloppe. Chaque carte d'outil (ToolCard) porte p.id, et p.adaptations si adaptée. */
+  /** Contenu de la section, sans son enveloppe. Chaque carte d'outil (ToolCard) porte p.id. */
   corps: MdNode[];
-  adaptations: Adaptation[];
 }
 export interface Groupe {
   titre: string;
@@ -82,8 +69,8 @@ export interface LigneMadagascar {
   id: string;
   nom: string;
   texte: string;
-  /** « adapte » est calculé : la fiche a une adaptation publiée. */
-  etat: "a-traduire" | "a-adapter" | "adapte";
+  /** La page affiche « adapte » quand le portail a une version en ligne de la fiche. */
+  etat: "a-traduire" | "a-adapter";
   droits: string;
   chapitre: string;
   fiche: string;
@@ -94,7 +81,7 @@ export interface LigneMadagascar {
 export interface Madagascar {
   titre: string;
   chapo: string;
-  etats: Record<LigneMadagascar["etat"], string>;
+  etats: Record<LigneMadagascar["etat"] | "adapte", string>;
   groupes: { titre: string; lignes: LigneMadagascar[] }[];
   /** Fiche montrée en 2 versions ; « ligne » désigne une ligne ci-dessus. */
   exemple: { titre: string; ligne: string; note: string; origine: { titre: string; texte: string }; adaptee: { titre: string; attente: string; lien: string } };

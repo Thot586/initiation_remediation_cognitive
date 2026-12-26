@@ -17,6 +17,9 @@ const dev = process.argv.includes("--dev");
 const out = path.resolve(root, process.env.RC_DIST || "dist");
 if ((root + path.sep).startsWith(out + path.sep)) throw new Error(`RC_DIST ne peut pas contenir le dépôt : ${out}`);
 
+// Adresse des versions en ligne : celle de src/lib/publication.ts, sauf pour un essai (RC_ADAPTATIONS).
+const adresse = { __RC_ADAPTATIONS__: JSON.stringify(process.env.RC_ADAPTATIONS || "") };
+
 const common = {
   bundle: true,
   jsx: "automatic",
@@ -52,7 +55,7 @@ const client = await build({
   assetNames: "[name].[hash]",
   target: ["es2020", "chrome100", "safari15", "firefox100"],
   minify: !dev,
-  define: { "process.env.NODE_ENV": JSON.stringify(dev ? "development" : "production") },
+  define: { "process.env.NODE_ENV": JSON.stringify(dev ? "development" : "production"), ...adresse },
   metafile: true
 });
 const js = await readFile(path.join(tmp, "client/main.js"), "utf8");
@@ -79,7 +82,7 @@ await build({
   platform: "node",
   format: "cjs",
   loader: { ...common.loader, ".css": "empty", ".woff": "empty", ".woff2": "empty", ".png": "empty" },
-  define: { "process.env.NODE_ENV": '"production"' }
+  define: { "process.env.NODE_ENV": '"production"', ...adresse }
 });
 const ssr = createRequire(import.meta.url)(path.join(tmp, "ssr.cjs"));
 

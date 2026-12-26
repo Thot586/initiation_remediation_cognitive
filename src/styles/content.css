@@ -498,13 +498,29 @@ html[data-reprise] .reprise {
 .toolfam__liste > .fiche:nth-child(odd of :not([hidden])):not(:has(~ .fiche:not([hidden]))) {
   grid-column: 1 / -1;
 }
+.versions {
+  margin: 0.5rem 0 1rem;
+}
 .versions__choix {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
 }
-.versions__auteur {
+.versions__notes {
   font-size: var(--corps-petit);
+}
+.versions__notes p {
+  margin: 0.5rem 0 0;
+}
+:is(#lx, .luxe) .versions__revoir.lx-creux {
+  padding: 0.5rem 0.75rem;
+}
+/* Le texte d'une fiche se range comme s'il n'avait pas d'enveloppe, avec ou sans version en ligne. */
+.versions__texte {
+  display: contents;
+}
+.fiche__corps > .versions__texte:first-child > :first-child {
+  margin-top: 0;
 }
 .suite {
   display: grid;

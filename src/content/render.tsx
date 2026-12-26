@@ -96,9 +96,10 @@ function renderNode(n: MdNode, key: number): ReactNode {
   if (!Comp) return createElement("span", { key, className: "md-missing" }, `[${n.k}]`);
   const props: Record<string, unknown> = { key };
   for (const [k, v] of Object.entries(n.p ?? {})) props[k] = isContent(v) ? createElement(Fragment, null, ...renderNodes(v.$)) : v;
+  // La carte d'outil peut changer de version : elle reçoit l'arbre de son texte, pas son rendu.
+  if (n.k === "ToolCard") return createElement(Comp, { ...props, corps: n.c });
   return createElement(Comp, props, ...(n.c ? renderNodes(n.c) : []));
 }
-
 
 export function renderNodes(nodes: MdNode[] | undefined): ReactNode[] {
   return (nodes ?? []).map(renderNode);

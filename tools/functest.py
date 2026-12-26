@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Parcours fonctionnel du site construit : navigation, volets, ancres, anciennes adresses, progression,
-recherche, quiz, 320 px sans défilement horizontal, aucune erreur console.
+recherche, quiz, versions de Madagascar (avec un faux portail local), 320 px sans défilement horizontal, aucune
+erreur console.
 
 Usage : python3 tools/functest.py   (RC_DIST=dossier pour tester une autre construction)
 """
@@ -8,8 +9,12 @@ import asyncio
 import json
 import os
 import pathlib
+import subprocess
 import sys
+import tempfile
+import threading
 import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from playwright.async_api import async_playwright, expect
 
@@ -22,6 +27,8 @@ PARTS = ["avant", "cours", "exercer", "verifier", "sources"]
 
 checks: list[str] = []
 errors: list[str] = []
+
+PORTAIL = "https://espace.fenohasina.fr/adaptations/publication.json"
 
 
 def ok(label, cond=True):
@@ -37,11 +44,21 @@ def url(name):
 
 async def page_of(browser, width=1280, height=800, **kw):
     ctx = await browser.new_context(viewport={"width": width, "height": height}, **kw)
+    await sans_portail(ctx)
     page = await ctx.new_page()
     page.set_default_timeout(8000)
     page.on("console", lambda m: errors.append(f"{page.url} {m.type}: {m.text}") if m.type in ("error", "warning") else None)
     page.on("pageerror", lambda e: errors.append(f"{page.url} {e}"))
     return page
+
+
+def publication(fiches):
+    return json.dumps({"format": 1, "cours": "remediation-cognitive", "pays": "madagascar", "fiches": fiches})
+
+
+async def sans_portail(ctx):
+    """Les essais ne sortent pas sur le réseau : le portail répond qu'aucune version n'est en ligne."""
+    await ctx.route(PORTAIL, lambda r: r.fulfill(body=publication({}), content_type="application/json", headers={"Access-Control-Allow-Origin": "*"}))
 
 
 def lisible(texte):
@@ -404,6 +421,164 @@ async def pages_annexes(browser):
     ok("effacement : une confirmation est demandée", await page.get_by_role("button", name="Oui, tout effacer").is_visible())
 
 
+class FauxPortail:
+    """publication.json servi en local ; « mode » : bon, panne, lent ou abime."""
+
+    def __init__(self):
+        self.mode, self.fiches, self.demandes = "bon", {}, []
+        portail = self
+
+        class Reponse(BaseHTTPRequestHandler):
+            def do_GET(self):
+                portail.demandes.append({k.lower(): v for k, v in self.headers.items()})
+                mode = portail.mode
+                if mode == "panne":
+                    self.close_connection = True
+                    return
+                if mode == "lent":
+                    time.sleep(6)
+                corps = publication(portail.fiches)
+                if mode == "abime":
+                    corps = corps[: len(corps) // 2]
+                try:
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/json")
+                    self.send_header("Access-Control-Allow-Origin", "*")
+                    self.send_header("Cache-Control", "no-store")
+                    self.end_headers()
+                    self.wfile.write(corps.encode())
+                except OSError:
+                    pass  # la page a cessé d'attendre
+
+            def log_message(self, *args):
+                pass
+
+        self.serveur = ThreadingHTTPServer(("127.0.0.1", 0), Reponse)
+        threading.Thread(target=self.serveur.serve_forever, daemon=True).start()
+        self.adresse = f"http://127.0.0.1:{self.serveur.server_port}/publication.json"
+
+
+def construire(portail, dossier):
+    """Le site tel qu'il est publié, avec l'adresse du faux portail, et les textes d'origine."""
+    env = {**os.environ, "RC_DIST": str(dossier / "site"), "RC_ADAPTATIONS": portail.adresse}
+    subprocess.run(["node", "scripts/build.mjs"], cwd=ROOT, env=env, check=True, capture_output=True)
+    sortie = dossier / "originaux.json"
+    subprocess.run(["node", "tools/adaptations/originaux.mjs", str(sortie)], cwd=ROOT, check=True, capture_output=True)
+    return dossier / "site", json.loads(sortie.read_text(encoding="utf-8"))
+
+
+async def versions(browser):
+    portail = FauxPortail()
+    with tempfile.TemporaryDirectory() as tmp:
+        site, originaux = await asyncio.to_thread(construire, portail, pathlib.Path(tmp))
+        fiches = {f["id"]: f for f in originaux["fiches"]}
+        tad, jeux = fiches["ch12-tad"]["textes"], fiches["ch12-jeux"]["textes"]
+        travail = next(t for t in tad if t.get("titre") == "Mémoire de travail")
+        marche = "**Mémoire de travail** : faire le total de ses achats au marché."
+        piege = "**Fahatsiarovana** <script>window.__pirate = 1</script> <img src=x onerror=window.__pirate=1>"
+        version = lambda langue, textes: {"langue": langue, "auteur": "Infirmière", "relecteur": "Psychologue", "date": "2027-01-15", "textes": textes}
+        portail.fiches = {
+            "ch12-tad": [version("fr-MG", {travail["cle"]: marche}), version("mg", {travail["cle"]: piege, "0123456789abcdef": "Ancien"})],
+            "ch12-jeux": [version("mg", {jeux[0]["cle"]: "Kilalao maro."})],
+        }
+
+        ctx = await browser.new_context(viewport={"width": 1280, "height": 800})
+        await ctx.add_cookies([{"name": "temoin", "value": "1", "url": portail.adresse}])
+        page = await ctx.new_page()
+        page.set_default_timeout(8000)
+        page.on("pageerror", lambda e: errors.append(f"{page.url} {e}"))
+        # Une demande sans réponse s'inscrit d'elle-même à la console : c'est le seul message attendu.
+        page.on("console", lambda m: errors.append(f"{page.url} {m.text}") if m.type in ("error", "warning") and "Failed to load resource" not in m.text else None)
+
+        async def ouvrir(fiche="ch12-tad"):
+            await page.goto((site / "ch12.html").as_uri())
+            await ready(page)
+            await page.evaluate("(id) => document.querySelector(`#${id} details`).open = true", fiche)
+            return page.locator(f"#{fiche}")
+
+        def touche(bloc, nom):
+            return bloc.get_by_role("button", name=nom, exact=True)
+
+        async def texte(bloc):
+            return lisible(await bloc.locator(".versions__texte").inner_text())
+
+        bloc = await ouvrir()
+        await expect(bloc.get_by_role("group", name="Version affichée").get_by_role("button")).to_have_count(3)
+        origine = await texte(bloc)
+        ok("versions : l'original d'abord", "avec le ticket" in origine and await touche(bloc, "Version d’origine").get_attribute("aria-pressed") == "true")
+        ok("versions : ni auteur ni avis sur l'original", not await bloc.locator(".versions__notes").count())
+        entetes = portail.demandes[0]
+        ok(f"versions : 1 demande, sans témoin ni adresse de page ({len(portail.demandes)})", len(portail.demandes) == 1 and "cookie" not in entetes and "referer" not in entetes)
+
+        await touche(bloc, "Madagascar").focus()
+        await page.keyboard.press("Enter")
+        adapte = bloc.locator(".versions__texte span[lang=fr-MG]")
+        ok("Madagascar au clavier : texte remplacé, langue posée", await adapte.count() == 1 and "au marché" in await adapte.inner_text())
+        attendu = origine.replace("de ses courses en notant au fur et à mesure, puis vérifier avec le ticket", "de ses achats au marché")
+        ok("Madagascar : les autres textes sont ceux du cours", await texte(bloc) == attendu)
+        notes = lisible(await bloc.locator(".versions__notes").inner_text())
+        ok("Madagascar : auteur, relecteur, date, sources", "Version écrite par Infirmière, relue par Psychologue, le 15 janvier 2027." in notes and "Les sources sont dans la version d’origine." in notes and "a changé" not in notes)
+        ok("la demande reste unique après un changement de version", len(portail.demandes) == 1)
+
+        await touche(bloc, "Malagasy").focus()
+        await page.keyboard.press("Space")
+        ok("Malagasy : <script> affiché comme du texte", "<script>window.__pirate = 1</script>" in await bloc.locator("span[lang=mg]").inner_text())
+        ok("Malagasy : rien n'est exécuté ni créé", await page.evaluate("window.__pirate") is None and not await bloc.locator(".versions__texte :is(script, img)").count())
+        ok("Malagasy : le texte sans original est signalé", "L’original a changé depuis. Les textes concernés sont ceux du cours." in lisible(await bloc.inner_text()))
+
+        autre = page.locator("#ch12-jeux")
+        await autre.locator("summary").first.click()
+        ok("le choix vaut pour la fiche suivante", "Kilalao maro." in await texte(autre) and await touche(autre, "Malagasy").get_attribute("aria-pressed") == "true")
+        await expect(autre.get_by_role("group", name="Version affichée").get_by_role("button")).to_have_count(2)
+        bloc = await ouvrir()
+        ok("le choix est gardé à la page suivante", await touche(bloc, "Malagasy").get_attribute("aria-pressed") == "true")
+        await touche(bloc, "Version d’origine").click()
+        ok("retour à l'original, à l'identique", await texte(bloc) == origine and not await bloc.locator("[lang=mg], [lang=fr-MG]").count())
+
+        await page.evaluate("localStorage.removeItem('rc-version')")
+        await page.goto((site / "madagascar.html").as_uri())
+        await ready(page)
+        ligne = page.locator("#taches-a-domicile .mada__etat")
+        await expect(ligne).to_contain_text("Adapté")
+        ok("Madagascar : 2 lignes « Adapté », les autres inchangées", await page.locator(".mada__etat a").count() == 2 and lisible(await page.locator("#erf .mada__etat").inner_text()) == "À traduire et à adapter")
+        await ligne.get_by_role("link").click()
+        await page.wait_for_url("**/ch12.html#ch12-tad")
+        await ready(page)
+        await expect(page.locator("#ch12-tad span[lang=fr-MG]")).to_be_visible()
+        ok("le lien ouvre la fiche sur sa version", await opened(page, "#ch12-tad"))
+
+        for mode in ("panne", "abime", "lent"):
+            portail.mode = mode
+            debut = time.time()
+            bloc = await ouvrir()
+            await expect(bloc.locator("span[lang=fr-MG]")).to_be_visible(timeout=5000)
+            ok(f"portail {mode} : la dernière réponse bonne sert ({time.time() - debut:.1f} s)", time.time() - debut < 5)
+
+        await page.evaluate("localStorage.clear()")
+        for mode in ("panne", "abime", "lent"):
+            portail.mode = mode
+            bloc = await ouvrir()
+            await page.wait_for_timeout(6500 if mode == "lent" else 800)
+            ok(f"portail {mode}, sans réponse gardée : le cours seul", not await bloc.locator(".versions").count() and await texte(bloc) == origine)
+
+        portail.mode = "bon"
+        bloc = await ouvrir()
+        await expect(bloc.locator(".versions")).to_have_count(1)
+        portail.fiches = {}
+        bloc = await ouvrir()
+        await page.wait_for_timeout(800)
+        ok("version retirée : les touches partent, même gardées avant", not await bloc.locator(".versions").count() and await texte(bloc) == origine)
+        await ctx.close()
+
+        nojs = await browser.new_page(java_script_enabled=False)
+        await nojs.goto((site / "ch12.html").as_uri())
+        await nojs.locator("#ch12-tad summary").first.click()
+        lu = lisible(await nojs.locator("#ch12-tad").inner_text()).replace("\n", " ")
+        ok("sans JavaScript : l'original en entier, sans touche de version", all(t["texte"].replace("*", "")[:40] in lu for t in tad) and not await nojs.locator(".versions").count())
+        await nojs.close()
+    portail.serveur.shutdown()
+
+
 async def etroit(browser, pages):
     page = await page_of(browser, 320, 700)
     for name in pages:
@@ -438,7 +613,7 @@ async def main():
                 except Exception as e:  # un scénario qui casse ne masque pas les autres
                     ok(f"{label} : {str(e).splitlines()[0]}", False)
 
-        scenarios = (accueil, navigation, volets, ancres, anciennes_adresses, progression, recherche, quiz, fiches_et_messages, pages_annexes)
+        scenarios = (accueil, navigation, volets, ancres, anciennes_adresses, progression, recherche, quiz, fiches_et_messages, pages_annexes, versions)
         await asyncio.gather(
             *(run(f.__name__, f(browser)) for f in scenarios),
             *(run(f"320 px {i}", etroit(browser, PAGES[i::3])) for i in range(3)),
