@@ -127,7 +127,7 @@ export function ChapterPage({ id, tab }: { id: string; tab: TabKey | null }) {
             <ButtonLink href={routeHref(`${id}-${next}`)} iconAfter="chevronRight">
               Étape suivante : {TAB_LABELS[next]}
             </ButtonLink>
-          ) : ch.n === 5 ? (
+          ) : ch.n === 6 ? (
             <ButtonLink href={routeHref("bilan1")} iconAfter="chevronRight">
               Faire le bilan de la partie I
             </ButtonLink>

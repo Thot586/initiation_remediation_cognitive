@@ -405,7 +405,12 @@ class FileCompiler {
         if (sub) p.sub = typo(sub);
         if (n.attributes && "ouvert" in n.attributes) p.open = true;
         this.search({ c: p.title.$ });
-        return { k: "Accordion", p, c: this.blocks(body) };
+        // Le titre d'une section repliable est un vrai titre : h2, puis h3 pour une section dans une section.
+        this.accDepth = (this.accDepth || 0) + 1;
+        p.level = Math.min(this.accDepth + 1, 4);
+        const c = this.blocks(body);
+        this.accDepth--;
+        return { k: "Accordion", p, c };
       }
       case "idee-recue": {
         const claim = this.labelNodes(n, label, "Myth");
@@ -514,8 +519,9 @@ class FileCompiler {
         return {
           k: "ToolGrid",
           c: body.map((x) => {
+            if (x.type === "containerDirective" && x.name === "famille") return this.toolFamily(x, group);
             if (x.type !== "containerDirective" || x.name !== "outil") {
-              this.fail(x, "une :::outils ne contient que des :::outil[…]");
+              this.fail(x, "une :::outils ne contient que des :::outil[…] ou des :::famille[…]");
               return null;
             }
             return this.tool(x, group);
@@ -551,6 +557,25 @@ class FileCompiler {
         this.fail(n, `bloc inconnu : :::${n.name}`);
         return null;
     }
+  }
+
+  /** Famille d'outils : un titre h3, puis ses fiches. Elle disparaît quand le filtre n'en garde aucune. */
+  toolFamily(x, group) {
+    const { label, body } = this.parts(x);
+    if (!label) this.fail(x, ":::famille demande un titre : :::famille[Titre]");
+    const cards = body.map((y) => {
+      if (y.type !== "containerDirective" || y.name !== "outil") {
+        this.fail(y, "une :::famille ne contient que des :::outil[…]");
+        return null;
+      }
+      const card = this.tool(y, group);
+      card.p.level = 4;
+      return card;
+    }).filter(Boolean);
+    const p = { group, tags: [...new Set(cards.flatMap((k) => k.p.tags.split(/\s+/)))].join(" "), title: { $: this.labelNodes(x, label, "h3") || [] } };
+    const sub = attr(x, "sous-titre");
+    if (sub) p.sub = typo(sub);
+    return { k: "ToolFamily", p, c: cards };
   }
 
   tool(x, group) {

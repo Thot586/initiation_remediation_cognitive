@@ -98,7 +98,7 @@ L’arrêt brutal est la façon la plus susceptible de provoquer rechute et symp
 ::::
 
 ::::accordeon[Benzodiazépines, hypnotiques et correcteurs]{#ch6-bzd sous-titre="Deux réductions souvent plus simples, qui comptent pour la cognition"}
-#### Benzodiazépines et hypnotiques
+### Benzodiazépines et hypnotiques
 
 La :sigle[HAS] recommande de proposer une stratégie d’arrêt à toute personne qui en prend chaque jour depuis plus de 30 jours[@hasBzd2015]. Ses repères :
 
@@ -111,7 +111,7 @@ La :sigle[HAS] recommande de proposer une stratégie d’arrêt à toute personn
 
 Des outils gratuits accompagnent la démarche : questionnaire ECAB, calendrier de suivi, agenda du sommeil[@hasBzd2015].
 
-#### Correcteurs anticholinergiques
+### Correcteurs anticholinergiques
 
 Prescrits pour corriger ou prévenir les effets moteurs des antipsychotiques, ils sont souvent poursuivis des années sans réévaluation, alors que leur bénéfice à long terme est discutable[@desmarais2012]. Dans deux petites études ouvertes (34 et 20 personnes), une réduction progressive (sur quatre semaines dans l’une) a permis l’arrêt chez la plupart des personnes, sans retour notable des effets moteurs, et les performances cognitives se sont améliorées, notamment l’attention et la vitesse ; dans l’une, la qualité de vie aussi[@ogino2011; @desmarais2014]. Les effets moteurs peuvent toutefois revenir chez certaines personnes : on les surveille[@desmarais2012]. :preuve[Preuves faibles]{niveau=faible}
 

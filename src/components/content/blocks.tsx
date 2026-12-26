@@ -10,12 +10,13 @@ import { Token } from "../ui/Token";
 import { usePageInfo } from "./contexts";
 
 /** Section repliable (élément natif <details> : ouvrable par la recherche, le clavier et l'impression). */
-export function Accordion({ id, title, sub, children, open }: { id?: string; title: ReactNode; sub?: ReactNode; children?: ReactNode; open?: boolean }) {
+export function Accordion({ id, title, sub, children, open, level }: { id?: string; title: ReactNode; sub?: ReactNode; children?: ReactNode; open?: boolean; level?: 2 | 3 | 4 }) {
+  const Title = level ? (`h${level}` as const) : "span";
   return (
     <details className="acc" id={id} open={open}>
       <summary>
         <span className="acc__head">
-          <span className="acc__title">{title}</span>
+          <Title className="acc__title">{title}</Title>
           {sub && <span className="acc__sub">{sub}</span>}
         </span>
         <Icon name="plus" className="acc__icon" />
