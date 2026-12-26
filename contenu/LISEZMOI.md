@@ -5,6 +5,7 @@ Tout le texte du cours est dans ce dossier. Un éditeur de texte suffit pour le 
 ```
 contenu/
   accueil.json          la page d’accueil : titre, sujets, ordre des chapitres
+  madagascar.json       les textes de la page Madagascar
   outils.json           les outils d’évaluation et de soin, et leurs droits (page Madagascar)
   chapitres/
     08-principes-de-la-rc/
@@ -38,22 +39,59 @@ Texte de la fiche.
 
 Modifiez le texte entre la première et la dernière ligne. Si la fiche a une adaptation, le site signalera que l’original a changé.
 
-## Changer un titre, un résumé ou une question
+## Les fichiers en `.json`
 
-Ils sont dans le `plan.json` du chapitre :
+Ces fichiers rangent chaque texte sous un nom. On change le texte entre guillemets. On garde les noms, les virgules, les crochets et les accolades. `npm run check` signale une erreur.
 
-| Ligne | Ce qu’elle affiche |
+### `plan.json` : la page d’un chapitre
+
+| Nom | Ce qu’il affiche |
 | --- | --- |
+| `nom` | le nom court du chapitre (accueil, menu, recherche) |
 | `question` | le grand titre de la page |
+| `accroche` | la phrase sous le nom du chapitre, à l’accueil |
+| `piece` | l’image du chapitre : un nom de fichier de `public/pieces/`, sans `.webp` |
 | `cle` | la phrase à retenir, en haut |
-| `points` | les 4 points de l’essentiel |
-| `groupes` | les groupes de fiches, dans l’ordre |
+| `points` | les 4 points de l’essentiel : un `terme` et son `texte` |
+| `groupes` | les groupes de fiches, dans l’ordre : un `titre` et ses `fiches` |
+| `id` d’une fiche | son identifiant dans `2-cours.md` |
 | `titre` et `resume` d’une fiche | ce que l’on voit avant « En savoir plus » |
 | `visible: true` | la fiche s’affiche en entier, sans clic (réservé à la sécurité) |
 
 Chaque fiche du cours doit être placée une fois, et une seule, dans un groupe. La fiche `@outils` réunit les familles d’outils du chapitre 4.
 
 Pour une nouvelle fiche : ajoutez son bloc dans `2-cours.md` avec un identifiant neuf, puis placez-la dans `plan.json`.
+
+### `accueil.json` : la page d’accueil
+
+| Nom | Ce qu’il affiche |
+| --- | --- |
+| `titre` | le grand titre |
+| `chapo` | la phrase sous le titre |
+| `sujets` | les 2 parties du cours. Chacune a un `id` (ne pas changer), un `titre`, parfois une phrase `intro`, et des `groupes` |
+| `groupes` d’un sujet | un `titre` et la liste des `chapitres`, dans l’ordre (`ch1` à `ch12`) |
+| `pratique` | la partie « S’exercer » : un `titre` et des `groupes` de `liens` |
+| `nom` et `texte` d’un lien | le nom du lien et la phrase qui l’explique |
+| `vers` d’un lien | la page ouverte (`revisions`), ou un endroit d’un chapitre (`ch2#cas-thomas`) |
+| `duree` d’un lien | la durée, facultative |
+| `madagascar` | l’encadré vers la page Madagascar : un `titre`, un `texte`, et le texte du `lien` |
+
+### `madagascar.json` : la page Madagascar
+
+| Nom | Ce qu’il affiche |
+| --- | --- |
+| `titre`, `chapo` | le grand titre et la phrase sous le titre |
+| `etats` | le nom affiché de chaque état : `a-traduire`, `a-adapter`, `adapte` |
+| `groupes` | les tableaux de la page : un `titre` et des `lignes` |
+| `id` d’une ligne | son identifiant (ne pas changer) |
+| `nom`, `texte` d’une ligne | ce qui est à traduire ou à adapter |
+| `etat` d’une ligne | `a-traduire` ou `a-adapter`. `adapte` s’affiche tout seul quand une version adaptée est publiée |
+| `droits` d’une ligne | une phrase libre, par exemple « À demander » |
+| `fiche` d’une ligne | l’identifiant de la fiche du cours qui en parle |
+| `outils` d’une ligne | les identifiants des outils concernés, pris dans `outils.json` |
+| `exemple` | l’exemple à 2 versions : `titre`, `ligne` (l’`id` d’une ligne), `origine` (`titre`, `texte`), `adaptee` (`titre`, `attente` affiché tant que la version n’existe pas, `lien`), `note` |
+| `tests` | l’encadré sur les tests : `titre`, `texte` |
+| `outils` | la liste des outils : son `titre` (`{n}` est remplacé par le nombre), le `nom` et le `sens` de chaque sorte de `droits`, le nom de chaque `types` |
 
 ## Changer une question de quiz
 
@@ -137,6 +175,7 @@ Un bloc commence par `:::nom` et se termine par `:::`. Le texte entre crochets e
 | `:::cas[Mme L., 34 ans]{fictif}` | situation clinique |
 | `:::deux-colonnes` | deux colonnes séparées par une ligne `---` |
 | `:::voir-plus[Voir les autres limites]` | suite masquée, montrée au clic |
+| `:::voir-plus[Voir en tableau]` | un tableau qui répète un schéma, montré au clic |
 | `:::reflexion{#identifiant titre="À vous"}` | question de réflexion ; après une ligne `---`, la réponse proposée |
 | `:::petit` | paragraphe en petits caractères |
 | `:::note-sources` | note en tête des sources |
@@ -166,3 +205,5 @@ Les schémas sont dans `src/illustrations/schemas/`, les animations dans `src/il
 | la liste des sources du chapitre | `::sources` |
 
 Dans `5-sources.md`, l’en-tête `references-complementaires: [id1, id2]` ajoute des références non citées dans le texte.
+
+`::sources` affiche les références, puis le titre « Pour aller plus loin ». Ne l’écrivez pas dans `5-sources.md` : les liens ajoutés après `::sources` suivent sous ce titre.

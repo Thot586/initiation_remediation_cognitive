@@ -3,6 +3,7 @@
     "id": "pre-ch11-1",
     "set": "pre",
     "ch": "ch11",
+    "fiche": "ch11-erfcs",
     "type": "single",
     "q": "Combien de questions compte l’ERF-CS ?",
     "options": [
@@ -22,6 +23,7 @@
     "id": "pre-ch11-2",
     "set": "pre",
     "ch": "ch11",
+    "fiche": "ch11-bilan",
     "type": "single",
     "q": "Quand réaliser un bilan neuropsychologique en vue d’une remédiation ?",
     "options": [
@@ -40,6 +42,7 @@
     "id": "pre-ch11-3",
     "set": "pre",
     "ch": "ch11",
+    "fiche": "ch11-erfcs",
     "type": "tf",
     "q": "L’ERF-CS mesure les performances de cognition sociale à l’aide de tests chronométrés.",
     "answer": 1,
@@ -52,6 +55,7 @@
     "id": "pre-ch11-4",
     "set": "pre",
     "ch": "ch11",
+    "fiche": "ch11-scores",
     "type": "single",
     "q": "Un score z de −2 correspond environ au…",
     "options": [
@@ -68,6 +72,7 @@
     "id": "post-ch11-1",
     "set": "post",
     "ch": "ch11",
+    "fiche": "ch11-erfcs",
     "type": "match",
     "q": "Associez chaque thème de l’ERF-CS à son domaine.",
     "pairs": [
@@ -97,6 +102,7 @@
     "id": "post-ch11-2",
     "set": "post",
     "ch": "ch11",
+    "fiche": "ch11-erfcs",
     "type": "multi",
     "q": "Pour chaque réponse positive à l’ERF-CS, que fait l’évaluateur ?",
     "options": [
@@ -121,6 +127,7 @@
     "id": "post-ch11-3",
     "set": "post",
     "ch": "ch11",
+    "fiche": "ch11-erf",
     "type": "single",
     "q": "Quels domaines explore l’ERF de Vianin ?",
     "options": [
@@ -140,6 +147,7 @@
     "id": "post-ch11-4",
     "set": "post",
     "ch": "ch11",
+    "fiche": "ch11-autres",
     "type": "single",
     "q": "Qu’est-ce que l’ERC (Vianin et al., 2020) ?",
     "options": [
@@ -158,6 +166,7 @@
     "id": "post-ch11-5",
     "set": "post",
     "ch": "ch11",
+    "fiche": "ch11-erfcs",
     "type": "single",
     "q": "Pourquoi l’item 11 de l’ERF-CS (impression de provoquer moqueries ou agacement) doit-il être interprété avec le bilan ?",
     "options": [
@@ -176,6 +185,7 @@
     "id": "post-ch11-6",
     "set": "post",
     "ch": "ch11",
+    "fiche": "ch11-objectifs",
     "type": "single",
     "stem": "Bilan de M. S. : mémoire de travail z = −2,1 ; vitesse de traitement z = −1,8 ; mémoire verbale z = −0,4. À l’ERF, il décrit surtout du mal à suivre le rythme au travail.",
     "q": "Quel objectif prioritaire proposer ?",
@@ -192,6 +202,7 @@
     "id": "ch11-act-1",
     "set": "act",
     "ch": "ch11",
+    "fiche": "ch11-scores",
     "type": "match",
     "q": "Associez chaque score z à son percentile approximatif.",
     "pairs": [
@@ -225,6 +236,7 @@
     "id": "ch11-act-2",
     "set": "act",
     "ch": "ch11",
+    "fiche": "ch11-erfcs",
     "type": "order",
     "q": "Remettez dans l’ordre la passation de l’ERF-CS.",
     "items": [
@@ -244,6 +256,7 @@
     "id": "ch11-act-3",
     "set": "act",
     "ch": "ch11",
+    "fiche": "ch11-bilan",
     "type": "single",
     "q": "Mme T. est sortie d’hospitalisation il y a une semaine ; elle est encore très sédatée. L’équipe demande un bilan neuropsychologique avant une remédiation. Que répondre ?",
     "options": [

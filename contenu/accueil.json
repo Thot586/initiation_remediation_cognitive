@@ -76,13 +76,13 @@
             "vers": "revisions"
           },
           {
-            "nom": "Bilan de la réhabilitation",
+            "nom": "Bilan des chapitres 1 à 6",
             "texte": "Après les 6 premiers chapitres",
             "vers": "bilan1"
           },
           {
             "nom": "Évaluation finale",
-            "texte": "40 questions, notées sur 100",
+            "texte": "42 questions, notées sur 100",
             "vers": "final",
             "duree": "1 h"
           }

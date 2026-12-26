@@ -279,6 +279,19 @@ html[data-reprise] .reprise {
   .accueil h1 {
     font-size: var(--corps-2);
   }
+  /* Les cartes se resserrent, les 6 chapitres tiennent encore sur l'écran. */
+  .groupes {
+    gap: 0.5rem;
+  }
+  .groupes ul {
+    gap: 0.35rem;
+  }
+  .accueil {
+    margin-top: -0.25rem;
+  }
+  .carte {
+    padding-block: 0.25rem 0.3rem;
+  }
 }
 @media (max-width: 23em) {
   .carte,
@@ -457,6 +470,15 @@ html[data-reprise] .reprise {
 .fiche__long {
   color: var(--encre);
 }
+/* Fiches des outils : chaque rubrique se repère d'un coup d'œil. */
+.tool .fiche__corps dt {
+  margin-top: 0.9rem;
+  color: var(--petrole);
+  font: 600 var(--corps-texte) / var(--interligne-titre) var(--police-titre);
+}
+.tool .fiche__corps dt:first-child {
+  margin-top: 0;
+}
 .outils-groupe__intro {
   margin-top: 0;
 }
@@ -471,6 +493,10 @@ html[data-reprise] .reprise {
 }
 .toolfam__liste .fiche {
   margin: 0;
+}
+/* La dernière fiche, seule sur son rang, prend toute la largeur. */
+.toolfam__liste > .fiche:nth-child(odd of :not([hidden])):not(:has(~ .fiche:not([hidden]))) {
+  grid-column: 1 / -1;
 }
 .versions__choix {
   display: flex;
@@ -536,6 +562,15 @@ html[data-reprise] .reprise {
 }
 .page > h1 {
   margin-top: 0.25rem;
+}
+/* Le titre du quiz répète le h1 : il reste lu par les lecteurs d'écran. */
+.page[data-page="bilan1"] .quiz__title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 .pagehead h1 {
   margin: 0.25rem 0 0.5rem;
@@ -612,6 +647,11 @@ html[data-reprise] .reprise {
 .case {
   margin: 1.25rem 0;
   padding: 1rem 1.25rem;
+}
+/* Dans une fiche, pas de second cadre : un fond teinté. */
+:is(#lx, .luxe) .fiche :is(.callout, .myth, .case).lx-creux {
+  border-radius: var(--rayon);
+  box-shadow: none;
 }
 .myth__claim {
   margin: 0 0 0.5rem;
@@ -711,6 +751,7 @@ html[data-reprise] .reprise {
   display: block;
 }
 .timeline {
+  container: frise / inline-size;
   margin: 1rem 0;
   padding: 0;
   list-style: none;
@@ -732,6 +773,12 @@ html[data-reprise] .reprise {
 }
 .timeline__body > :last-child {
   margin-bottom: 0;
+}
+/* La place manque (petit écran, texte très grand) : la date passe au-dessus. */
+@container frise (max-width: 18rem) {
+  .timeline__item {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 .filtres {
   display: flex;
@@ -815,8 +862,34 @@ table.data td:first-child {
 .fig__zoom {
   margin-top: 0.5rem;
 }
+/* Agrandi : la fenêtre prend presque tout l'écran. Sous 768 px, tout l'écran, et le schéma large défile au doigt. */
 .figzoom {
-  width: min(72rem, calc(100vw - 1rem));
+  width: calc(100vw - 2rem);
+  max-width: none;
+  height: calc(100dvh - 2rem);
+  max-height: none;
+}
+.figzoom .modal__inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.figzoom__scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+@media (max-width: 767.98px) {
+  .figzoom {
+    width: 100vw;
+    height: 100dvh;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+  .figzoom__plan {
+    min-width: 52rem;
+  }
 }
 .svg-text {
   fill: var(--encre);

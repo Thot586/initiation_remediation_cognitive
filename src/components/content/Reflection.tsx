@@ -1,6 +1,5 @@
-import { useId, useState, type ChangeEvent, type ReactNode } from "react";
+import { useId, type ChangeEvent, type ReactNode } from "react";
 import { saveNote, useAppState } from "../../lib/store";
-import { Button } from "../ui/Button";
 
 /** Question de réflexion : la réponse s'écrit dans la page et reste dans ce navigateur. */
 export function Reflection({
@@ -21,7 +20,6 @@ export function Reflection({
   const id = useId();
   const key = noteId ?? id;
   const note = useAppState((s) => s.notes[key] ?? "");
-  const [shown, setShown] = useState(false);
   return (
     <div className="reflect">
       {title && <p className="reflect__t">{title}</p>}
@@ -38,12 +36,10 @@ export function Reflection({
       />
       {children}
       {answer && (
-        <>
-          <Button variant="quiet" className="needs-js" aria-expanded={shown} onClick={() => setShown(!shown)}>
-            {shown ? "Masquer la proposition" : answerLabel}
-          </Button>
-          {shown && <div className="reflect__answer">{answer}</div>}
-        </>
+        <details className="more">
+          <summary className="lx-touche lx-touche--petite">{answerLabel}</summary>
+          <div className="reflect__answer">{answer}</div>
+        </details>
       )}
     </div>
   );

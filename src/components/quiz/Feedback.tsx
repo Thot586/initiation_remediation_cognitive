@@ -28,7 +28,18 @@ export function Verdict({ kind, detail, children }: { kind: FeedbackKind; detail
 }
 
 /** Retour immédiat : verdict, explication, réponse attendue, lien vers le cours et sources. */
-export function Feedback({ q, score, confidence, pre }: { q: Question; score: number; confidence?: Confidence | null; pre?: boolean }) {
+export function Feedback({
+  q,
+  score,
+  confidence,
+  avantCours
+}: {
+  q: Question;
+  score: number;
+  confidence?: Confidence | null;
+  /** Quiz passé avant le cours : où la notion sera expliquée */
+  avantCours?: string;
+}) {
   const kind = feedbackKind(score);
   let calibration = "";
   if (confidence === "sure" && kind !== "ok")
@@ -36,7 +47,6 @@ export function Feedback({ q, score, confidence, pre }: { q: Question; score: nu
   else if (confidence === "guess" && kind === "ok") calibration = "Bonne réponse trouvée en devinant : relisez l’explication pour la consolider.";
   else if (confidence === "sure" && kind === "ok") calibration = "Certitude justifiée.";
   const showExpected = kind !== "ok" && q.type !== "match";
-  const link = questionLink(q);
   const sources = (q.ref ?? []).filter((id) => refs[id]);
   return (
     <Verdict kind={kind}>
@@ -48,33 +58,31 @@ export function Feedback({ q, score, confidence, pre }: { q: Question; score: nu
           <b>{q.type === "order" ? "Ordre attendu" : "Réponse attendue"} :</b> <Rich html={expectedAnswer(q)} />
         </p>
       )}
-      {(link || sources.length > 0) && (
-        <p className="feedback__more">
-          {link && <a href={link}>Revoir la notion dans le cours</a>}
-          {sources.length > 0 && (
-            <span>
-              Pour approfondir :{" "}
-              {sources.map((id, i) => {
-                const href = refLinks(refs[id])[0]?.href;
-                return (
-                  <span key={id}>
-                    {i > 0 && ", "}
-                    {href ? (
-                      <a href={href} target="_blank" rel="noopener noreferrer">
-                        {refs[id].short}
-                      </a>
-                    ) : (
-                      refs[id].short
-                    )}
-                  </span>
-                );
-              })}
-            </span>
-          )}
-        </p>
-      )}
+      <p className="feedback__more">
+        <a href={questionLink(q)}>Revoir la notion dans le cours</a>
+        {sources.length > 0 && (
+          <span>
+            Pour approfondir :{" "}
+            {sources.map((id, i) => {
+              const href = refLinks(refs[id])[0]?.href;
+              return (
+                <span key={id}>
+                  {i > 0 && ", "}
+                  {href ? (
+                    <a href={href} target="_blank" rel="noopener noreferrer">
+                      {refs[id].short}
+                    </a>
+                  ) : (
+                    refs[id].short
+                  )}
+                </span>
+              );
+            })}
+          </span>
+        )}
+      </p>
       {calibration && <p>{calibration}</p>}
-      {pre && score < 1 && <p>Pas d’inquiétude : se tromper avant le cours aide à mieux retenir ensuite. La notion est expliquée dans la partie Cours.</p>}
+      {avantCours && score < 1 && <p>Pas d’inquiétude : se tromper avant le cours aide à mieux retenir ensuite. La notion est expliquée {avantCours}.</p>}
     </Verdict>
   );
 }
@@ -83,7 +91,6 @@ export function Feedback({ q, score, confidence, pre }: { q: Question; score: nu
 export function Correction({ id, n, points, link }: { id: string; n?: number; points?: string; link?: boolean }) {
   const q = getQuestion(id);
   if (!q) return null;
-  const to = link ? questionLink(q) : undefined;
   return (
     <div className="review-item">
       <p className="review-item__q">
@@ -96,10 +103,10 @@ export function Correction({ id, n, points, link }: { id: string; n?: number; po
       </p>
       <p className="small">
         <b>Réponse attendue :</b> <Rich html={expectedAnswer(q)} />
-        {to && (
+        {link && (
           <>
             {" "}
-            <a href={to}>Revoir</a>
+            <a href={questionLink(q)}>Revoir</a>
           </>
         )}
       </p>

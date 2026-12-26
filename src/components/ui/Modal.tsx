@@ -19,7 +19,11 @@ export function Modal({ open, onClose, title, children, className, hideTitle }: 
   useEffect(() => {
     const d = ref.current;
     if (!d) return;
-    if (open && !d.open) d.showModal();
+    if (open && !d.open) {
+      d.showModal();
+      // « autofocus » agit avant l'ouverture : l'élément marqué « data-focus » reçoit le focus ici.
+      d.querySelector<HTMLElement>("[data-focus]")?.focus();
+    }
     if (!open && d.open) d.close();
   }, [open]);
   return (

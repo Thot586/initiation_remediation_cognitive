@@ -3,6 +3,7 @@
     "id": "pre-ch4-1",
     "set": "pre",
     "ch": "ch4",
+    "fiche": "ch4-emploi-accompagne",
     "type": "single",
     "q": "Une personne souhaite reprendre un travail. Quel outil a le plus haut niveau de preuve pour l’aider à obtenir un emploi en milieu ordinaire ?",
     "options": [
@@ -21,6 +22,7 @@
     "id": "pre-ch4-2",
     "set": "pre",
     "ch": "ch4",
+    "fiche": "ch4-proches",
     "type": "tf",
     "q": "Les interventions auprès des familles réduisent le risque de rechute de la personne.",
     "answer": 0,
@@ -33,6 +35,7 @@
     "id": "pre-ch4-3",
     "set": "pre",
     "ch": "ch4",
+    "fiche": "ch4-logement-dabord",
     "type": "single",
     "q": "Le principe du « logement d’abord » consiste à…",
     "options": [
@@ -52,6 +55,7 @@
     "id": "pre-ch4-4",
     "set": "pre",
     "ch": "ch4",
+    "fiche": "ch4-pair-aidance",
     "type": "single",
     "q": "Quel est l’apport le plus spécifique d’un pair-aidant ?",
     "options": [
@@ -67,6 +71,7 @@
     "id": "post-ch4-1",
     "set": "post",
     "ch": "ch4",
+    "fiche": "ch4-choisir",
     "type": "match",
     "q": "Associez chaque besoin à l’outil le plus adapté.",
     "pairs": [
@@ -97,6 +102,7 @@
     "id": "post-ch4-2",
     "set": "post",
     "ch": "ch4",
+    "fiche": "ch4-anticipation",
     "type": "single",
     "q": "Quel résultat principal a montré l’essai français sur les directives anticipées rédigées avec l’aide de pairs ?",
     "options": [
@@ -115,6 +121,7 @@
     "id": "post-ch4-3",
     "set": "post",
     "ch": "ch4",
+    "fiche": "ch4-pair-aidance",
     "type": "multi",
     "q": "Quelles sont les limites fréquentes de la pair-aidance ?",
     "options": [
@@ -138,6 +145,7 @@
     "id": "post-ch4-4",
     "set": "post",
     "ch": "ch4",
+    "fiche": "ch4-emploi-accompagne",
     "type": "single",
     "q": "Pourquoi l’IPS privilégie-t-il « placer puis former » ?",
     "options": [
@@ -153,6 +161,7 @@
     "id": "post-ch4-5",
     "set": "post",
     "ch": "ch4",
+    "fiche": "ch4-psychoeducation",
     "type": "tf",
     "q": "La psychoéducation suffit à modifier durablement les comportements de santé.",
     "answer": 1,
@@ -162,6 +171,7 @@
     "id": "post-ch4-6",
     "set": "post",
     "ch": "ch4",
+    "fiche": "ch4-emploi-accompagne",
     "type": "single",
     "stem": "M. L., 34 ans, a obtenu un poste de préparateur de commandes grâce à l’emploi accompagné. Après six semaines, son responsable signale des oublis de consignes et des erreurs quand les tâches s’enchaînent.",
     "q": "Quelle proposition est la plus pertinente ?",
@@ -181,6 +191,7 @@
     "id": "ch4-act-1",
     "set": "act",
     "ch": "ch4",
+    "fiche": "ch4-choisir",
     "type": "match",
     "q": "Associez chaque souhait à l’outil le plus adapté.",
     "pairs": [
@@ -207,6 +218,7 @@
     "id": "ch4-act-2",
     "set": "act",
     "ch": "ch4",
+    "fiche": "ch4-logement-dabord",
     "type": "single",
     "stem": "Mme D., 38 ans, vit à la rue depuis deux ans. Elle a un trouble bipolaire et consomme de l’alcool. Les foyers ont refusé de l’accueillir à cause de ses consommations.",
     "q": "Quelle orientation est la plus adaptée ?",
@@ -226,6 +238,7 @@
     "id": "ch4-act-3",
     "set": "act",
     "ch": "ch4",
+    "fiche": "ch4-proches",
     "type": "single",
     "q": "Les parents de Thomas, 23 ans, sont épuisés et n’osent plus lui parler de ses consommations de cannabis. Que leur proposer en premier ?",
     "options": [

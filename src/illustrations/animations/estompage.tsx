@@ -51,7 +51,6 @@ function moment(t: number) {
   return {
     s,
     help: 1 - fade(t, s[2].at + 0.3, 1.2),
-    names: 1 - fade(t, s[4].at + 0.3, 1.2) * 0.75,
     level: cur <= 1 ? 1 : cur === 2 ? 0.55 : cur === 3 ? 0.3 : 0,
     label: cur <= 1 ? "toute l’aide" : cur === 2 ? "moins d’aide" : cur === 3 ? "un peu" : "aucune",
     walked: run ? ease(prog(t, run.start, run.dur)) : null
@@ -76,7 +75,7 @@ function Gauge({ w, level, label }: { w: number; level: number; label: string })
 
 /** La route, la maison, le centre, les repères, les flèches, les validations. */
 function Route({ t, plan }: { t: number; plan: Plan }) {
-  const { s, help, names } = moment(t);
+  const { s, help } = moment(t);
   const { route, marks, road } = plan;
   const [hx, hy] = route[0];
   const [ex, ey] = route[route.length - 1];
@@ -96,7 +95,7 @@ function Route({ t, plan }: { t: number; plan: Plan }) {
       {marks.map(([x, y], i) => (
         <g key={NAMES[i]}>
           <rect x={x - 13} y={y - 13} width={26} height={26} rx={6} className="f-card f-card--plein ton-fig2" />
-          <Txt x={x + 20} y={y - 24} bold anchor="start" tone="fig2" opacity={names}>
+          <Txt x={x + 20} y={y - 24} bold anchor="start" tone="fig2">
             {NAMES[i]}
           </Txt>
         </g>

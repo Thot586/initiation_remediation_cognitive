@@ -14,17 +14,16 @@ export function SourcesList() {
           </li>
         ))}
       </ol>
+      {/* Les liens de 5-sources.md suivent, sous ce même titre. */}
+      <h3>Pour aller plus loin</h3>
       {extraRefs.length > 0 && (
-        <>
-          <h3>Pour aller plus loin</h3>
-          <ul className="reflist">
-            {extraRefs.map((r) => (
-              <li key={r}>
-                <RefCard id={r} />
-              </li>
-            ))}
-          </ul>
-        </>
+        <ul className="reflist">
+          {extraRefs.map((r) => (
+            <li key={r}>
+              <RefCard id={r} />
+            </li>
+          ))}
+        </ul>
       )}
     </>
   );

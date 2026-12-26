@@ -8,10 +8,11 @@ import { PARCOURS } from "./parcours";
 const RUBRIQUES = [
   { page: "accueil", nom: "Le cours" },
   { page: "glossaire", nom: "Glossaire" },
-  { page: "biblio", nom: "Bibliographie" }
+  { page: "biblio", nom: "Bibliographie" },
+  { page: "progres", nom: "Progrès" }
 ];
 
-/** La barre du haut : nom du cours, 3 rubriques, Chercher, Mes progrès. */
+/** La barre du haut : nom du cours, Chercher, 4 rubriques. */
 export function TopBar({ current, onSearch }: { current: string; onSearch: () => void }) {
   const rubrique = PARCOURS.includes(current) ? "accueil" : current;
   return (
@@ -21,6 +22,9 @@ export function TopBar({ current, onSearch }: { current: string; onSearch: () =>
           <Marque />
           <span>Remédiation cognitive</span>
         </a>
+        <Button variant="ghost" small className="lx-touche--sombre haut__chercher needs-js" onClick={onSearch}>
+          Chercher
+        </Button>
         <nav aria-label="Rubriques">
           <ul>
             {RUBRIQUES.map((r) => (
@@ -32,12 +36,6 @@ export function TopBar({ current, onSearch }: { current: string; onSearch: () =>
             ))}
           </ul>
         </nav>
-        <Button variant="ghost" small className="lx-touche--sombre haut__chercher needs-js" onClick={onSearch}>
-          Chercher
-        </Button>
-        <a href={pageFile("progres")} className="lx-touche lx-touche--petite lx-touche--sombre haut__progres" aria-current={current === "progres" ? "page" : undefined}>
-          Mes progrès
-        </a>
       </div>
     </header>
   );

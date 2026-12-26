@@ -3,6 +3,7 @@
     "id": "pre-ch10-1",
     "set": "pre",
     "ch": "ch10",
+    "fiche": "ch10-es",
     "type": "single",
     "q": "Par convention, un d de Cohen de 0,5 correspond à un effet…",
     "options": [
@@ -19,6 +20,7 @@
     "id": "pre-ch10-2",
     "set": "pre",
     "ch": "ch10",
+    "fiche": "ch10-meta",
     "type": "tf",
     "q": "La remédiation cognitive améliore la cognition mais pas le fonctionnement quotidien.",
     "answer": 1,
@@ -32,6 +34,7 @@
     "id": "pre-ch10-3",
     "set": "pre",
     "ch": "ch10",
+    "fiche": "ch10-conditions",
     "type": "single",
     "q": "D’après une grande méta-analyse de 2021, quelles personnes tirent plutôt davantage de bénéfice de la remédiation ?",
     "options": [
@@ -50,6 +53,7 @@
     "id": "pre-ch10-4",
     "set": "pre",
     "ch": "ch10",
+    "fiche": "ch10-limites",
     "type": "single",
     "q": "Selon une enquête française publiée en 2026, quelle part des professionnels interrogés déclare utiliser la remédiation cognitive ?",
     "options": [
@@ -68,6 +72,7 @@
     "id": "post-ch10-1",
     "set": "post",
     "ch": "ch10",
+    "fiche": "ch10-meta",
     "type": "single",
     "q": "Dans la méta-analyse de Wykes et al. (2011), qu’en est-il de l’effet sur les symptômes ?",
     "options": [
@@ -86,6 +91,7 @@
     "id": "post-ch10-2",
     "set": "post",
     "ch": "ch10",
+    "fiche": "ch10-meta",
     "type": "match",
     "q": "Associez chaque méta-analyse à son résultat.",
     "pairs": [
@@ -112,6 +118,7 @@
     "id": "post-ch10-3",
     "set": "post",
     "ch": "ch10",
+    "fiche": "ch10-conditions",
     "type": "multi",
     "q": "Quels facteurs sont associés à une meilleure efficacité ?",
     "options": [
@@ -138,6 +145,7 @@
     "id": "post-ch10-4",
     "set": "post",
     "ch": "ch10",
+    "fiche": "ch10-es",
     "type": "single",
     "q": "Pour un effet d = 0,29, la probabilité de supériorité est d’environ 58 %. Qu’est-ce que cela signifie ?",
     "options": [
@@ -153,6 +161,7 @@
     "id": "post-ch10-5",
     "set": "post",
     "ch": "ch10",
+    "fiche": "ch10-limites",
     "type": "multi",
     "q": "Quelles sont les limites de la remédiation cognitive ?",
     "options": [
@@ -173,6 +182,7 @@
     "id": "post-ch10-6",
     "set": "post",
     "ch": "ch10",
+    "fiche": "ch10-meta",
     "type": "single",
     "q": "Dans la méta-analyse de Kurtz et Richardson (2012), sur quoi l’entraînement de la cognition sociale a-t-il l’effet le plus marqué ?",
     "options": [
@@ -191,6 +201,7 @@
     "id": "ch10-act-1",
     "set": "act",
     "ch": "ch10",
+    "fiche": "ch10-es",
     "type": "single",
     "q": "Pour un effet d = 0,45, la probabilité de supériorité est d’environ…",
     "options": [
@@ -206,6 +217,7 @@
     "id": "ch10-act-2",
     "set": "act",
     "ch": "ch10",
+    "fiche": "ch10-limites",
     "type": "single",
     "q": "Comment présenter à une personne ce qu’elle peut attendre de la remédiation ?",
     "options": [

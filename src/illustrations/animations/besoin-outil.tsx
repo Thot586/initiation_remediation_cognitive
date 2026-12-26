@@ -1,4 +1,4 @@
-import { Card, cardH, fade, Num, Txt, Wire } from "../kit";
+import { Card, cardH, fade, Num, net, Txt, Wire } from "../kit";
 import { stepIndex, type Scene } from "./types";
 
 /* Chapitre 4 : du besoin à l'outil, les cinq questions appliquées à l'exemple fictif de Mme L. (chapitre 3). */
@@ -12,7 +12,7 @@ function Question({ t, i, lines, y, h, w }: { t: number; i: number; lines: strin
   const active = i === cur && t < besoinOutil.duration - 0.01;
   const done = i < cur || t >= besoinOutil.duration - 0.01;
   return (
-    <g opacity={0.45 + 0.55 * fade(t, besoinOutil.steps[i].at, 0.5)}>
+    <g opacity={net(fade(t, besoinOutil.steps[i].at, 0.5))}>
       <rect x={1} y={y} width={w} height={h} rx={10} className={`f-card f-card--${active ? "pale ton-fig1" : "contour ton-neutre"}`} />
       {active && <rect x={1} y={y} width={w} height={h} rx={10} className="f-actif ton-fig1" />}
       <Num x={24} y={y + h / 2} n={done ? "✓" : i + 1} tone={active || done ? "fig1" : "neutre"} off={!active && !done} />

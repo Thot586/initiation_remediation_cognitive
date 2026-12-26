@@ -131,6 +131,9 @@ export function ErfcsSimulator() {
   };
   const agree = rows.filter((r, i) => r.pos === model[i].pos).length;
   const warn = rows.some((r) => !r.pos && (r.f || r.p));
+  // Sans réponse, il en manque une par question ; ensuite, la fréquence et la pénibilité de chaque difficulté présente.
+  const started = rows.some((r) => r.pos);
+  const missing = started ? rows.reduce((n, r) => n + (r.pos ? Number(!r.f) + Number(!r.p) : 0), 0) : rows.length;
   return (
     <div className="widget-body">
       <h3>
@@ -176,9 +179,13 @@ export function ErfcsSimulator() {
         </Button>
       </ButtonRow>
       <div aria-live="polite">
-        {view === "mine" && (
+        {view === "mine" && !started && (
+          <p className="warn">Répondez d’abord à au moins une question. Il manque {missing} réponses.</p>
+        )}
+        {view === "mine" && started && (
           <>
             <Totals t={totals(rows)} title="Vos totaux" />
+            {missing > 0 && <p className="warn">Il manque {plural(missing, "réponse", "réponses")} : la fréquence ou la pénibilité d’une difficulté présente.</p>}
             {warn && <p className="small">Attention : une fréquence ou une pénibilité cotée pour un item non positif n’est pas comptée.</p>}
           </>
         )}
@@ -230,7 +237,8 @@ export function ProgramChooser() {
   return (
     <div className="widget-body">
       <h3>Aide au choix (pédagogique)</h3>
-      <p className="small">Sélectionnez des critères : la liste se filtre. Cet outil illustre une démarche de choix ; il ne remplace pas l’analyse clinique de l’équipe.</p>
+      <p className="small">
+        <span className="ecran">Sélectionnez des critères : la liste se filtre. </span>Cet outil illustre une démarche de choix ; il ne remplace pas l’analyse clinique de l’équipe.</p>
       {FILTERS.map(([k, label, opts]) => (
         <fieldset key={k} className="filter-row">
           <legend>{label}</legend>

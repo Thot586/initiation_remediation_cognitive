@@ -11,6 +11,7 @@
 Les programmes selon leur cible principale et leur format ; IPT couvre la neurocognition et la cognition sociale.
 :::
 
+:::voir-plus[Voir en tableau]
 | Programme | Cible | Format et support | Repères |
 | --- | --- | --- | --- |
 | :sigle[CRT] | Flexibilité, mémoire, planification | Individuel, papier-crayon | Environ quarante séances ; amélioration durable de la mémoire de travail[@wykes2007] |
@@ -24,6 +25,7 @@ Les programmes selon leur cible principale et leur format ; IPT couvre la neuroc
 | :sigle[SCIT] | Émotions, attributions, intégration | Groupe | Une vingtaine de séances en trois phases ; résultats des essais contrastés[@combs2007; @roberts2014; @fiszdon2023] |
 | :sigle[MCT] | Biais de raisonnement | Groupe, diaporamas gratuits | 43 études : effets sur les idées délirantes, maintenus jusqu’à un an[@penney2022; @mctDownload] |
 | Cognitus & Moi | Attention, fonctions visuo-spatiales, chez l’enfant | Individuel, papier et écran | Conçu pour les enfants de 5 à 13 ans, avec ou sans déficience intellectuelle ; efficacité à l’étude[@demily2016; @favre2018] |
+:::
 
 Le livret de l’association francophone de remédiation cognitive présente ces programmes et les formations associées[@afrc2023].
 ::::

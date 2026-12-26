@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { scenarios } from "../../data";
 import type { ChoiceQuality } from "../../types";
+import { useJs } from "../../lib/hooks";
 import { stripTags } from "../../lib/text";
 import type { FeedbackKind } from "../../lib/quiz";
 import { Accordion } from "../content/blocks";
@@ -20,6 +21,7 @@ export function ScenarioBlock({ id }: { id: string }) {
   const box = useRef<HTMLDivElement>(null);
   const goBtn = useRef<HTMLButtonElement>(null);
   const moved = useRef(false);
+  const js = useJs();
   useEffect(() => {
     if (picked != null) goBtn.current?.focus({ preventScroll: true });
   }, [picked]);
@@ -94,17 +96,23 @@ export function ScenarioBlock({ id }: { id: string }) {
       <div className="scn__choices" role="group" aria-label="Que faites-vous ?">
         {choices.map((ch, i) => (
           <div key={`${node}-${i}`}>
-            <button
-              type="button"
-              className="scn__choice lx-touche"
-              disabled={picked != null}
-              aria-pressed={picked === i}
-              data-res={picked != null ? ch.q : undefined}
-              onClick={() => pick(i)}
-            >
-              <Rich html={ch.t} />
-              {picked != null && picked !== i && <span className="scn__verdict">{VERDICT[ch.q]}</span>}
-            </button>
+            {js ? (
+              <button
+                type="button"
+                className="scn__choice lx-touche"
+                disabled={picked != null}
+                aria-pressed={picked === i}
+                data-res={picked != null ? ch.q : undefined}
+                onClick={() => pick(i)}
+              >
+                <Rich html={ch.t} />
+                {picked != null && picked !== i && <span className="scn__verdict">{VERDICT[ch.q]}</span>}
+              </button>
+            ) : (
+              <p>
+                <Rich html={ch.t} />
+              </p>
+            )}
             <div role="status">
               {picked === i && (
                 <Verdict kind={KIND[ch.q]} detail={VERDICT[ch.q]}>

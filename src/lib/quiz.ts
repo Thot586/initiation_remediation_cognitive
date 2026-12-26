@@ -9,7 +9,7 @@ export const chapterLabel = (ch: string) => {
   const c = chapterById[ch];
   return c ? `Chapitre ${c.n}. ${c.short}` : "Transversal";
 };
-export const questionLink = (q: Question) => (chapterById[q.ch] ? chapterHref(q.ch, "cours") : undefined);
+export const questionLink = (q: Question) => routeHref(q.fiche);
 
 /* ---------------------------------------------------------------- banques de questions */
 const bySet = (set: Question["set"], ch?: string) =>
@@ -22,7 +22,7 @@ chapters.forEach((c, i) => {
   const next = chapters[i + 1];
   quizzes[`${c.id}-pre`] = {
     id: `${c.id}-pre`,
-    title: "Quiz d’amorçage",
+    title: "Quiz de départ",
     items: pre,
     mode: "pre",
     ch: c.id,
@@ -37,9 +37,9 @@ chapters.forEach((c, i) => {
     pre: `${c.id}-pre`,
     ch: c.id,
     intro:
-      "Les questions du quiz d’amorçage reviennent, mélangées à de nouvelles questions. Chaque erreur rejoint vos cartes de révision.",
+      "Les questions du quiz de départ reviennent, mélangées à de nouvelles questions. Chaque erreur rejoint vos cartes de révision.",
     next: c.n === 6 ? routeHref("bilan1") : next ? chapterHref(next.id) : routeHref("final"),
-    nextLabel: c.n === 6 ? "Faire le bilan de la partie I" : next ? "Passer au chapitre suivant" : "Passer l’évaluation finale"
+    nextLabel: c.n === 6 ? "Faire le bilan des chapitres 1 à 6" : next ? "Passer au chapitre suivant" : "Passer l’évaluation finale"
   };
 });
 quizzes.pos = {
@@ -47,14 +47,13 @@ quizzes.pos = {
   title: "Test de positionnement",
   items: bySet("pos"),
   mode: "pre",
-  intro:
-    "Dix questions couvrant tout le module. Répondez spontanément : elles reviendront dans l’évaluation finale pour mesurer votre progression.",
+  intro: `${bySet("pos").length} questions couvrant tout le module. Répondez spontanément : elles reviendront dans l’évaluation finale pour mesurer votre progression.`,
   next: chapterHref("ch1"),
   nextLabel: "Commencer le chapitre 1"
 };
 quizzes.bilan1 = {
   id: "bilan1",
-  title: "Bilan de la partie I",
+  title: "Bilan des chapitres 1 à 6",
   items: bySet("bilan"),
   mode: "post",
   intro:

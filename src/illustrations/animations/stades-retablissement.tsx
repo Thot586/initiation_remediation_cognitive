@@ -1,4 +1,4 @@
-import { Card, ease, fade, lerp, Num, prog, r2, Txt } from "../kit";
+import { Card, ease, fade, lerp, Num, net, prog, r2, Txt } from "../kit";
 import { stepIndex, type Scene } from "./types";
 
 /* Chapitre 2 : les cinq stades d'Andresen, un chemin rarement en ligne droite. */
@@ -41,7 +41,7 @@ function journey(t: number) {
   u = lerp(u, STAGES[4].u, ease(prog(t, s[5].at, 2)));
   const active = cur < 4 ? cur : cur === 4 ? (again > 0.5 ? 3 : 2) : 4;
   const reached = (i: number) => fade(t, s[i < 4 ? i : 5].at, 0.6);
-  const note = fade(t, s[4].at + 0.4, 0.5) * (1 - fade(t, s[5].at + 2, 0.8) * 0.2);
+  const note = fade(t, s[4].at + 0.4, 0.5);
   return { s, u, active, reached, note };
 }
 
@@ -62,7 +62,7 @@ function Wide({ t }: { t: number }) {
         return (
           <g key={st.name}>
             <Marker i={i} x={x} y={y} active={i === active} on={on} />
-            <g opacity={0.35 + 0.65 * on}>
+            <g opacity={net(on)}>
               <Txt x={st.x} y={st.y} size={19} title anchor={st.anchor} tone={i === active ? "fig1" : undefined}>
                 {st.name}
               </Txt>
@@ -128,7 +128,7 @@ function Narrow({ t }: { t: number }) {
         return (
           <g key={st.name}>
             <Marker i={i} x={x} y={y} active={i === active} on={on} />
-            <g opacity={0.35 + 0.65 * on}>
+            <g opacity={net(on)}>
               <Txt x={94} y={y - 4} size={19} title anchor="start" tone={i === active ? "fig1" : undefined}>
                 {st.name}
               </Txt>

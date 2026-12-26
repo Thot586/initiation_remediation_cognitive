@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Answer } from "../../types";
-import { getQuestion, initialOrder, isAnswered, optionOrder, quizzes, scoreAnswer, shuffle } from "../../lib/quiz";
+import { chapterLabel, getQuestion, initialOrder, isAnswered, optionOrder, quizzes, scoreAnswer, shuffle } from "../../lib/quiz";
 import { addMissedCard, firstScore, recordQuiz, unlockChapterCards, useAppState } from "../../lib/store";
 import { pctLabel, plural } from "../../lib/text";
 import { chapterHref, routeHref } from "../../lib/router";
+import { chapters } from "../../data";
 import { BeforeAfter } from "../charts/Charts";
 import { Accordion } from "../content/blocks";
 import { Button, ButtonLink, ButtonRow } from "../ui/Button";
@@ -131,7 +132,7 @@ function QuizRun({ quizId, ids, heading, onRestart }: { quizId: string; ids: str
         )}
         <div role="status" ref={feedback}>
           {warn && <p className="warn">Choisissez une réponse avant de valider{pre ? " (ou « Je ne sais pas »)" : ""}.</p>}
-          {checked && <Feedback q={q} score={score} confidence={conf} pre={pre} />}
+          {checked && <Feedback q={q} score={score} confidence={conf} avantCours={pre ? (bank.ch ? "plus bas dans cette page" : "dans le cours") : undefined} />}
         </div>
         <ButtonRow className="qactions">
           {checked ? (
@@ -187,15 +188,21 @@ function QuizResult({ quizId, results, heading, onRestart }: { quizId: string; r
   const errors = results.filter((r) => r.score < 1);
   const sureWrong = errors.filter((r) => r.conf === "sure").length;
   const guessed = results.filter((r) => r.conf === "guess" && r.score >= 1).length;
+  // Un bilan mêle plusieurs chapitres : son message nomme ceux des questions manquées.
+  const toReread = !pre && !bank.ch ? chapters.filter((c) => errors.some((r) => getQuestion(r.id)?.ch === c.id)) : [];
   const msg = pre
-    ? "Ce score sert de point de départ : il sera comparé à celui du quiz de fin de chapitre."
-    : score >= 0.8
+    ? `Ce score sert de point de départ : il sera comparé à celui ${bank.ch ? "du quiz de fin de chapitre" : "de l’évaluation finale"}.`
+    : !bank.ch
+      ? toReread.length
+        ? `${toReread.length > 1 ? "Ces chapitres méritent" : "Ce chapitre mérite"} une seconde lecture. Les notions manquées sont dans vos révisions.`
+        : "Très bonne maîtrise de ces chapitres."
+      : score >= 0.8
       ? "Très bonne maîtrise. Les notions de ce chapitre rejoignent vos révisions espacées pour les consolider dans quelques jours."
       : score >= 0.6
         ? "Bonne base. Relisez les explications des questions manquées : elles ont été ajoutées à vos révisions."
         : "Ce chapitre mérite une seconde lecture. Les notions manquées sont dans vos révisions ; refaites le quiz dans un jour ou deux plutôt que tout de suite.";
   const next = bank.next ?? (pre && bank.ch ? chapterHref(bank.ch, "cours") : routeHref("revisions"));
-  const nextLabel = bank.nextLabel ?? (pre ? "Passer au cours" : "Ouvrir mes révisions");
+  const nextLabel = bank.nextLabel ?? (pre ? "Lire le chapitre" : "Ouvrir mes révisions");
 
   return (
     <section className="quiz" aria-label={heading}>
@@ -217,10 +224,19 @@ function QuizResult({ quizId, results, heading, onRestart }: { quizId: string; r
           </>
         )}
         <p>{msg}</p>
+        {toReread.length > 0 && (
+          <ul className="result__chapitres">
+            {toReread.map((c) => (
+              <li key={c.id}>
+                <a href={chapterHref(c.id, "cours")}>{chapterLabel(c.id)}</a>
+              </li>
+            ))}
+          </ul>
+        )}
         {sureWrong > 0 && <p className="small">Certitude : {plural(sureWrong, "erreur commise", "erreurs commises")} en étant sûr·e de vous. Ce sont les idées reçues à surveiller.</p>}
         {guessed > 0 && <p className="small">{plural(guessed, "bonne réponse trouvée", "bonnes réponses trouvées")} en devinant.</p>}
         {errors.length > 0 && (
-          <Accordion title={`Revoir ${plural(errors.length, "question à retravailler", "questions à retravailler")}`}>
+          <Accordion title={errors.length > 1 ? `Revoir mes ${errors.length} erreurs` : "Revoir mon erreur"}>
             {errors.map((r) => (
               <Correction key={r.id} id={r.id} />
             ))}

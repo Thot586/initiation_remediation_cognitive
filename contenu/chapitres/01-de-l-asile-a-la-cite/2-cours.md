@@ -15,6 +15,7 @@ Trois repères de la frise ci-dessous : la loi de 1838, la circulaire de 1960 et
 D’après Shorter (1997) et les textes cités dans ce chapitre : chaque époque ajoute des réponses sans effacer toutes les précédentes.
 :::
 
+:::voir-plus[Voir en tableau]
 | Époque | Ce que l’on propose | Ce que cela permet | Ce que cela coûte ou laisse de côté |
 | --- | --- | --- | --- |
 | Jusqu’aux années 1950 | Asile, travail, contention ; comas insuliniques (1933), lobotomie (1935), électrochocs, alors sans anesthésie (1938) | Un abri et une surveillance | L’exclusion de la cité, des traitements risqués et peu évalués |
@@ -22,6 +23,7 @@ D’après Shorter (1997) et les textes cités dans ce chapitre : chaque époque
 | Années 1990 | Retour de la clozapine (1991 en France) ; antipsychotiques de deuxième génération | Choisir le médicament selon son profil d’effets indésirables | Effets métaboliques (poids, diabète) |
 | Années 2000-2010 | Psychoéducation, éducation thérapeutique (inscrite dans la loi en 2009), entraînement aux habiletés sociales, remédiation cognitive | Agir sur le fonctionnement et l’autonomie au quotidien | Une offre encore inégale selon les territoires |
 | Aujourd’hui | Pair-aidance, emploi accompagné (loi de 2016), plan de crise conjoint, réduction concertée des traitements | Construire les soins autour du projet de la personne | Des moyens et des formations à étendre |
+:::
 
 Les traitements de choc ont été proposés faute de mieux et avec peu de preuves ; l’électroconvulsivothérapie, réalisée aujourd’hui sous anesthésie, garde des indications précises[@shorter1997]. Les antipsychotiques diffèrent davantage par leurs effets indésirables que par leur efficacité, d’où l’importance de choisir avec la personne[@huhn2019]. L’éducation thérapeutique entre dans le code de la santé publique en 2009[@loiHpst2009] et l’emploi accompagné dans le code du travail en 2016[@loiTravail2016].
 ::::

@@ -119,7 +119,7 @@ const page = (id, r, dataFile) => `${head(r.title)}
     <link rel="preload" href="${jsFile}" as="script" />
   </head>
   <body class="luxe">
-    <noscript><p class="cadre">Sans JavaScript, le cours se lit en entier. Les quiz, la recherche et le suivi ne marchent pas.</p></noscript>
+    <noscript><p class="cadre">Sans JavaScript, le cours se lit en entier. Les quiz, les exercices, les outils de calcul, les filtres, la recherche et le suivi ne marchent pas.</p></noscript>
     <div id="root" data-route="${esc(id)}">${r.html}</div>
     <script src="${startFile}" data-page="${dataFile}"></script>
   </body>

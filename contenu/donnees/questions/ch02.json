@@ -3,6 +3,7 @@
     "id": "pre-ch2-1",
     "set": "pre",
     "ch": "ch2",
+    "fiche": "ch2-clinpers",
     "type": "single",
     "q": "Quelle proposition décrit le mieux le rétablissement personnel ?",
     "options": [
@@ -21,6 +22,7 @@
     "id": "pre-ch2-2",
     "set": "pre",
     "ch": "ch2",
+    "fiche": "ch2-chime",
     "type": "multi",
     "q": "Quels processus composent le modèle CHIME du rétablissement ?",
     "options": [
@@ -48,6 +50,7 @@
     "id": "pre-ch2-3",
     "set": "pre",
     "ch": "ch2",
+    "fiche": "ch2-posture",
     "type": "tf",
     "q": "Dans une approche orientée rétablissement, le soignant ne donne plus son avis sur les traitements.",
     "answer": 1,
@@ -57,6 +60,7 @@
     "id": "pre-ch2-4",
     "set": "pre",
     "ch": "ch2",
+    "fiche": "ch2-posture",
     "type": "single",
     "q": "Laquelle de ces phrases est la plus cohérente avec une posture orientée rétablissement ?",
     "options": [
@@ -72,6 +76,7 @@
     "id": "post-ch2-1",
     "set": "post",
     "ch": "ch2",
+    "fiche": "ch2-etapes",
     "type": "single",
     "q": "Une personne commence à envisager qu’une vie meilleure est possible et qu’elle existe au-delà de la maladie. À quel stade du modèle d’Andresen cela correspond-il ?",
     "options": [
@@ -92,6 +97,7 @@
     "id": "post-ch2-2",
     "set": "post",
     "ch": "ch2",
+    "fiche": "ch2-etapes",
     "type": "order",
     "q": "Remettez dans l’ordre les cinq stades du rétablissement décrits par Andresen et ses collègues.",
     "items": [
@@ -110,6 +116,7 @@
     "id": "post-ch2-3",
     "set": "post",
     "ch": "ch2",
+    "fiche": "ch2-limites",
     "type": "multi",
     "q": "Lesquelles de ces idées font partie des « mauvais usages » du rétablissement décrits par Slade et ses collègues ?",
     "options": [
@@ -133,6 +140,7 @@
     "id": "post-ch2-4",
     "set": "post",
     "ch": "ch2",
+    "fiche": "ch2-interets",
     "type": "single",
     "q": "Que montre principalement la méta-analyse des essais de décision partagée dans la psychose ?",
     "options": [
@@ -151,6 +159,7 @@
     "id": "post-ch2-5",
     "set": "post",
     "ch": "ch2",
+    "fiche": "ch2-chime",
     "type": "match",
     "q": "Associez chaque situation au processus CHIME qu’elle illustre le mieux.",
     "pairs": [
@@ -184,6 +193,7 @@
     "id": "post-ch2-6",
     "set": "post",
     "ch": "ch2",
+    "fiche": "ch2-clinpers",
     "type": "single",
     "stem": "Mme R., 45 ans, entend encore des voix chaque jour. Elle a repris un travail à mi-temps, s’occupe de son fils et dit : « Je vis la vie que j’ai choisie. »",
     "q": "Comment qualifier sa situation ?",
@@ -200,6 +210,7 @@
     "id": "ch2-act-1",
     "set": "act",
     "ch": "ch2",
+    "fiche": "ch2-posture",
     "type": "match",
     "q": "Associez chaque formulation à sa reformulation orientée rétablissement.",
     "pairs": [
@@ -226,6 +237,7 @@
     "id": "ch2-act-2",
     "set": "act",
     "ch": "ch2",
+    "fiche": "ch2-posture",
     "type": "tf",
     "q": "Adopter une posture orientée rétablissement signifie laisser la personne seule face à ses choix.",
     "answer": 1,

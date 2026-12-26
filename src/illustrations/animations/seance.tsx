@@ -1,4 +1,4 @@
-import { prog, fade, r2, Txt, type Tone } from "../kit";
+import { net, prog, fade, r2, Txt, type Tone } from "../kit";
 import { stepIndex, type Scene } from "./types";
 
 /* Chapitre 12 : une séance type d'environ une heure, en cinq temps (durées indicatives). */
@@ -56,7 +56,7 @@ function Row({ t, i, x, y, w, h }: { t: number; i: number; x: number; y: number;
   const p = PARTS[i];
   const active = i === stepIndex(seance, t);
   return (
-    <g opacity={0.45 + 0.55 * fade(t, seance.steps[i].at, 0.5)}>
+    <g opacity={net(fade(t, seance.steps[i].at, 0.5))}>
       <rect x={x} y={y} width={w} height={h} rx={10} className={`f-card f-card--${active ? `pale ton-${p.tone}` : "contour ton-neutre"}`} />
       {active && <rect x={x} y={y} width={w} height={h} rx={10} className={`f-actif ton-${p.tone}`} />}
       <rect x={x + 12} y={y + h / 2 - 7} width={14} height={14} rx={3} className={`f-card f-card--plein ton-${p.tone}`} />

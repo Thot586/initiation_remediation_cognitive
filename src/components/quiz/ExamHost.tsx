@@ -34,7 +34,7 @@ interface ExamOutcome {
   per: [string, number][];
 }
 
-/** Évaluation finale notée sur 100 : 40 questions, barème, navigation libre, minuteur facultatif. */
+/** Évaluation finale notée sur 100 : barème, navigation libre, minuteur facultatif. */
 export function ExamHost() {
   const best = useAppState((s) => s.exam.best);
   const [timed, setTimed] = useState(false);
@@ -236,7 +236,7 @@ function ExamResult({ outcome, onAgain }: { outcome: ExamOutcome; onAgain: () =>
       {!passed && <p>Révisez les chapitres signalés ci-dessous, puis retentez l’évaluation dans quelques jours.</p>}
       {posPre != null && posPart != null && (
         <>
-          <h3>Les dix questions du test de positionnement</h3>
+          <h3>Les {quizzes.pos.items.length} questions du test de positionnement</h3>
           <BeforeAfter before={posPre} after={posPart} beforeLabel="Au départ" afterLabel="Aujourd’hui" />
         </>
       )}

@@ -1,4 +1,4 @@
-import { Card, fade, Txt, Wire } from "../kit";
+import { Card, fade, net, Txt, Wire } from "../kit";
 import { stepIndex, type Scene } from "./types";
 
 /* Chapitre 7 : une tâche ordinaire (aller à un rendez-vous en bus) sollicite presque toutes les fonctions cognitives. */
@@ -70,7 +70,7 @@ function Picture({ i }: { i: number }) {
       return (
         <>
           {["7", "12", "21"].map((n, k) => (
-            <g key={n} opacity={k === 1 ? 1 : 0.5}>
+            <g key={n} opacity={net(k === 1 ? 1 : 0)}>
               <Bus x={14 + k * 95} y={28 + (k % 2) * 36} n={n} on={k === 1} />
             </g>
           ))}

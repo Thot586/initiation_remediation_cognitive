@@ -3,6 +3,7 @@
     "id": "pre-ch5-1",
     "set": "pre",
     "ch": "ch5",
+    "fiche": "ch5-stigma",
     "type": "single",
     "q": "Quelle approche est la mieux étayée pour réduire la stigmatisation du public ?",
     "options": [
@@ -21,6 +22,7 @@
     "id": "pre-ch5-2",
     "set": "pre",
     "ch": "ch5",
+    "fiche": "ch5-handicap",
     "type": "tf",
     "q": "Selon la loi de 2005, un handicap peut résulter d’une altération des fonctions psychiques.",
     "answer": 0,
@@ -33,6 +35,7 @@
     "id": "pre-ch5-3",
     "set": "pre",
     "ch": "ch5",
+    "fiche": "ch5-handicap",
     "type": "single",
     "q": "Dans la classification internationale du fonctionnement, le handicap résulte…",
     "options": [
@@ -51,6 +54,7 @@
     "id": "pre-ch5-4",
     "set": "pre",
     "ch": "ch5",
+    "fiche": "ch5-ddp",
     "type": "single",
     "q": "La décision médicale partagée signifie que…",
     "options": [
@@ -66,6 +70,7 @@
     "id": "post-ch5-1",
     "set": "post",
     "ch": "ch5",
+    "fiche": "ch5-auto",
     "type": "order",
     "q": "Remettez dans l’ordre les étapes de l’autostigmatisation décrites par Corrigan.",
     "items": [
@@ -84,6 +89,7 @@
     "id": "post-ch5-2",
     "set": "post",
     "ch": "ch5",
+    "fiche": "ch5-handicap",
     "type": "match",
     "q": "Classez chaque élément selon la classification internationale du fonctionnement.",
     "pairs": [
@@ -113,6 +119,7 @@
     "id": "post-ch5-3",
     "set": "post",
     "ch": "ch5",
+    "fiche": "ch5-autodet",
     "type": "multi",
     "q": "Quels besoins la théorie de l’autodétermination associe-t-elle à la motivation intrinsèque ?",
     "options": [
@@ -136,6 +143,7 @@
     "id": "post-ch5-4",
     "set": "post",
     "ch": "ch5",
+    "fiche": "ch5-autres",
     "type": "single",
     "q": "Quelle réduction de l’espérance de vie une méta-analyse associe-t-elle à la schizophrénie ?",
     "options": [
@@ -155,6 +163,7 @@
     "id": "post-ch5-5",
     "set": "post",
     "ch": "ch5",
+    "fiche": "ch5-auto",
     "type": "single",
     "stem": "M. T., 30 ans, dit : « De toute façon, les gens comme moi ne trouvent pas de travail. À quoi bon postuler ? »",
     "q": "Quel mécanisme reconnaissez-vous, et que proposer ?",
@@ -174,6 +183,7 @@
     "id": "post-ch5-6",
     "set": "post",
     "ch": "ch5",
+    "fiche": "ch5-pont",
     "type": "single",
     "q": "Pourquoi les troubles cognitifs sont-ils un enjeu central de la réhabilitation ?",
     "options": [
@@ -193,6 +203,7 @@
     "id": "ch5-act-1",
     "set": "act",
     "ch": "ch5",
+    "fiche": "ch5-auto",
     "type": "order",
     "q": "Remettez dans l’ordre la progression de l’autostigmatisation.",
     "items": [
@@ -211,6 +222,7 @@
     "id": "ch5-act-2",
     "set": "act",
     "ch": "ch5",
+    "fiche": "ch5-handicap",
     "type": "match",
     "q": "Mme F. a des difficultés de concentration ; elle ne lit plus de livres, a quitté sa chorale, et son mari l’encourage à reprendre. Classez chaque élément.",
     "pairs": [
@@ -240,6 +252,7 @@
     "id": "ch5-act-3",
     "set": "act",
     "ch": "ch5",
+    "fiche": "ch5-auto",
     "type": "single",
     "stem": "Après une restitution, M. V. dit : « Donc je suis schizophrène, c’est fini, je ne ferai jamais rien de ma vie. »",
     "q": "Quelle réponse est la plus aidante ?",

@@ -1,4 +1,4 @@
-import { useContext, useId, useState, type ReactNode } from "react";
+import { useContext, useEffect, useId, useRef, useState, type ReactNode, type RefObject } from "react";
 import { chapters } from "../../data";
 import { cx } from "../../lib/text";
 import { Button } from "../ui/Button";
@@ -83,26 +83,63 @@ export function Callout({ tone = "info", title, children }: { tone?: "info" | "w
   );
 }
 
+/**
+ * « Agrandir » sert-il ? Sous 768 px, toujours (schéma large, à faire défiler). Au-delà, seulement si la fenêtre
+ * (bords : 4,5 rem ; schéma : 80 rem au plus) montre le schéma au moins 15 % plus large que la page.
+ */
+function useAgrandirUtile(frame: RefObject<HTMLDivElement | null>) {
+  const [utile, setUtile] = useState(true);
+  useEffect(() => {
+    const el = frame.current;
+    if (!el) return;
+    const mesurer = () => {
+      if (window.innerWidth < 768) return setUtile(true);
+      // Largeur 0 : le schéma est dans un volet fermé, la mesure viendra à l'ouverture.
+      const vu = [...el.querySelectorAll("svg.fig-svg")].map((s) => s.getBoundingClientRect().width).find((w) => w > 0);
+      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+      if (vu) setUtile(Math.min(window.innerWidth - 4.5 * rem, 80 * rem) >= 1.15 * vu);
+    };
+    const taille = new ResizeObserver(mesurer);
+    taille.observe(el);
+    window.addEventListener("resize", mesurer);
+    return () => {
+      taille.disconnect();
+      window.removeEventListener("resize", mesurer);
+    };
+  }, [frame]);
+  return utile;
+}
+
 export function Figure({ caption, children }: { caption?: ReactNode; children: ReactNode }) {
   const [zoom, setZoom] = useState(false);
+  const frame = useRef<HTMLDivElement>(null);
+  const utile = useAgrandirUtile(frame);
   return (
     <figure className="fig">
-      <div className="fig__frame">{children}</div>
-      <Button variant="quiet" icon="zoom" className="fig__zoom needs-js" onClick={() => setZoom(true)}>
-        Agrandir
-      </Button>
+      <div className="fig__frame" ref={frame}>
+        {children}
+      </div>
+      {utile && (
+        <Button variant="quiet" icon="zoom" className="fig__zoom needs-js" onClick={() => setZoom(true)}>
+          Agrandir
+        </Button>
+      )}
       {caption && <figcaption>{caption}</figcaption>}
       <Modal open={zoom} onClose={() => setZoom(false)} title="Schéma agrandi" hideTitle className="figzoom">
-        {zoom && children}
+        {zoom && (
+          <div className="figzoom__scroll" role="region" aria-label="Schéma agrandi, à faire défiler" tabIndex={0} data-focus>
+            <div className="figzoom__plan">{children}</div>
+          </div>
+        )}
         {caption && <p className="small">{caption}</p>}
       </Modal>
     </figure>
   );
 }
 
-export function TableWrap({ children }: { children: ReactNode }) {
+export function TableWrap({ nom, children }: { nom?: string; children: ReactNode }) {
   return (
-    <div className="tablewrap" role="region" aria-label="Tableau" tabIndex={0}>
+    <div className="tablewrap" role="region" aria-label={nom ? `Tableau : ${nom}` : "Tableau"} tabIndex={0}>
       {children}
     </div>
   );

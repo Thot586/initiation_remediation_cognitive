@@ -18,3 +18,8 @@ export const ids = {
   animations: Object.keys(scenes),
   routes
 };
+
+/** Fiche du cours que vise chaque question. */
+export const fiches = allQuestions.map((q) => ({ question: q.id, fiche: q.fiche }));
+/** Nombre de questions que les textes annoncent. */
+export const counts = { final: quizzes.final.items.length, pos: quizzes.pos.items.length };

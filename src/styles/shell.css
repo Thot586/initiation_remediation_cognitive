@@ -21,17 +21,17 @@ main {
 }
 
 /* ------------------------------------------------------------------ barre du haut */
+/* L'ordre à l'écran est celui du clavier : le nom, « Chercher », puis les rubriques. */
 .haut .cadre {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto auto;
-  grid-template-areas: "marque rubriques chercher progres";
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   column-gap: 1.25rem;
   padding-block: 0.6rem 0.75rem;
 }
 :is(#lx, .luxe) .haut a.marque {
-  grid-area: marque;
   display: flex;
+  margin-right: auto;
   align-items: center;
   gap: 0.6rem;
   min-height: var(--cible);
@@ -41,12 +41,10 @@ main {
 .marque svg {
   flex: none;
 }
-.haut nav {
-  grid-area: rubriques;
-}
 .haut nav ul {
   display: flex;
-  gap: 1.25rem;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -64,25 +62,21 @@ main {
   font-weight: 700;
   text-decoration-thickness: 3px;
 }
-.haut__chercher {
-  grid-area: chercher;
-}
-.haut__progres {
-  grid-area: progres;
-}
+/* Le nom et « Chercher » sur un rang, les rubriques dessous. */
 @media (max-width: 52em) {
   .haut .cadre {
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: "marque progres" "rubriques chercher";
-    column-gap: 0.4rem;
+    justify-content: space-between;
+    column-gap: 0.75rem;
     padding-block: 0.25rem 0.5rem;
   }
   :is(#lx, .luxe) .haut a.marque {
     font-size: 1.1875rem;
-    white-space: nowrap;
+  }
+  .haut nav {
+    flex-basis: 100%;
   }
   .haut nav ul {
-    gap: 0.6rem;
+    gap: 0 0.6rem;
   }
   .haut nav a {
     font-size: 1rem;
@@ -91,23 +85,6 @@ main {
   :is(#lx, .luxe) .haut .lx-touche {
     padding-inline: 0.5rem;
     font-size: 1rem;
-  }
-  .haut__progres {
-    justify-self: end;
-  }
-}
-/* Très étroit : le nom, puis les 2 touches, puis les rubriques. */
-@media (max-width: 24em) {
-  .haut .cadre {
-    grid-template-columns: auto auto minmax(0, 1fr);
-    grid-template-areas: "marque marque marque" "progres chercher ." "rubriques rubriques rubriques";
-  }
-  .haut__progres {
-    justify-self: start;
-  }
-  .haut nav ul {
-    flex-wrap: wrap;
-    gap: 0 0.75rem;
   }
 }
 

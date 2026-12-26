@@ -3,6 +3,7 @@
     "id": "pre-ch6-1",
     "set": "pre",
     "ch": "ch6",
+    "fiche": "ch6-hyperbole",
     "type": "tf",
     "q": "Une réduction de dose qui retire chaque fois la même quantité en milligrammes a un effet régulier sur les récepteurs.",
     "answer": 1,
@@ -15,6 +16,7 @@
     "id": "pre-ch6-2",
     "set": "pre",
     "ch": "ch6",
+    "fiche": "ch6-charges",
     "type": "single",
     "q": "Lequel de ces médicaments ajoute une charge anticholinergique ?",
     "options": [
@@ -33,6 +35,7 @@
     "id": "pre-ch6-3",
     "set": "pre",
     "ch": "ch6",
+    "fiche": "ch6-preuves",
     "type": "tf",
     "q": "Réduire un antipsychotique augmente le risque de rechute dans les mois qui suivent.",
     "answer": 0,
@@ -46,6 +49,7 @@
     "id": "pre-ch6-4",
     "set": "pre",
     "ch": "ch6",
+    "fiche": "ch6-bzd",
     "type": "single",
     "q": "Selon la HAS, à partir de quand propose-t-on une stratégie d’arrêt d’une benzodiazépine prise chaque jour ?",
     "options": [
@@ -64,6 +68,7 @@
     "id": "pre-ch6-5",
     "set": "pre",
     "ch": "ch6",
+    "fiche": "ch6-charges",
     "type": "tf",
     "q": "Avant une remédiation cognitive, il est utile de revoir les médicaments qui pèsent sur la cognition.",
     "answer": 0,
@@ -77,6 +82,7 @@
     "id": "post-ch6-1",
     "set": "post",
     "ch": "ch6",
+    "fiche": "ch6-hyperbole",
     "type": "single",
     "q": "Selon Horowitz et ses collègues, à quoi correspond le retrait d’un quart de la dernière dose d’antipsychotique ?",
     "options": [
@@ -95,6 +101,7 @@
     "id": "post-ch6-2",
     "set": "post",
     "ch": "ch6",
+    "fiche": "ch6-hyperbole",
     "type": "single",
     "q": "Pourquoi la dernière marche d’une réduction doit-elle être très petite ?",
     "options": [
@@ -113,6 +120,7 @@
     "id": "post-ch6-3",
     "set": "post",
     "ch": "ch6",
+    "fiche": "ch6-charges",
     "type": "multi",
     "q": "Quelles charges médicamenteuses pèsent sur la cognition ?",
     "options": [
@@ -137,6 +145,7 @@
     "id": "post-ch6-4",
     "set": "post",
     "ch": "ch6",
+    "fiche": "ch6-preuves",
     "type": "single",
     "stem": "Dans l’essai RADAR, 253 personnes vivant avec une psychose récurrente ont réduit progressivement leur antipsychotique ou l’ont maintenu, pendant deux ans.",
     "q": "Quel résultat a été observé ?",
@@ -156,6 +165,7 @@
     "id": "post-ch6-5",
     "set": "post",
     "ch": "ch6",
+    "fiche": "ch6-preuves",
     "type": "tf",
     "q": "Après un premier épisode, des essais ont observé un meilleur fonctionnement à long terme dans le groupe qui avait réduit le traitement, malgré plus de rechutes au début.",
     "answer": 0,
@@ -169,6 +179,7 @@
     "id": "post-ch6-6",
     "set": "post",
     "ch": "ch6",
+    "fiche": "ch6-bzd",
     "type": "single",
     "stem": "Pendant la réduction de sa benzodiazépine, une personne dort mal et se sent tendue depuis trois jours.",
     "q": "Que recommande la HAS ?",
@@ -188,6 +199,7 @@
     "id": "post-ch6-7",
     "set": "post",
     "ch": "ch6",
+    "fiche": "ch6-outil",
     "type": "single",
     "q": "Dans la décision partagée, que fait le professionnel ?",
     "options": [
@@ -206,6 +218,7 @@
     "id": "post-ch6-8",
     "set": "post",
     "ch": "ch6",
+    "fiche": "ch6-bzd",
     "type": "single",
     "q": "Pourquoi réduire un seul médicament à la fois ?",
     "options": [
@@ -224,6 +237,7 @@
     "id": "ch6-act-1",
     "set": "act",
     "ch": "ch6",
+    "fiche": "ch6-hyperbole",
     "type": "single",
     "q": "Une personne prend 4 mg d’un antipsychotique. Quel schéma suit le principe d’une décroissance hyperbolique ?",
     "options": [
@@ -243,6 +257,7 @@
     "id": "ch6-act-2",
     "set": "act",
     "ch": "ch6",
+    "fiche": "ch6-plan",
     "type": "match",
     "q": "Pour chaque situation, qu’évoque-t-on d’abord ?",
     "pairs": [
@@ -273,6 +288,7 @@
     "id": "ch6-act-3",
     "set": "act",
     "ch": "ch6",
+    "fiche": "ch6-plan",
     "type": "match",
     "q": "Qui peut faire quoi dans une réduction de traitement ?",
     "pairs": [
@@ -302,6 +318,7 @@
     "id": "bilan-ch6-1",
     "set": "bilan",
     "ch": "ch6",
+    "fiche": "ch6-charges",
     "type": "single",
     "stem": "Mme L. se dit « dans le brouillard » le matin et veut reprendre un emploi. Elle prend un antipsychotique, un correcteur anticholinergique depuis trois ans et une benzodiazépine le soir.",
     "q": "Quelle proposition est la plus cohérente avec une posture orientée rétablissement ?",
@@ -322,6 +339,7 @@
     "id": "final-ch6-1",
     "set": "final",
     "ch": "ch6",
+    "fiche": "ch6-hyperbole",
     "type": "single",
     "q": "Quelle affirmation résume le mieux la décroissance hyperbolique ?",
     "options": [
@@ -341,6 +359,7 @@
     "id": "final-ch6-2",
     "set": "final",
     "ch": "ch6",
+    "fiche": "ch6-charges",
     "type": "tf",
     "q": "Une charge anticholinergique élevée est associée à un moindre bénéfice de l’entraînement cognitif.",
     "answer": 0,

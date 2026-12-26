@@ -3,6 +3,7 @@
     "id": "pre-ch3-1",
     "set": "pre",
     "ch": "ch3",
+    "fiche": "ch3-psi",
     "type": "single",
     "q": "Qui fixe les objectifs du plan de suivi individualisé ?",
     "options": [
@@ -18,6 +19,7 @@
     "id": "pre-ch3-2",
     "set": "pre",
     "ch": "ch3",
+    "fiche": "ch3-eval",
     "type": "multi",
     "q": "Quels volets comporte habituellement l’évaluation multidisciplinaire en réhabilitation ?",
     "options": [
@@ -40,6 +42,7 @@
     "id": "pre-ch3-3",
     "set": "pre",
     "ch": "ch3",
+    "fiche": "ch3-restitution",
     "type": "tf",
     "q": "La restitution des résultats à la personne est facultative si le PSI est bien rédigé.",
     "answer": 1,
@@ -49,6 +52,7 @@
     "id": "pre-ch3-4",
     "set": "pre",
     "ch": "ch3",
+    "fiche": "ch3-eval",
     "type": "single",
     "q": "Que cherche-t-on à identifier lors de l’évaluation ?",
     "options": [
@@ -64,6 +68,7 @@
     "id": "post-ch3-1",
     "set": "post",
     "ch": "ch3",
+    "fiche": "ch3-parcours",
     "type": "order",
     "q": "Remettez les étapes du parcours de réhabilitation dans l’ordre.",
     "items": [
@@ -80,6 +85,7 @@
     "id": "post-ch3-2",
     "set": "post",
     "ch": "ch3",
+    "fiche": "ch3-psi",
     "type": "single",
     "stem": "Mme L., 34 ans, place les amitiés tout en bas de son échelle de satisfaction et les signale comme prioritaires. Elle ne voit plus ses amies depuis son hospitalisation.",
     "q": "Quel objectif est le mieux formulé pour son PSI ?",
@@ -96,6 +102,7 @@
     "id": "post-ch3-3",
     "set": "post",
     "ch": "ch3",
+    "fiche": "ch3-psi",
     "type": "multi",
     "q": "Quelles rubriques trouve-t-on pour chaque domaine du PSI ?",
     "options": [
@@ -118,6 +125,7 @@
     "id": "post-ch3-4",
     "set": "post",
     "ch": "ch3",
+    "fiche": "ch3-hospi",
     "type": "single",
     "q": "Une personne hospitalisée depuis trois semaines, désormais stabilisée, vous est adressée. Que faire ?",
     "options": [
@@ -133,6 +141,7 @@
     "id": "post-ch3-5",
     "set": "post",
     "ch": "ch3",
+    "fiche": "ch3-eval",
     "type": "match",
     "q": "Associez chaque professionnel au volet d’évaluation qu’il assure le plus souvent.",
     "pairs": [
@@ -159,6 +168,7 @@
     "id": "post-ch3-6",
     "set": "post",
     "ch": "ch3",
+    "fiche": "ch3-auto",
     "type": "single",
     "q": "Pourquoi proposer une échelle de satisfaction par domaine avant de construire le PSI ?",
     "options": [
@@ -174,6 +184,7 @@
     "id": "ch3-act-1",
     "set": "act",
     "ch": "ch3",
+    "fiche": "ch3-parcours",
     "type": "order",
     "q": "Remettez ces étapes dans l’ordre.",
     "items": [
@@ -190,6 +201,7 @@
     "id": "ch3-act-2",
     "set": "act",
     "ch": "ch3",
+    "fiche": "ch3-auto",
     "type": "match",
     "q": "Associez chaque outil à ce qu’il permet d’explorer.",
     "pairs": [
@@ -223,6 +235,7 @@
     "id": "ch3-act-3",
     "set": "act",
     "ch": "ch3",
+    "fiche": "ch3-psi",
     "type": "single",
     "q": "Lequel de ces objectifs est le mieux formulé ?",
     "options": [

@@ -3,6 +3,7 @@
     "id": "pre-ch8-1",
     "set": "pre",
     "ch": "ch8",
+    "fiche": "ch8-def",
     "type": "single",
     "q": "Quel est le but principal de la remédiation cognitive ?",
     "options": [
@@ -21,6 +22,7 @@
     "id": "pre-ch8-2",
     "set": "pre",
     "ch": "ch8",
+    "fiche": "ch8-transfert",
     "type": "tf",
     "q": "Les progrès obtenus en séance se transfèrent automatiquement à la vie quotidienne.",
     "answer": 1,
@@ -30,6 +32,7 @@
     "id": "pre-ch8-3",
     "set": "pre",
     "ch": "ch8",
+    "fiche": "ch8-techniques",
     "type": "single",
     "q": "Qu’est-ce que l’apprentissage sans erreur ?",
     "options": [
@@ -48,6 +51,7 @@
     "id": "pre-ch8-4",
     "set": "pre",
     "ch": "ch8",
+    "fiche": "ch8-approches",
     "type": "single",
     "q": "Utiliser un agenda avec des alarmes pour ne plus oublier ses rendez-vous relève…",
     "options": [
@@ -63,6 +67,7 @@
     "id": "post-ch8-1",
     "set": "post",
     "ch": "ch8",
+    "fiche": "ch8-ingredients",
     "type": "multi",
     "q": "D’après la grande méta-analyse de 2021, quels éléments sont associés à une meilleure efficacité ?",
     "options": [
@@ -86,6 +91,7 @@
     "id": "post-ch8-2",
     "set": "post",
     "ch": "ch8",
+    "fiche": "ch8-techniques",
     "type": "order",
     "q": "Remettez dans l’ordre la progression de la verbalisation.",
     "items": [
@@ -100,6 +106,7 @@
     "id": "post-ch8-3",
     "set": "post",
     "ch": "ch8",
+    "fiche": "ch8-transfert",
     "type": "single",
     "q": "Qu’est-ce que le « bridging » ?",
     "options": [
@@ -118,6 +125,7 @@
     "id": "post-ch8-4",
     "set": "post",
     "ch": "ch8",
+    "fiche": "ch8-ingredients",
     "type": "single",
     "q": "D’après la méta-analyse de 2011, l’effet sur le fonctionnement est nettement plus important quand…",
     "options": [
@@ -136,6 +144,7 @@
     "id": "post-ch8-5",
     "set": "post",
     "ch": "ch8",
+    "fiche": "ch8-techniques",
     "type": "match",
     "q": "Associez chaque technique à sa description.",
     "pairs": [
@@ -162,6 +171,7 @@
     "id": "post-ch8-6",
     "set": "post",
     "ch": "ch8",
+    "fiche": "ch8-transfert",
     "type": "single",
     "stem": "Mme G. réussit désormais tous les exercices de mémoire en séance, mais continue d’oublier ses rendez-vous.",
     "q": "Que manque-t-il le plus probablement ?",
@@ -181,6 +191,7 @@
     "id": "ch8-act-1",
     "set": "act",
     "ch": "ch8",
+    "fiche": "ch8-techniques",
     "type": "order",
     "q": "Remettez dans l’ordre les étapes de l’entraînement aux auto-instructions.",
     "items": [
@@ -196,6 +207,7 @@
     "id": "ch8-act-2",
     "set": "act",
     "ch": "ch8",
+    "fiche": "ch8-approches",
     "type": "match",
     "q": "Classez chaque mesure.",
     "pairs": [
@@ -228,6 +240,7 @@
     "id": "ch8-act-3",
     "set": "act",
     "ch": "ch8",
+    "fiche": "ch8-techniques",
     "type": "single",
     "q": "Pendant un exercice de catégorisation, M. N. se trompe à chaque essai et s’agace. Que faire ?",
     "options": [

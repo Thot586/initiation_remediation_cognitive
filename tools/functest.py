@@ -230,8 +230,18 @@ async def progression(browser):
 async def recherche(browser):
     page = await page_of(browser)
     await go(page, "index")
+    champ = page.locator(".search input")
+    for nom, ouvrir in (("touche", page.locator(".haut__chercher").click), ("/", lambda: page.keyboard.press("/")), ("Ctrl+K", lambda: page.keyboard.press("Control+k"))):
+        await ouvrir()
+        try:
+            await expect(champ).to_be_focused(timeout=2000)
+            ok(f"recherche ouverte par {nom} : le champ a le focus")
+        except AssertionError:
+            ok(f"recherche ouverte par {nom} : le champ a le focus", False)
+        await page.keyboard.press("Escape")
+        await expect(champ).to_have_count(0)  # la fermeture est enregistrée après l'évènement « close »
     await page.keyboard.press("Control+k")
-    await page.locator(".search input").fill("transinstitutionnalisation")
+    await champ.fill("transinstitutionnalisation")
     await page.locator(".search__hit").first.wait_for()
     await page.keyboard.press("Enter")
     await page.wait_for_url("**/ch*.html*")
@@ -291,6 +301,75 @@ async def quiz(browser):
     ok("mes progrès : évaluation inscrite", (await stored(page))["exam"].get("last") is not None)
 
 
+async def fiche_atteinte(page):
+    """Suit « Revoir la notion dans le cours » : la fiche visée s'ouvre et reçoit le focus."""
+    lien = page.get_by_role("link", name="Revoir la notion dans le cours").first
+    href = await lien.get_attribute("href")
+    fiche = href.partition("#")[2]
+    await lien.click()
+    await page.wait_for_url(f"**/{href}")
+    await ready(page)
+    a_l_ecran = await opened(page, f"#{fiche}")
+    return href, a_l_ecran and await page.evaluate("document.activeElement.id") == fiche
+
+
+async def fiches_et_messages(browser):
+    page = await page_of(browser)
+    await go(page, "ch1")
+    await page.locator("#avant summary").first.click()
+    quiz_depart = page.locator("#avant .quiz").first
+    ok("nom « Quiz de départ »", lisible(await quiz_depart.locator("h3").inner_text()) == "Quiz de départ")
+    await quiz_depart.get_by_role("button", name="Commencer le quiz").click()
+    await quiz_depart.get_by_role("button", name="Je ne sais pas").click()
+    ok("quiz de départ : la notion est « plus bas dans cette page »", "plus bas dans cette page" in lisible(await quiz_depart.locator(".feedback").inner_text()))
+    href, atteinte = await fiche_atteinte(page)
+    ok(f"fiche de la même page ouverte avec le focus ({href})", atteinte)
+
+    await go(page, "ch1")
+    await page.locator("#avant summary").first.click()
+    await finir(page, page.locator("#avant .quiz").first, True)
+    fin = page.locator("#avant .result")
+    ok("fin du quiz de départ : « Lire le chapitre »", await fin.get_by_role("link", name="Lire le chapitre").get_attribute("href") == "ch1.html#cours")
+    ok("fin du quiz de départ : « Revoir mes 4 erreurs »", "Revoir mes 4 erreurs" in lisible(await fin.inner_text()))
+
+    await go(page, "positionnement")
+    bloc = page.locator(".quiz").first
+    await bloc.get_by_role("button", name="Commencer le quiz").click()
+    await bloc.get_by_role("button", name="Je ne sais pas").click()
+    ok("positionnement : la notion est « dans le cours »", "expliquée dans le cours" in lisible(await bloc.locator(".feedback").inner_text()))
+    href, atteinte = await fiche_atteinte(page)
+    ok(f"fiche d’une autre page ouverte avec le focus ({href})", atteinte)
+    await go(page, "positionnement")
+    await finir(page, page.locator(".quiz").first, True)
+    ok("fin du positionnement : comparaison avec l’évaluation finale", "comparé à celui de l’évaluation finale" in lisible(await page.locator(".result").inner_text()))
+
+    await go(page, "bilan1")
+    bilan = page.locator(".quiz").first
+    ok("nom « Bilan des chapitres 1 à 6 »", lisible(await bilan.locator("h3").inner_text()) == "Bilan des chapitres 1 à 6")
+    await finir(page, bilan)
+    fin = page.locator(".result")
+    liens = await fin.locator(".result__chapitres a").evaluate_all("els => els.map(e => e.getAttribute('href'))")
+    texte = lisible(await fin.inner_text())
+    attendu = "Ces chapitres méritent" if len(liens) > 1 else "Ce chapitre mérite"
+    ok(f"fin du bilan : les chapitres à revoir sont nommés ({len(liens)})", bool(liens) and attendu in texte and all(h.endswith(".html#cours") for h in liens))
+
+    await go(page, "final")
+    await page.get_by_role("button", name="Commencer l’évaluation").click()
+    total = int((await page.locator(".exam__bar").inner_text()).split("/")[1].split()[0])
+    await go(page, "index")
+    ok(f"évaluation finale : l’accueil annonce ses {total} questions", f"{total} questions, notées sur 100" in lisible(await page.locator("main").text_content()))
+
+    await go(page, "ch11#outil-erfcs")
+    outil = page.locator("#outil-erfcs")
+    calculer = outil.get_by_role("button", name="Calculer mes totaux")
+    await calculer.click()
+    reponse = lisible(await outil.locator("[aria-live=polite]").inner_text())
+    ok("ERF-CS sans réponse : message et nombre de réponses manquantes", "Répondez d’abord à au moins une question" in reponse and "Il manque 14 réponses" in reponse)
+    await outil.get_by_text("Difficulté présente").first.click()
+    await calculer.click()
+    ok("ERF-CS : fréquence et pénibilité manquantes comptées", "Il manque 2 réponses" in lisible(await outil.locator("[aria-live=polite]").inner_text()))
+
+
 async def pages_annexes(browser):
     page = await page_of(browser)
     await go(page, "ch4")
@@ -337,6 +416,12 @@ async def etroit(browser, pages):
 def statique():
     fautes = [f.name for f in DIST.glob("*.html") if any("src=" not in s.split(">")[0] for s in f.read_text(encoding="utf-8").split("<script")[1:])]
     ok(f"aucun script en ligne dans les pages {fautes or ''}".rstrip(), not fautes)
+    questions = [q for f in (ROOT / "contenu/donnees/questions").glob("*.json") for q in json.loads(f.read_text(encoding="utf-8"))]
+    pages = {ch: (DIST / f"{ch}.html").read_text(encoding="utf-8") for ch in CHAPTERS}
+    perdues = [q["id"] for q in questions if f'id="{q["fiche"]}"' not in pages[q["fiche"].partition("-")[0]]]
+    ok(f"les {len(questions)} questions visent une fiche présente dans sa page {perdues or ''}".rstrip(), not perdues)
+    anciens = [f.name for f in [*DIST.glob("*.html"), *DIST.glob("**/*.js")] if any(n in f.read_text(encoding="utf-8") for n in ("d’amorçage", "Bilan de la partie I"))]
+    ok(f"anciens noms de quiz absents {anciens or ''}".rstrip(), not anciens)
 
 
 async def main():
@@ -353,7 +438,7 @@ async def main():
                 except Exception as e:  # un scénario qui casse ne masque pas les autres
                     ok(f"{label} : {str(e).splitlines()[0]}", False)
 
-        scenarios = (accueil, navigation, volets, ancres, anciennes_adresses, progression, recherche, quiz, pages_annexes)
+        scenarios = (accueil, navigation, volets, ancres, anciennes_adresses, progression, recherche, quiz, fiches_et_messages, pages_annexes)
         await asyncio.gather(
             *(run(f.__name__, f(browser)) for f in scenarios),
             *(run(f"320 px {i}", etroit(browser, PAGES[i::3])) for i in range(3)),

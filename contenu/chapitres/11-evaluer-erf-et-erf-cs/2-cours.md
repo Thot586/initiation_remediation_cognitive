@@ -11,11 +11,13 @@
 Trois regards complémentaires, croisés pour formuler les objectifs avec la personne.
 :::
 
+:::voir-plus[Voir en tableau]
 | Niveau | La question posée | Outils |
 | --- | --- | --- |
 | Performance | Que réussit la personne, en situation de test standardisé, par rapport à une population de référence ? | Bilan neuropsychologique de la neurocognition et de la cognition sociale |
 | Répercussions | Comment les difficultés se manifestent-elles dans sa vie quotidienne ? | ERF, ERF-CS, mises en situation, :sigle[ERC] |
 | Vécu | Qu’est-ce qui la gêne, qu’est-ce qu’elle veut changer, qu’est-ce qui la motive ? | Entretien, auto-questionnaires (par exemple :sigle[ACSo]), échelle de satisfaction du PSI |
+:::
 
 L’:sigle[EPA] recommande d’évaluer la cognition de façon systématique, à toutes les phases du trouble, avec des outils validés, en tenant compte du retentissement fonctionnel[@epaAssess2022].
 ::::
@@ -49,6 +51,7 @@ Un seuil souvent retenu pour parler de déficit est z ≤ −1,65 (environ le 5:
 Une même position s’exprime sur toutes les échelles ; la zone orangée correspond aux 5 % de scores les plus bas.
 :::
 
+:::voir-plus[Voir en tableau]
 | Score z | Percentile | Note standard | Indice composite | Note T |
 | --- | --- | --- | --- | --- |
 | −2 | 2 | 4 | 70 | 30 |
@@ -56,6 +59,7 @@ Une même position s’exprime sur toutes les échelles ; la zone orangée corre
 | −1 | 16 | 7 | 85 | 40 |
 | 0 | 50 | 10 | 100 | 50 |
 | +1 | 84 | 13 | 115 | 60 |
+:::
 
 :::animation{#lire-profil}
 Profil fictif. Le seuil de −1,65 est un repère : ce qui compte, c’est le lien avec les objectifs et le quotidien.
@@ -106,7 +110,7 @@ L’ERF-CS évalue l’impact dans la vie quotidienne des troubles de la cogniti
 Plusieurs questions font appel à plus d’un domaine (par exemple l’item 11 : attributions, théorie de l’esprit et émotions ; l’item 8 : théorie de l’esprit et prosodie). Les résultats s’interprètent donc toujours avec le bilan de cognition sociale[@erfcs].
 :::
 
-L’ERF-CS s’inscrit dans le parcours de remédiation de la cognition sociale décrit par l’équipe lyonnaise, avec des séances de préparation et une psychoéducation spécifique[@franckRCnf]. Vous pouvez vous entraîner à la coter dans l’onglet « S’exercer ».
+L’ERF-CS s’inscrit dans le parcours de remédiation de la cognition sociale décrit par l’équipe lyonnaise, avec des séances de préparation et une psychoéducation spécifique[@franckRCnf]. Vous pouvez vous entraîner à la coter [dans la partie « S’exercer »](ch11#outil-erfcs).
 ::::
 
 ::::accordeon[Autres outils utiles]{#ch11-autres sous-titre="ERC, ACSo, mises en situation"}

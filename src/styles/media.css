@@ -285,7 +285,7 @@ svg.anim__svg.anim__svg--narrow {
 }
 /* Agrandi, le schéma prend la place disponible */
 .figzoom svg.fig-svg.fig-svg--wide {
-  max-width: 64rem;
+  max-width: 80rem;
 }
 
 /* ------------------------------------------------------------------ animations (lecteur) */
@@ -362,17 +362,24 @@ svg.anim__svg.anim__svg--narrow {
   font-style: normal;
   font-weight: 700;
 }
+/* Aucune coupure dans un mot : un nom qui dépasse fait passer aux numéros seuls (Animation.tsx). */
 .anim__seglabel span {
-  hyphens: auto;
-  overflow-wrap: anywhere;
+  min-width: 0;
+  overflow: hidden; /* le temps de la mesure, rien ne pousse la page */
+  overflow-wrap: normal;
+  hyphens: manual;
 }
-@container (max-width: 639.98px) {
-  .anim__seglabel {
-    justify-content: center;
-  }
-  .anim__seglabel span {
-    display: none;
-  }
+.anim__segs[data-court] .anim__seglabel {
+  justify-content: center;
+}
+.anim__segs[data-court] .anim__seglabel span {
+  display: none;
+}
+.anim__etape {
+  margin: -0.5rem 0 1rem;
+  color: var(--encre);
+  font-weight: 700;
+  text-align: center;
 }
 .anim__controls {
   display: flex;

@@ -1,4 +1,4 @@
-import { Card, cardH, fade, prog, r2, Txt, Wire, type Tone } from "../kit";
+import { Card, cardH, fade, net, prog, r2, Txt, Wire, type Tone } from "../kit";
 import type { Scene } from "./types";
 
 /* Chapitre 11 : lire un profil de scores z, avec le seuil de −1,65 et les ressources (profil fictif). */
@@ -24,7 +24,7 @@ function reading(t: number) {
     const deficit = d.z <= -1.65;
     const resource = d.z > -1;
     const tone: Tone = deficit && thr > 0.5 ? "fig3" : resource && res > 0.5 ? "fig1" : "neutre";
-    return { deficit, resource, tone, strong: goal > 0.5 && d.goal, opacity: d.goal ? 1 : 1 - 0.55 * goal };
+    return { deficit, resource, tone, strong: goal > 0.5 && d.goal, opacity: d.goal ? 1 : net(1 - goal) };
   };
   return { s, thr, res, goal, bar };
 }

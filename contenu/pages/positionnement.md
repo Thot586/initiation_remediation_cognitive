@@ -12,12 +12,12 @@ Pour chaque affirmation, indiquez à quel point vous vous sentez capable aujourd
 
 ::auto-evaluation{moment=avant}
 
-## 2. Dix questions sur l’ensemble du module
+## 2. 10 questions sur l’ensemble du module
 
 ::quiz{#pos}
 
 :::accordeon[Pourquoi tester avant d’apprendre ?]{sous-titre="Ce que disent les sciences de l’éducation"}
 Tenter de répondre à une question avant d’avoir appris la réponse améliore la mémorisation ultérieure, même quand la tentative échoue : c’est l’effet de pré-test[@richland2009]. Se tester régulièrement, plutôt que relire, consolide durablement les apprentissages[@roediger2006; @yang2021].
 
-Ces dix questions reviendront dans l’évaluation finale : vous verrez ainsi le chemin parcouru. La page [Comment ce module est conçu](pedagogie) détaille ces choix.
+Ces 10 questions reviendront dans l’évaluation finale : vous verrez ainsi le chemin parcouru. La page [Comment ce module est conçu](pedagogie) détaille ces choix.
 :::

@@ -16,6 +16,22 @@
   .suite,
   .btnrow,
   .needs-js,
+  .ecran,
+  .quiz,
+  .widget--warmup,
+  .anim__dl,
+  .more > summary,
+  .fiche > details > summary,
+  #sources summary,
+  button:not(.term):not(.cite__btn),
+  input,
+  select,
+  textarea,
+  .lx-clou,
+  .q__hint,
+  .chips,
+  .filter-row,
+  .alpha,
   .toast,
   .cite__btn::after {
     display: none !important;
@@ -26,6 +42,16 @@
   }
   summary {
     list-style: none;
+  }
+  .reflect__answer::before {
+    content: "Proposition de réponse";
+    display: block;
+    font-weight: 700;
+  }
+  /* Un volet imprimé montre son contenu, même resté fermé. */
+  details::details-content {
+    display: block;
+    content-visibility: visible;
   }
   summary.lx-touche {
     display: block;
@@ -57,5 +83,13 @@
   }
   a {
     color: var(--encre);
+  }
+  /* Réponses à cocher sur papier : le texte seul, sans cadre. */
+  :is(#lx, .luxe) .lx-choix {
+    min-height: 0;
+    padding: 0.1rem 0;
+    border: 0;
+    background: none !important;
+    box-shadow: none !important;
   }
 }

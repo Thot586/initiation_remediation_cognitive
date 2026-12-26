@@ -44,6 +44,8 @@ interface QuestionBase {
   stem?: string;
   q: string;
   explain: string;
+  /** Fiche du cours qui explique la notion (« ch3-psi ») */
+  fiche: string;
   ref?: string[];
   /** Barème dans l'évaluation finale (1 par défaut) */
   pts?: number;
@@ -70,7 +72,7 @@ export interface QuizBank {
   items: string[];
   mode: "pre" | "post";
   ch?: string;
-  /** Quiz d'amorçage associé, pour calculer le gain */
+  /** Quiz de départ associé, pour calculer le gain */
   pre?: string;
   intro: string;
   next?: string;

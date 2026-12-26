@@ -1,5 +1,6 @@
 // Vérifie le contenu : syntaxe Markdown, plan des chapitres et adaptations (markdown/compile.mjs), forme des données,
-// identifiants (références, sigles, quiz, schémas, animations, liens), images des pièces et tirets cadratins.
+// identifiants (références, sigles, quiz, fiches, schémas, animations, liens), nombres de questions annoncés,
+// images des pièces et tirets cadratins.
 // Usage : node tools/check/content.mjs ; appelé aussi par npm run build.
 import { build } from "esbuild";
 import { mkdir, mkdtemp, readdir, readFile, rm } from "node:fs/promises";
@@ -26,6 +27,44 @@ async function dashes(dir) {
   return found;
 }
 
+/** Fiches du cours où une question peut renvoyer : les volets du plan et les cartes d'outils. */
+function ficheIds(chapters) {
+  const ids = new Set();
+  const cards = (nodes) => {
+    for (const n of nodes) {
+      if (typeof n === "string") continue;
+      if (n.k === "ToolCard") ids.add(n.p.id);
+      if (n.c) cards(n.c);
+    }
+  };
+  for (const { plan } of Object.values(chapters))
+    for (const f of plan.groupes.flatMap((g) => g.fiches)) {
+      if (f.titre) ids.add(f.id);
+      cards(f.corps);
+    }
+  return ids;
+}
+
+/** Les nombres de questions écrits dans les textes suivent les données. */
+async function writtenCounts(dir, { final, pos }) {
+  const written = [
+    ["pages/final.md", /(\d+) questions sur l’ensemble/, final],
+    ["pages/final.md", /les (\d+) questions du test de positionnement/, pos],
+    ["pages/final.md", /(\d+) questions nouvelles/, final - pos],
+    ["accueil.json", /(\d+) questions, notées/, final],
+    ["accueil.json", /(\d+) questions avant de commencer/, pos],
+    ["pages/positionnement.md", /(\d+) questions sur l’ensemble/, pos],
+    ["pages/positionnement.md", /Ces (\d+) questions/, pos]
+  ];
+  const errors = [];
+  for (const [file, pattern, n] of written) {
+    const m = (await readFile(path.join(dir, file), "utf8")).match(pattern);
+    if (!m) errors.push(`contenu/${file} : nombre de questions introuvable (${pattern.source})`);
+    else if (Number(m[1]) !== n) errors.push(`contenu/${file} : « ${m[0]} » au lieu de ${n}`);
+  }
+  return errors;
+}
+
 export async function checkContent() {
   const { content, errors, usage } = compileContent(path.join(root, "contenu"));
   for (const [id, { plan }] of Object.entries(content.chapters)) {
@@ -46,9 +85,11 @@ export async function checkContent() {
     plugins: [esbuildContent(root)],
     logLevel: "error"
   });
-  const { ids, dataErrors } = createRequire(import.meta.url)(out);
+  const { ids, fiches, counts, dataErrors } = createRequire(import.meta.url)(out);
   await rm(tmp, { recursive: true, force: true });
-  errors.push(...dataErrors, ...(await dashes(path.join(root, "contenu"))));
+  errors.push(...dataErrors, ...(await dashes(path.join(root, "contenu"))), ...(await writtenCounts(path.join(root, "contenu"), counts)));
+  const known = ficheIds(content.chapters);
+  for (const { question, fiche } of fiches) if (fiche && !known.has(fiche)) errors.push(`questions : ${question} : fiche inconnue : ${fiche}`);
   const has = (list) => new Set(list);
   const refs = has(ids.refs), terms = has(ids.terms), quizzes = has(ids.quizzes), questions = has(ids.questions);
   const scenarios = has(ids.scenarios), figures = has(ids.figures), animations = has(ids.animations), routes = has(ids.routes);

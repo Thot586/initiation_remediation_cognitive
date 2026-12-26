@@ -32,7 +32,7 @@ export function checkData(): string[] {
 
   unique("questions", allQuestions);
   for (const q of allQuestions) {
-    need("questions", q.id, q, ["set", "ch", "q", "explain"]);
+    need("questions", q.id, q, ["set", "ch", "fiche", "q", "explain"]);
     check(!!chapterById[q.ch], `questions : ${q.id} : chapitre inconnu : ${q.ch}`);
     for (const r of q.ref ?? []) check(!!refs[r], `questions : ${q.id} : référence inconnue : ${r}`);
     const ok =

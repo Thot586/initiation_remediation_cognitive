@@ -3,6 +3,7 @@
     "id": "pre-ch7-1",
     "set": "pre",
     "ch": "ch7",
+    "fiche": "ch7-freq",
     "type": "single",
     "q": "Quelle proportion des personnes vivant avec une schizophrénie présente des troubles cognitifs ?",
     "options": [
@@ -21,6 +22,7 @@
     "id": "pre-ch7-2",
     "set": "pre",
     "ch": "ch7",
+    "fiche": "ch7-freq",
     "type": "tf",
     "q": "Les troubles cognitifs sont déjà présents lors d’un premier épisode psychotique.",
     "answer": 0,
@@ -33,6 +35,7 @@
     "id": "pre-ch7-3",
     "set": "pre",
     "ch": "ch7",
+    "fiche": "ch7-cs",
     "type": "multi",
     "q": "Lesquelles de ces capacités relèvent de la cognition sociale ?",
     "options": [
@@ -56,6 +59,7 @@
     "id": "pre-ch7-4",
     "set": "pre",
     "ch": "ch7",
+    "fiche": "ch7-aggrav",
     "type": "single",
     "q": "Quel facteur médicamenteux est associé à de moins bonnes performances cognitives ?",
     "options": [
@@ -75,6 +79,7 @@
     "id": "post-ch7-1",
     "set": "post",
     "ch": "ch7",
+    "fiche": "ch7-neuro",
     "type": "match",
     "q": "Associez chaque difficulté à la fonction principalement en cause.",
     "pairs": [
@@ -105,6 +110,7 @@
     "id": "post-ch7-2",
     "set": "post",
     "ch": "ch7",
+    "fiche": "ch7-freq",
     "type": "single",
     "q": "Quelle est l’ampleur moyenne des troubles cognitifs dans la schizophrénie par rapport à la population générale ?",
     "options": [
@@ -123,6 +129,7 @@
     "id": "post-ch7-3",
     "set": "post",
     "ch": "ch7",
+    "fiche": "ch7-freq",
     "type": "tf",
     "q": "Toutes les personnes vivant avec une schizophrénie ont des performances cognitives inférieures à la norme.",
     "answer": 1,
@@ -135,6 +142,7 @@
     "id": "post-ch7-4",
     "set": "post",
     "ch": "ch7",
+    "fiche": "ch7-impact",
     "type": "single",
     "q": "Qu’ont montré les travaux de Green dès 1996 ?",
     "options": [
@@ -154,6 +162,7 @@
     "id": "post-ch7-5",
     "set": "post",
     "ch": "ch7",
+    "fiche": "ch7-aggrav",
     "type": "multi",
     "q": "Que recommande l’EPA pour limiter l’impact des troubles cognitifs ?",
     "options": [
@@ -177,6 +186,7 @@
     "id": "post-ch7-6",
     "set": "post",
     "ch": "ch7",
+    "fiche": "ch7-plainte",
     "type": "single",
     "stem": "M. P. dit n’avoir « aucun problème de mémoire ». Son infirmière remarque qu’il oublie la moitié de ses rendez-vous et répète souvent les mêmes questions.",
     "q": "Que conclure ?",
@@ -196,6 +206,7 @@
     "id": "ch7-act-1",
     "set": "act",
     "ch": "ch7",
+    "fiche": "ch7-neuro",
     "type": "match",
     "q": "Associez chaque situation à la fonction principalement en cause.",
     "pairs": [
@@ -222,6 +233,7 @@
     "id": "ch7-act-2",
     "set": "act",
     "ch": "ch7",
+    "fiche": "ch7-autres",
     "type": "single",
     "q": "Une personne vivant avec un trouble bipolaire, en dehors de tout épisode, se plaint de difficultés de concentration au travail. Que lui dire ?",
     "options": [

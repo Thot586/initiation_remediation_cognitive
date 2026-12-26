@@ -11,7 +11,7 @@ Chaque chapitre annonce des objectifs formulés avec des verbes d’action (déc
 :::
 
 :::accordeon[Des quiz avant, pendant et après]{sous-titre="Pré-tests et pratique de récupération"}
-Le quiz d’amorçage exploite l’effet de pré-test : chercher une réponse avant le cours, même sans la trouver, améliore l’apprentissage qui suit[@richland2009]. Les quiz de fin de chapitre reprennent ces questions, mêlées à de nouvelles : se tester consolide la mémoire bien mieux que relire[@roediger2006], y compris en formation médicale[@larsen2008] et en situation réelle d’enseignement[@yang2021]. La comparaison avant et après vous montre votre progression sur les mêmes questions.
+Le quiz de départ exploite l’effet de pré-test : chercher une réponse avant le cours, même sans la trouver, améliore l’apprentissage qui suit[@richland2009]. Les quiz de fin de chapitre reprennent ces questions, mêlées à de nouvelles : se tester consolide la mémoire bien mieux que relire[@roediger2006], y compris en formation médicale[@larsen2008] et en situation réelle d’enseignement[@yang2021]. La comparaison avant et après vous montre votre progression sur les mêmes questions.
 :::
 
 :::accordeon[Des retours qui expliquent]{sous-titre="Feedback élaboré et calibration de la certitude"}
@@ -19,7 +19,7 @@ Chaque réponse est suivie d’une explication et d’un lien vers la notion du 
 :::
 
 :::accordeon[Espacer et mélanger]{sous-titre="Révisions espacées et entrelacement"}
-Les révisions espacées reprennent les notions à intervalles croissants[@cepeda2006]. Le bilan de la partie I et l’évaluation finale mélangent les chapitres : cet entrelacement aide à reconnaître la notion en jeu dans une situation nouvelle[@kornell2008]. Pratique de récupération et pratique espacée sont les deux techniques jugées les plus utiles par une grande revue de la littérature[@dunlosky2013].
+Les révisions espacées reprennent les notions à intervalles croissants[@cepeda2006]. Le bilan des chapitres 1 à 6 et l’évaluation finale mélangent les chapitres : cet entrelacement aide à reconnaître la notion en jeu dans une situation nouvelle[@kornell2008]. Pratique de récupération et pratique espacée sont les deux techniques jugées les plus utiles par une grande revue de la littérature[@dunlosky2013].
 :::
 
 :::accordeon[Ne pas surcharger]{sous-titre="Charge cognitive, segmentation, double codage"}

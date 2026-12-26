@@ -1,4 +1,4 @@
-import { fade, r2, Txt } from "../kit";
+import { fade, net, r2, Txt } from "../kit";
 import type { Scene } from "./types";
 
 /* Chapitre 6 : réduction linéaire ou proportionnelle (hyperbolique), et ce que chaque palier retire aux récepteurs. */
@@ -45,7 +45,7 @@ function Legend({ narrow, showP }: { narrow: boolean; showP: boolean }) {
       <Txt x={34} y={y + 6} anchor="start">
         {narrow ? "10 % de la dose de départ" : "à chaque palier, −10 % de la dose de départ"}
       </Txt>
-      <g opacity={showP ? 1 : 0.35}>
+      <g opacity={net(showP ? 1 : 0)}>
         <line x1={0} y1={y + pas} x2={24} y2={y + pas} className="f-courbe ton-fig4" />
         <Txt x={34} y={y + pas + 6} anchor="start">
           {narrow ? "25 % de la dose en cours" : "à chaque palier, −25 % de la dose en cours"}

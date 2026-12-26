@@ -26,6 +26,8 @@ export const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 export const prog = (t: number, start: number, dur = 0.6) => clamp01((t - start) / dur);
 /** Accélération puis décélération douces. */
 export const ease = (p: number) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+/** Netteté d'un élément mis en retrait pendant la lecture (0) ou non (1) : à 0,85, son texte reste à 4,5:1. */
+export const net = (p: number) => 0.85 + 0.15 * p;
 /** Apparition (0 → 1) à partir de `start` ; ce qui est là dès le départ l'est dès la première image. */
 export const fade = (t: number, start: number, dur = 0.6) => (start <= 0 ? 1 : ease(prog(t, start, dur)));
 export const lerp = (a: number, b: number, p: number) => a + (b - a) * p;

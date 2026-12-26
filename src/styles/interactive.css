@@ -284,6 +284,7 @@
   font-size: var(--corps-petit);
 }
 .feedback__more > a,
+.result__chapitres a,
 .kpi__next a,
 .progress .db__label a {
   display: inline-flex;

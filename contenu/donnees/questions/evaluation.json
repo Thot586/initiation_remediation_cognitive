@@ -3,6 +3,7 @@
     "id": "pos-x-1",
     "set": "pos",
     "ch": "ch1",
+    "fiche": "ch1-defs",
     "type": "single",
     "q": "La réhabilitation psychosociale vise avant tout à…",
     "options": [
@@ -21,6 +22,7 @@
     "id": "pos-x-2",
     "set": "pos",
     "ch": "ch2",
+    "fiche": "ch2-clinpers",
     "type": "single",
     "q": "Le rétablissement personnel…",
     "options": [
@@ -40,6 +42,7 @@
     "id": "pos-x-3",
     "set": "pos",
     "ch": "ch3",
+    "fiche": "ch3-psi",
     "type": "single",
     "q": "Dans un plan de suivi individualisé, les objectifs sont…",
     "options": [
@@ -55,6 +58,7 @@
     "id": "pos-x-4",
     "set": "pos",
     "ch": "ch4",
+    "fiche": "ch4-emploi-accompagne",
     "type": "single",
     "q": "L’emploi accompagné de type IPS repose sur le principe suivant :",
     "options": [
@@ -73,6 +77,7 @@
     "id": "pos-x-5",
     "set": "pos",
     "ch": "ch5",
+    "fiche": "ch5-auto",
     "type": "single",
     "q": "L’effet « à quoi bon » décrit…",
     "options": [
@@ -91,6 +96,7 @@
     "id": "pos-x-6",
     "set": "pos",
     "ch": "ch7",
+    "fiche": "ch7-impact",
     "type": "single",
     "q": "Dans la schizophrénie, les troubles cognitifs…",
     "options": [
@@ -110,6 +116,7 @@
     "id": "pos-x-7",
     "set": "pos",
     "ch": "ch8",
+    "fiche": "ch8-ingredients",
     "type": "multi",
     "q": "Quels sont les ingrédients essentiels de la remédiation cognitive selon le consensus d’experts ?",
     "options": [
@@ -135,6 +142,7 @@
     "id": "pos-x-8",
     "set": "pos",
     "ch": "ch9",
+    "fiche": "ch9-cs",
     "type": "single",
     "q": "Gaïa, RC2S et ToMRemed sont des programmes qui ciblent principalement…",
     "options": [
@@ -155,6 +163,7 @@
     "id": "pos-x-9",
     "set": "pos",
     "ch": "ch10",
+    "fiche": "ch10-conditions",
     "type": "single",
     "q": "Selon les méta-analyses, l’effet de la remédiation cognitive sur le fonctionnement est plus important…",
     "options": [
@@ -174,6 +183,7 @@
     "id": "pos-x-10",
     "set": "pos",
     "ch": "ch11",
+    "fiche": "ch11-erfcs",
     "type": "single",
     "q": "L’ERF-CS sert à…",
     "options": [
@@ -192,6 +202,7 @@
     "id": "bilan-x-1",
     "set": "bilan",
     "ch": "ch2",
+    "fiche": "ch2-posture",
     "type": "single",
     "stem": "Mme J., 42 ans, vous dit : « Mon rêve, ce serait de reprendre la couture. Mais je n’ai plus de machine, et je n’y arrive plus. »",
     "q": "Quelle est la meilleure façon de poursuivre ?",
@@ -208,6 +219,7 @@
     "id": "bilan-x-2",
     "set": "bilan",
     "ch": "ch4",
+    "fiche": "ch4-emploi-accompagne",
     "type": "multi",
     "stem": "M. O., 30 ans, sans emploi depuis trois ans, veut travailler dans la restauration. Il oublie souvent ce qu’on lui demande.",
     "q": "Quels soins proposer ?",
@@ -231,6 +243,7 @@
     "id": "bilan-x-3",
     "set": "bilan",
     "ch": "ch5",
+    "fiche": "ch5-auto",
     "type": "single",
     "stem": "M. W. vient d’être embauché : « Je ne veux surtout pas que mon employeur sache ; il me prendrait pour un fou. »",
     "q": "Quelle notion reconnaissez-vous, et comment l’aider ?",
@@ -250,6 +263,7 @@
     "id": "bilan-x-4",
     "set": "bilan",
     "ch": "ch1",
+    "fiche": "ch1-defs",
     "type": "single",
     "q": "Un collègue affirme : « La réhabilitation, c’est le service d’en face. » Que lui répondre ?",
     "options": [
@@ -265,6 +279,7 @@
     "id": "bilan-x-5",
     "set": "bilan",
     "ch": "ch3",
+    "fiche": "ch3-parcours",
     "type": "match",
     "q": "Associez chaque moment à l’étape du parcours qu’il illustre.",
     "pairs": [
@@ -291,6 +306,7 @@
     "id": "bilan-x-6",
     "set": "bilan",
     "ch": "ch4",
+    "fiche": "ch4-proches",
     "type": "single",
     "q": "Une famille épuisée demande de l’aide, et la personne est d’accord. Quelle information pouvez-vous leur donner ?",
     "options": [
@@ -310,6 +326,7 @@
     "id": "bilan-x-7",
     "set": "bilan",
     "ch": "ch2",
+    "fiche": "ch2-interets",
     "type": "single",
     "q": "Après une hospitalisation sans consentement, que proposer pour la suite ?",
     "options": [
@@ -329,6 +346,7 @@
     "id": "bilan-x-8",
     "set": "bilan",
     "ch": "ch5",
+    "fiche": "ch5-handicap",
     "type": "single",
     "q": "Quel modèle décrit le handicap comme le résultat d’une interaction entre la personne et son environnement ?",
     "options": [
@@ -348,6 +366,7 @@
     "id": "final-x-1",
     "set": "final",
     "ch": "ch1",
+    "fiche": "ch1-frise",
     "type": "single",
     "q": "Quelle affirmation sur la politique de secteur est juste ?",
     "options": [
@@ -367,6 +386,7 @@
     "id": "final-x-2",
     "set": "final",
     "ch": "ch1",
+    "fiche": "ch1-cadre",
     "type": "single",
     "q": "Que prévoit l’instruction du 16 janvier 2019 ?",
     "options": [
@@ -385,6 +405,7 @@
     "id": "final-x-3",
     "set": "final",
     "ch": "ch2",
+    "fiche": "ch2-interets",
     "type": "single",
     "q": "Laquelle de ces interventions figure parmi les dix pratiques soutenant le rétablissement recensées par Slade et ses collègues ?",
     "options": [
@@ -403,6 +424,7 @@
     "id": "final-x-4",
     "set": "final",
     "ch": "ch2",
+    "fiche": "ch2-etapes",
     "type": "tf",
     "q": "Le modèle d’Andresen décrit un rétablissement linéaire, sans retour en arrière.",
     "answer": 1,
@@ -415,6 +437,7 @@
     "id": "final-x-5",
     "set": "final",
     "ch": "ch2",
+    "fiche": "ch2-chime",
     "type": "multi",
     "stem": "M. E., 50 ans, très isolé, a des symptômes persistants. Il dit : « Je ne sers plus à rien. »",
     "q": "Quels leviers sont cohérents avec le modèle CHIME ?",
@@ -440,6 +463,7 @@
     "id": "final-x-6",
     "set": "final",
     "ch": "ch3",
+    "fiche": "ch3-restitution",
     "type": "single",
     "q": "Lors d’une restitution, quelle formulation est la plus adaptée ?",
     "options": [
@@ -455,6 +479,7 @@
     "id": "final-x-7",
     "set": "final",
     "ch": "ch3",
+    "fiche": "ch3-pieges",
     "type": "multi",
     "q": "Quels pièges éviter dans la construction du PSI ?",
     "options": [
@@ -474,6 +499,7 @@
     "id": "final-x-8",
     "set": "final",
     "ch": "ch3",
+    "fiche": "ch3-psi",
     "type": "single",
     "stem": "Mme N., 33 ans, place les loisirs tout en bas de son échelle de satisfaction et les signale comme prioritaires. Elle adorait nager mais ne va plus à la piscine depuis qu’elle a pris du poids.",
     "q": "Quelle proposition pour son PSI est la plus cohérente ?",
@@ -491,6 +517,7 @@
     "id": "final-x-9",
     "set": "final",
     "ch": "ch4",
+    "fiche": "ch4-emploi-accompagne",
     "type": "single",
     "q": "Quel principe ne fait pas partie de l’IPS ?",
     "options": [
@@ -509,6 +536,7 @@
     "id": "final-x-10",
     "set": "final",
     "ch": "ch4",
+    "fiche": "ch4-logement-dabord",
     "type": "single",
     "q": "Quel résultat a montré l’essai français « Un chez-soi d’abord » ?",
     "options": [
@@ -527,6 +555,7 @@
     "id": "final-x-11",
     "set": "final",
     "ch": "ch4",
+    "fiche": "ch4-anticipation",
     "type": "single",
     "stem": "M. R., 41 ans, a été hospitalisé trois fois sans son consentement en deux ans. Il dit : « Je voudrais que ça ne se reproduise plus comme ça. »",
     "q": "Que lui proposer ?",
@@ -547,6 +576,7 @@
     "id": "final-x-12",
     "set": "final",
     "ch": "ch5",
+    "fiche": "ch5-insight",
     "type": "single",
     "q": "Quelle affirmation sur l’insight est juste ?",
     "options": [
@@ -562,6 +592,7 @@
     "id": "final-x-13",
     "set": "final",
     "ch": "ch5",
+    "fiche": "ch5-handicap",
     "type": "single",
     "q": "Quelles structures, créées par la loi de 2005, sont des associations d’entraide entre pairs ?",
     "options": [
@@ -581,6 +612,7 @@
     "id": "final-x-14",
     "set": "final",
     "ch": "ch7",
+    "fiche": "ch7-cs",
     "type": "single",
     "q": "Lequel de ces domaines appartient à la cognition sociale ?",
     "options": [
@@ -599,6 +631,7 @@
     "id": "final-x-15",
     "set": "final",
     "ch": "ch7",
+    "fiche": "ch7-freq",
     "type": "single",
     "q": "En moyenne, comment se situe le QI prémorbide des personnes qui développeront une schizophrénie ?",
     "options": [
@@ -617,6 +650,7 @@
     "id": "final-x-16",
     "set": "final",
     "ch": "ch7",
+    "fiche": "ch7-aggrav",
     "type": "multi",
     "stem": "M. V., 38 ans, prend depuis dix ans un correcteur anticholinergique, sans effets extrapyramidaux actuellement, et une benzodiazépine le soir. Il se plaint de sa mémoire.",
     "q": "Que proposer ?",
@@ -642,6 +676,7 @@
     "id": "final-x-17",
     "set": "final",
     "ch": "ch8",
+    "fiche": "ch8-def",
     "type": "single",
     "q": "Quelle définition correspond au consensus d’experts ?",
     "options": [
@@ -660,6 +695,7 @@
     "id": "final-x-18",
     "set": "final",
     "ch": "ch8",
+    "fiche": "ch8-techniques",
     "type": "single",
     "q": "Pourquoi l’apprentissage sans erreur est-il particulièrement utile quand la mémoire est fragile ?",
     "options": [
@@ -678,6 +714,7 @@
     "id": "final-x-19",
     "set": "final",
     "ch": "ch8",
+    "fiche": "ch8-techniques",
     "type": "single",
     "stem": "Pendant un exercice, M. L. réussit grâce à vos indices. Il dit : « Je n’y serais jamais arrivé seul. »",
     "q": "Quelle suite donner ?",
@@ -695,6 +732,7 @@
     "id": "final-x-20",
     "set": "final",
     "ch": "ch9",
+    "fiche": "ch9-cs",
     "type": "single",
     "q": "Quel programme fait aider un personnage dans des situations sociales simulées ?",
     "options": [
@@ -713,6 +751,7 @@
     "id": "final-x-21",
     "set": "final",
     "ch": "ch9",
+    "fiche": "ch9-panorama",
     "type": "single",
     "q": "Quelle est la particularité de NEAR ?",
     "options": [
@@ -731,6 +770,7 @@
     "id": "final-x-22",
     "set": "final",
     "ch": "ch9",
+    "fiche": "ch9-choisir",
     "type": "single",
     "stem": "M. T., 26 ans : attention et vitesse de traitement très altérées, cognition sociale dans la norme. Il veut reprendre une formation en comptabilité et préfère un suivi individuel.",
     "q": "Quel programme proposer ?",
@@ -751,6 +791,7 @@
     "id": "final-x-23",
     "set": "final",
     "ch": "ch10",
+    "fiche": "ch10-meta",
     "type": "single",
     "q": "Quelle instance recommande la remédiation cognitive pour les troubles cognitifs de la schizophrénie ?",
     "options": [
@@ -769,6 +810,7 @@
     "id": "final-x-24",
     "set": "final",
     "ch": "ch10",
+    "fiche": "ch10-meta",
     "type": "single",
     "q": "Qu’a montré la méta-analyse de Lejeune et al. (2021) au sujet de la dose de médicament ?",
     "options": [
@@ -787,6 +829,7 @@
     "id": "final-x-25",
     "set": "final",
     "ch": "ch10",
+    "fiche": "ch10-limites",
     "type": "single",
     "stem": "Un cadre de santé vous dit : « La remédiation, c’est 0,2 d’effet. Ça ne vaut pas le coup. »",
     "q": "Quel argument est le plus juste ?",
@@ -808,6 +851,7 @@
     "id": "final-x-26",
     "set": "final",
     "ch": "ch11",
+    "fiche": "ch11-erfcs",
     "type": "single",
     "q": "À l’ERF-CS, comment se cote la fréquence d’une difficulté ?",
     "options": [
@@ -826,6 +870,7 @@
     "id": "final-x-27",
     "set": "final",
     "ch": "ch11",
+    "fiche": "ch11-erf",
     "type": "single",
     "q": "Par quelle question se conclut l’ERF de Vianin ?",
     "options": [
@@ -844,6 +889,7 @@
     "id": "final-x-28",
     "set": "final",
     "ch": "ch11",
+    "fiche": "ch11-objectifs",
     "type": "single",
     "stem": "ERF-CS de Mme H. : items 1, 2 et 4 positifs (fréquence 4, pénibilité 5), tous les autres négatifs. Le bilan montre un déficit de reconnaissance des émotions faciales.",
     "q": "Que proposer ?",
@@ -865,6 +911,7 @@
     "id": "final-x-29",
     "set": "final",
     "ch": "ch12",
+    "fiche": "ch12-seance",
     "type": "single",
     "q": "Quelle est la durée indicative d’une séance de remédiation ?",
     "options": [
@@ -881,6 +928,7 @@
     "id": "final-x-30",
     "set": "final",
     "ch": "ch12",
+    "fiche": "ch8-transfert",
     "type": "multi",
     "stem": "Mme C. a terminé un programme. Ses tests se sont améliorés, mais elle dit que « rien n’a changé » au quotidien.",
     "q": "Que faire ?",

@@ -3,6 +3,7 @@
     "id": "pre-ch1-1",
     "set": "pre",
     "ch": "ch1",
+    "fiche": "ch1-frise",
     "type": "single",
     "q": "Quelle loi a prévu un asile par département et organisé les placements sans consentement ?",
     "options": [
@@ -18,6 +19,7 @@
     "id": "pre-ch1-2",
     "set": "pre",
     "ch": "ch1",
+    "fiche": "ch1-frise",
     "type": "tf",
     "q": "La politique de secteur consiste à confier à une même équipe le suivi de la population d’une zone géographique, à l’hôpital comme dans la cité.",
     "answer": 0,
@@ -30,6 +32,7 @@
     "id": "pre-ch1-3",
     "set": "pre",
     "ch": "ch1",
+    "fiche": "ch1-desinst",
     "type": "single",
     "q": "D’où vient le sens actuel du mot « rétablissement » en santé mentale ?",
     "options": [
@@ -49,6 +52,7 @@
     "id": "pre-ch1-4",
     "set": "pre",
     "ch": "ch1",
+    "fiche": "ch1-cadre",
     "type": "single",
     "q": "Quel texte organise, depuis 2019, le développement des soins de réhabilitation psychosociale dans chaque région ?",
     "options": [
@@ -67,6 +71,7 @@
     "id": "post-ch1-1",
     "set": "post",
     "ch": "ch1",
+    "fiche": "ch1-escalier",
     "type": "order",
     "q": "Remettez les objectifs du soin dans l’ordre où ils se sont ajoutés au fil de l’histoire.",
     "items": [
@@ -82,6 +87,7 @@
     "id": "post-ch1-2",
     "set": "post",
     "ch": "ch1",
+    "fiche": "ch1-defs",
     "type": "multi",
     "q": "Parmi ces affirmations sur la réhabilitation psychosociale, lesquelles sont justes ?",
     "options": [
@@ -106,6 +112,7 @@
     "id": "post-ch1-3",
     "set": "post",
     "ch": "ch1",
+    "fiche": "ch1-desinst",
     "type": "single",
     "stem": "Dans un pays, on ferme en quelques années la moitié des lits de psychiatrie sans créer de nouvelles équipes dans la cité. On observe ensuite davantage de personnes vivant avec un trouble psychique sévère à la rue et en prison.",
     "q": "Comment appelle-t-on ce déplacement ?",
@@ -125,6 +132,7 @@
     "id": "post-ch1-4",
     "set": "post",
     "ch": "ch1",
+    "fiche": "ch1-frise",
     "type": "match",
     "q": "Associez chaque date à l’événement correspondant.",
     "pairs": [
@@ -151,6 +159,7 @@
     "id": "post-ch1-5",
     "set": "post",
     "ch": "ch1",
+    "fiche": "ch1-defs",
     "type": "tf",
     "q": "Le rétablissement personnel suppose que les symptômes aient disparu.",
     "answer": 1,
@@ -164,6 +173,7 @@
     "id": "post-ch1-6",
     "set": "post",
     "ch": "ch1",
+    "fiche": "ch1-cadre",
     "type": "single",
     "q": "Laquelle de ces priorités fait partie des six priorités des projets territoriaux de santé mentale ?",
     "options": [
@@ -182,6 +192,7 @@
     "id": "ch1-act-1",
     "set": "act",
     "ch": "ch1",
+    "fiche": "ch1-frise",
     "type": "order",
     "q": "Remettez ces événements dans l’ordre chronologique.",
     "items": [
@@ -197,6 +208,7 @@
     "id": "ch1-act-2",
     "set": "act",
     "ch": "ch1",
+    "fiche": "ch1-cadre",
     "type": "match",
     "q": "Associez chaque texte à ce qu’il apporte.",
     "pairs": [
@@ -229,6 +241,7 @@
     "id": "ch1-act-3",
     "set": "act",
     "ch": "ch1",
+    "fiche": "ch1-desinst",
     "type": "single",
     "stem": "M. B., 42 ans, hospitalisé depuis huit ans, a « perdu l’habitude » de faire ses courses, de gérer son argent et de prendre les transports. L’équipe attribue ces difficultés aux symptômes négatifs.",
     "q": "Quelle hypothèse complémentaire l’histoire de la psychiatrie invite-t-elle à envisager ?",

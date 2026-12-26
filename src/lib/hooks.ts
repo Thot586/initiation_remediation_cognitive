@@ -14,6 +14,14 @@ export function useMediaQuery(query: string) {
 
 export const useReducedMotion = () => useMediaQuery("(prefers-reduced-motion: reduce)");
 
+/** Faux dans la page écrite d'avance, vrai dès que les scripts tournent : ce qui demande un clic n'apparaît qu'alors. */
+export const useJs = () =>
+  useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
+
 /** Horloge qui avance chaque seconde tant que `active` est vrai. */
 export function useNow(active: boolean, every = 1000) {
   const [now, setNow] = useState(() => Date.now());

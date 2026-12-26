@@ -54,7 +54,7 @@ export function GlossaryHost() {
   const letters = Array.from(new Set(shown.map(lettre)));
   return (
     <div className="library">
-      <Filtre id="gloss-q" label={`Chercher parmi les ${keys.length} sigles`} value={q} onChange={setQ} placeholder="Par exemple : PSI, emploi, cognition" />
+      <Filtre id="gloss-q" label={`Chercher parmi les ${keys.length} sigles`} value={q} onChange={setQ} placeholder="Exemple : PSI" />
       <p className="small" role="status">
         {query ? `${shown.length} sigle${shown.length > 1 ? "s" : ""} trouvé${shown.length > 1 ? "s" : ""}.` : ""}
       </p>
@@ -120,7 +120,7 @@ export function BibliographyHost() {
             <h2>{l}</h2>
             <ul className="reflist">
               {liste.map((id) => (
-                <li key={id}>
+                <li key={id} id={`ref-${id}`}>
                   <RefCard id={id} />
                 </li>
               ))}

@@ -1,5 +1,5 @@
 import { normalCdf } from "../../lib/stats";
-import { Card, curvePath, ease, lerp, normalPdf, prog, Txt } from "../kit";
+import { Card, curvePath, ease, lerp, net, normalPdf, prog, Txt } from "../kit";
 import { stepIndex, type Scene } from "./types";
 
 /* Chapitre 10 : ce que veut dire une taille d'effet, avec la probabilité de supériorité Φ(d / √2). */
@@ -41,7 +41,7 @@ function Marks({ t, x, y, w, h, gap }: { t: number; x: number; y: number; w: num
   return (
     <>
       {MARKS.map((m, i) => (
-        <Card key={m.name} x={x + i * (w + gap)} y={y} w={w} h={h} tone={cur >= m.step ? "fig1" : "neutre"} variant={cur === m.step ? "plein" : cur > m.step ? "pale" : "contour"} titleSize={17} title={[`${m.name} ${fr(m.d)}`]} opacity={cur >= m.step ? 1 : 0.6} />
+        <Card key={m.name} x={x + i * (w + gap)} y={y} w={w} h={h} tone={cur >= m.step ? "fig1" : "neutre"} variant={cur === m.step ? "plein" : cur > m.step ? "pale" : "contour"} titleSize={17} title={[`${m.name} ${fr(m.d)}`]} opacity={net(cur >= m.step ? 1 : 0)} />
       ))}
     </>
   );

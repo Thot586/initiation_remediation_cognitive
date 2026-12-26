@@ -23,12 +23,14 @@ Faire varier la taille d’effet pour voir ce qu’elle signifie :
 ::::accordeon[Les grandes méta-analyses]{#ch10-meta sous-titre="Neurocognition, cognition sociale, biais, symptômes négatifs"}
 ### Remédiation de la neurocognition
 
+:::voir-plus[Voir en tableau]
 | Méta-analyse | Données | Cognition | Fonctionnement | À noter |
 | --- | --- | --- | --- | --- |
 | McGurk et al., 2007[@mcgurk2007] | 26 essais, 1 151 participants | 0,41 | 0,36 | Symptômes 0,28 ; effet sur le fonctionnement plus fort avec la réhabilitation |
 | Wykes et al., 2011[@wykes2011] | 40 études, 2 104 participants | 0,45 | 0,42 | Effets durables ; effet sur les symptômes faible et non maintenu ; rigueur méthodologique sans influence |
 | Vita et al., 2021[@vita2021] | 130 études, 8 851 participants | 0,29 | 0,22 | Thérapeute actif, stratégies et intégration à la réhabilitation améliorent l’effet |
 | Lejeune et al., 2021[@lejeune2021] | 73 essais, 4 594 participants | 0,19 à 0,33 | 0,21 | Groupes de liens avec le quotidien bénéfiques ; âge, sexe, symptômes et dose de médicament ne sont pas des freins |
+:::
 
 :::figure{#meta-neurocognition}
 Les quatre méta-analyses du tableau : des effets petits à moyens, un peu plus nets sur la cognition que sur le fonctionnement.

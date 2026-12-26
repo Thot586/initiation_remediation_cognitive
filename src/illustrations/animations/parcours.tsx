@@ -1,4 +1,4 @@
-import { Card, cardH, fade, Num, prog, Txt, Wire, type Pt, type Tone, type Variant } from "../kit";
+import { Card, cardH, fade, Num, net, prog, Txt, Wire, type Pt, type Tone, type Variant } from "../kit";
 import { stepIndex, type Scene } from "./types";
 
 /*
@@ -20,7 +20,7 @@ function state(t: number, k: number) {
   const cur = stepIndex(parcours, t);
   const tone: Tone = k <= cur ? "fig1" : "neutre";
   const variant: Variant = k === cur ? "plein" : k < cur ? "pale" : "contour";
-  return { tone, variant, off: k > cur, opacity: 0.45 + 0.55 * fade(t, parcours.steps[k].at, 0.7) };
+  return { tone, variant, off: k > cur, opacity: net(fade(t, parcours.steps[k].at, 0.7)) };
 }
 
 function Node({ t, k, x, y, w }: { t: number; k: number; x: number; y: number; w: number }) {

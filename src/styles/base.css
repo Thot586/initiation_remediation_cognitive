@@ -42,7 +42,10 @@ h4 {
   text-wrap: balance;
 }
 h1 {
-  font-size: var(--corps-1);
+  /* Avec un texte très grand à 360 px, le titre se resserre pour ne pas couper un mot. */
+  font-size: clamp(var(--corps-2), 11vw, var(--corps-1));
+  hyphens: auto;
+  overflow-wrap: break-word;
 }
 h2 {
   font-size: var(--corps-2);
@@ -145,6 +148,18 @@ sub {
   height: 1.15em;
 }
 /* Sans JavaScript, ce qui en a besoin ne s'affiche pas. */
+/* Sans JavaScript : les commandes sans effet disparaissent, les énoncés et les choix restent en texte. */
+html:not(.js) :is(.quiz, .qcard, .widget, .exam-intro, .review, .self) :is(button, .btnrow, input, textarea, .lx-clou, .q__hint),
+html:not(.js) :is(.widget .field, .widget .filter-row, .self .echelle, .self > .small, .reflect textarea) {
+  display: none !important;
+}
+html:not(.js) :is(#lx, .luxe) .lx-choix {
+  min-height: 0;
+  padding-inline: 0;
+  background: none;
+  box-shadow: none;
+  cursor: auto;
+}
 html:not(.js) .needs-js {
   display: none !important;
 }

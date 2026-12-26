@@ -251,6 +251,7 @@ class FileCompiler {
         }
         const tag = `h${n.depth}`;
         const node = { t: tag, c: this.with(tag, () => this.inline(n.children)) };
+        this.titre = plain(node.c);
         this.search(node);
         return node;
       }
@@ -296,6 +297,8 @@ class FileCompiler {
     const labels = head.children.map((cell) => plain(this.with("table", () => this.inline(cell.children))).trim());
     return this.with("table", () => ({
       k: "TableWrap",
+      // Le nom du tableau : le dernier intertitre, ou le titre de la section.
+      ...(this.titre ? { p: { nom: this.titre } } : {}),
       c: [
         {
           t: "table",
@@ -412,7 +415,10 @@ class FileCompiler {
           // Le titre d'une section repliable est un vrai titre : h2, puis h3 pour une section dans une section.
           this.accDepth = (this.accDepth || 0) + 1;
           p.level = Math.min(this.accDepth + 1, 4);
+          const dehors = this.titre;
+          this.titre = plain(p.title.$);
           const c = this.blocks(body);
+          this.titre = dehors;
           this.accDepth--;
           return { k: "Accordion", p, c };
         });
@@ -737,18 +743,27 @@ function lierAppels(nodes) {
 
 /* ------------------------------------------------------------------ redites */
 const MOTS_VIDES = new Set("les des une aux ses son leur leurs que qui pour par sur dans avec sans est sont pas plus tout toute tous toutes cette ces".split(" "));
-/** Mots porteurs de sens d'un texte, sans accents ni majuscules. */
+/* « Cinq époques » redit « 5 époques ». */
+const NOMBRES = Object.fromEntries("un deux trois quatre cinq six sept huit neuf dix onze douze treize quatorze".split(" ").map((m, i) => [m, String(i + 1)]));
+/** Mots porteurs de sens d'un texte, sans accents, majuscules ni pluriel ; les nombres en chiffres. */
 const mots = (t) =>
-  (t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().match(/\p{L}+|\d+/gu) ?? []).filter((m) => (m.length > 2 || /\d/.test(m)) && !MOTS_VIDES.has(m));
+  (t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().match(/\p{L}+|\d+/gu) ?? [])
+    .filter((m) => (m.length > 2 || /\d/.test(m)) && !MOTS_VIDES.has(m))
+    .map((m) => NOMBRES[m] ?? m.replace(/(?<=\p{L}{3})[sx]$/u, ""));
 
-/** Le titre long et le sous-titre d'une fiche ne restent que s'ils disent autre chose que son titre et son résumé. */
+/**
+ * Le titre long et le sous-titre d'une fiche ne restent que s'ils disent autre chose. Un titre long le répète aussi
+ * s'il reprend des mots du titre et n'en ajoute pas plus qu'il n'en reprend, 2 au plus : il part.
+ */
 export function sansRedite(fiche) {
+  const titre = new Set(mots(fiche.titre));
   const dit = new Set(mots(`${fiche.titre} ${fiche.resume}`));
-  const ajoute = (t) => mots(t).some((m) => !dit.has(m));
+  const neufs = (t) => mots(t).filter((m) => !dit.has(m)).length;
   const long = plain(fiche.titreLong);
-  if (ajoute(long)) for (const m of mots(long)) dit.add(m);
+  const repris = new Set(mots(long).filter((m) => titre.has(m))).size;
+  if (neufs(long) > Math.min(2, repris)) for (const m of mots(long)) dit.add(m);
   else fiche.titreLong = [];
-  if (fiche.sousTitre && !ajoute(fiche.sousTitre)) delete fiche.sousTitre;
+  if (fiche.sousTitre && !neufs(fiche.sousTitre)) delete fiche.sousTitre;
 }
 
 /* ------------------------------------------------------------------ lecture des fichiers */

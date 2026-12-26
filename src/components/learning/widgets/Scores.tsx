@@ -24,7 +24,7 @@ export function ScoreConverter() {
   return (
     <div className="widget-body">
       <h3>Convertisseur de scores</h3>
-      <p className="small">Déplacez le curseur (score z) pour voir les équivalences utilisées dans les comptes rendus.</p>
+      <p className="small ecran">Déplacez le curseur (score z) pour voir les équivalences utilisées dans les comptes rendus.</p>
       <div className="field">
         <label htmlFor={id}>
           Score z : <b>{frNumber(z)}</b>
@@ -89,7 +89,7 @@ export function EffectSize() {
   return (
     <div className="widget-body">
       <h3>Que signifie une taille d’effet ?</h3>
-      <p className="small">Choisissez un résultat de méta-analyse ou déplacez le curseur.</p>
+      <p className="small ecran">Choisissez un résultat de méta-analyse ou déplacez le curseur.</p>
       <div className="chips" role="group" aria-label="Exemples tirés des méta-analyses">
         {EXAMPLES.map(([v, l]) => (
           <button key={v} type="button" className="chip lx-touche lx-touche--petite" aria-pressed={Math.abs(d - v) < 1e-9} onClick={() => setD(v)}>

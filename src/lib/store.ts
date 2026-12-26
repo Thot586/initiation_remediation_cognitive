@@ -191,7 +191,7 @@ export function chapterStatus(s: AppState, ch: string): ChapterStatus {
   return t && Object.keys(t).length ? "half" : "empty";
 }
 
-/** Score de référence d'un quiz d'amorçage : le premier essai. */
+/** Score de référence d’un quiz de départ : le premier essai. */
 export const firstScore = (s: AppState, id: string) => {
   const r = s.quizzes[id];
   return r?.done ? r.first ?? r.last : null;

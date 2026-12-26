@@ -125,6 +125,9 @@ export async function runEssais() {
     const utile = { titre: "L’ERF", resume: "La neurocognition au quotidien.", titreLong: ["L’ERF : répercussions fonctionnelles"], sousTitre: "Pascal Vianin, 2017" };
     sansRedite(utile);
     assert.deepEqual([utile.titreLong.length, utile.sousTitre], [1, "Pascal Vianin, 2017"]);
+    const chiffres = { titre: "5 époques", resume: "De l’isolement à la décision partagée : ce que l’on pouvait proposer à chaque époque.", titreLong: ["Ce que l’on peut proposer, époque par époque"], sousTitre: "Cinq époques, de l’isolement à la décision partagée" };
+    sansRedite(chiffres);
+    assert.deepEqual([chiffres.titreLong, chiffres.sousTitre], [[], undefined]);
 
     // Typographie : « ? » et « : » ne partent pas seuls à la ligne, l'inversion non plus, l'appel de référence reste lié.
     assert.equal(typo("Combien pèse-t-il : peu ?"), "Combien pèse\u2060-\u2060t\u2060-\u2060il\u202F: peu\u202F?");

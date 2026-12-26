@@ -30,6 +30,7 @@ La remédiation s’inscrit toujours dans le plan de suivi : elle part d’un ob
 Une structure stable rassure et aide la mémoire ; les durées sont indicatives.
 :::
 
+:::voir-plus[Voir en tableau]
 | Temps | Durée indicative | Ce que l’on fait |
 | --- | --- | --- |
 | Retour sur la tâche à domicile | 10 min | Qu’est-ce qui a marché ? Qu’est-ce qui a été difficile ? Une tâche non faite se discute sans jugement : l’obstacle (oubli, sens, difficulté) est une information précieuse. |
@@ -37,6 +38,7 @@ Une structure stable rassure et aide la mémoire ; les durées sont indicatives.
 | Exercices | 30 min | Difficulté juste au-dessus de ce que la personne réussit seule ; apprentissage sans erreur, verbalisation, questions métacognitives : « Comment allez-vous vous y prendre ? Qu’est-ce qui a marché ? » |
 | Lien avec la vie réelle | 10 min | « Où avez-vous déjà besoin de cette stratégie ? Quand pourrez-vous l’utiliser cette semaine ? » |
 | Nouvelle tâche | 5 min | Choisie ensemble, écrite, précise : quoi, quand, avec quelle stratégie. |
+:::
 
 La posture compte autant que le contenu : bienveillance, valorisation précise des réussites, humour, transparence sur l’intérêt de chaque exercice. Le thérapeute est un allié, pas un examinateur.
 ::::

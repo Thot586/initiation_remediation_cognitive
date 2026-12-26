@@ -3,6 +3,7 @@
     "id": "pre-ch9-1",
     "set": "pre",
     "ch": "ch9",
+    "fiche": "ch9-mct",
     "type": "single",
     "q": "Quel programme cible principalement les biais de raisonnement associés aux idées délirantes ?",
     "options": [
@@ -21,6 +22,7 @@
     "id": "pre-ch9-2",
     "set": "pre",
     "ch": "ch9",
+    "fiche": "ch9-recos",
     "type": "tf",
     "q": "RECOS propose le même parcours d’exercices à toutes les personnes.",
     "answer": 1,
@@ -33,6 +35,7 @@
     "id": "pre-ch9-3",
     "set": "pre",
     "ch": "ch9",
+    "fiche": "ch9-cs",
     "type": "single",
     "q": "Gaïa cible principalement…",
     "options": [
@@ -51,6 +54,7 @@
     "id": "pre-ch9-4",
     "set": "pre",
     "ch": "ch9",
+    "fiche": "ch9-panorama",
     "type": "single",
     "q": "Qu’est-ce qui caractérise la thérapie psychologique intégrée (IPT) ?",
     "options": [
@@ -69,6 +73,7 @@
     "id": "post-ch9-1",
     "set": "post",
     "ch": "ch9",
+    "fiche": "ch9-panorama",
     "type": "match",
     "q": "Associez chaque programme à sa description.",
     "pairs": [
@@ -99,6 +104,7 @@
     "id": "post-ch9-2",
     "set": "post",
     "ch": "ch9",
+    "fiche": "ch9-recos",
     "type": "single",
     "q": "Qu’a montré l’essai multicentrique comparant RECOS et CRT ?",
     "options": [
@@ -117,6 +123,7 @@
     "id": "post-ch9-3",
     "set": "post",
     "ch": "ch9",
+    "fiche": "ch9-choisir",
     "type": "multi",
     "q": "Quels éléments doivent guider le choix d’un programme ?",
     "options": [
@@ -137,6 +144,7 @@
     "id": "post-ch9-4",
     "set": "post",
     "ch": "ch9",
+    "fiche": "ch10-meta",
     "type": "single",
     "q": "Dans la méta-analyse en réseau sur l’entraînement de la cognition sociale, quel format donne les meilleurs effets sur le fonctionnement ?",
     "options": [
@@ -155,6 +163,7 @@
     "id": "post-ch9-5",
     "set": "post",
     "ch": "ch9",
+    "fiche": "ch9-mct",
     "type": "tf",
     "q": "Les modules de l’entraînement métacognitif sont téléchargeables gratuitement, y compris en français.",
     "answer": 0,
@@ -167,6 +176,7 @@
     "id": "post-ch9-6",
     "set": "post",
     "ch": "ch9",
+    "fiche": "ch9-choisir",
     "type": "single",
     "stem": "Mme K., 27 ans, a une reconnaissance des émotions faciales très altérée, le reste du bilan étant dans la norme. Elle dit se tromper souvent sur l’humeur de ses collègues.",
     "q": "Quel programme envisager en premier ?",
@@ -186,6 +196,7 @@
     "id": "ch9-act-1",
     "set": "act",
     "ch": "ch9",
+    "fiche": "ch9-panorama",
     "type": "match",
     "q": "Rangez chaque programme dans sa famille.",
     "pairs": [
@@ -227,6 +238,7 @@
     "id": "ch9-act-2",
     "set": "act",
     "ch": "ch9",
+    "fiche": "ch9-mct",
     "type": "single",
     "stem": "M. A., 40 ans, reste convaincu d’être surveillé par ses voisins. Il conclut très vite à partir de peu d’indices, mais accepte volontiers de participer à un groupe.",
     "q": "Quel programme est le plus adapté ?",
@@ -246,6 +258,7 @@
     "id": "ch9-act-3",
     "set": "act",
     "ch": "ch9",
+    "fiche": "ch9-panorama",
     "type": "single",
     "q": "Une enfant de 11 ans avec une déficience intellectuelle légère a d’importantes difficultés d’attention à l’école. Quel programme existe pour ce public ?",
     "options": [

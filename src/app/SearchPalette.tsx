@@ -73,7 +73,7 @@ function SearchBody({ onClose }: { onClose: () => void }) {
     <div className="search">
       <div className="search__field">
         <input
-          autoFocus
+          data-focus
           className="lx-champ"
           type="search"
           role="combobox"

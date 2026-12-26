@@ -9,6 +9,9 @@ import { Meter } from "../quiz/Meter";
 import { ButtonLink } from "../ui/Button";
 import { SelfAssessment } from "./SelfAssessment";
 
+/** Aucune valeur à montrer : le graphique serait vide. */
+const vide = (rows: DumbbellRow[]) => rows.every((r) => r.before == null && r.after == null);
+
 /** Tableau de bord : chapitres, quiz avant et après, révisions, évaluation, sentiment de compétence. */
 export function ProgressHost() {
   const s = useAppState((x) => x);
@@ -98,9 +101,17 @@ export function ProgressHost() {
         </div>
       </dl>
 
-      <h2>Quiz d’amorçage et quiz de fin de chapitre</h2>
-      <p className="small">Pour chaque chapitre : premier score du quiz d’amorçage et meilleur score du quiz de fin de chapitre. L’écart indique le chemin parcouru.</p>
-      <Dumbbell rows={rows} beforeName="Avant le cours" afterName="Après le cours" />
+      <h2>Quiz de départ et quiz de fin de chapitre</h2>
+      {vide(rows) ? (
+        <p>
+          Aucun score pour l’instant. <a href={chapterHref("ch1", "avant")}>Faire le quiz de départ du chapitre 1</a>
+        </p>
+      ) : (
+        <>
+          <p className="small">Pour chaque chapitre : premier score du quiz de départ et meilleur score du quiz de fin de chapitre. L’écart indique le chemin parcouru.</p>
+          <Dumbbell rows={rows} beforeName="Avant le cours" afterName="Après le cours" />
+        </>
+      )}
 
       <h2>Tests transversaux</h2>
       <ul>
@@ -108,7 +119,7 @@ export function ProgressHost() {
           Test de positionnement : <b>{pos == null ? "pas encore fait" : pctLabel(pos)}</b>
         </li>
         <li>
-          Bilan de la partie I : <b>{bilan?.done ? pctLabel(bilan.best) : "pas encore fait"}</b>
+          Bilan des chapitres 1 à 6 : <b>{bilan?.done ? pctLabel(bilan.best) : "pas encore fait"}</b>
         </li>
         <li>
           Évaluation finale :{" "}
@@ -122,8 +133,16 @@ export function ProgressHost() {
       )}
 
       <h2>Sentiment de compétence</h2>
-      <p className="small">Échelle de 1 (pas du tout capable) à 5 (tout à fait capable), au début et à la fin du module.</p>
-      <Dumbbell rows={selfRows} beforeName="Début" afterName="Fin" min={1} max={5} unit="" />
+      {vide(selfRows) ? (
+        <p>
+          Aucune réponse enregistrée. <a href={routeHref("positionnement")}>Faire l’auto-évaluation de début</a>
+        </p>
+      ) : (
+        <>
+          <p className="small">Échelle de 1 (pas du tout capable) à 5 (tout à fait capable), au début et à la fin du module.</p>
+          <Dumbbell rows={selfRows} beforeName="Début" afterName="Fin" min={1} max={5} unit="" />
+        </>
+      )}
       <h3>Auto-évaluation de fin de module</h3>
       <SelfAssessment which="after" />
     </div>

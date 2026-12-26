@@ -1,4 +1,4 @@
-import { Card, fade, Num, Txt } from "../kit";
+import { Card, fade, Num, net, Txt } from "../kit";
 import type { Scene } from "./types";
 
 /* Chapitre 9 : RECOS, des modules choisis en croisant le bilan, l'ERF et le choix de la personne (profil fictif). */
@@ -23,7 +23,7 @@ function Module({ t, i, x, y, w, h, lines, badge }: { t: number; i: number; x: n
   const tx = badge === "gauche" ? x + w / 2 + 18 : x + w / 2;
   const ty = badge === "gauche" ? y + h / 2 + 6 - (lines.length - 1) * 11 : y + h / 2 + 12 - (lines.length - 1) * 11;
   return (
-    <g opacity={chosen ? 1 : 1 - 0.6 * choose}>
+    <g opacity={chosen ? 1 : net(1 - choose)}>
       <rect x={x} y={y} width={w} height={h} rx={10} className={`f-card f-card--${on ? "plein ton-fig1" : "contour ton-neutre"}`} />
       <Txt x={tx} y={ty} title invert={on} lines={lines} />
       <Num x={badge === "gauche" ? x + 22 : x + w / 2} y={badge === "gauche" ? y + h / 2 : y} n={i + 1} tone={on ? "fig1" : "neutre"} />

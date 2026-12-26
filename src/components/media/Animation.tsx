@@ -33,6 +33,8 @@ function Player({ scene, caption }: { scene: Scene; caption?: ReactNode }) {
   const fig = useRef<HTMLElement>(null);
   const play = useRef<HTMLButtonElement>(null);
   const takeFocus = useRef(false);
+  const segs = useRef<HTMLOListElement>(null);
+  const [court, setCourt] = useState(false); // noms d'étape trop longs : les numéros seuls
   const uid = useId();
   const cur = stepIndex(scene, t);
 
@@ -57,6 +59,20 @@ function Player({ scene, caption }: { scene: Scene; caption?: ReactNode }) {
     const onFs = () => setFull(document.fullscreenElement === fig.current);
     document.addEventListener("fullscreenchange", onFs);
     return () => document.removeEventListener("fullscreenchange", onFs);
+  }, []);
+
+  // Jamais un mot coupé sous les barres : dès qu'un nom dépasse, seuls les numéros restent.
+  useEffect(() => {
+    const ol = segs.current;
+    if (!ol) return;
+    const taille = new ResizeObserver(() => {
+      delete ol.dataset.court;
+      const coupe = [...ol.querySelectorAll(".anim__seglabel span")].some((s) => s.scrollWidth > s.clientWidth);
+      if (coupe) ol.dataset.court = "";
+      setCourt(coupe);
+    });
+    taille.observe(ol);
+    return () => taille.disconnect();
   }, []);
 
   // Le bouton de lancement disparaît : le clavier retrouve sa place sur « Pause ».
@@ -138,14 +154,16 @@ function Player({ scene, caption }: { scene: Scene; caption?: ReactNode }) {
           </>
         ) : (
           <>
-            <b>
-              {steps.length} étapes, {clock(duration)}.
-            </b>{" "}
-            Les étapes s’enchaînent d’elles-mêmes ; vous pouvez revenir sur chacune.
+            <span className="ecran">
+              <b>
+                {steps.length} étapes, {clock(duration)}.
+              </b>{" "}
+              Les étapes s’enchaînent d’elles-mêmes ; vous pouvez revenir sur chacune.
+            </span>
           </>
         )}
       </p>
-      <ol className="anim__segs needs-js" aria-label="Étapes de l’animation">
+      <ol className="anim__segs needs-js" aria-label="Étapes de l’animation" ref={segs}>
         {steps.map((s, i) => {
           const end = stepEnd(scene, i);
           const fill = started ? Math.max(0, Math.min(1, (t - s.at) / (end - s.at))) : 0;
@@ -169,6 +187,11 @@ function Player({ scene, caption }: { scene: Scene; caption?: ReactNode }) {
           );
         })}
       </ol>
+      {court && started && (
+        <p className="anim__etape" aria-hidden="true">
+          {step.title}
+        </p>
+      )}
       {started ? (
         <div className="anim__controls needs-js">
           <Button ref={play} variant="quiet" icon={playing ? "pause" : atEnd ? "refresh" : "playSolid"} className="anim__play" onClick={toggle}>

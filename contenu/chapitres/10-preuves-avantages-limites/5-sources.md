@@ -8,6 +8,4 @@ Les tailles d’effet sont celles rapportées dans les publications ; consultez-
 
 ::sources
 
-## Pour aller plus loin
-
 - [Association francophone de remédiation cognitive](https://remediation-cognitive.org/) : programmes, formations, colloques et veille scientifique (site).

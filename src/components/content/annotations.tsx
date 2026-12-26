@@ -1,5 +1,7 @@
 import { Fragment, type MouseEvent, type ReactNode } from "react";
-import { glossary, refs } from "../../data";
+import { chapters, glossary, refs } from "../../data";
+import { useJs } from "../../lib/hooks";
+import { pageFile } from "../../lib/router";
 import { Rich } from "../ui/Rich";
 import { usePopover } from "../ui/Popover";
 import { usePageInfo } from "./contexts";
@@ -60,38 +62,51 @@ const stop = (e: MouseEvent) => {
   e.stopPropagation();
 };
 
-/** Appel de référence numéroté : la notice s'ouvre dans une bulle. */
+/**
+ * Appel de référence numéroté : la notice s'ouvre dans une bulle. Sans JavaScript, un lien vers la notice :
+ * dans les sources du chapitre, ou dans la bibliographie pour les autres pages.
+ */
 export function Cite({ ids }: { ids: string[] }) {
-  const { citeOrder } = usePageInfo();
+  const { id: page, citeOrder } = usePageInfo();
+  const js = useJs();
   const open = usePopover();
   const num = (id: string) => citeOrder.indexOf(id) + 1;
+  const liste = chapters.some((c) => c.id === page) ? `#${page}-ref-` : `${pageFile("biblio")}#ref-`;
   return (
     <sup className="cite">
       {ids.map((id, k) => (
         <Fragment key={id}>
           {k > 0 && ","}
-          <button
-            type="button"
-            className="cite__btn"
-            aria-label={`Référence ${num(id)}`}
-            onClick={(e: MouseEvent<HTMLButtonElement>) => {
-              stop(e);
-              open(e.currentTarget, <RefCard id={id} />, e.detail === 0);
-            }}
-          >
-            {num(id) || "?"}
-          </button>
+          {js ? (
+            <button
+              type="button"
+              className="cite__btn"
+              aria-label={`Référence ${num(id)}`}
+              onClick={(e: MouseEvent<HTMLButtonElement>) => {
+                stop(e);
+                open(e.currentTarget, <RefCard id={id} />, e.detail === 0);
+              }}
+            >
+              {num(id) || "?"}
+            </button>
+          ) : (
+            <a className="cite__btn" href={`${liste}${id}`} aria-label={`Référence ${num(id)}`}>
+              {num(id) || "?"}
+            </a>
+          )}
         </Fragment>
       ))}
     </sup>
   );
 }
 
-/** Sigle : un clic montre sa forme développée. */
+/** Sigle : un clic montre sa forme développée. Sans JavaScript, du texte simple. */
 export function Term({ k, children }: { k: string; children?: ReactNode }) {
   const g = glossary[k];
+  const js = useJs();
   const open = usePopover();
   const label = typeof children === "string" ? children : k;
+  if (!js) return <>{children ?? k}</>;
   return (
     <button
       type="button"

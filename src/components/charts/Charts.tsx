@@ -72,7 +72,7 @@ export interface DumbbellRow {
 export function Dumbbell({ rows, beforeName, afterName, min = 0, max = 1, unit = "%" }: { rows: DumbbellRow[]; beforeName: string; afterName: string; min?: number; max?: number; unit?: "%" | "" }) {
   const pos = (v: number) => `${2.5 + ((v - min) / (max - min)) * 95}%`;
   const ticks = unit === "%" ? [0, 0.5, 1] : Array.from({ length: max - min + 1 }, (_, k) => min + k);
-  const fmt = (v: number | null) => (v == null ? "n. d." : unit === "%" ? label(v) : String(v));
+  const fmt = (v: number | null) => (v == null ? "pas encore fait" : unit === "%" ? label(v) : String(v));
   return (
     <figure className="chart chart--db">
       <Legend items={[{ name: beforeName, cls: "is-before" }, { name: afterName, cls: "is-after" }]} />

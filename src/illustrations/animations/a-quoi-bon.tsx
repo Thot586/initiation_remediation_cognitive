@@ -1,4 +1,4 @@
-import { Card, ease, fade, lerp, prog, r2, Txt, Wire } from "../kit";
+import { Card, ease, fade, lerp, net, prog, r2, Txt, Wire } from "../kit";
 import { stepIndex, type Scene } from "./types";
 
 /* Chapitre 5 : la progression de l'autostigmatisation (Corrigan) jusqu'à l'effet « à quoi bon », puis les leviers. */
@@ -23,7 +23,7 @@ function descent(t: number) {
     s,
     k,
     active: Math.min(cur, 4),
-    said: fade(t, s[2].at + 0.6, 0.5) * (1 - 0.6 * fade(t, s[4].at, 0.5)),
+    said: fade(t, s[2].at + 0.6, 0.5) * net(1 - fade(t, s[4].at, 0.5)),
     give: fade(t, s[4].at + 0.6, 0.5),
     up: fade(t, s[5].at + 1, 0.5),
     lever: (i: number) => fade(t, s[5].at + 1.4 + i * 0.6, 0.5)
@@ -65,7 +65,7 @@ function Wide({ t }: { t: number }) {
         const w = X(i + 1) - x - 1;
         const mid = x + w / 2;
         return (
-          <g key={st.name[0]} opacity={0.45 + 0.55 * fade(t, s[i].at, 0.6)}>
+          <g key={st.name[0]} opacity={net(fade(t, s[i].at, 0.6))}>
             <Stair i={i} active={active} x={x} y={Y(i)} w={w} h={372 - Y(i)} />
             <Txt x={mid} y={Y(i) + 24} bold lines={st.name} />
             <Txt x={mid} y={Y(i) + 28 + st.name.length * 22} muted lines={st.gist} />
@@ -101,7 +101,7 @@ function Narrow({ t }: { t: number }) {
       {STEPS.map((st, i) => {
         const x = 30 + i * 6;
         return (
-          <g key={st.name[0]} opacity={0.45 + 0.55 * fade(t, s[i].at, 0.6)}>
+          <g key={st.name[0]} opacity={net(fade(t, s[i].at, 0.6))}>
             <Stair i={i} active={active} x={x} y={rowY(i)} w={295 - x} h={40} />
             <text x={x + 6} y={rowY(i) + 26} fontSize={17} className="f-txt">
               <tspan fontWeight={700}>{`${i + 1}. ${st.name.join(" ")}`}</tspan>

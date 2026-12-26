@@ -1,4 +1,4 @@
-import { Card, cardH, ease, fade, lerp, prog, Txt, Wire } from "../kit";
+import { Card, cardH, ease, fade, lerp, net, prog, Txt, Wire } from "../kit";
 import { stepIndex, type Scene } from "./types";
 
 /* Chapitre 1 : où et pour quoi soigne-t-on ? De l'asile au secteur, puis au parcours orienté rétablissement. */
@@ -23,7 +23,7 @@ const LIFE = [
 /** Ce qui est net à l'instant t : l'époque expliquée ; les autres passent au second plan, tout revient à la fin. */
 function moments(t: number) {
   const s = asileCite.steps;
-  const DIM = 0.35;
+  const DIM = 0.85;
   const back = fade(t, s[3].at, 0.6);
   return {
     s,
@@ -53,7 +53,7 @@ function Wide({ t }: { t: number }) {
   return (
     <>
       {[["1838", 108, w1], ["1960", 340, a2 * w2], ["Aujourd’hui", 572, a3]].map(([year, x, a]) => (
-        <Txt key={year} x={x as number} y={32} size={28} title tone="fig2" opacity={0.3 + 0.7 * (a as number)}>
+        <Txt key={year} x={x as number} y={32} size={28} title tone="fig2" opacity={net(a as number)}>
           {year}
         </Txt>
       ))}
