@@ -1,58 +1,99 @@
 import { useDeferredValue, useMemo, useState, type ChangeEvent } from "react";
+import { chapterContent } from "../../content";
 import { glossary, REF_CATEGORIES, refs } from "../../data";
 import { normalize } from "../../lib/text";
 import { RefCard } from "../content/annotations";
+import { Button } from "../ui/Button";
 import { Rich } from "../ui/Rich";
 
-/** Glossaire des sigles, filtrable, avec index alphabétique. */
-export function GlossaryHost() {
-  const [q, setQ] = useState("");
-  const query = normalize(useDeferredValue(q).trim());
-  const keys = useMemo(() => Object.keys(glossary).sort((a, b) => a.localeCompare(b, "fr")), []);
-  const shown = keys.filter((k) => !query || normalize(`${k} ${glossary[k].x} ${glossary[k].d ?? ""}`).includes(query));
-  const letters = Array.from(new Set(shown.map((k) => normalize(k)[0].toUpperCase())));
+const lettre = (k: string) => normalize(k)[0].toUpperCase();
+
+/** Sigles présents dans les titres, résumés et points clés des chapitres : ceux à connaître d'abord. */
+function essentiels(keys: string[]) {
+  const texte = Object.values(chapterContent)
+    .map(({ plan }) =>
+      JSON.stringify([plan.question, plan.accroche, plan.cle, plan.points, plan.groupes.map((g) => [g.titre, g.fiches.map((f) => [f.titre, f.resume])])])
+    )
+    .join(" ");
+  return keys.filter((k) => new RegExp(`(^|[^\\p{L}-])${k}($|[^\\p{L}-])`, "u").test(texte));
+}
+
+function Sigle({ k }: { k: string }) {
+  const g = glossary[k];
   return (
-    <div className="library">
-      <div className="field">
-        <label htmlFor="gloss-q">Filtrer les {keys.length} sigles</label>
-        <input id="gloss-q" type="search" className="input" value={q} onChange={(e: ChangeEvent<HTMLInputElement>) => setQ(e.target.value)} placeholder="Par exemple : PSI, emploi, cognition" autoComplete="off" />
-      </div>
-      <p className="small" role="status">
-        {query ? `${shown.length} sigle(s) trouvé(s).` : ""}
-      </p>
-      {!query && (
-        <nav className="alpha" aria-label="Aller à une lettre">
-          {letters.map((l) => (
-            <button key={l} type="button" className="alpha__l" onClick={() => document.getElementById(`gloss-${l}`)?.scrollIntoView({ block: "start", behavior: "smooth" })}>
-              {l}
-            </button>
-          ))}
-        </nav>
-      )}
-      <dl className="gloss">
-        {shown.map((k, i) => {
-          const l = normalize(k)[0].toUpperCase();
-          const first = i === 0 || normalize(shown[i - 1])[0].toUpperCase() !== l;
-          return (
-            <div key={k} id={first ? `gloss-${l}` : undefined} className="gloss__item">
-              <dt>{k}</dt>
-              <dd>
-                {glossary[k].x}
-                {glossary[k].d && (
-                  <span className="gloss__d">
-                    <Rich html={glossary[k].d!} />
-                  </span>
-                )}
-              </dd>
-            </div>
-          );
-        })}
-      </dl>
+    <div className="gloss__item">
+      <dt>{k}</dt>
+      <dd>
+        {g.x}
+        {g.d && (
+          <span className="gloss__d">
+            <Rich html={g.d} />
+          </span>
+        )}
+      </dd>
     </div>
   );
 }
 
-/** Bibliographie complète : filtre par thème et recherche plein texte. */
+function Filtre({ id, label, value, onChange, placeholder }: { id: string; label: string; value: string; onChange: (v: string) => void; placeholder?: string }) {
+  return (
+    <div className="library__filtre needs-js">
+      <label htmlFor={id}>{label}</label>
+      <input id={id} type="search" className="lx-champ" value={value} onChange={(e: ChangeEvent<HTMLInputElement>) => onChange(e.target.value)} placeholder={placeholder} autoComplete="off" />
+    </div>
+  );
+}
+
+/** Glossaire des sigles : les essentiels, puis tous par lettre. */
+export function GlossaryHost() {
+  const [q, setQ] = useState("");
+  const query = normalize(useDeferredValue(q).trim());
+  const keys = useMemo(() => Object.keys(glossary).sort((a, b) => a.localeCompare(b, "fr")), []);
+  const premiers = useMemo(() => essentiels(keys), [keys]);
+  const shown = keys.filter((k) => !query || normalize(`${k} ${glossary[k].x} ${glossary[k].d ?? ""}`).includes(query));
+  const letters = Array.from(new Set(shown.map(lettre)));
+  return (
+    <div className="library">
+      <Filtre id="gloss-q" label={`Chercher parmi les ${keys.length} sigles`} value={q} onChange={setQ} placeholder="Par exemple : PSI, emploi, cognition" />
+      <p className="small" role="status">
+        {query ? `${shown.length} sigle${shown.length > 1 ? "s" : ""} trouvé${shown.length > 1 ? "s" : ""}.` : ""}
+      </p>
+      {!query && (
+        <>
+          <section className="groupe">
+            <h2>À connaître d’abord</h2>
+            <dl className="gloss">
+              {premiers.map((k) => (
+                <Sigle key={k} k={k} />
+              ))}
+            </dl>
+          </section>
+          <nav className="alpha" aria-label="Aller à une lettre">
+            {letters.map((l) => (
+              <a key={l} className="lx-touche lx-touche--petite" href={`#gloss-${l}`}>
+                {l}
+              </a>
+            ))}
+          </nav>
+        </>
+      )}
+      {letters.map((l) => (
+        <section key={l} className="groupe" id={`gloss-${l}`}>
+          <h2>{l}</h2>
+          <dl className="gloss">
+            {shown
+              .filter((k) => lettre(k) === l)
+              .map((k) => (
+                <Sigle key={k} k={k} />
+              ))}
+          </dl>
+        </section>
+      ))}
+    </div>
+  );
+}
+
+/** Bibliographie complète, par thème (les textes officiels d'abord), avec recherche. */
 export function BibliographyHost() {
   const [cat, setCat] = useState("all");
   const [q, setQ] = useState("");
@@ -61,27 +102,32 @@ export function BibliographyHost() {
   const shown = ids.filter((id) => (cat === "all" || refs[id].cat === cat) && (!query || normalize(`${refs[id].cite} ${refs[id].type}`).includes(query)));
   return (
     <div className="library">
-      <div className="chips" role="group" aria-label="Filtrer par thème">
+      <Filtre id="bib-q" label="Chercher un auteur, un mot du titre ou une année" value={q} onChange={setQ} />
+      <div className="filtres needs-js" role="group" aria-label="Filtrer par thème">
         {REF_CATEGORIES.map(([k, l]) => (
-          <button key={k} type="button" className="chip" aria-pressed={cat === k} onClick={() => setCat(k)}>
+          <Button key={k} variant="ghost" small aria-pressed={cat === k} onClick={() => setCat(k)}>
             {l}
-          </button>
+          </Button>
         ))}
-      </div>
-      <div className="field">
-        <label htmlFor="bib-q">Rechercher un auteur, un mot du titre ou une année</label>
-        <input id="bib-q" type="search" className="input" value={q} onChange={(e: ChangeEvent<HTMLInputElement>) => setQ(e.target.value)} autoComplete="off" />
       </div>
       <p className="small" role="status">
-        {shown.length} référence(s) affichée(s) sur {ids.length}.
+        {shown.length} référence{shown.length > 1 ? "s" : ""} sur {ids.length}.
       </p>
-      <ol className="reflist">
-        {shown.map((id) => (
-          <li key={id}>
-            <RefCard id={id} />
-          </li>
-        ))}
-      </ol>
+      {REF_CATEGORIES.filter(([k]) => k !== "all").map(([k, l]) => {
+        const liste = shown.filter((id) => refs[id].cat === k);
+        return liste.length ? (
+          <section key={k} className="groupe">
+            <h2>{l}</h2>
+            <ul className="reflist">
+              {liste.map((id) => (
+                <li key={id}>
+                  <RefCard id={id} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null;
+      })}
     </div>
   );
 }

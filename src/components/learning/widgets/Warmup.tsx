@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { cx } from "../../../lib/text";
+import { cx, plural } from "../../../lib/text";
 import { Button, ButtonLink, ButtonRow } from "../../ui/Button";
 import { routeHref } from "../../../lib/router";
+import { Meter } from "../../quiz/Meter";
 
 const DURATION = 20_000;
 interface PhaseResult {
@@ -29,20 +30,24 @@ export function Warmup() {
     setResults([]);
     setStage(0);
   };
+  const rule = stage === 0 ? "Touchez les nombres pairs." : stage === 1 ? "Nouvelle règle : touchez maintenant les nombres impairs." : "";
   return (
     <div className="warmup">
+      <p className="visually-hidden" role="status">
+        {rule}
+      </p>
       {stage === "intro" && (
         <>
-          <p className="warmup__instr">Deux consignes, vingt secondes chacune. Touchez les bons nombres le plus vite possible, sans vous tromper.</p>
+          <p>Deux consignes, vingt secondes chacune. Touchez les bons nombres le plus vite possible, sans vous tromper.</p>
           <ButtonRow>
             <Button icon="play" onClick={() => start(false)}>
               Lancer l’échauffement
             </Button>
             <Button variant="ghost" onClick={() => start(true)}>
-              Version avec stratégie
+              Essayer avec une stratégie
             </Button>
           </ButtonRow>
-          <p className="small">Version avec stratégie : vous répéterez la consigne à voix basse pendant l’exercice.</p>
+          <p className="small">Avec une stratégie : vous répéterez la consigne à voix basse pendant l’exercice.</p>
         </>
       )}
       {(stage === 0 || stage === 1) && (
@@ -91,28 +96,29 @@ function Phase({ even, verbal, onEnd }: { even: boolean; verbal: boolean; onEnd:
 
   return (
     <>
-      <p className="warmup__instr" aria-live="assertive">
+      <p className="warmup__instr">
         {even ? (
           <>
-            Touchez les nombres <em>pairs</em>.
+            Touchez les nombres <b>pairs</b>.
           </>
         ) : (
           <>
-            Nouvelle règle : touchez maintenant les nombres <em>impairs</em>.
+            Nouvelle règle : touchez maintenant les nombres <b>impairs</b>.
           </>
         )}
         {verbal && <span className="small warmup__say">Dites-vous à voix basse : « {even ? "pair… pair…" : "impair… impair…"} »</span>}
       </p>
-      <div className="timerbar" aria-hidden="true">
-        <i style={{ transform: `scaleX(${left})` }} />
-      </div>
-      <div className="warmup__grid">
+      <p className="warmup__timer">
+        <Meter value={left} />
+        <span aria-hidden="true">{Math.ceil((left * DURATION) / 1000)} s</span>
+      </p>
+      <div className="warmup__grid lx-plateau">
         {nums.map((n, i) => (
           <button
             key={n}
             ref={i === 0 ? first : undefined}
             type="button"
-            className={cx("wnum", picked[n] && `is-${picked[n]}`)}
+            className={cx("wnum lx-onglet", picked[n] && `is-${picked[n]}`)}
             aria-pressed={!!picked[n]}
             disabled={ended.current}
             onClick={() => {
@@ -121,6 +127,7 @@ function Phase({ even, verbal, onEnd }: { even: boolean; verbal: boolean; onEnd:
             }}
           >
             {n}
+            {picked[n] && <span className="visually-hidden">{picked[n] === "ok" ? " : juste" : " : erreur"}</span>}
           </button>
         ))}
       </div>
@@ -129,20 +136,22 @@ function Phase({ even, verbal, onEnd }: { even: boolean; verbal: boolean; onEnd:
 }
 
 function Debrief({ a, b, verbal, onAgain }: { a: PhaseResult; b: PhaseResult; verbal: boolean; onAgain: () => void }) {
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => box.current?.focus(), []);
   return (
-    <div className="warmup__debrief">
+    <div className="result" ref={box} tabIndex={-1}>
       <div className="warmup__score">
         <span>
           <b>
             {a.ok}/{a.target}
           </b>
-          pairs trouvés, {a.ko} erreur(s)
+          pairs trouvés, {plural(a.ko, "erreur", "erreurs")}
         </span>
         <span>
           <b>
             {b.ok}/{b.target}
           </b>
-          impairs trouvés, {b.ko} erreur(s)
+          impairs trouvés, {plural(b.ko, "erreur", "erreurs")}
         </span>
       </div>
       <p>Ce que vous venez de mobiliser :</p>

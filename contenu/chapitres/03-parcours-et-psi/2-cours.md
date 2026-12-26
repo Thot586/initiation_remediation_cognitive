@@ -77,7 +77,7 @@ Le PSI est organisé par domaines de vie : lieu de vie, entretien du logement, n
 Il est choisi par la personne, concret, observable, atteignable en quelques mois et daté. « Je voudrais faire mes courses seul avec une liste, une fois par semaine, d’ici deux mois » est plus utile que « améliorer l’autonomie ».
 :::
 
-:::cas[Mme L., 34 ans]{jeton="carré rouge" fictif}
+:::cas[Mme L., 34 ans]{fictif}
 Mme L. vit avec une schizophrénie depuis neuf ans. Ancienne aide-soignante auprès de personnes âgées, elle n’a plus travaillé depuis quatre ans. Elle vit seule dans un petit appartement, est suivie au CMP et prend un antipsychotique, un correcteur anticholinergique prescrit lors de son hospitalisation et une benzodiazépine le soir. Elle dit : « Je voudrais retravailler et revoir mes amies. » Sur l’échelle de satisfaction, elle place le travail et les amitiés tout en bas, et les signale comme prioritaires. Le bilan montre un ralentissement, une attention et une mémoire de travail fragiles, un raisonnement préservé et des difficultés à reconnaître la peur et la colère sur les visages. Elle cuisine des plats simples et prend les transports sans difficulté, mais oublie environ un rendez-vous sur trois et se dit « dans le brouillard » le matin.
 :::
 

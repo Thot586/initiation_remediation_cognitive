@@ -1,66 +1,62 @@
-import { Label, Svg, type Tone, boxH } from "../kit";
+import { Card, cardH, Svg, Txt, W } from "../kit";
 
 /** Chapitre 1 : l'escalier des objectifs du soin ; chaque marche s'ajoute aux précédentes. */
-const STEPS: { title: string[]; one: string; titleN: string[]; eraOne: string; era: string[]; tone: Tone }[] = [
-  { title: ["Réduire les", "symptômes"], one: "Réduire les symptômes", titleN: ["Réduire les symptômes"], eraOne: "l’asile, les médicaments", era: ["l’asile,", "les médicaments"], tone: "blue" },
-  { title: ["Prévenir les", "rechutes"], one: "Prévenir les rechutes", titleN: ["Prévenir les rechutes"], eraOne: "le secteur, le suivi", era: ["le secteur,", "le suivi"], tone: "yellow" },
-  { title: ["Gagner en", "autonomie"], one: "Gagner en autonomie", titleN: ["Gagner en autonomie"], eraOne: "la réadaptation", era: ["la", "réadaptation"], tone: "red" },
-  { title: ["S’insérer", "socialement"], one: "S’insérer socialement", titleN: ["S’insérer socialement"], eraOne: "la réhabilitation", era: ["la", "réhabilitation"], tone: "green" },
-  { title: ["Se rétablir :", "mener la vie", "choisie"], one: "Se rétablir : mener la vie choisie", titleN: ["Se rétablir :", "mener la vie choisie"], eraOne: "le rétablissement", era: ["le", "rétablissement"], tone: "violet" }
+const STEPS = [
+  { title: ["Réduire les", "symptômes"], one: ["Réduire les symptômes"], era: ["l’asile, les", "médicaments"], eraOne: "l’asile, les médicaments" },
+  { title: ["Prévenir les", "rechutes"], one: ["Prévenir les rechutes"], era: ["le secteur,", "le suivi"], eraOne: "le secteur, le suivi" },
+  { title: ["Gagner en", "autonomie"], one: ["Gagner en autonomie"], era: ["la", "réadaptation"], eraOne: "la réadaptation" },
+  { title: ["S’insérer", "socialement"], one: ["S’insérer socialement"], era: ["la", "réhabilitation"], eraOne: "la réhabilitation" },
+  { title: ["Se rétablir :", "mener la vie", "choisie"], one: ["Se rétablir :", "mener la vie choisie"], era: ["le", "rétablissement"], eraOne: "le rétablissement" }
 ];
-const BASE = 256;
-const W = 104;
-const X = (i: number) => 8 + i * 110;
-const TOP = (i: number) => BASE - 74 - i * 40;
+const BASE = 262;
 
 export function EscalierDesObjectifsDuSoin() {
   return (
     <Svg
       id="escalier-des-objectifs-du-soin"
-      w={560}
-      h={334}
+      h={344}
       title="L’escalier des objectifs du soin"
-      narrow={{ h: 462, children: <Narrow /> }}
+      narrow={{ h: narrowH, children: <Narrow /> }}
       desc="Cinq marches montantes, chacune associée à une approche : réduire les symptômes (l’asile, les médicaments), prévenir les rechutes (le secteur, le suivi), gagner en autonomie (la réadaptation), s’insérer socialement (la réhabilitation), se rétablir en menant la vie choisie (le rétablissement). Chaque marche s’ajoute aux précédentes sans les remplacer."
     >
-      {STEPS.map((s, i) => (
-        <g key={s.era.join("")}>
-          <rect x={X(i)} y={TOP(i)} width={W} height={BASE - TOP(i)} rx={10} className={`fig-box fig-${s.tone}${i === 4 ? " is-strong" : ""}`} />
-          <Label x={X(i) + W / 2} y={TOP(i) + 24} size={14.5} weight={700} lines={s.title} />
-          <Label x={X(i) + W / 2} y={BASE + 20} size={12.5} muted lines={s.era} />
-        </g>
-      ))}
-      <line x1={4} y1={BASE} x2={556} y2={BASE} className="fig-line" strokeWidth={2} />
-      <Label x={280} y={BASE + 70} size={13} muted italic>
+      {STEPS.map((s, i) => {
+        const x = i * 137;
+        const y = 144 - i * 36;
+        return (
+          <g key={s.eraOne}>
+            <Card x={x} y={y} w={132} h={BASE - y} tone="fig1" variant={i === 4 ? "plein" : "pale"} title={s.title} top />
+            <Txt x={x + 66} y={BASE + 24} muted lines={s.era} />
+          </g>
+        );
+      })}
+      <line x1={0} y1={BASE + 1} x2={W} y2={BASE + 1} className="f-axe" />
+      <Txt x={W / 2} y={338} muted italic>
         Chaque marche s’ajoute aux précédentes, sans les remplacer.
-      </Label>
+      </Txt>
     </Svg>
   );
 }
 
 /** Téléphone : les marches s'empilent, de la première (en bas) à la dernière (en haut). */
+const marches = (() => {
+  let y = 0;
+  return [...STEPS].reverse().map((s, r) => {
+    const i = 4 - r;
+    const m = { s, i, y, h: cardH({ title: s.one, text: [s.eraOne] }) };
+    y += m.h + 6;
+    return m;
+  });
+})();
+const fin = marches[4].y + marches[4].h;
+const narrowH = fin + 78;
+
 function Narrow() {
-  const marches = [...STEPS].reverse();
-  let y = 4;
   return (
     <>
-      {marches.map((s, r) => {
-        const i = 4 - r;
-        const titre = s.one.length > 26 ? s.titleN : [s.one];
-        const h = boxH(titre.length, 1) - 4;
-        const top = y;
-        y += h + 8;
-        return (
-          <g key={s.one}>
-            <rect x={2} y={top} width={258 + i * 15} height={h} rx={10} className={`fig-box fig-${s.tone}${i === 4 ? " is-strong" : ""}`} />
-            <Label x={12} y={top + 24} weight={700} anchor="start" lines={titre} />
-            <Label x={12} y={top + 24 + titre.length * 23} anchor="start" muted>
-              {s.eraOne}
-            </Label>
-          </g>
-        );
-      })}
-      <Label x={2} y={y + 18} anchor="start" muted italic lines={["Chaque marche s’ajoute aux", "précédentes, sans les", "remplacer."]} />
+      {marches.map(({ s, i, y, h }) => (
+        <Card key={s.eraOne} x={0} y={y} w={232 + i * 16} h={h} tone="fig1" variant={i === 4 ? "plein" : "pale"} title={s.one} text={[s.eraOne]} align="start" />
+      ))}
+      <Txt x={2} y={fin + 28} anchor="start" muted italic lines={["Chaque marche s’ajoute aux", "précédentes, sans les", "remplacer."]} />
     </>
   );
 }

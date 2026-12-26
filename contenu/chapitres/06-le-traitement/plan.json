@@ -19,7 +19,7 @@
     },
     {
       "terme": "Rechute",
-      "texte": "le risque augmente quand on réduit"
+      "texte": "plus fréquente dans les mois qui suivent une baisse d’antipsychotique"
     }
   ],
   "groupes": [
@@ -49,7 +49,7 @@
         {
           "id": "ch6-preuves",
           "titre": "Réduire un antipsychotique",
-          "resume": "Plus de rechutes dans les mois qui suivent. À long terme, un bénéfice possible après un premier épisode.",
+          "resume": "Plus de rechutes dans les mois qui suivent. À long terme, un bénéfice possible sur le fonctionnement après un premier épisode.",
           "visible": true
         },
         {

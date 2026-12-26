@@ -36,7 +36,7 @@ Le test de positionnement et l’auto-évaluation du sentiment de compétence so
 
 :::accordeon[Accessibilité]{sous-titre="Pour tous les écrans et tous les lecteurs"}
 - Navigation complète au clavier, structure de titres et libellés pour les lecteurs d’écran.
-- Mise en page adaptée des petits téléphones aux très grands écrans ; notes de marge sur les grands écrans.
-- Thème sombre, quatre tailles de texte, animations réduites si votre système le demande.
+- Mise en page adaptée des petits téléphones aux grands écrans ; plan du chapitre à côté du texte sur ordinateur.
+- Quatre tailles de texte, animations réduites si votre système le demande.
 - Copie en un clic des douze fiches « À retenir » et de vos résultats (dans les réglages et en fin d’évaluation).
 :::

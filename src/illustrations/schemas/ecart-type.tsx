@@ -1,83 +1,71 @@
-import { Arrow, curvePath, Label, normalPdf, Svg } from "../kit";
+import { curvePath, normalPdf, Svg, Txt, W, Wire, WN } from "../kit";
 
 /** Chapitre 7 : performances cognitives moyennes, environ un écart-type sous la population générale. */
-const BOX: [number, number, number, number] = [30, 44, 500, 196];
 const DOM: [number, number] = [-4.2, 3.2];
 const RANGE: [number, number] = [0, 0.42];
+const signe = (v: number) => (v > 0 ? `+${v}` : v < 0 ? `−${-v}` : "0");
 
-export function EcartType() {
-  const pop = curvePath((x) => normalPdf(x, 0, 1), DOM, RANGE, BOX, 140, true);
-  const sz = curvePath((x) => normalPdf(x, -1, 1), DOM, RANGE, BOX, 140, true);
+/** Les deux cloches, leur axe gradué et l'écart entre les deux moyennes. */
+function courbes(box: [number, number, number, number]) {
+  const pop = curvePath((x) => normalPdf(x, 0, 1), DOM, RANGE, box, 140, true);
+  const sz = curvePath((x) => normalPdf(x, -1, 1), DOM, RANGE, box, 140, true);
   const { sx, sy } = pop;
-  const ticks = [-3, -2, -1, 0, 1, 2, 3];
-  return (
-    <Svg id="ecart-type" w={560} h={330} narrow={{ h: 436, children: <Narrow /> }} title="Un écart-type, et beaucoup de chevauchement" desc="Deux courbes en cloche : la population générale, centrée sur 0, et les personnes vivant avec une schizophrénie, centrées environ un écart-type plus bas. Les deux distributions se chevauchent largement : une partie des personnes a des performances dans la norme.">
-      <path d={pop.d} className="fig-fill fig-after" />
-      <path d={sz.d} className="fig-fill fig-before" />
-      <line x1={BOX[0]} y1={sy(0)} x2={BOX[0] + BOX[2]} y2={sy(0)} className="fig-line" />
-      {ticks.map((v) => (
+  const base = sy(0);
+  const haut = sy(0.399) - 16;
+  const dessin = (
+    <>
+      <path d={pop.d} className="f-aire ton-fig4" />
+      <path d={sz.d} className="f-aire ton-fig2" />
+      <line x1={box[0]} y1={base} x2={box[0] + box[2]} y2={base} className="f-axe" />
+      {[-3, -2, -1, 0, 1, 2, 3].map((v) => (
         <g key={v}>
-          <line x1={sx(v)} y1={sy(0)} x2={sx(v)} y2={sy(0) + 6} className="fig-line" />
-          <Label x={sx(v)} y={sy(0) + 24} size={14} muted>
-            {v > 0 ? `+${v}` : v < 0 ? `−${-v}` : "0"}
-          </Label>
+          <line x1={sx(v)} y1={base} x2={sx(v)} y2={base + 6} className="f-axe" />
+          <Txt x={sx(v)} y={base + 26} muted>
+            {signe(v)}
+          </Txt>
         </g>
       ))}
-      <Label x={280} y={sy(0) + 50} size={14} muted>
+      <path d={`M${sx(0)} ${base} V${haut - 8} M${sx(-1)} ${base} V${haut - 8}`} className="f-repere" />
+      <Wire pts={[[sx(-1) + 2, haut], [sx(0) - 2, haut]]} heads="both" />
+      <Txt x={(sx(-1) + sx(0)) / 2} y={haut - 16} bold>
+        environ 1 écart-type
+      </Txt>
+    </>
+  );
+  return { sx, sy, base, dessin };
+}
+
+export function EcartType() {
+  const { sx, sy, base, dessin } = courbes([10, 52, 660, 220]);
+  return (
+    <Svg id="ecart-type" h={380} narrow={{ h: 464, children: <Narrow /> }} title="Un écart-type, et beaucoup de chevauchement" desc="Deux courbes en cloche : la population générale, centrée sur 0, et les personnes vivant avec une schizophrénie, centrées environ un écart-type plus bas. Les deux distributions se chevauchent largement : une partie des personnes a des performances dans la norme.">
+      {dessin}
+      <Txt x={sx(-2.25)} y={sy(0.29)} bold anchor="end" tone="fig2" lines={["Personnes vivant avec", "une schizophrénie"]} />
+      <Txt x={sx(1.25)} y={sy(0.29)} bold anchor="start" tone="fig4" lines={["Population", "générale"]} />
+      <Txt x={W / 2} y={base + 54} muted>
         performance cognitive, en écarts-types
-      </Label>
-      <line x1={sx(0)} y1={sy(0)} x2={sx(0)} y2={sy(0.399) - 6} className="fig-line" strokeDasharray="5 4" />
-      <line x1={sx(-1)} y1={sy(0)} x2={sx(-1)} y2={sy(0.399) - 6} className="fig-line" strokeDasharray="5 4" />
-      <Arrow from={[sx(-1) + 3, sy(0.399) - 16]} to={[sx(0) - 3, sy(0.399) - 16]} both width={2} size={8} />
-      <g className="fig-halo">
-        <Label x={(sx(-1) + sx(0)) / 2} y={sy(0.399) - 26} size={15} weight={700}>
-          environ 1 écart-type
-        </Label>
-      </g>
-      <Label x={sx(-2.2)} y={sy(0.3)} size={15} weight={700} anchor="end" lines={["Personnes vivant avec", "une schizophrénie"]} />
-      <Label x={sx(1.25)} y={sy(0.3)} size={15} weight={700} anchor="start" lines={["Population", "générale"]} />
-      <Label x={280} y={sy(0) + 74} size={14} weight={700}>
+      </Txt>
+      <Txt x={W / 2} y={374} size={19} title>
         Large chevauchement : beaucoup de personnes restent dans la norme.
-      </Label>
+      </Txt>
     </Svg>
   );
 }
 
 /** Téléphone : la légende passe au-dessus des courbes, le message en trois lignes. */
 function Narrow() {
-  const box: [number, number, number, number] = [6, 120, 308, 150];
-  const pop = curvePath((x) => normalPdf(x, 0, 1), DOM, RANGE, box, 120, true);
-  const sz = curvePath((x) => normalPdf(x, -1, 1), DOM, RANGE, box, 120, true);
-  const { sx, sy } = pop;
+  const { base, dessin } = courbes([4, 116, WN - 8, 170]);
   return (
     <>
-      <rect x={0} y={4} width={14} height={14} rx={3} className="fig-fill fig-before" strokeWidth={1.6} />
-      <Label x={22} y={17} weight={700} anchor="start" lines={["personnes vivant avec", "une schizophrénie"]} />
-      <rect x={0} y={50} width={14} height={14} rx={3} className="fig-fill fig-after" strokeWidth={1.6} />
-      <Label x={22} y={63} weight={700} anchor="start">
+      <rect x={0} y={4} width={16} height={16} rx={4} className="f-aire ton-fig2" />
+      <Txt x={26} y={18} bold anchor="start" tone="fig2" lines={["personnes vivant avec", "une schizophrénie"]} />
+      <rect x={0} y={52} width={16} height={16} rx={4} className="f-aire ton-fig4" />
+      <Txt x={26} y={66} bold anchor="start" tone="fig4">
         population générale
-      </Label>
-      <path d={pop.d} className="fig-fill fig-after" />
-      <path d={sz.d} className="fig-fill fig-before" />
-      <line x1={box[0]} y1={sy(0)} x2={box[0] + box[2]} y2={sy(0)} className="fig-line" />
-      {[-3, -2, -1, 0, 1, 2, 3].map((v) => (
-        <g key={v}>
-          <line x1={sx(v)} y1={sy(0)} x2={sx(v)} y2={sy(0) + 6} className="fig-line" />
-          <Label x={sx(v)} y={sy(0) + 25} muted>
-            {v > 0 ? `+${v}` : v < 0 ? `−${-v}` : "0"}
-          </Label>
-        </g>
-      ))}
-      <line x1={sx(0)} y1={sy(0)} x2={sx(0)} y2={sy(0.399) - 4} className="fig-line" strokeDasharray="5 4" />
-      <line x1={sx(-1)} y1={sy(0)} x2={sx(-1)} y2={sy(0.399) - 4} className="fig-line" strokeDasharray="5 4" />
-      <Arrow from={[sx(-1) + 3, sy(0.399) - 10]} to={[sx(0) - 3, sy(0.399) - 10]} both width={2} size={7} />
-      <g className="fig-halo">
-        <Label x={(sx(-1) + sx(0)) / 2} y={sy(0.399) - 22} weight={700}>
-          environ 1 écart-type
-        </Label>
-      </g>
-      <Label x={160} y={sy(0) + 56} muted lines={["performance cognitive,", "en écarts-types"]} />
-      <Label x={160} y={sy(0) + 112} weight={700} lines={["Large chevauchement :", "beaucoup de personnes", "restent dans la norme."]} />
+      </Txt>
+      {dessin}
+      <Txt x={WN / 2} y={base + 56} muted lines={["performance cognitive,", "en écarts-types"]} />
+      <Txt x={WN / 2} y={base + 112} size={19} title lines={["Large chevauchement :", "beaucoup de personnes", "restent dans la norme."]} />
     </>
   );
 }

@@ -1,31 +1,179 @@
-import { Arrow, Box, fade, Glyph, Label, lerp, prog, ease } from "../kit";
+import { Card, cardH, ease, fade, lerp, prog, Txt, Wire } from "../kit";
 import { stepIndex, type Scene } from "./types";
 
 /* Chapitre 1 : où et pour quoi soigne-t-on ? De l'asile au secteur, puis au parcours orienté rétablissement. */
-const PEOPLE: [number, number][] = [
-  [60, 132], [84, 132], [108, 132], [132, 132],
-  [60, 156], [84, 156], [108, 156], [132, 156]
+type P = [number, number];
+const PEOPLE: P[] = [
+  [72, 182], [96, 182], [120, 182], [144, 182],
+  [72, 204], [96, 204], [120, 204], [144, 204]
 ];
-// destinations dans les secteurs (3 secteurs, près des CMP)
-const SECTOR: [number, number][] = [
-  [210, 136], [232, 128], [246, 148],
-  [280, 136], [302, 128], [318, 148],
-  [228, 208], [298, 208]
+/* destinations dans les secteurs, près des CMP */
+const SECTOR: P[] = [
+  [262, 84], [264, 106], [416, 84], [414, 106],
+  [306, 184], [306, 206], [374, 184], [374, 206]
 ];
-const LIFE: { label: string; x: number; y: number; w?: number }[] = [
-  { label: "logement", x: 414, y: 144 },
-  { label: "travail", x: 514, y: 144 },
-  { label: "soins", x: 414, y: 180 },
-  { label: "loisirs", x: 514, y: 180 },
-  { label: "proches, pairs", x: 464, y: 216, w: 124 }
+const LIFE = [
+  { label: "logement", x: 466, y: 150, w: 104 },
+  { label: "travail", x: 576, y: 150, w: 104 },
+  { label: "soins", x: 466, y: 186, w: 104 },
+  { label: "loisirs", x: 576, y: 186, w: 104 },
+  { label: "proches, pairs", x: 498, y: 222, w: 150 }
 ];
+
+/** Ce qui est net à l'instant t : l'époque expliquée ; les autres passent au second plan, tout revient à la fin. */
+function moments(t: number) {
+  const s = asileCite.steps;
+  const DIM = 0.35;
+  const back = fade(t, s[3].at, 0.6);
+  return {
+    s,
+    cur: stepIndex(asileCite, t),
+    a2: fade(t, s[1].at, 0.8),
+    a3: fade(t, s[2].at, 0.8),
+    move: ease(prog(t, s[1].at + 1, 2.4)),
+    w1: lerp(lerp(1, DIM, fade(t, s[1].at, 0.6)), 1, back),
+    w2: lerp(lerp(1, DIM, fade(t, s[2].at, 0.6)), 1, back)
+  };
+}
+
+function People({ from, to, r, move, opacity }: { from: P[]; to: P[]; r: number; move: number; opacity: number }) {
+  return (
+    <g className="ton-neutre" opacity={opacity}>
+      {from.map((p, i) => (
+        <circle key={i} cx={lerp(p[0], to[i][0], move)} cy={lerp(p[1], to[i][1], move)} r={r} className="f-point" />
+      ))}
+    </g>
+  );
+}
+
+const house = (x: number, y: number, a: number, h: number) => `M${x - a} ${y} l${a} ${-h} l${a} ${h} v${a} h${-2 * a}z`;
+
+function Wide({ t }: { t: number }) {
+  const { s, cur, a2, a3, move, w1, w2 } = moments(t);
+  return (
+    <>
+      {[["1838", 108, w1], ["1960", 340, a2 * w2], ["Aujourd’hui", 572, a3]].map(([year, x, a]) => (
+        <Txt key={year} x={x as number} y={32} size={28} title tone="fig2" opacity={0.3 + 0.7 * (a as number)}>
+          {year}
+        </Txt>
+      ))}
+      {/* époque 1 : l'asile */}
+      <g opacity={w1}>
+        <rect x={18} y={46} width={180} height={180} rx={12} className="f-mur" />
+        <path d="M46 112 L108 68 L170 112 Z M58 112 H158 V162 H58 Z" className="f-bati" />
+        {[70, 92, 114, 136].map((x) => (
+          <rect key={x} x={x} y={124} width={10} height={16} className="f-jour" />
+        ))}
+        <Txt x={108} y={278} size={19} title>
+          L’asile
+        </Txt>
+        <Txt x={108} y={302} muted lines={["on soigne à l’écart", "de la cité"]} />
+      </g>
+      {/* époque 2 : le secteur */}
+      <g opacity={a2 * w2}>
+        <rect x={242} y={46} width={196} height={180} rx={12} className="f-card f-card--pale ton-fig4" />
+        <path d="M340 46 V136 M242 172 L340 136 L438 172" className="f-repere" />
+        {[[296, 88], [384, 88], [340, 188]].map(([x, y]) => (
+          <g key={`${x}-${y}`}>
+            <path d={house(x, y, 14, 12)} className="f-card f-card--contour ton-fig4" />
+            <Txt x={x} y={y + 32} bold tone="fig4">
+              CMP
+            </Txt>
+          </g>
+        ))}
+        <Txt x={340} y={278} size={19} title>
+          Le secteur
+        </Txt>
+        <Txt x={340} y={302} muted lines={["une équipe par", "territoire, des centres", "de proximité", "(futurs CMP)"]} />
+      </g>
+      <People from={PEOPLE} to={SECTOR} r={6} move={move} opacity={cur <= 1 ? 1 : w2} />
+      {/* époque 3 : le parcours */}
+      <g opacity={a3}>
+        <circle cx={572} cy={94} r={46} className="f-card f-card--contour ton-fig1" />
+        <Txt x={572} y={90} bold lines={["la", "personne"]} />
+        {LIFE.map((l, i) => (
+          <Card key={l.label} x={l.x} y={l.y} w={l.w} h={30} tone="fig1" variant="contour" titleSize={17} title={[l.label]} opacity={fade(t, s[2].at + 0.8 + i * 0.35, 0.5)} />
+        ))}
+        <Txt x={572} y={278} size={19} title>
+          Le parcours
+        </Txt>
+        <Txt x={572} y={302} muted lines={["les soins au service", "de la vie choisie"]} />
+      </g>
+      {/* la question */}
+      <Card x={40} y={386} w={260} h={44} variant="contour" title={["« Où soigner ? »"]} opacity={fade(t, s[3].at, 0.7)} />
+      <Wire pts={[[304, 408], [376, 408]]} progress={prog(t, s[3].at + 1, 0.6)} />
+      <Card x={380} y={386} w={260} h={44} tone="fig1" variant="plein" title={["« Pour quelle vie ? »"]} opacity={fade(t, s[3].at + 1.4, 0.7)} />
+    </>
+  );
+}
+
+/* Téléphone : les trois époques l'une sous l'autre, le dessin à gauche et le texte à droite. */
+const PEOPLE_N: P[] = [
+  [30, 92], [42, 92], [54, 92], [66, 92],
+  [30, 103], [42, 103], [54, 103], [66, 103]
+];
+const SECTOR_N: P[] = [
+  [14, 186], [32, 190], [64, 190], [82, 186],
+  [20, 228], [20, 242], [76, 228], [76, 242]
+];
+const LIFE_N = [
+  { label: "logement", x: 0, y: 378, w: 104 },
+  { label: "travail", x: 112, y: 378, w: 88 },
+  { label: "soins", x: 208, y: 378, w: 88 },
+  { label: "proches, pairs", x: 0, y: 416, w: 160 },
+  { label: "loisirs", x: 168, y: 416, w: 96 }
+];
+
+function Narrow({ t }: { t: number }) {
+  const { s, cur, a2, a3, move, w1, w2 } = moments(t);
+  const q = cardH({ title: ["x"] }) - 8;
+  return (
+    <>
+      <g opacity={w1}>
+        <rect x={2} y={8} width={92} height={104} rx={10} className="f-mur" />
+        <path d="M18 54 L48 30 L78 54 Z M24 54 H72 V80 H24 Z" className="f-bati" />
+        {[31, 44, 57].map((x) => (
+          <rect key={x} x={x} y={60} width={7} height={10} className="f-jour" />
+        ))}
+        <Txt x={108} y={28} size={19} title anchor="start">
+          1838 : l’asile
+        </Txt>
+        <Txt x={108} y={54} muted anchor="start" lines={["on soigne à l’écart", "de la cité"]} />
+      </g>
+      <g opacity={a2 * w2}>
+        <rect x={2} y={140} width={92} height={112} rx={10} className="f-card f-card--pale ton-fig4" />
+        <path d="M48 140 V196 M2 218 L48 196 L94 218" className="f-repere" />
+        {[[24, 168], [72, 168], [48, 232]].map(([x, y]) => (
+          <path key={`${x}-${y}`} d={house(x, y, 9, 8)} className="f-card f-card--contour ton-fig4" />
+        ))}
+        <Txt x={108} y={156} size={19} title anchor="start">
+          1960 : le secteur
+        </Txt>
+        <Txt x={108} y={182} muted anchor="start" lines={["une équipe par", "territoire, des", "centres de proximité", "(futurs CMP)"]} />
+      </g>
+      <People from={PEOPLE_N} to={SECTOR_N} r={4.5} move={move} opacity={cur <= 1 ? 1 : w2} />
+      <g opacity={a3}>
+        <circle cx={48} cy={318} r={44} className="f-card f-card--contour ton-fig1" />
+        <Txt x={48} y={314} bold lines={["la", "personne"]} />
+        <Txt x={108} y={286} size={19} title anchor="start" lines={["Aujourd’hui :", "le parcours"]} />
+        <Txt x={108} y={338} muted anchor="start" lines={["les soins au service", "de la vie choisie"]} />
+        {LIFE_N.map((l, i) => (
+          <Card key={l.label} x={l.x} y={l.y} w={l.w} h={30} tone="fig1" variant="contour" titleSize={17} title={[l.label]} opacity={fade(t, s[2].at + 0.8 + i * 0.35, 0.5)} />
+        ))}
+      </g>
+      <Card x={0} y={462} w={296} h={q} variant="contour" title={["« Où soigner ? »"]} opacity={fade(t, s[3].at, 0.7)} />
+      <Wire pts={[[148, 462 + q + 2], [148, 462 + q + 20]]} progress={prog(t, s[3].at + 1, 0.6)} />
+      <Card x={0} y={462 + q + 22} w={296} h={q} tone="fig1" variant="plein" title={["« Pour quelle vie ? »"]} opacity={fade(t, s[3].at + 1.4, 0.7)} />
+    </>
+  );
+}
 
 export const asileCite: Scene = {
   id: "asile-cite",
   title: "De l’asile à la cité",
   desc: "Trois époques côte à côte : l’asile de 1838, à l’écart de la cité ; le secteur de 1960, où une équipe suit la population d’un territoire, à l’hôpital et dans la cité ; le parcours orienté rétablissement, où la personne est au centre de sa vie, logement, travail, proches, soins, loisirs. La question est passée de « où soigner ? » à « pour quelle vie ? ».",
-  w: 560,
-  h: 372,
+  w: 680,
+  h: 436,
   duration: 30,
   steps: [
     { at: 0, title: "1838, l’asile", caption: "La loi du 30 juin 1838 prévoit un asile par département : on soigne à l’écart de la cité, souvent pour très longtemps." },
@@ -33,179 +181,6 @@ export const asileCite: Scene = {
     { at: 15, title: "Aujourd’hui, le parcours", caption: "Avec le rétablissement, puis l’instruction de 2019 sur la réhabilitation psychosociale, on soutient la vie que la personne choisit, les soins servant d’appui." },
     { at: 23, title: "La question a changé", caption: "De « où soigner ? » à « pour quelle vie ? » : les objectifs se sont ajoutés les uns aux autres, sans que les précédents disparaissent." }
   ],
-  Frame({ t }) {
-    const s = asileCite.steps;
-    const cur = stepIndex(asileCite, t);
-    const a1 = fade(t, 0, 0.8);
-    const a2 = fade(t, s[1].at, 0.8);
-    const a3 = fade(t, s[2].at, 0.8);
-    const move = ease(prog(t, s[1].at + 1, 2.4));
-    /* L'époque expliquée reste nette, les autres passent au second plan ; tout revient à la dernière étape. */
-    const DIM = 0.3;
-    const back = fade(t, s[3].at, 0.6);
-    const w1 = lerp(lerp(1, DIM, fade(t, s[1].at, 0.6)), 1, back);
-    const w2 = lerp(lerp(1, DIM, fade(t, s[2].at, 0.6)), 1, back);
-    return (
-      <>
-        {/* époque 1 : l'asile */}
-        <g opacity={a1 * w1}>
-          <Label x={96} y={24} size={17} weight={700}>
-            1838
-          </Label>
-          <rect x={20} y={40} width={152} height={150} rx={12} className="fig-box fig-plain" strokeDasharray="2 0" strokeWidth={4} />
-          <path d="M44 120 L96 74 L148 120 Z" className="fig-box fig-ink" />
-          <rect x={44} y={120} width={104} height={56} className="fig-box fig-ink" />
-          <Label x={96} y={214} size={16} weight={700}>
-            L’asile
-          </Label>
-          <Label x={96} y={234} size={13.5} muted lines={["on soigne à l’écart", "de la cité"]} />
-        </g>
-        {/* époque 2 : le secteur */}
-        <g opacity={a2 * w2}>
-          <Label x={262} y={24} size={17} weight={700}>
-            1960
-          </Label>
-          <rect x={192} y={40} width={140} height={190} rx={12} className="fig-box fig-blue" />
-          <path d="M262 40 V136 M192 172 L262 136 L332 172" className="fig-line" strokeWidth={2} strokeDasharray="5 4" />
-          {[[226, 82], [298, 82], [262, 186]].map(([x, y], i) => (
-            <g key={i}>
-              <path d={`M${x - 14} ${y} l14 -12 l14 12 v14 h-28z`} className="fig-box fig-plain" strokeWidth={1.6} />
-              <Label x={x} y={y + 30} size={12.5} weight={700}>
-                CMP
-              </Label>
-            </g>
-          ))}
-          <Label x={262} y={254} size={16} weight={700}>
-            Le secteur
-          </Label>
-          <Label x={262} y={274} size={13.5} muted lines={["une équipe par territoire,", "des centres de proximité", "(futurs CMP)"]} />
-        </g>
-        {/* personnes : de l'asile vers les secteurs */}
-        {PEOPLE.map((p, i) => {
-          const q = SECTOR[i];
-          const x = lerp(p[0], q[0], move);
-          const y = lerp(p[1], q[1], move);
-          return <circle key={i} cx={x} cy={y} r={6} className="fig-dot fig-ink" opacity={a1 * (cur <= 1 ? 1 : w2)} />;
-        })}
-        {/* époque 3 : le parcours */}
-        <g opacity={a3}>
-          <Label x={464} y={24} size={17} weight={700}>
-            Aujourd’hui
-          </Label>
-          <circle cx={464} cy={76} r={48} className="fig-box fig-green" strokeWidth={2.4} />
-          <Glyph shape="circle" x={464} y={62} size={18} tone="green" />
-          <Label x={464} y={95} size={12.5} weight={700}>
-            la personne
-          </Label>
-          {LIFE.map((l, i) => (
-            <g key={l.label} opacity={fade(t, s[2].at + 0.8 + i * 0.35, 0.5)}>
-              <rect x={l.x - (l.w ?? 90) / 2} y={l.y - 13} width={l.w ?? 90} height={26} rx={13} className="fig-box fig-plain" strokeWidth={1.5} />
-              <Label x={l.x} y={l.y + 4.5} size={12.5} weight={700}>
-                {l.label}
-              </Label>
-            </g>
-          ))}
-          <Label x={464} y={254} size={16} weight={700}>
-            Le parcours
-          </Label>
-          <Label x={464} y={274} size={13.5} muted lines={["les soins au service", "de la vie choisie"]} />
-        </g>
-        {/* la question */}
-        <g opacity={fade(t, s[3].at, 0.7)}>
-          <Box x={20} y={330} w={300} h={34} tone="plain" title={["« Où soigner ? »"]} size={16} r={17} />
-        </g>
-        <Arrow from={[324, 347]} to={[352, 347]} progress={prog(t, s[3].at + 1, 0.6)} />
-        <g opacity={fade(t, s[3].at + 1.4, 0.7)}>
-          <Box x={356} y={330} w={196} h={34} tone="green" strong title={["« Pour quelle vie ? »"]} size={16} r={17} />
-        </g>
-      </>
-    );
-  }
+  Frame: Wide,
+  narrow: { w: 296, h: 564, Frame: Narrow }
 };
-
-/* Téléphone : les trois époques l'une sous l'autre, le dessin à gauche et le texte à droite. */
-const PEOPLE_N: [number, number][] = [
-  [26, 74], [40, 74], [56, 74], [70, 74],
-  [26, 88], [40, 88], [56, 88], [70, 88]
-];
-const SECTOR_N: [number, number][] = [
-  [16, 190], [30, 178], [36, 200],
-  [62, 190], [76, 178], [82, 200],
-  [36, 232], [62, 232]
-];
-const LIFE_N = [
-  { label: "logement", x: 4, y: 388, w: 104 },
-  { label: "travail", x: 114, y: 388, w: 92 },
-  { label: "soins", x: 212, y: 388, w: 76 },
-  { label: "proches, pairs", x: 4, y: 424, w: 160 },
-  { label: "loisirs", x: 172, y: 424, w: 92 }
-];
-function NarrowFrame({ t }: { t: number }) {
-  const s = asileCite.steps;
-  const cur = stepIndex(asileCite, t);
-  const a1 = fade(t, 0, 0.8);
-  const a2 = fade(t, s[1].at, 0.8);
-  const a3 = fade(t, s[2].at, 0.8);
-  const move = ease(prog(t, s[1].at + 1, 2.4));
-  const DIM = 0.3;
-  const back = fade(t, s[3].at, 0.6);
-  const w1 = lerp(lerp(1, DIM, fade(t, s[1].at, 0.6)), 1, back);
-  const w2 = lerp(lerp(1, DIM, fade(t, s[2].at, 0.6)), 1, back);
-  return (
-    <>
-      {/* 1838 */}
-      <g opacity={a1 * w1}>
-        <rect x={2} y={8} width={94} height={96} rx={10} className="fig-box fig-plain" strokeWidth={3.4} />
-        <path d="M18 60 L49 32 L80 60 Z" className="fig-box fig-ink" />
-        <rect x={18} y={60} width={62} height={36} className="fig-box fig-ink" />
-        <Label x={108} y={28} size={18} weight={700} anchor="start">
-          1838 : l’asile
-        </Label>
-        <Label x={108} y={54} muted anchor="start" lines={["on soigne à l’écart", "de la cité"]} />
-      </g>
-      {/* 1960 */}
-      <g opacity={a2 * w2}>
-        <rect x={2} y={142} width={94} height={104} rx={10} className="fig-box fig-blue" />
-        <path d="M49 142 V194 M2 218 L49 194 L96 218" className="fig-line" strokeWidth={2} strokeDasharray="5 4" />
-        {[[26, 164], [72, 164], [49, 224]].map(([x, y], i) => (
-          <path key={i} d={`M${x - 9} ${y} l9 -8 l9 8 v9 h-18z`} className="fig-box fig-plain" strokeWidth={1.4} />
-        ))}
-        <Label x={108} y={136} size={18} weight={700} anchor="start">
-          1960 : le secteur
-        </Label>
-        <Label x={108} y={162} muted anchor="start" lines={["une équipe par", "territoire, des", "centres de proximité", "(futurs CMP)"]} />
-      </g>
-      {PEOPLE_N.map((p, i) => {
-        const q = SECTOR_N[i];
-        return <circle key={i} cx={lerp(p[0], q[0], move)} cy={lerp(p[1], q[1], move)} r={4.5} className="fig-dot fig-ink" opacity={a1 * (cur <= 1 ? 1 : w2)} />;
-      })}
-      {/* aujourd'hui */}
-      <g opacity={a3}>
-        <circle cx={52} cy={302} r={38} className="fig-box fig-green" strokeWidth={2.4} />
-        <Glyph shape="circle" x={52} y={302} size={18} tone="green" />
-        <Label x={55} y={362} weight={700}>
-          la personne
-        </Label>
-        <Label x={108} y={270} size={18} weight={700} anchor="start" lines={["Aujourd’hui :", "le parcours"]} />
-        <Label x={108} y={316} muted anchor="start" lines={["les soins au service", "de la vie choisie"]} />
-        {LIFE_N.map((l, i) => (
-          <g key={l.label} opacity={fade(t, s[2].at + 0.8 + i * 0.35, 0.5)}>
-            <rect x={l.x} y={l.y - 15} width={l.w} height={30} rx={15} className="fig-box fig-plain" strokeWidth={1.4} />
-            <Label x={l.x + l.w / 2} y={l.y + 6} weight={700}>
-              {l.label}
-            </Label>
-          </g>
-        ))}
-      </g>
-      {/* la question */}
-      <g opacity={fade(t, s[3].at, 0.7)}>
-        <Box x={0} y={448} w={320} h={38} tone="plain" title={["« Où soigner ? »"]} r={19} />
-      </g>
-      <Arrow from={[160, 489]} to={[160, 505]} size={7} progress={prog(t, s[3].at + 1, 0.6)} />
-      <g opacity={fade(t, s[3].at + 1.4, 0.7)}>
-        <Box x={0} y={508} w={320} h={38} tone="green" strong title={["« Pour quelle vie ? »"]} r={19} />
-      </g>
-    </>
-  );
-}
-asileCite.narrow = { w: 320, h: 550, Frame: NarrowFrame };

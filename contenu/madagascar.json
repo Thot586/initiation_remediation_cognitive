@@ -1,0 +1,192 @@
+{
+  "titre": "Les outils à Madagascar",
+  "chapo": "Chaque outil garde sa version d’origine. La version adaptée s’affiche à côté.",
+  "etats": {
+    "a-traduire": "À traduire et à adapter",
+    "a-adapter": "À adapter",
+    "adapte": "Adapté"
+  },
+  "groupes": [
+    {
+      "titre": "Bilans et échelles",
+      "lignes": [
+        {
+          "id": "bilan-neuropsychologique",
+          "nom": "Le bilan neuropsychologique",
+          "texte": "Tests de mémoire, d’attention et de planification",
+          "etat": "a-traduire",
+          "droits": "À vérifier test par test",
+          "fiche": "ch11-bilan",
+          "outils": [
+            "empans",
+            "codes",
+            "tmt",
+            "stroop",
+            "fluences",
+            "bads"
+          ]
+        },
+        {
+          "id": "erf",
+          "nom": "ERF",
+          "texte": "Les effets des troubles sur la vie quotidienne",
+          "etat": "a-traduire",
+          "droits": "À demander",
+          "fiche": "ch11-erf",
+          "outils": [
+            "erf"
+          ]
+        },
+        {
+          "id": "erf-cs",
+          "nom": "ERF-CS",
+          "texte": "La gêne dans la vie sociale, en 14 questions",
+          "etat": "a-traduire",
+          "droits": "À demander",
+          "fiche": "ch11-erfcs",
+          "outils": [
+            "erf-cs"
+          ]
+        },
+        {
+          "id": "eladeb-aeres",
+          "nom": "ELADEB et AERES",
+          "texte": "Des cartes pour dire ses besoins et ses ressources",
+          "etat": "a-traduire",
+          "droits": "À demander",
+          "fiche": "ch3-auto",
+          "outils": [
+            "eladeb",
+            "aeres"
+          ]
+        },
+        {
+          "id": "bilan-vie-quotidienne",
+          "nom": "Bilan de vie quotidienne",
+          "texte": "Logement, repas, budget, transports",
+          "etat": "a-traduire",
+          "droits": "À demander",
+          "fiche": "ch3-eval",
+          "outils": [
+            "bvq"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Séances",
+      "lignes": [
+        {
+          "id": "taches-a-domicile",
+          "nom": "Tâches à domicile",
+          "texte": "Des exemples pris dans la vie à Madagascar",
+          "etat": "a-adapter",
+          "droits": "Texte du cours",
+          "fiche": "ch12-tad",
+          "outils": []
+        },
+        {
+          "id": "jeux-de-societe",
+          "nom": "Jeux de société",
+          "texte": "Des jeux que l’on trouve sur place",
+          "etat": "a-adapter",
+          "droits": "Texte du cours",
+          "fiche": "ch12-jeux",
+          "outils": []
+        },
+        {
+          "id": "programmes",
+          "nom": "Les programmes",
+          "texte": "CRT, RECOS, Gaïa, MCT…",
+          "etat": "a-traduire",
+          "droits": "À vérifier un par un",
+          "fiche": "ch9-panorama",
+          "outils": [
+            "crt",
+            "recos",
+            "near",
+            "circuits",
+            "ipt",
+            "cognitus-et-moi",
+            "scit",
+            "gaia",
+            "rc2s",
+            "tomremed",
+            "mct",
+            "mct-open-source"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Droits et services",
+      "lignes": [
+        {
+          "id": "aides-structures",
+          "nom": "Aides et structures",
+          "texte": "Les équivalents de la maison départementale des personnes handicapées (MDPH) et de l’allocation aux adultes handicapés (AAH), s’ils existent",
+          "etat": "a-adapter",
+          "droits": "Texte du cours",
+          "fiche": "ch5-handicap",
+          "outils": []
+        },
+        {
+          "id": "plan-de-suivi",
+          "nom": "Le plan de suivi",
+          "texte": "Le modèle de plan de suivi individualisé (PSI) et ses exemples",
+          "etat": "a-adapter",
+          "droits": "Texte du cours",
+          "fiche": "ch3-psi",
+          "outils": [
+            "satisfaction_psi"
+          ]
+        }
+      ]
+    }
+  ],
+  "exemple": {
+    "titre": "Un exemple : les aides et les structures",
+    "ligne": "aides-structures",
+    "origine": {
+      "titre": "Version d’origine",
+      "texte": "La MDPH évalue les besoins et ouvre les droits : allocation, statut de travailleur handicapé, orientation."
+    },
+    "adaptee": {
+      "titre": "Version de Madagascar",
+      "attente": "À écrire par l’équipe de Madagascar.",
+      "lien": "Lire la version de Madagascar"
+    },
+    "note": "Sous chaque version adaptée : qui l’a écrite, qui l’a relue, à quelle date."
+  },
+  "tests": {
+    "titre": "Avant d’adapter un test",
+    "texte": "Un test traduit n’a plus les mêmes normes. Ses scores ne se comparent plus aux scores français, tant que de nouvelles normes ne sont pas établies."
+  },
+  "outils": {
+    "titre": "Les {n} outils cités et leurs droits",
+    "droits": {
+      "libre": {
+        "nom": "Libre",
+        "sens": "Vous pouvez l’utiliser sans demander."
+      },
+      "a-obtenir": {
+        "nom": "À obtenir",
+        "sens": "Il faut demander l’accord des auteurs ou de l’éditeur."
+      },
+      "accordes": {
+        "nom": "Accordés",
+        "sens": "L’accord a été donné."
+      },
+      "non-disponible": {
+        "nom": "Non disponible",
+        "sens": "Vous ne pouvez pas l’obtenir pour le moment."
+      }
+    },
+    "types": {
+      "echelle": "Échelle",
+      "programme": "Programme",
+      "test": "Test",
+      "modele": "Modèle"
+    }
+  }
+}

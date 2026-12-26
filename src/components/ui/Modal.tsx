@@ -37,7 +37,7 @@ export function Modal({ open, onClose, title, children, className, hideTitle }: 
           <h2 id={titleId} className={cx("modal__title", hideTitle && "visually-hidden")}>
             {title}
           </h2>
-          <button type="button" className="iconbtn" onClick={onClose} aria-label="Fermer">
+          <button type="button" className="lx-touche lx-touche--petite" onClick={onClose} aria-label="Fermer">
             <Icon name="close" />
           </button>
         </header>

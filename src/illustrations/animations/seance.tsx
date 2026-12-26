@@ -1,29 +1,104 @@
-import { fade, Label, prog, r2 } from "../kit";
+import { prog, fade, r2, Txt, type Tone } from "../kit";
 import { stepIndex, type Scene } from "./types";
 
 /* Chapitre 12 : une séance type d'environ une heure, en cinq temps (durées indicatives). */
-const PARTS = [
-  { name: "Retour sur la tâche", min: 10, tone: "blue" },
-  { name: "Rappel des objectifs", min: 5, tone: "yellow" },
-  { name: "Exercices et stratégies", min: 30, tone: "violet" },
-  { name: "Lien avec la vie réelle", min: 10, tone: "green" },
-  { name: "Nouvelle tâche", min: 5, tone: "red" }
+const PARTS: { name: string; min: number; tone: Tone }[] = [
+  { name: "Retour sur la tâche", min: 10, tone: "fig4" },
+  { name: "Rappel des objectifs", min: 5, tone: "fig2" },
+  { name: "Exercices et stratégies", min: 30, tone: "fig1" },
+  { name: "Lien avec la vie réelle", min: 10, tone: "fig5" },
+  { name: "Nouvelle tâche", min: 5, tone: "fig2" }
 ];
-const C: [number, number] = [160, 170];
-const R1 = 128;
-const R0 = 74;
-function arc(a0: number, a1: number) {
-  const p = (r: number, a: number) => [C[0] + r * Math.sin(a), C[1] - r * Math.cos(a)].map((v) => v.toFixed(1)).join(" ");
+
+type Ring = { cx: number; cy: number; r1: number; r0: number };
+function arc({ cx, cy, r1, r0 }: Ring, a0: number, a1: number) {
+  const p = (r: number, a: number) => `${(cx + r * Math.sin(a)).toFixed(1)} ${(cy - r * Math.cos(a)).toFixed(1)}`;
   const large = a1 - a0 > Math.PI ? 1 : 0;
-  return `M${p(R1, a0)} A${R1} ${R1} 0 ${large} 1 ${p(R1, a1)} L${p(R0, a1)} A${R0} ${R0} 0 ${large} 0 ${p(R0, a0)} Z`;
+  return `M${p(r1, a0)} A${r1} ${r1} 0 ${large} 1 ${p(r1, a1)} L${p(r0, a1)} A${r0} ${r0} 0 ${large} 0 ${p(r0, a0)} Z`;
+}
+
+/** Le cadran d'une heure, qui se remplit temps après temps, et les minutes écoulées. */
+function Dial({ t, ring, size, note }: { t: number; ring: Ring; size: 28 | 40; note: string[] }) {
+  const s = seance.steps;
+  let acc = 0;
+  let minutes = 0;
+  const pieces = PARTS.map((p, i) => {
+    const a0 = (acc / 60) * 2 * Math.PI;
+    acc += p.min;
+    const k = prog(t, s[i].at + 0.2, Math.min(4.5, (i + 1 < s.length ? s[i + 1].at : seance.duration) - s[i].at - 1));
+    minutes += p.min * k;
+    const full = (p.min / 60) * 2 * Math.PI;
+    return { p, a0, a1: a0 + full * k, end: a0 + full, k };
+  });
+  const { cx, cy, r1 } = ring;
+  return (
+    <>
+      {pieces.map(({ p, a0, a1, end, k }) => (
+        <g key={p.name}>
+          <path d={arc(ring, a0, end)} className={`f-card f-card--pale f-secteur ton-${p.tone}`} />
+          {k > 0 && <path d={arc(ring, a0, a1)} className={`f-card f-card--plein f-secteur ton-${p.tone}`} />}
+        </g>
+      ))}
+      {Array.from({ length: 12 }, (_, i) => {
+        const a = (i / 12) * 2 * Math.PI;
+        return <line key={i} x1={r2(cx + (r1 + 4) * Math.sin(a))} y1={r2(cy - (r1 + 4) * Math.cos(a))} x2={r2(cx + (r1 + 11) * Math.sin(a))} y2={r2(cy - (r1 + 11) * Math.cos(a))} className="f-axe" />;
+      })}
+      <Txt x={cx} y={cy - 2} size={size} title>
+        {`${Math.round(minutes)} min`}
+      </Txt>
+      <Txt x={cx} y={cy + 32} muted lines={note} />
+    </>
+  );
+}
+
+/** Un temps de la séance dans la liste. */
+function Row({ t, i, x, y, w, h }: { t: number; i: number; x: number; y: number; w: number; h: number }) {
+  const p = PARTS[i];
+  const active = i === stepIndex(seance, t);
+  return (
+    <g opacity={0.45 + 0.55 * fade(t, seance.steps[i].at, 0.5)}>
+      <rect x={x} y={y} width={w} height={h} rx={10} className={`f-card f-card--${active ? `pale ton-${p.tone}` : "contour ton-neutre"}`} />
+      {active && <rect x={x} y={y} width={w} height={h} rx={10} className={`f-actif ton-${p.tone}`} />}
+      <rect x={x + 12} y={y + h / 2 - 7} width={14} height={14} rx={3} className={`f-card f-card--plein ton-${p.tone}`} />
+      <Txt x={x + 36} y={y + h / 2 + 6} bold={active} anchor="start">
+        {p.name}
+      </Txt>
+      <Txt x={x + w - 14} y={y + h / 2 + 6} bold anchor="end">
+        {p.min}′
+      </Txt>
+    </g>
+  );
+}
+
+function Wide({ t }: { t: number }) {
+  return (
+    <>
+      <Dial t={t} ring={{ cx: 170, cy: 176, r1: 150, r0: 92 }} size={40} note={["sur une heure", "environ"]} />
+      {PARTS.map((p, i) => (
+        <Row key={p.name} t={t} i={i} x={360} y={34 + i * 58} w={318} h={48} />
+      ))}
+    </>
+  );
+}
+
+/* Téléphone : le cadran en haut, la liste des cinq temps en dessous. */
+function Narrow({ t }: { t: number }) {
+  return (
+    <>
+      <Dial t={t} ring={{ cx: 148, cy: 130, r1: 116, r0: 72 }} size={28} note={["sur une", "heure"]} />
+      {PARTS.map((p, i) => (
+        <Row key={p.name} t={t} i={i} x={1} y={270 + i * 48} w={294} h={40} />
+      ))}
+    </>
+  );
 }
 
 export const seance: Scene = {
   id: "seance",
   title: "Une séance type, en cinq temps",
   desc: "Un cadran d’une heure qui se remplit : retour sur la tâche à domicile, 10 minutes ; rappel des objectifs, 5 minutes ; exercices avec stratégies et verbalisation, 30 minutes ; lien avec la vie réelle, 10 minutes ; nouvelle tâche, 5 minutes. Durées indicatives.",
-  w: 560,
-  h: 340,
+  w: 680,
+  h: 350,
   duration: 31,
   steps: [
     { at: 0, title: "Retour sur la tâche", caption: "Qu’est-ce qui a marché, qu’est-ce qui a été difficile ? Une tâche non faite se discute sans jugement : l’obstacle est une information précieuse." },
@@ -32,101 +107,6 @@ export const seance: Scene = {
     { at: 19, title: "Lien avec la vie réelle", caption: "« Où avez-vous déjà besoin de cette stratégie ? Quand pourrez-vous l’utiliser cette semaine ? »" },
     { at: 25, title: "Nouvelle tâche", caption: "Choisie ensemble, écrite, précise : quoi, quand, avec quelle stratégie." }
   ],
-  Frame({ t }) {
-    const s = seance.steps;
-    const cur = stepIndex(seance, t);
-    let acc = 0;
-    let minutes = 0;
-    const pieces = PARTS.map((p, i) => {
-      const start = acc;
-      acc += p.min;
-      const k = prog(t, s[i].at + 0.2, Math.min(4.5, (i + 1 < s.length ? s[i + 1].at : seance.duration) - s[i].at - 1));
-      minutes += p.min * k;
-      const a0 = (start / 60) * 2 * Math.PI;
-      const a1 = a0 + (p.min / 60) * 2 * Math.PI * Math.max(0.001, k);
-      return { p, i, a0, a1, k };
-    });
-    return (
-      <>
-        <circle cx={C[0]} cy={C[1]} r={(R0 + R1) / 2} className="fig-grid" strokeWidth={R1 - R0} style={{ stroke: "var(--sunk)" }} />
-        {pieces.map(({ p, i, a0, a1, k }) => k > 0 && <path key={p.name} d={arc(a0, a1)} className={`fig-box fig-${p.tone}${i === cur ? " is-strong" : ""}`} strokeWidth={i === cur ? 3 : 1.6} />)}
-        {Array.from({ length: 12 }, (_, i) => {
-          const a = (i / 12) * 2 * Math.PI;
-          return <line key={i} x1={r2(C[0] + (R1 + 4) * Math.sin(a))} y1={r2(C[1] - (R1 + 4) * Math.cos(a))} x2={r2(C[0] + (R1 + 12) * Math.sin(a))} y2={r2(C[1] - (R1 + 12) * Math.cos(a))} className="fig-line" />;
-        })}
-        <Label x={C[0]} y={C[1] + 4} size={30} weight={700}>
-          {Math.round(minutes)} min
-        </Label>
-        <Label x={C[0]} y={C[1] + 28} size={13} muted lines={["sur une heure", "environ"]} />
-        {PARTS.map((p, i) => {
-          const y = 52 + i * 54;
-          const active = i === cur;
-          return (
-            <g key={p.name} opacity={0.35 + 0.65 * fade(t, s[i].at, 0.5)}>
-              <rect x={318} y={y - 20} width={232} height={42} rx={10} className={`fig-box fig-${active ? p.tone : "plain"}${active ? " is-strong" : ""}`} />
-              <rect x={330} y={y - 7} width={14} height={14} rx={3} className={`fig-box fig-${p.tone}`} strokeWidth={1.2} style={{ fill: `var(--tk-${p.tone})` }} />
-              <Label x={354} y={y + 6} size={14.5} weight={active ? 700 : 400} anchor="start">
-                {p.name}
-              </Label>
-              <Label x={540} y={y + 6} size={14} weight={700} anchor="end">
-                {p.min}′
-              </Label>
-            </g>
-          );
-        })}
-      </>
-    );
-  }
+  Frame: Wide,
+  narrow: { w: 296, h: 504, Frame: Narrow }
 };
-
-/* Téléphone : le cadran en haut, la liste des cinq temps en dessous. */
-const CN: [number, number] = [160, 116];
-const RN1 = 110;
-const RN0 = 70;
-function arcN(a0: number, a1: number) {
-  const p = (r: number, a: number) => [CN[0] + r * Math.sin(a), CN[1] - r * Math.cos(a)].map((v) => v.toFixed(1)).join(" ");
-  const large = a1 - a0 > Math.PI ? 1 : 0;
-  return `M${p(RN1, a0)} A${RN1} ${RN1} 0 ${large} 1 ${p(RN1, a1)} L${p(RN0, a1)} A${RN0} ${RN0} 0 ${large} 0 ${p(RN0, a0)} Z`;
-}
-function NarrowFrame({ t }: { t: number }) {
-  const s = seance.steps;
-  const cur = stepIndex(seance, t);
-  let acc = 0;
-  let minutes = 0;
-  const pieces = PARTS.map((p, i) => {
-    const start = acc;
-    acc += p.min;
-    const k = prog(t, s[i].at + 0.2, Math.min(4.5, (i + 1 < s.length ? s[i + 1].at : seance.duration) - s[i].at - 1));
-    minutes += p.min * k;
-    const a0 = (start / 60) * 2 * Math.PI;
-    const a1 = a0 + (p.min / 60) * 2 * Math.PI * Math.max(0.001, k);
-    return { p, i, a0, a1, k };
-  });
-  return (
-    <>
-      <circle cx={CN[0]} cy={CN[1]} r={(RN0 + RN1) / 2} className="fig-grid" strokeWidth={RN1 - RN0} style={{ stroke: "var(--sunk)" }} />
-      {pieces.map(({ p, i, a0, a1, k }) => k > 0 && <path key={p.name} d={arcN(a0, a1)} className={`fig-box fig-${p.tone}${i === cur ? " is-strong" : ""}`} strokeWidth={i === cur ? 3 : 1.6} />)}
-      <Label x={CN[0]} y={CN[1]} size={28} weight={700}>
-        {Math.round(minutes)} min
-      </Label>
-      <Label x={CN[0]} y={CN[1] + 24} muted lines={["sur une", "heure"]} />
-      {PARTS.map((p, i) => {
-        const y = 256 + i * 44;
-        const active = i === cur;
-        return (
-          <g key={p.name} opacity={0.35 + 0.65 * fade(t, s[i].at, 0.5)}>
-            <rect x={0} y={y - 19} width={320} height={38} rx={10} className={`fig-box fig-${active ? p.tone : "plain"}${active ? " is-strong" : ""}`} />
-            <rect x={12} y={y - 7} width={14} height={14} rx={3} className={`fig-box fig-${p.tone}`} strokeWidth={1.2} style={{ fill: `var(--tk-${p.tone})` }} />
-            <Label x={36} y={y + 6} weight={active ? 700 : 400} anchor="start">
-              {p.name}
-            </Label>
-            <Label x={308} y={y + 6} weight={700} anchor="end">
-              {p.min}′
-            </Label>
-          </g>
-        );
-      })}
-    </>
-  );
-}
-seance.narrow = { w: 320, h: 454, Frame: NarrowFrame };

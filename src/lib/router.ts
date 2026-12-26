@@ -1,35 +1,44 @@
 import { TAB_KEYS, type TabKey } from "../types";
 
 /**
- * Routage par pages : chaque étape a son propre fichier HTML, produit à l'avance
- * (index.html pour l'accueil, ch3-cours.html, revisions.html…). Les liens sont de vrais liens :
- * ils fonctionnent aussi sans JavaScript.
+ * Une page = un fichier HTML produit à l'avance (index.html, ch3.html, revisions.html…). Les 5 parties d'un chapitre
+ * sont des ancres de sa page (ch3.html#cours). Les liens sont de vrais liens : ils marchent sans JavaScript.
  */
 export interface Route {
   page: string;
-  tab: TabKey | null;
+  /** Partie du chapitre désignée par l'adresse */
+  part: TabKey | null;
 }
 
-/** « ch3-cours », « #ch3-cours », « ch3-cours.html » ou « revisions » → route. */
+const isPart = (s: string): s is TabKey => (TAB_KEYS as readonly string[]).includes(s);
+
+/** Sépare « ch3-cours » en chapitre et suite ; les autres identifiants sont des noms de page. */
+function split(id: string): { page: string; rest: string } {
+  const m = /^(ch\d+)(?:-(.+))?$/.exec(id);
+  if (m) return { page: m[1], rest: m[2] ?? "" };
+  return { page: !id || id === "index" ? "accueil" : id, rest: "" };
+}
+
+/** « ch3-cours », « #ch3-cours », « ch3.html » ou « revisions » → route. */
 export function parseRoute(id: string): Route {
-  const s = (id || "").replace(/^#\/?/, "").replace(/\.html$/, "").split("#")[0];
-  const m = /^(ch\d+)(?:-([a-z]+))?$/.exec(s);
-  if (m) return { page: m[1], tab: (TAB_KEYS as readonly string[]).includes(m[2] ?? "") ? (m[2] as TabKey) : "avant" };
-  return { page: !s || s === "index" ? "accueil" : s, tab: null };
+  const { page, rest } = split(id.replace(/^#\/?/, "").split("#")[0].replace(/\.html$/, ""));
+  return { page, part: isPart(rest) ? rest : null };
 }
 
-export const routeId = (r: Route) => (r.tab ? `${r.page}-${r.tab}` : r.page);
+export const pageFile = (page: string) => (page === "accueil" ? "index.html" : `${page}.html`);
 
-/** Adresse d'une page du module : routeHref("ch3-cours") → « ch3-cours.html » ; une ancre peut suivre (« ch3-sources#ref-x »). */
+/**
+ * Adresse d'une page : « ch3-cours » → ch3.html#cours ; « ch3-cours#ref-x » → ch3.html#ref-x ;
+ * « ch8-def » (identifiant d'une fiche) → ch8.html#ch8-def.
+ */
 export function routeHref(to: string): string {
   const [id, anchor] = to.replace(/^#/, "").split("#");
-  const r = parseRoute(id);
-  const name = routeId(r);
-  const file = name === "accueil" ? "index.html" : `${name}.html`;
-  return anchor ? `${file}#${anchor}` : file;
+  const { page, rest } = split(id.replace(/\.html$/, ""));
+  const target = anchor || (isPart(rest) ? rest : rest ? id : "");
+  return target ? `${pageFile(page)}#${target}` : pageFile(page);
 }
 
-export const chapterHref = (ch: string, tab: TabKey = "avant") => routeHref(`${ch}-${tab}`);
+export const chapterHref = (ch: string, part?: TabKey) => routeHref(part ? `${ch}-${part}` : ch);
 
 /** Route de la page affichée (navigateur). */
 export function currentRoute(): Route {
@@ -43,15 +52,12 @@ export function currentRoute(): Route {
 /* ---------------------------------------------------------------- passage à retrouver après un changement de page */
 const TARGET_KEY = "rc-cible";
 
-export function navigate(to: string, target?: string) {
+export function keepTarget(text: string) {
   try {
-    if (target) window.sessionStorage.setItem(TARGET_KEY, target);
+    window.sessionStorage.setItem(TARGET_KEY, text);
   } catch {
-    /* stockage indisponible : on change seulement de page */
+    /* stockage indisponible : la page s'ouvre à l'ancre, sans surligner le passage */
   }
-  const href = routeHref(to);
-  if (window.location.pathname.endsWith("/" + href.split("#")[0]) && target) window.dispatchEvent(new Event("rc-cible"));
-  else window.location.assign(href);
 }
 
 export function takePendingTarget(): string | null {

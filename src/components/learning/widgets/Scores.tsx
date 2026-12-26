@@ -25,28 +25,26 @@ export function ScoreConverter() {
     <div className="widget-body">
       <h3>Convertisseur de scores</h3>
       <p className="small">Déplacez le curseur (score z) pour voir les équivalences utilisées dans les comptes rendus.</p>
-      <div className="field field--range">
+      <div className="field">
         <label htmlFor={id}>
           Score z : <b>{frNumber(z)}</b>
         </label>
         <input id={id} type="range" min={-3} max={3} step={0.05} value={z} onChange={(e: ChangeEvent<HTMLInputElement>) => setZ(+e.target.value)} />
       </div>
-      <div className="plot-cadre">
-        <svg className="plot" viewBox="0 -14 600 192" role="img" aria-label={`Courbe de Gauss : score z ${frNumber(z)}, percentile ${Math.round(p)}`}>
+      <div>
+        <svg className="plot" viewBox="0 0 600 132" role="img" aria-label={`Courbe de Gauss : score z ${frNumber(z)}, percentile ${Math.round(p)}`}>
           <rect className="plot__zone" x={X(-3.3)} y="10" width={X(-1.65) - X(-3.3)} height="120" />
           <path className="plot__area" d={area} />
           <path className="plot__curve" d={curve} />
           <line className="plot__mean" x1="300" x2="300" y1="20" y2="130" />
           <line className="plot__cursor" x1={X(z)} x2={X(z)} y1="10" y2="130" />
-          <text x="300" y="170" textAnchor="middle" className="plot__label">
-            moyenne
-          </text>
-          <text x={X(-2.5)} y="24" textAnchor="middle" className="plot__label">
-            seuil
-          </text>
         </svg>
+        <p className="plot-mots" aria-hidden="true">
+          <span style={{ left: "13%" }}>seuil</span>
+          <span style={{ left: "50%" }}>moyenne</span>
+        </p>
       </div>
-      <dl className="out" aria-live="polite">
+      <dl className="out lx-creux" aria-live="polite">
         <div>
           <dt>Percentile</dt>
           <dd>{p < 1 ? "< 1" : p > 99 ? "> 99" : Math.round(p)}</dd>
@@ -94,24 +92,24 @@ export function EffectSize() {
       <p className="small">Choisissez un résultat de méta-analyse ou déplacez le curseur.</p>
       <div className="chips" role="group" aria-label="Exemples tirés des méta-analyses">
         {EXAMPLES.map(([v, l]) => (
-          <button key={v} type="button" className="chip chip--small" aria-pressed={Math.abs(d - v) < 1e-9} onClick={() => setD(v)}>
+          <button key={v} type="button" className="chip lx-touche lx-touche--petite" aria-pressed={Math.abs(d - v) < 1e-9} onClick={() => setD(v)}>
             {l} : d = {frNumber(v)}
           </button>
         ))}
       </div>
-      <div className="field field--range">
+      <div className="field">
         <label htmlFor={id}>
           d de Cohen : <b>{frNumber(d)}</b>
         </label>
         <input id={id} type="range" min={0} max={1.2} step={0.01} value={d} onChange={(e: ChangeEvent<HTMLInputElement>) => setD(+e.target.value)} />
       </div>
-      <p className="chart__legend">
+      <p className="plot-legende">
         <span>
-          <i className="chart__swatch is-before" aria-hidden="true" />
+          <i className="is-before" aria-hidden="true" />
           Groupe témoin
         </span>
         <span>
-          <i className="chart__swatch is-after" aria-hidden="true" />
+          <i className="is-after" aria-hidden="true" />
           Groupe avec remédiation
         </span>
       </p>
@@ -120,7 +118,7 @@ export function EffectSize() {
         <path className="plot__dist is-after" d={treated} />
         <line className="plot__axis" x1="0" x2="600" y1="145" y2="145" />
       </svg>
-      <dl className="out" aria-live="polite">
+      <dl className="out lx-creux" aria-live="polite">
         <div>
           <dt>Probabilité de supériorité</dt>
           <dd>
@@ -137,7 +135,7 @@ export function EffectSize() {
         </div>
         <div>
           <dt>Lecture conventionnelle</dt>
-          <dd className="out__word">{reading}</dd>
+          <dd>{reading}</dd>
         </div>
       </dl>
       <p className="small">

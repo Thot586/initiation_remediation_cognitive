@@ -1,16 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Answer } from "../../types";
-import { expectedAnswer, getQuestion, initialOrder, isAnswered, optionOrder, quizzes, scoreAnswer, shuffle } from "../../lib/quiz";
+import { getQuestion, initialOrder, isAnswered, optionOrder, quizzes, scoreAnswer, shuffle } from "../../lib/quiz";
 import { addMissedCard, firstScore, recordQuiz, unlockChapterCards, useAppState } from "../../lib/store";
-import { pctLabel } from "../../lib/text";
+import { pctLabel, plural } from "../../lib/text";
+import { chapterHref, routeHref } from "../../lib/router";
 import { BeforeAfter } from "../charts/Charts";
 import { Accordion } from "../content/blocks";
 import { Button, ButtonLink, ButtonRow } from "../ui/Button";
-import { Rich } from "../ui/Rich";
 import { useToast } from "../ui/Toast";
-import { Feedback, type Confidence } from "./Feedback";
+import { Correction, Feedback, type Confidence } from "./Feedback";
+import { Meter } from "./Meter";
 import { QuestionView } from "./QuestionView";
-import { routeHref } from "../../lib/router";
 
 interface Result {
   id: string;
@@ -31,6 +31,7 @@ export function QuizBlock({ id, title }: { id: string; title?: string }) {
   const [run, setRun] = useState<{ ids: string[]; attempt: number } | null>(null);
   if (!bank) return <p>Quiz introuvable : {id}.</p>;
   const heading = title ?? bank.title;
+  const start = () => setRun({ ids: shuffle(bank.items), attempt: Date.now() });
   if (!run)
     return (
       <section className="quiz" aria-label={heading}>
@@ -45,13 +46,13 @@ export function QuizBlock({ id, title }: { id: string; title?: string }) {
           </p>
         )}
         <ButtonRow>
-          <Button icon="play" onClick={() => setRun({ ids: shuffle(bank.items), attempt: Date.now() })}>
-            {record?.done ? "Refaire le quiz" : "Commencer"}
+          <Button icon="play" onClick={start}>
+            {record?.done ? "Refaire le quiz" : "Commencer le quiz"}
           </Button>
         </ButtonRow>
       </section>
     );
-  return <QuizRun key={run.attempt} quizId={id} ids={run.ids} heading={heading} onRestart={() => setRun({ ids: shuffle(bank.items), attempt: Date.now() })} />;
+  return <QuizRun key={run.attempt} quizId={id} ids={run.ids} heading={heading} onRestart={start} />;
 }
 
 function QuizRun({ quizId, ids, heading, onRestart }: { quizId: string; ids: string[]; heading: string; onRestart: () => void }) {
@@ -64,18 +65,24 @@ function QuizRun({ quizId, ids, heading, onRestart }: { quizId: string; ids: str
   const [warn, setWarn] = useState(false);
   const [results, setResults] = useState<Result[]>([]);
   const box = useRef<HTMLElement>(null);
-  const nextBtn = useRef<HTMLButtonElement>(null);
   const card = useRef<HTMLDivElement>(null);
+  const feedback = useRef<HTMLDivElement>(null);
+  const nextBtn = useRef<HTMLButtonElement>(null);
   const done = i >= ids.length;
   const q = done ? undefined : getQuestion(ids[i]);
   const order = useMemo(() => (q ? (q.type === "order" ? initialOrder(q.items.length) : optionOrder(q)) : []), [q]);
 
+  // Chaque question arrive en haut de l'écran : elle se lit et se répond sans défiler.
   useEffect(() => {
-    if (checked) nextBtn.current?.focus();
-  }, [checked]);
-  useEffect(() => {
-    if (i > 0 && !done) card.current?.focus();
+    if (done) return;
+    box.current?.scrollIntoView({ block: "start" });
+    card.current?.focus({ preventScroll: true });
   }, [i, done]);
+  useEffect(() => {
+    if (!checked) return;
+    nextBtn.current?.focus({ preventScroll: true });
+    feedback.current?.scrollIntoView({ block: "nearest" });
+  }, [checked]);
 
   if (done) return <QuizResult quizId={quizId} results={results} heading={heading} onRestart={onRestart} />;
   if (!q) return null;
@@ -98,7 +105,6 @@ function QuizRun({ quizId, ids, heading, onRestart }: { quizId: string; ids: str
     setAnswer(null);
     setConf(null);
     setChecked(false);
-    box.current?.scrollIntoView({ block: "start", behavior: "smooth" });
   };
   const score = checked ? results[results.length - 1]?.score ?? 0 : 0;
 
@@ -106,33 +112,27 @@ function QuizRun({ quizId, ids, heading, onRestart }: { quizId: string; ids: str
     <section className="quiz" ref={box} aria-label={heading}>
       <header className="quiz__head">
         <h3 className="quiz__title">{heading}</h3>
-        <span className="quiz__count" aria-live="polite">
+        <span className="quiz__count">
           Question {i + 1} sur {ids.length}
         </span>
+        <Meter value={results.length / ids.length} />
       </header>
-      <div className="quiz__dots" aria-hidden="true">
-        {ids.map((qid, k) => (
-          <span key={qid} data-state={k < results.length ? (results[k].score >= 1 ? "ok" : results[k].score > 0 ? "part" : "ko") : k === i ? "current" : "todo"} />
-        ))}
-      </div>
-      <div className="qcard" ref={card} tabIndex={-1}>
-        <QuestionView q={q} value={answer} onChange={(a) => (setAnswer(a), setWarn(false))} locked={checked} order={order} />
+      <div className="qcard" ref={card} tabIndex={-1} role="group" aria-label={`Question ${i + 1} sur ${ids.length}`}>
+        <QuestionView key={q.id} q={q} value={answer} onChange={(a) => (setAnswer(a), setWarn(false))} locked={checked} order={order} />
         {!checked && (
           <div className="conf" role="group" aria-label="Votre certitude">
-            <span>Votre certitude :</span>
+            <span aria-hidden="true">Votre certitude :</span>
             {CONFIDENCE.map(([k, l]) => (
-              <button key={k} type="button" className="chip chip--small" aria-pressed={conf === k} onClick={() => setConf(conf === k ? null : k)}>
+              <button key={k} type="button" className="chip lx-touche lx-touche--petite" aria-pressed={conf === k} onClick={() => setConf(conf === k ? null : k)}>
                 {l}
               </button>
             ))}
           </div>
         )}
-        {warn && (
-          <p className="small warn" role="status">
-            Choisissez une réponse avant de valider{pre ? " (ou « Je ne sais pas »)" : ""}.
-          </p>
-        )}
-        {checked && <Feedback q={q} score={score} confidence={conf} pre={pre} />}
+        <div role="status" ref={feedback}>
+          {warn && <p className="warn">Choisissez une réponse avant de valider{pre ? " (ou « Je ne sais pas »)" : ""}.</p>}
+          {checked && <Feedback q={q} score={score} confidence={conf} pre={pre} />}
+        </div>
         <ButtonRow className="qactions">
           {checked ? (
             <Button ref={nextBtn} iconAfter="chevronRight" onClick={next}>
@@ -183,8 +183,9 @@ function QuizResult({ quizId, results, heading, onRestart }: { quizId: string; r
     const same = results.filter((r) => preIds.includes(r.id));
     if (same.length) gain = { before: preRef, after: same.reduce((a, r) => a + r.score, 0) / same.length, n: same.length };
   }
+  const right = results.filter((r) => r.score >= 1).length;
   const errors = results.filter((r) => r.score < 1);
-  const sureWrong = results.filter((r) => r.conf === "sure" && r.score < 1).length;
+  const sureWrong = errors.filter((r) => r.conf === "sure").length;
   const guessed = results.filter((r) => r.conf === "guess" && r.score >= 1).length;
   const msg = pre
     ? "Ce score sert de point de départ : il sera comparé à celui du quiz de fin de chapitre."
@@ -193,7 +194,7 @@ function QuizResult({ quizId, results, heading, onRestart }: { quizId: string; r
       : score >= 0.6
         ? "Bonne base. Relisez les explications des questions manquées : elles ont été ajoutées à vos révisions."
         : "Ce chapitre mérite une seconde lecture. Les notions manquées sont dans vos révisions ; refaites le quiz dans un jour ou deux plutôt que tout de suite.";
-  const next = bank.next ?? routeHref(pre && bank.ch ? `${bank.ch}-cours` : "revisions");
+  const next = bank.next ?? (pre && bank.ch ? chapterHref(bank.ch, "cours") : routeHref("revisions"));
   const nextLabel = bank.nextLabel ?? (pre ? "Passer au cours" : "Ouvrir mes révisions");
 
   return (
@@ -206,7 +207,7 @@ function QuizResult({ quizId, results, heading, onRestart }: { quizId: string; r
         <p className="result__score">
           <b>{pctLabel(score)}</b>
           <span>
-            {results.filter((r) => r.score >= 1).length} réponse(s) entièrement juste(s) sur {total}
+            {plural(right, "réponse entièrement juste", "réponses entièrement justes")} sur {total}
           </span>
         </p>
         {gain && (
@@ -216,27 +217,13 @@ function QuizResult({ quizId, results, heading, onRestart }: { quizId: string; r
           </>
         )}
         <p>{msg}</p>
-        {sureWrong > 0 && <p className="small">Certitude : {sureWrong} erreur(s) commise(s) en étant sûr·e de vous. Ce sont les idées reçues à surveiller.</p>}
-        {guessed > 0 && <p className="small">{guessed} bonne(s) réponse(s) trouvée(s) en devinant.</p>}
+        {sureWrong > 0 && <p className="small">Certitude : {plural(sureWrong, "erreur commise", "erreurs commises")} en étant sûr·e de vous. Ce sont les idées reçues à surveiller.</p>}
+        {guessed > 0 && <p className="small">{plural(guessed, "bonne réponse trouvée", "bonnes réponses trouvées")} en devinant.</p>}
         {errors.length > 0 && (
-          <Accordion title={`Revoir les ${errors.length} question(s) à retravailler`}>
-            {errors.map((r) => {
-              const q = getQuestion(r.id);
-              if (!q) return null;
-              return (
-                <div key={r.id} className="review-item">
-                  <p className="review-item__q">
-                    <Rich html={q.q} />
-                  </p>
-                  <p>
-                    <Rich html={q.explain} />
-                  </p>
-                  <p className="small">
-                    <b>Réponse attendue :</b> <Rich html={expectedAnswer(q)} />
-                  </p>
-                </div>
-              );
-            })}
+          <Accordion title={`Revoir ${plural(errors.length, "question à retravailler", "questions à retravailler")}`}>
+            {errors.map((r) => (
+              <Correction key={r.id} id={r.id} />
+            ))}
           </Accordion>
         )}
         <ButtonRow>

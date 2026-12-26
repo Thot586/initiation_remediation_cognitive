@@ -1,0 +1,142 @@
+[
+  {
+    "motif": "^Partie (I|II), chapitre \\d+ sur 12$",
+    "raison": "En-tête de l’ancienne page : la nouvelle page affiche « Chapitre N » et le nom court du chapitre."
+  },
+  {
+    "texte": "De l’asile à la cité : repères historiques",
+    "raison": "Titre long du chapitre : la nouvelle page a pour titre la question de plan.json. Le titre long reste dans donnees/chapters.json."
+  },
+  {
+    "texte": "La santé mentale est déclarée grande cause nationale.",
+    "raison": "Phrase mise à jour le 26 décembre 2026 (mises à jour du contenu)."
+  },
+  {
+    "texte": "Faites glisser les éléments, ou utilisez les flèches, pour les remettre dans l’ordre.",
+    "raison": "Consigne de manipulation reformulée dans la nouvelle interface."
+  },
+  {
+    "texte": "Le rétablissement et la posture orientée rétablissement",
+    "raison": "Titre long du chapitre : la nouvelle page a pour titre la question de plan.json. Le titre long reste dans donnees/chapters.json."
+  },
+  {
+    "texte": "Évaluer et co-construire : le parcours et le plan de suivi individualisé",
+    "raison": "Titre long du chapitre : la nouvelle page a pour titre la question de plan.json. Le titre long reste dans donnees/chapters.json."
+  },
+  {
+    "texte": "La boîte à outils de la réhabilitation psychosociale",
+    "raison": "Titre long du chapitre : la nouvelle page a pour titre la question de plan.json. Le titre long reste dans donnees/chapters.json."
+  },
+  {
+    "texte": "En France, dispositif d’emploi accompagné créé en 2016, accessible sur décision de la commission des droits de la MDPH ou sur prescription de France Travail, de Cap emploi ou d’une mission locale ; à articuler avec l’équipe de soins.",
+    "raison": "Phrase mise à jour le 26 décembre 2026 (mises à jour du contenu)."
+  },
+  {
+    "texte": "Dispositifs « Un chez-soi d’abord » pérennisés par décret ; pour d’autres publics, logement accompagné et résidences accueil.",
+    "raison": "Phrase mise à jour le 26 décembre 2026 (mises à jour du contenu)."
+  },
+  {
+    "texte": "MSP formés à l’université depuis 2012 ; plus de 600 GEM en France ; la HAS encourage le recours aux pairs et un cadre national a été annoncé en 2026.",
+    "raison": "Phrase mise à jour le 26 décembre 2026 (mises à jour du contenu)."
+  },
+  {
+    "texte": "Les concepts connexes indispensables",
+    "raison": "Titre long du chapitre : la nouvelle page a pour titre la question de plan.json. Le titre long reste dans donnees/chapters.json."
+  },
+  {
+    "texte": "MDPH : évalue les besoins et ouvre les droits (AAH, RQTH, orientation vers un service, vers un ESAT sur préconisation de France Travail, ou vers un dispositif d’emploi accompagné).",
+    "raison": "Phrase mise à jour le 26 décembre 2026 (mises à jour du contenu)."
+  },
+  {
+    "texte": "La cognition dans les troubles psychiques",
+    "raison": "Titre long du chapitre : la nouvelle page a pour titre la question de plan.json. Le titre long reste dans donnees/chapters.json."
+  },
+  {
+    "texte": "Notez les signes d’appel possibles et un aménagement, puis comparez avec nos propositions.",
+    "raison": "Consigne de manipulation reformulée dans la nouvelle interface."
+  },
+  {
+    "texte": "Diplôme universitaire de remédiation cognitive : programme (cours, e-learning, formation pratique aux programmes, stage).",
+    "raison": "Référence mise à jour le 26 décembre 2026 : programme 2026-2027."
+  },
+  {
+    "texte": "Principes de la remédiation cognitive",
+    "raison": "Titre long du chapitre : la nouvelle page a pour titre la question de plan.json. Le titre long reste dans donnees/chapters.json."
+  },
+  {
+    "texte": "Les programmes de remédiation cognitive et comment choisir",
+    "raison": "Titre long du chapitre : la nouvelle page a pour titre la question de plan.json. Le titre long reste dans donnees/chapters.json."
+  },
+  {
+    "texte": "Ce que disent les preuves : avantages et limites",
+    "raison": "Titre long du chapitre : la nouvelle page a pour titre la question de plan.json. Le titre long reste dans donnees/chapters.json."
+  },
+  {
+    "texte": "Un effet sur les symptômes négatifs.",
+    "raison": "Phrase mise à jour le 26 décembre 2026 (mises à jour du contenu)."
+  },
+  {
+    "texte": "Évaluer pour remédier : bilan neuropsychologique, ERF et ERF-CS",
+    "raison": "Titre long du chapitre : la nouvelle page a pour titre la question de plan.json. Le titre long reste dans donnees/chapters.json."
+  },
+  {
+    "texte": "En pratique : le déroulé d’une remédiation cognitive, avec exemples",
+    "raison": "Titre long du chapitre : la nouvelle page a pour titre la question de plan.json. Le titre long reste dans donnees/chapters.json."
+  },
+  {
+    "texte": "Une frise, de 1793 à aujourd’hui",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "Trois mots proches, trois points de vue différents",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "Patricia Deegan (1988) et William Anthony (1993)",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "besoins, ressources,",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "Le regard de la personne : besoins, ressources, satisfaction",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "ELADEB, AERES et l’échelle de satisfaction du PSI",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "Structure, règles de formulation et exemple complet",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "Et pendant une hospitalisation ?",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "Les pièges les plus fréquents",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "Prendre conscience de ses biais, en groupe",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "Performance, répercussions, vécu",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "Déroulement, domaines et précautions",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "Une structure simple, une version pour la personne",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "Le traitement au service du rétablissement",
+    "raison": "Titre long du chapitre : la nouvelle page a pour titre la question de plan.json. Le titre long reste dans donnees/chapters.json."
+  }
+]

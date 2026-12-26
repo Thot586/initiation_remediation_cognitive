@@ -1,17 +1,39 @@
-// Vérifie le contenu : syntaxe Markdown (markdown/compile.mjs) et identifiants (références, sigles, quiz, schémas, animations, liens).
+// Vérifie le contenu : syntaxe Markdown, plan des chapitres et adaptations (markdown/compile.mjs), forme des données,
+// identifiants (références, sigles, quiz, schémas, animations, liens), images des pièces et tirets cadratins.
 // Usage : node tools/check/content.mjs ; appelé aussi par npm run build.
 import { build } from "esbuild";
+import { mkdir, mkdtemp, readdir, readFile, rm } from "node:fs/promises";
 import { createRequire } from "node:module";
+import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { compileContent } from "../../markdown/compile.mjs";
 import { esbuildContent } from "../../scripts/content-plugin.mjs";
+import { runEssais } from "./essais/essais.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 
+/** Lignes de contenu/ qui portent un tiret cadratin. */
+async function dashes(dir) {
+  const found = [];
+  for (const e of await readdir(dir, { withFileTypes: true, recursive: true })) {
+    if (!e.isFile()) continue;
+    const file = path.join(e.parentPath, e.name);
+    (await readFile(file, "utf8")).split("\n").forEach((line, i) => {
+      if (line.includes("\u2014")) found.push(`${path.relative(root, file)}:${i + 1} : tiret cadratin`);
+    });
+  }
+  return found;
+}
+
 export async function checkContent() {
-  const { errors, usage } = compileContent(path.join(root, "contenu"));
-  const out = path.join(root, ".build", "ids.cjs");
+  const { content, errors, usage } = compileContent(path.join(root, "contenu"));
+  for (const [id, { plan }] of Object.entries(content.chapters)) {
+    if (plan.piece && !existsSync(path.join(root, "public/pieces", `${plan.piece}.webp`))) errors.push(`${id} : pièce sans image : public/pieces/${plan.piece}.webp`);
+  }
+  await mkdir(path.join(root, ".build"), { recursive: true });
+  const tmp = await mkdtemp(path.join(root, ".build", "ids-"));
+  const out = path.join(tmp, "ids.cjs");
   await build({
     entryPoints: [path.join(root, "tools/check/ids.ts")],
     outfile: out,
@@ -24,7 +46,9 @@ export async function checkContent() {
     plugins: [esbuildContent(root)],
     logLevel: "error"
   });
-  const { ids } = createRequire(import.meta.url)(out);
+  const { ids, dataErrors } = createRequire(import.meta.url)(out);
+  await rm(tmp, { recursive: true, force: true });
+  errors.push(...dataErrors, ...(await dashes(path.join(root, "contenu"))));
   const has = (list) => new Set(list);
   const refs = has(ids.refs), terms = has(ids.terms), quizzes = has(ids.quizzes), questions = has(ids.questions);
   const scenarios = has(ids.scenarios), figures = has(ids.figures), animations = has(ids.animations), routes = has(ids.routes);
@@ -43,6 +67,7 @@ export async function checkContent() {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  await runEssais();
   const errors = await checkContent();
   if (errors.length) {
     console.error(`${errors.length} problème(s) dans le contenu :\n` + errors.map((e) => "  " + e).join("\n"));

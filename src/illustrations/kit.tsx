@@ -1,14 +1,21 @@
 /*
- * Petit nécessaire de dessin pour les schémas et les animations.
- * Les couleurs passent par les variables CSS du thème (clair ou sombre) : voir styles/media.css.
- * Repère : unités du viewBox. Variantes étroites : 17 unités au moins, soit 16 px à 320 px de large.
- * Variantes larges : la feuille de style pose --fig-min à l'écran (ni l'impression ni les vidéos).
+ * Nécessaire de dessin des schémas et des animations.
+ * Repère : unités du viewBox. Version large : 680 unités ; version étroite (téléphone) : 296.
+ * Corps, couleurs, polices et rayons sont ceux de styles/jetons.css (voir styles/media.css). Les dessins restent à plat.
+ * La version large ne s'affiche qu'à partir de 640 px et l'étroite tient dès 280 px : le texte le plus petit
+ * (17 unités) reste donc à 16 px affichés au moins.
  */
-import { createContext, useContext, type CSSProperties, type ReactNode } from "react";
-import type { Shape } from "../types";
-import { shapeElement } from "../components/ui/Token";
+import type { ReactNode } from "react";
 
-export type Tone = "blue" | "yellow" | "red" | "green" | "violet" | "ink" | "plain" | "before" | "after";
+export const W = 680;
+export const WN = 296;
+
+/** Teinte d'après les jetons --fig-1 à --fig-5 ; « neutre » : encre sur feuille. */
+export type Tone = "fig1" | "fig2" | "fig3" | "fig4" | "fig5" | "neutre";
+export type Pt = [number, number];
+/** Les cinq corps des jetons. */
+export type Size = 17 | 19 | 22 | 28 | 40;
+const LEADING: Record<Size, number> = { 17: 22, 19: 24, 22: 28, 28: 34, 40: 46 };
 
 /** Arrondi au centième : les fonctions trigonométriques peuvent différer d'un chiffre entre Node et le navigateur. */
 export const r2 = (v: number) => Math.round(v * 100) / 100;
@@ -19,262 +26,251 @@ export const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 export const prog = (t: number, start: number, dur = 0.6) => clamp01((t - start) / dur);
 /** Accélération puis décélération douces. */
 export const ease = (p: number) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
-/** Apparition progressive (0 → 1) à partir de `start`. */
-export const fade = (t: number, start: number, dur = 0.6) => ease(prog(t, start, dur));
+/** Apparition (0 → 1) à partir de `start` ; ce qui est là dès le départ l'est dès la première image. */
+export const fade = (t: number, start: number, dur = 0.6) => (start <= 0 ? 1 : ease(prog(t, start, dur)));
 export const lerp = (a: number, b: number, p: number) => a + (b - a) * p;
-/** Apparition puis disparition : visible entre `a` et `b`. */
-export const window01 = (t: number, a: number, b: number, dur = 0.5) => Math.min(fade(t, a, dur), 1 - fade(t, b - dur, dur));
 
-/* ---------------------------------------------------------------- tailles du texte */
-/** Plancher du texte des variantes étroites (0 : version large). */
-export const TextMin = createContext(0);
-export const NARROW_MIN = 17;
-const textSize = (v: number) => ({ fontSize: r2(v), style: { fontSize: `max(var(--fig-min, 0px), ${r2(v)}px)` } });
-/** Hauteur d'un cadre étroit selon ses lignes de titre, de texte et de pied. */
-export const boxH = (titles: number, lines = 0, foot = 0) => titles * 23 + lines * 22 + (foot ? foot * 22 + 10 : 0) + 18;
+/* ---------------------------------------------------------------- texte */
+interface TxtProps {
+  x: number;
+  y: number;
+  /** Une ligne (children) ou plusieurs (lines) ; y est la ligne de base de la première. */
+  children?: ReactNode;
+  lines?: string[];
+  size?: Size;
+  /** Police des titres (Jost). */
+  title?: boolean;
+  bold?: boolean;
+  italic?: boolean;
+  muted?: boolean;
+  /** Texte clair, sur un aplat plein. */
+  invert?: boolean;
+  tone?: Tone;
+  anchor?: "start" | "middle" | "end";
+  opacity?: number;
+}
 
-/* ---------------------------------------------------------------- formes */
-interface BoxProps {
+export function Txt({ x, y, children, lines, size = 17, title, bold, italic, muted, invert, tone, anchor = "middle", opacity }: TxtProps) {
+  const cls = `f-txt${title ? " f-titre" : ""}${muted ? " f-2" : ""}${tone ? ` f-ton ton-${tone}` : ""}${invert ? " f-inv" : ""}`;
+  const attrs = { className: cls, fontSize: size, fontWeight: bold ? 700 : title ? 600 : 400, fontStyle: italic ? "italic" : undefined, textAnchor: anchor };
+  if (!lines)
+    return (
+      <text x={r2(x)} y={r2(y)} opacity={opacity} {...attrs}>
+        {children}
+      </text>
+    );
+  return (
+    <g opacity={opacity}>
+      {lines.map((l, i) => (
+        <text key={i} x={r2(x)} y={r2(y + i * LEADING[size])} {...attrs}>
+          {l}
+        </text>
+      ))}
+    </g>
+  );
+}
+
+/* ---------------------------------------------------------------- cadres */
+export type Variant = "pale" | "plein" | "contour" | "tirets";
+
+interface CardContent {
+  /** Lignes du titre (Jost) */
+  title?: string[];
+  /** Lignes du texte ; une ligne vide sépare deux groupes. */
+  text?: string[];
+  /** Pied, en italique : qui s'en charge, d'où vient le mot */
+  foot?: string[];
+  titleSize?: 17 | 19 | 22;
+}
+
+interface CardProps extends CardContent {
   x: number;
   y: number;
   w: number;
-  h: number;
+  h?: number;
   tone?: Tone;
-  /** Lignes du titre (gras) */
-  title?: string[];
-  /** Lignes du texte secondaire */
-  lines?: string[];
-  size?: number;
-  r?: number;
-  dashed?: boolean;
+  variant?: Variant;
+  align?: "start" | "middle";
+  /** Contenu en haut du cadre (rangée de cadres de même hauteur) ou centré. */
+  top?: boolean;
   opacity?: number;
-  /** Mise en avant (contour épais) */
-  strong?: boolean;
-  align?: "middle" | "start";
-  className?: string;
-  /** Pied du cadre, en italique discret (qui s'en charge, d'où vient le mot…) */
-  foot?: string[];
 }
 
-/** Cadre arrondi avec un titre et quelques lignes de texte, centrés verticalement. */
-export function Box({ x: x0, y: y0, w, h, tone = "plain", title = [], lines = [], size = 16, r = 12, dashed, opacity = 1, strong, align = "middle", className, foot = [] }: BoxProps) {
-  const x = r2(x0);
-  const y = r2(y0);
-  const min = useContext(TextMin);
-  const big = min ? Math.max(size, min + 1) : size;
-  const lh = big * 1.28;
-  const sub = Math.max(big * 0.86, min);
-  const slh = sub * 1.3;
-  const fs = min ? sub : Math.max(sub * 0.94, 13);
-  const flh = fs * 1.28;
-  const footH = foot.length ? foot.length * flh + 10 : 0;
-  const total = title.length * lh + lines.length * slh;
-  let cy = r2(y + (h - footH) / 2 - total / 2 + big * 0.82 + (foot.length ? 4 : 0));
-  const tx = align === "middle" ? x + w / 2 : x + (min ? 12 : 16);
-  return (
-    <g opacity={opacity} className={className}>
-      <rect x={x} y={y} width={w} height={h} rx={r} className={`fig-box fig-${tone}${strong ? " is-strong" : ""}`} strokeDasharray={dashed ? "6 5" : undefined} />
-      <g className={`fig-text fig-boxtext fig-${tone}`} textAnchor={align}>
-        {title.map((l, i) => (
-          <text key={`t${i}`} x={tx} y={r2((cy += i === 0 ? 0 : lh))} {...textSize(big)} fontWeight={700}>
-            {l}
-          </text>
-        ))}
-        {lines.map((l, i) => {
-          cy += i === 0 && title.length ? lh * 0.95 : i === 0 ? 0 : slh;
-          return (
-            <text key={`l${i}`} x={tx} y={r2(cy)} {...textSize(sub)} className="fig-sub">
-              {l}
-            </text>
-          );
-        })}
-        {foot.map((l, i) => (
-          <text key={`f${i}`} x={tx} y={r2(y + h - 12 - (foot.length - 1 - i) * flh)} {...textSize(fs)} fontStyle="italic" className="fig-sub fig-foot">
-            {l}
-          </text>
-        ))}
-      </g>
-    </g>
-  );
-}
+const PADY = 13;
+const PADX = 14;
+const GAP = 12;
 
-/** Texte libre (une ou plusieurs lignes). */
-export function Label({
-  x: x0,
-  y: y0,
-  children,
-  lines,
-  size = 15,
-  weight = 400,
-  anchor = "middle",
-  muted,
-  opacity = 1,
-  italic
-}: {
-  x: number;
-  y: number;
-  children?: ReactNode;
-  lines?: string[];
-  size?: number;
-  weight?: number;
-  anchor?: "start" | "middle" | "end";
-  muted?: boolean;
-  opacity?: number;
-  italic?: boolean;
-}) {
-  const big = Math.max(size, useContext(TextMin));
-  const cls = `fig-text${muted ? " fig-sub" : ""}`;
-  const x = r2(x0);
-  const y = r2(y0);
-  if (lines)
-    return (
-      <g className={cls} opacity={opacity} textAnchor={anchor} fontStyle={italic ? "italic" : undefined}>
-        {lines.map((l, i) => (
-          <text key={i} x={x} y={r2(y + i * big * 1.3)} {...textSize(big)} fontWeight={weight}>
-            {l}
-          </text>
-        ))}
-      </g>
+function contentH({ title = [], text = [], foot = [], titleSize = 19 }: CardContent) {
+  const t = title.length * LEADING[titleSize];
+  const b = text.reduce((a, l) => a + (l ? LEADING[17] : GAP), 0);
+  const f = foot.length * LEADING[17];
+  return t + b + f + (t && b ? 3 : 0) + (f && (t || b) ? 6 : 0);
+}
+/** Hauteur d'un cadre d'après son contenu. */
+export const cardH = (c: CardContent) => contentH(c) + PADY * 2;
+
+export function Card({ x, y, w, h, tone = "neutre", variant = "pale", title = [], text = [], foot = [], titleSize = 19, align = "middle", top, opacity }: CardProps) {
+  const content = { title, text, foot, titleSize };
+  const height = h ?? cardH(content);
+  const tx = align === "middle" ? x + w / 2 : x + PADX;
+  const invert = variant === "plein";
+  const lh = LEADING[titleSize];
+  let cy = top ? y + PADY : y + (height - contentH(content)) / 2;
+  const rows: ReactNode[] = [];
+  title.forEach((l, i) => {
+    rows.push(
+      <Txt key={`t${i}`} x={tx} y={cy + lh * 0.74} size={titleSize} title anchor={align} invert={invert} tone={invert || tone === "neutre" ? undefined : tone}>
+        {l}
+      </Txt>
     );
+    cy += lh;
+  });
+  if (title.length && text.length) cy += 3;
+  text.forEach((l, i) => {
+    if (l)
+      rows.push(
+        <Txt key={`l${i}`} x={tx} y={cy + LEADING[17] * 0.74} anchor={align} muted={!invert} invert={invert}>
+          {l}
+        </Txt>
+      );
+    cy += l ? LEADING[17] : GAP;
+  });
+  if (foot.length && (title.length || text.length)) cy += 6;
+  foot.forEach((l, i) => {
+    rows.push(
+      <Txt key={`f${i}`} x={tx} y={cy + LEADING[17] * 0.74} anchor={align} italic muted={!invert} invert={invert}>
+        {l}
+      </Txt>
+    );
+    cy += LEADING[17];
+  });
   return (
-    <text x={x} y={y} {...textSize(big)} fontWeight={weight} textAnchor={anchor} className={cls} opacity={opacity} fontStyle={italic ? "italic" : undefined}>
-      {children}
-    </text>
+    <g opacity={opacity}>
+      <rect x={r2(x)} y={r2(y)} width={r2(w)} height={r2(height)} rx={height > 48 ? 10 : 6} className={`f-card f-card--${variant} ton-${tone}`} />
+      {rows}
+    </g>
   );
 }
 
-/** Pastille ronde numérotée. */
-export function Badge({ x: x0, y: y0, n, r = 14, tone = "ink", opacity = 1 }: { x: number; y: number; n: ReactNode; r?: number; tone?: Tone; opacity?: number }) {
-  const min = useContext(TextMin);
-  const x = r2(x0);
-  const y = r2(y0);
-  const fs = Math.max(r * 1.05, 13, min);
+/** Numéro (ou lettre, ou coche) dans un disque. */
+export function Num({ x, y, n, tone = "fig1", off, opacity }: { x: number; y: number; n: ReactNode; tone?: Tone; /** disque vide : pas encore atteint */ off?: boolean; opacity?: number }) {
   return (
-    <g opacity={opacity} className={`fig-badgeg fig-${tone}`}>
-      <circle cx={x} cy={y} r={min ? Math.max(r, 13) : r} className="fig-badge" />
-      <text x={x} y={r2(y + fs * 0.34)} {...textSize(fs)} fontWeight={700} textAnchor="middle" className="fig-badge__t">
+    <g opacity={opacity}>
+      <circle cx={r2(x)} cy={r2(y)} r={15} className={`f-num ton-${tone}${off ? " is-off" : ""}`} />
+      <Txt x={x} y={y + 6} title invert={!off}>
         {n}
-      </text>
+      </Txt>
     </g>
   );
 }
 
-/** Jeton géométrique des chapitres, centré en (x, y). */
-export function Glyph({ shape, x, y, size = 32, tone = "ink", opacity = 1, filled = true }: { shape: Shape; x: number; y: number; size?: number; tone?: Tone; opacity?: number; filled?: boolean }) {
-  const k = size / 32;
-  return (
-    <g transform={`translate(${r2(x - size / 2)} ${r2(y - size / 2)}) scale(${r2(k)})`} opacity={opacity} className={`fig-shape fig-${tone}${filled ? "" : " is-empty"}`} strokeWidth={2 / k}>
-      {shapeElement(shape)}
-    </g>
-  );
+/* ---------------------------------------------------------------- liaisons */
+const dist = (a: Pt, b: Pt) => Math.hypot(b[0] - a[0], b[1] - a[1]);
+const toward = (a: Pt, b: Pt, d: number): Pt => {
+  const k = d / (dist(a, b) || 1);
+  return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
+};
+
+/** La ligne brisée aux angles arrondis, en une suite de points. */
+function rounded(pts: Pt[], radius: number): Pt[] {
+  const out: Pt[] = [pts[0]];
+  for (let i = 1; i < pts.length - 1; i++) {
+    const v = pts[i];
+    const r = Math.min(radius, dist(pts[i - 1], v) / 2, dist(v, pts[i + 1]) / 2);
+    const a = toward(v, pts[i - 1], r);
+    const b = toward(v, pts[i + 1], r);
+    for (let k = 0; k <= 8; k++) {
+      const s = k / 8;
+      out.push([(1 - s) ** 2 * a[0] + 2 * (1 - s) * s * v[0] + s * s * b[0], (1 - s) ** 2 * a[1] + 2 * (1 - s) * s * v[1] + s * s * b[1]]);
+    }
+  }
+  out.push(pts[pts.length - 1]);
+  return out;
 }
 
-/* ---------------------------------------------------------------- flèches */
-type Pt = [number, number];
-
-function head(tip: Pt, from: Pt, size: number) {
-  const a = Math.atan2(tip[1] - from[1], tip[0] - from[0]);
-  const p1: Pt = [tip[0] - size * Math.cos(a - 0.45), tip[1] - size * Math.sin(a - 0.45)];
-  const p2: Pt = [tip[0] - size * Math.cos(a + 0.45), tip[1] - size * Math.sin(a + 0.45)];
-  return `M${p1[0].toFixed(1)} ${p1[1].toFixed(1)} L${tip[0].toFixed(1)} ${tip[1].toFixed(1)} L${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+const HEAD = 10;
+function headPath(tip: Pt, from: Pt) {
+  const base = toward(tip, from, HEAD);
+  const nx = (base[1] - tip[1]) / HEAD;
+  const ny = (tip[0] - base[0]) / HEAD;
+  const f = (x: number, y: number) => `${x.toFixed(1)} ${y.toFixed(1)}`;
+  return `M${f(tip[0], tip[1])} L${f(base[0] + nx * 5.5, base[1] + ny * 5.5)} L${f(base[0] - nx * 5.5, base[1] - ny * 5.5)} Z`;
 }
 
 /**
- * Flèche droite ou courbe (bend : décalage du point de contrôle, en unités).
- * `progress` (0 → 1) dessine la flèche progressivement.
+ * Liaison entre deux éléments : droite ou coudée, avec une pointe pleine au bout (ou aux deux bouts).
+ * La pointe tombe exactement sur le dernier point. `progress` (0 → 1) trace la liaison peu à peu.
  */
-export function Arrow({
-  from,
-  to,
-  bend = 0,
-  tone = "ink",
-  width = 2.2,
+export function Wire({
+  pts,
+  tone = "neutre",
+  heads = "end",
   dashed,
   progress = 1,
-  both,
-  size = 10,
-  opacity = 1
+  width = 2,
+  radius = 12,
+  opacity
 }: {
-  from: Pt;
-  to: Pt;
-  bend?: number;
+  pts: Pt[];
   tone?: Tone;
-  width?: number;
+  heads?: "end" | "both" | "none";
   dashed?: boolean;
   progress?: number;
-  both?: boolean;
-  size?: number;
+  width?: number;
+  radius?: number;
   opacity?: number;
 }) {
   if (progress <= 0) return null;
-  const mx = (from[0] + to[0]) / 2;
-  const my = (from[1] + to[1]) / 2;
-  const len = Math.hypot(to[0] - from[0], to[1] - from[1]) || 1;
-  const nx = -(to[1] - from[1]) / len;
-  const ny = (to[0] - from[0]) / len;
-  const c: Pt = [mx + nx * bend, my + ny * bend];
-  // point courant sur la courbe de Bézier quadratique
-  const q = (s: number): Pt => [
-    (1 - s) * (1 - s) * from[0] + 2 * (1 - s) * s * c[0] + s * s * to[0],
-    (1 - s) * (1 - s) * from[1] + 2 * (1 - s) * s * c[1] + s * s * to[1]
-  ];
-  const p = clamp01(progress);
-  const end = q(p);
-  const before = q(Math.max(0, p - 0.06));
-  const start = q(Math.min(1, 0.06));
-  const d = `M${from[0].toFixed(1)} ${from[1].toFixed(1)} Q${c[0].toFixed(1)} ${c[1].toFixed(1)} ${to[0].toFixed(1)} ${to[1].toFixed(1)}`;
+  const all = rounded(pts, radius);
+  const total = all.slice(1).reduce((a, p, i) => a + dist(all[i], p), 0);
+  let left = total * clamp01(progress);
+  const path: Pt[] = [all[0]];
+  for (let i = 1; i < all.length && left > 0; i++) {
+    const d = dist(all[i - 1], all[i]);
+    path.push(d <= left ? all[i] : toward(all[i - 1], all[i], left));
+    left -= d;
+  }
+  if (path.length < 2) return null;
+  const end = path[path.length - 1];
+  const before = path[path.length - 2];
+  const withEnd = heads !== "none" && total * progress > HEAD;
+  const withStart = heads === "both" && withEnd;
+  // le trait s'arrête à la base de la pointe, pour que celle-ci reste nette
+  const line = path.slice();
+  if (withEnd) line[line.length - 1] = toward(end, before, Math.min(HEAD * 0.8, dist(before, end) * 0.9));
+  if (withStart) line[0] = toward(path[0], path[1], Math.min(HEAD * 0.8, dist(path[0], path[1]) * 0.9));
   return (
-    <g className={`fig-arrow fig-${tone}`} strokeWidth={width} opacity={opacity}>
-      <path d={d} pathLength={1} strokeDasharray={dashed ? undefined : `${r2(p)} 1`} style={dashed ? { strokeDasharray: "6 6" } : undefined} fill="none" />
-      {p > 0.15 && <path d={head(end, before, size)} fill="none" />}
-      {both && p >= 1 && <path d={head(from, start, size)} fill="none" />}
+    <g className={`f-wire ton-${tone}`} opacity={opacity}>
+      <path d={line.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(" ")} strokeWidth={width} strokeDasharray={dashed ? "6 5" : undefined} />
+      {withEnd && <path d={headPath(end, before)} className="f-head" />}
+      {withStart && <path d={headPath(path[0], path[1])} className="f-head" />}
     </g>
   );
 }
 
-/** Largeur des variantes étroites (téléphone). */
-export const NARROW_W = 320;
-
+/* ---------------------------------------------------------------- cadre de figure */
 /**
  * Cadre de figure accessible : titre et description lus par les lecteurs d'écran.
  * Le titre est aussi affiché au-dessus du dessin, pour que le schéma se comprenne seul.
  * `narrow` : la même figure recomposée en hauteur, affichée quand la place manque pour lire la version large.
  */
-export function Svg({
-  w,
-  h,
-  title,
-  desc,
-  children,
-  id,
-  narrow
-}: {
-  w: number;
-  h: number;
-  title: string;
-  desc: string;
-  children: ReactNode;
-  id: string;
-  narrow?: { h: number; w?: number; children: ReactNode };
-}) {
+export function Svg({ id, h, title, desc, children, narrow }: { id: string; h: number; title: string; desc: string; children: ReactNode; narrow: { h: number; children: ReactNode } }) {
   return (
     <>
       <p className="fig__title" aria-hidden="true">
         {title}
       </p>
       <div className="fig__scroll">
-        <svg viewBox={`0 0 ${w} ${h}`} role="img" aria-labelledby={`${id}-t ${id}-d`} className={`fig-svg fig-svg--wide${narrow ? " has-narrow" : ""}`} style={{ "--vbh": h } as CSSProperties}>
+        <svg viewBox={`0 0 ${W} ${h}`} role="img" aria-labelledby={`${id}-t ${id}-d`} className="fig-svg fig-svg--wide">
           <title id={`${id}-t`}>{title}</title>
           <desc id={`${id}-d`}>{desc}</desc>
           {children}
         </svg>
-        {narrow && (
-          <svg viewBox={`0 0 ${narrow.w ?? NARROW_W} ${narrow.h}`} role="img" aria-labelledby={`${id}-nt ${id}-nd`} className="fig-svg fig-svg--narrow">
-            <title id={`${id}-nt`}>{title}</title>
-            <desc id={`${id}-nd`}>{desc}</desc>
-            <TextMin.Provider value={NARROW_MIN}>{narrow.children}</TextMin.Provider>
-          </svg>
-        )}
+        <svg viewBox={`0 0 ${WN} ${narrow.h}`} role="img" aria-labelledby={`${id}-nt ${id}-nd`} className="fig-svg fig-svg--narrow">
+          <title id={`${id}-nt`}>{title}</title>
+          <desc id={`${id}-nd`}>{desc}</desc>
+          {narrow.children}
+        </svg>
       </div>
     </>
   );
@@ -287,8 +283,8 @@ export const normalPdf = (x: number, mu = 0, sd = 1) => Math.exp(-0.5 * ((x - mu
 /** Tracé d'une courbe y = f(x) dans un cadre (x0, y0, largeur, hauteur) avec des bornes de données. */
 export function curvePath(f: (x: number) => number, dom: [number, number], range: [number, number], box: [number, number, number, number], n = 120, close = false) {
   const [x0, y0, w, h] = box;
-  const sx = (x: number) => x0 + ((x - dom[0]) / (dom[1] - dom[0])) * w;
-  const sy = (y: number) => y0 + h - ((y - range[0]) / (range[1] - range[0])) * h;
+  const sx = (x: number) => r2(x0 + ((x - dom[0]) / (dom[1] - dom[0])) * w);
+  const sy = (y: number) => r2(y0 + h - ((y - range[0]) / (range[1] - range[0])) * h);
   let d = "";
   for (let i = 0; i <= n; i++) {
     const x = dom[0] + ((dom[1] - dom[0]) * i) / n;

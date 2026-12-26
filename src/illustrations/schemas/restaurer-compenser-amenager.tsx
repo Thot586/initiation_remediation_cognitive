@@ -1,68 +1,67 @@
-import { Box, Label, Svg, boxH } from "../kit";
+import { Card, cardH, Svg, Txt, type Tone } from "../kit";
 
-/* Pictogrammes : barres qui montent, agenda, maison avec une clé (centres : 88,67 ; 280,67 ; 465,71). */
+/* Pictogrammes, centrés sur (0, 0) : barres qui montent, agenda, maison avec une clé. */
 const ICONS = [
-  <g key="r" className="fig-stroke fig-green" strokeWidth={4}>
-    <path d="M58 98 v-20 M78 98 v-34 M98 98 v-48 M118 98 v-62" />
+  <path key="r" d="M-30 24 V8 M-10 24 V-6 M10 24 V-18 M30 24 V-30 M-40 25 H40" />,
+  <g key="c">
+    <rect x={-32} y={-22} width={64} height={48} rx={6} />
+    <path d="M-32 -7 H32 M-18 -29 V-16 M18 -29 V-16 M-20 6 h8 M-4 6 h8 M12 6 h8 M-20 16 h8 M-4 16 h8" />
   </g>,
-  <g key="c" className="fig-stroke fig-blue" strokeWidth={3.2}>
-    <rect x={238} y={40} width={84} height={62} rx={8} />
-    <path d="M238 58 h84 M256 32 v14 M304 32 v14 M252 72 h12 M274 72 h12 M296 72 h12 M252 86 h12 M274 86 h12" />
-  </g>,
-  <g key="a" className="fig-stroke fig-violet" strokeWidth={3.2}>
-    <path d="M410 70 l40 -32 l40 32 v34 h-80z" />
-    <path d="M442 104 v-22 h16 v22" />
-    <circle cx={500} cy={52} r={8} />
-    <path d="M506 58 l14 14 M514 66 l-5 5" />
+  <g key="a">
+    <path d="M-40 -4 L-12 -28 L16 -4 M-34 -9 V26 H10 V-9 M-18 26 V8 h12 V26" />
+    <circle cx={30} cy={-4} r={8} />
+    <path d="M30 4 V26 M30 18 h7 M30 25 h7" />
   </g>
 ];
-const CENTERS: [number, number][] = [
-  [88, 67],
-  [280, 67],
-  [465, 71]
+
+const Icon = ({ i, x, y, tone, small }: { i: number; x: number; y: number; tone: Tone; small?: boolean }) => (
+  <g transform={`translate(${x} ${y})${small ? " scale(0.6)" : ""}`} className={`f-picto ton-${tone}`}>
+    {ICONS[i]}
+  </g>
+);
+
+const FACONS: { tone: Tone; title: string; text: string[]; narrow: string[] }[] = [
+  { tone: "fig1", title: "Restaurer", text: ["entraîner la fonction,", "stratégies internes", "", "catégoriser une liste", "pour mieux la retenir"], narrow: ["entraîner la fonction,", "stratégies internes", "ex. catégoriser une liste", "pour mieux la retenir"] },
+  { tone: "fig4", title: "Compenser", text: ["aides externes,", "fonctions préservées", "", "agenda, alarmes,", "photos, listes"], narrow: ["aides externes,", "fonctions préservées", "ex. agenda, alarmes,", "photos, listes"] },
+  { tone: "fig5", title: "Aménager", text: ["réduire la charge", "de l’environnement", "", "poser ses clés", "au même endroit"], narrow: ["réduire la charge", "de l’environnement", "ex. poser ses clés", "au même endroit"] }
 ];
 
 /** Chapitre 8 : trois façons d'agir sur une difficulté cognitive, avec un exemple pour la mémoire. */
 export function RestaurerCompenserAmenager() {
   return (
-    <Svg id="restaurer-compenser-amenager" w={560} h={300} narrow={{ h: 450, children: <Narrow /> }} title="Restaurer, compenser, aménager" desc="Restaurer : entraîner la fonction, par exemple catégoriser une liste pour mieux la retenir. Compenser : contourner la difficulté avec des aides externes, par exemple agenda et alarmes. Aménager : modifier l’environnement, par exemple toujours poser ses clés au même endroit.">
-      {/* pictogrammes */}
-      {ICONS[0]}
-      {ICONS[1]}
-      {ICONS[2]}
-      <Box x={10} y={120} w={170} h={158} tone="green" title={["Restaurer"]} lines={["entraîner la fonction,", "stratégies internes", "", "catégoriser une liste", "pour mieux la retenir"]} size={16} />
-      <Box x={195} y={120} w={170} h={158} tone="blue" title={["Compenser"]} lines={["aides externes,", "fonctions préservées", "", "agenda, alarmes,", "photos, listes"]} size={16} />
-      <Box x={380} y={120} w={170} h={158} tone="violet" title={["Aménager"]} lines={["réduire la charge", "de l’environnement", "", "poser ses clés", "au même endroit"]} size={16} />
-      <Label x={280} y={298} size={13} muted italic>
+    <Svg id="restaurer-compenser-amenager" h={268} narrow={{ h: narrowH, children: <Narrow /> }} title="Restaurer, compenser, aménager" desc="Restaurer : entraîner la fonction, par exemple catégoriser une liste pour mieux la retenir. Compenser : contourner la difficulté avec des aides externes, par exemple agenda et alarmes. Aménager : modifier l’environnement, par exemple toujours poser ses clés au même endroit.">
+      {FACONS.map((f, i) => (
+        <g key={f.title}>
+          <Icon i={i} x={i * 232 + 108} y={34} tone={f.tone} />
+          <Card x={i * 232} y={74} w={216} tone={f.tone} titleSize={22} title={[f.title]} text={f.text} />
+        </g>
+      ))}
+      <Txt x={340} y={262} muted italic>
         Les trois se combinent souvent.
-      </Label>
+      </Txt>
     </Svg>
   );
 }
 
 /** Téléphone : une ligne par façon d'agir, le pictogramme à gauche. */
+const h = cardH({ title: ["x"], text: ["x", "x", "x", "x"] });
+const narrowH = 3 * (h + 10) + 30;
+
 function Narrow() {
-  const rows = [
-    { tone: "green" as const, title: "Restaurer", lines: ["entraîner la fonction,", "stratégies internes", "ex. catégoriser une liste", "pour mieux la retenir"] },
-    { tone: "blue" as const, title: "Compenser", lines: ["aides externes,", "fonctions préservées", "ex. agenda, alarmes,", "photos, listes"] },
-    { tone: "violet" as const, title: "Aménager", lines: ["réduire la charge", "de l’environnement", "ex. poser ses clés", "au même endroit"] }
-  ];
-  const h = boxH(1, 4);
   return (
     <>
-      {rows.map((r, i) => {
+      {FACONS.map((f, i) => {
         const y = i * (h + 10);
-        const [cx, cy] = CENTERS[i];
         return (
-          <g key={r.title}>
-            <g transform={`translate(28 ${y + h / 2}) scale(0.54) translate(${-cx} ${-cy})`}>{ICONS[i]}</g>
-            <Box x={60} y={y} w={260} h={h} tone={r.tone} title={[r.title]} lines={r.lines} />
+          <g key={f.title}>
+            <Icon i={i} x={25} y={y + h / 2} tone={f.tone} small />
+            <Card x={56} y={y} w={240} tone={f.tone} title={[f.title]} text={f.narrow} />
           </g>
         );
       })}
-      <Label x={160} y={3 * (h + 10) + 14} muted italic>
+      <Txt x={148} y={3 * (h + 10) + 20} muted italic>
         Les trois se combinent souvent.
-      </Label>
+      </Txt>
     </>
   );
 }

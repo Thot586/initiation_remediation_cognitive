@@ -4,6 +4,9 @@ import { quizzes } from "../../src/lib/quiz";
 import { schemas } from "../../src/illustrations/schemas";
 import { scenes } from "../../src/illustrations/animations";
 import { routes } from "../../src/ssr";
+import { checkData } from "../../src/data/forme";
+
+export const dataErrors = checkData();
 
 export const ids = {
   refs: Object.keys(refs),

@@ -19,8 +19,8 @@ export interface Scene {
   duration: number;
   steps: SceneStep[];
   Frame: (props: { t: number }) => ReactNode;
-  /** Même animation recomposée en hauteur pour les écrans étroits (largeur 320 conseillée, hauteur ≤ 440). */
-  narrow?: { w: number; h: number; Frame: (props: { t: number }) => ReactNode };
+  /** Même animation recomposée en hauteur pour les écrans étroits (296 unités de large). */
+  narrow: { w: number; h: number; Frame: (props: { t: number }) => ReactNode };
 }
 
 /** Fin de l'étape i. */

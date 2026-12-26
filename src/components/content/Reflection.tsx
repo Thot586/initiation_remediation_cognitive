@@ -1,8 +1,8 @@
 import { useId, useState, type ChangeEvent, type ReactNode } from "react";
 import { saveNote, useAppState } from "../../lib/store";
-import { Icon } from "../ui/Icon";
+import { Button } from "../ui/Button";
 
-/** Question de réflexion : la réponse s'écrit sur une page lignée et reste dans ce navigateur. */
+/** Question de réflexion : la réponse s'écrit dans la page et reste dans ce navigateur. */
 export function Reflection({
   title,
   prompt,
@@ -30,7 +30,7 @@ export function Reflection({
       </label>
       <textarea
         id={id}
-        className="lined"
+        className="lx-champ"
         rows={4}
         value={note}
         onChange={(e: ChangeEvent<HTMLTextAreaElement>) => saveNote(key, e.target.value)}
@@ -39,10 +39,9 @@ export function Reflection({
       {children}
       {answer && (
         <>
-          <button type="button" className="linkbtn" aria-expanded={shown} onClick={() => setShown(!shown)}>
-            <Icon name={shown ? "up" : "chevronDown"} />
+          <Button variant="quiet" className="needs-js" aria-expanded={shown} onClick={() => setShown(!shown)}>
             {shown ? "Masquer la proposition" : answerLabel}
-          </button>
+          </Button>
           {shown && <div className="reflect__answer">{answer}</div>}
         </>
       )}

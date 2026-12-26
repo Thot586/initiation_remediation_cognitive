@@ -7,7 +7,7 @@
   "points": [
     {
       "terme": "Clinique",
-      "texte": "moins de symptômes, un meilleur fonctionnement"
+      "texte": "rémission des symptômes, un meilleur fonctionnement"
     },
     {
       "terme": "Personnel",
@@ -64,7 +64,7 @@
         {
           "id": "ch2-interets",
           "titre": "Les intérêts",
-          "resume": "Des effets démontrés, souvent modestes : décision partagée, autogestion, pairs, directives anticipées."
+          "resume": "Des effets souvent modestes : décision partagée, autogestion, directives anticipées. Pour les pairs, des résultats inconstants."
         },
         {
           "id": "ch2-limites",

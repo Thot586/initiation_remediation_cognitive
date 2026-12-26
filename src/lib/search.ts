@@ -1,4 +1,4 @@
-import { titleOf } from "../content";
+import { chapterContent, titleOf } from "../content";
 import type { SearchEntry } from "../types";
 
 /* Recherche plein texte dans tout le module. L'index (construit à partir du contenu) est un fichier à part,
@@ -15,6 +15,11 @@ const fold = (s: string) =>
 type RawEntry = Omit<SearchEntry, "title">;
 let searchIndex: SearchEntry[] = [];
 let folded: string[] = [];
+
+/** Titre de chaque fiche, pour placer d'abord les fiches qui portent le mot cherché. */
+const titres = new Map(
+  Object.values(chapterContent).flatMap((c) => c.plan.groupes.flatMap((g) => g.fiches.map((f): [string, string] => [f.id, fold(f.titre.replaceAll("\u2060", ""))])))
+);
 let loading: Promise<void> | null = null;
 
 const ready = (raw: RawEntry[]) => {
@@ -62,10 +67,15 @@ export interface Hit {
 export function search(query: string, limit = 40): Hit[] {
   const words = fold(query).trim().split(/\s+/).filter((w) => w.length > 1);
   if (!words.length) return [];
+  const nomme = (i: number) => {
+    const titre = titres.get(searchIndex[i].ancre ?? "") ?? "";
+    return words.every((w) => titre.includes(w)) ? 0 : 1;
+  };
+  const found = folded.flatMap((f, i) => (words.every((w) => f.includes(w)) ? [i] : []));
+  found.sort((a, b) => nomme(a) - nomme(b));
   const hits: Hit[] = [];
-  for (let i = 0; i < searchIndex.length && hits.length < limit; i++) {
+  for (const i of found.slice(0, limit)) {
     const f = folded[i];
-    if (!words.every((w) => f.includes(w))) continue;
     const text = searchIndex[i].text;
     const first = f.indexOf(words[0]);
     const start = Math.max(0, first - 60);
@@ -96,7 +106,7 @@ export function search(query: string, limit = 40): Hit[] {
 /** Retrouve dans la page l'élément qui contient le texte d'un résultat. */
 export function findTextElement(root: ParentNode, text: string): Element | null {
   const target = fold(text).replace(/\s+/g, " ").slice(0, 80);
-  const candidates = root.querySelectorAll("h2, h3, h4, p, li, summary, dd, td, .acc__title, .myth__claim");
+  const candidates = root.querySelectorAll("h1, h2, h3, h4, p, li, dt, dd, td, summary");
   for (const el of Array.from(candidates)) {
     const t = fold(plainText(el)).replace(/\s+/g, " ");
     if (t.includes(target)) return el;
@@ -104,12 +114,12 @@ export function findTextElement(root: ParentNode, text: string): Element | null 
   return null;
 }
 
-/** Texte d'un élément sans les appels de référence ni les notes de marge. */
+/** Texte d'un élément sans les appels de référence. */
 function plainText(el: Element): string {
   let out = "";
   const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
   for (let n = walker.nextNode(); n; n = walker.nextNode()) {
-    if (!n.parentElement?.closest(".cite, .sidenote")) out += n.textContent;
+    if (!n.parentElement?.closest(".cite")) out += n.textContent?.replaceAll("\u2060", "");
   }
   return out;
 }

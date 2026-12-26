@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import type { AppState, TabKey, Theme } from "../types";
+import type { AppState, TabKey } from "../types";
 import { flashcards } from "../data";
 
 /* ---------------------------------------------------------------- stockage local (peut être indisponible) */
@@ -42,7 +42,6 @@ const fresh = (): AppState => ({
   self: {},
   notes: {},
   exam: { history: [] },
-  theme: "auto",
   scale: 1
 });
 
@@ -174,9 +173,6 @@ export function recordExam(score: number, posPart: number | null) {
   }));
 }
 
-export function setTheme(theme: Theme) {
-  update((s) => ({ ...s, theme }));
-}
 export function setScale(scale: number) {
   update((s) => ({ ...s, scale }));
 }
@@ -184,7 +180,7 @@ export function setScale(scale: number) {
 export function resetAll() {
   storage.remove(KEY);
   storage.remove(LEGACY_KEY);
-  update((s) => ({ ...fresh(), theme: s.theme, scale: s.scale }));
+  update((s) => ({ ...fresh(), scale: s.scale }));
 }
 
 /* ---------------------------------------------------------------- dérivés */

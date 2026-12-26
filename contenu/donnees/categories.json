@@ -1,0 +1,26 @@
+[
+  {
+    "id": "all",
+    "nom": "Tout"
+  },
+  {
+    "id": "textes",
+    "nom": "Textes officiels et politiques"
+  },
+  {
+    "id": "rps",
+    "nom": "Réhabilitation et rétablissement"
+  },
+  {
+    "id": "rc",
+    "nom": "Cognition et remédiation"
+  },
+  {
+    "id": "outils",
+    "nom": "Outils, ressources, formations"
+  },
+  {
+    "id": "pedago",
+    "nom": "Pédagogie"
+  }
+]

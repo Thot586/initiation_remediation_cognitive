@@ -1,4 +1,4 @@
-import { Badge, Label, Svg } from "../kit";
+import { Num, Svg, Txt } from "../kit";
 
 /** Chapitre 12 : le déroulé d'un programme de remédiation, en dix étapes. */
 const STEPS = [
@@ -13,20 +13,21 @@ const STEPS = [
   ["Réévaluation"],
   ["Compte rendu,", "suite du plan"]
 ];
-const XS = [54, 160, 266, 372, 478];
+const XS = [66, 203, 340, 477, 614];
+/** Les séances et le transfert sont le cœur du programme. */
+const coeur = (i: number) => i === 5 || i === 6;
 
 export function DixEtapes() {
-  const pos = (i: number): [number, number] => (i < 5 ? [XS[i], 76] : [XS[9 - i], 196]);
-  const path = `M${XS[0]} 76 H${XS[4]} C${XS[4] + 50} 76 ${XS[4] + 50} 196 ${XS[4]} 196 H${XS[0]}`;
+  const pos = (i: number): [number, number] => (i < 5 ? [XS[i], 66] : [XS[9 - i], 172]);
   return (
-    <Svg id="dix-etapes" w={560} h={268} narrow={{ h: 438, children: <Narrow /> }} title="Dix étapes, de l’indication à la suite du plan de suivi" desc="Indication, information, évaluation, restitution et objectifs, choix du programme et du cadre, séances, transfert, point intermédiaire, réévaluation, compte rendu et suite du plan de suivi individualisé.">
-      <path d={path} className="fig-stroke fig-violet" strokeWidth={5} opacity={0.55} />
+    <Svg id="dix-etapes" h={240} narrow={{ h: 446, children: <Narrow /> }} title="Dix étapes, de l’indication à la suite du plan de suivi" desc="Indication, information, évaluation, restitution et objectifs, choix du programme et du cadre, séances, transfert, point intermédiaire, réévaluation, compte rendu et suite du plan de suivi individualisé.">
+      <path d="M66 66 H614 C684 66 684 172 614 172 H66" className="f-rail" />
       {STEPS.map((s, i) => {
         const [x, y] = pos(i);
         return (
-          <g key={i}>
-            <Badge x={x} y={y} n={i + 1} r={18} tone={i === 5 || i === 6 ? "violet" : "ink"} />
-            <Label x={x} y={i < 5 ? y - 30 - (s.length - 1) * 18 : y + 40} size={14} weight={700} lines={s} />
+          <g key={s[0]}>
+            <Num x={x} y={y} n={i + 1} tone={coeur(i) ? "fig1" : "fig2"} />
+            <Txt x={x} y={i < 5 ? y - 28 - (s.length - 1) * 22 : y + 40} bold={coeur(i)} tone={coeur(i) ? "fig1" : undefined} lines={s} />
           </g>
         );
       })}
@@ -38,14 +39,14 @@ export function DixEtapes() {
 function Narrow() {
   return (
     <>
-      <line x1={18} y1={20} x2={18} y2={20 + 9 * 42} className="fig-stroke fig-violet" strokeWidth={5} opacity={0.55} />
+      <path d={`M16 16 V${16 + 9 * 46}`} className="f-rail" />
       {STEPS.map((s, i) => {
-        const y = 20 + i * 42;
+        const y = 16 + i * 46;
         const court = s.join(" ");
         return (
-          <g key={i}>
-            <Badge x={18} y={y} n={i + 1} r={16} tone={i === 5 || i === 6 ? "violet" : "ink"} />
-            <Label x={46} y={y + 6} weight={700} anchor="start" lines={court.length > 24 ? s : [court]} />
+          <g key={s[0]}>
+            <Num x={16} y={y} n={i + 1} tone={coeur(i) ? "fig1" : "fig2"} />
+            <Txt x={44} y={y + 6} anchor="start" bold={coeur(i)} tone={coeur(i) ? "fig1" : undefined} lines={court.length > 27 ? s : [court]} />
           </g>
         );
       })}

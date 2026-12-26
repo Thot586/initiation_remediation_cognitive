@@ -1,47 +1,52 @@
-import { Arrow, Box, Label, Svg, boxH } from "../kit";
+import { Card, cardH, Svg, Txt, Wire } from "../kit";
 
 /** Chapitre 6 : les quatre temps de la décision partagée appliquée au traitement. */
+const informer = { title: ["Informer"], text: ["options, bénéfices, risques,", "ce que l’on ne sait pas"] };
+const explorer = { title: ["Explorer"], text: ["préférences, craintes,", "projets de la personne"] };
+const decider = { title: ["Décider ensemble"], text: ["un accord, un plan écrit"] };
+const suivre = { title: ["Suivre"], text: ["signes à surveiller,", "ajustements"] };
+
 export function DeciderEnsemble() {
   return (
     <Svg
       id="decider-ensemble"
-      w={560}
-      h={360}
+      h={338}
       title="Décider ensemble du traitement"
-      narrow={{ h: 466, children: <Narrow /> }}
+      narrow={{ h: 508, children: <Narrow /> }}
       desc="Quatre temps en boucle. Informer : les options, les bénéfices, les risques et ce que l’on ne sait pas. Explorer : les préférences, les craintes et les projets de la personne. Décider ensemble : un accord et un plan écrit. Suivre : les signes à surveiller et les ajustements, puis on informe à nouveau."
     >
-      <Box x={170} y={8} w={220} h={78} tone="blue" title={["Informer"]} lines={["options, bénéfices, risques,", "ce que l’on ne sait pas"]} size={16} />
-      <Box x={350} y={140} w={200} h={78} tone="yellow" title={["Explorer"]} lines={["préférences, craintes,", "projets de la personne"]} size={16} />
-      <Box x={170} y={272} w={220} h={78} tone="green" strong title={["Décider ensemble"]} lines={["un accord, un plan écrit"]} size={16} />
-      <Box x={10} y={140} w={200} h={78} tone="violet" title={["Suivre"]} lines={["signes à surveiller,", "ajustements"]} size={16} />
-      <Arrow from={[392, 60]} to={[454, 134]} bend={-18} width={2.4} />
-      <Arrow from={[454, 224]} to={[392, 292]} bend={-18} width={2.4} />
-      <Arrow from={[168, 300]} to={[106, 224]} bend={-18} width={2.4} />
-      <Arrow from={[106, 134]} to={[168, 60]} bend={-18} width={2.4} />
-      <Label x={280} y={176} size={15} weight={700} lines={["avec", "la personne"]} />
+      <Card x={210} y={0} w={260} h={94} tone="fig1" {...informer} />
+      <Card x={450} y={122} w={230} h={94} tone="fig1" {...explorer} />
+      <Card x={210} y={244} w={260} h={94} tone="fig1" variant="plein" {...decider} />
+      <Card x={0} y={122} w={230} h={94} tone="fig1" {...suivre} />
+      <Wire pts={[[473, 47], [565, 47], [565, 119]]} tone="fig1" radius={28} />
+      <Wire pts={[[565, 219], [565, 291], [473, 291]]} tone="fig1" radius={28} />
+      <Wire pts={[[207, 291], [115, 291], [115, 219]]} tone="fig1" radius={28} />
+      <Wire pts={[[115, 119], [115, 47], [207, 47]]} tone="fig1" radius={28} />
+      <Txt x={340} y={162} size={22} title lines={["avec", "la personne"]} />
     </Svg>
   );
 }
 
 /** Téléphone : les quatre temps de haut en bas, puis le retour au premier. */
 function Narrow() {
-  const W = 276;
-  const milieu = W / 2;
+  const h = cardH({ title: ["x"], text: ["x", "x"] });
+  const d = cardH({ title: ["x"], text: ["x"] });
+  const y = [0, h + 24, 2 * (h + 24), 2 * (h + 24) + d + 24];
+  const fin = y[3] + h;
   return (
     <>
-      <Box x={0} y={0} w={W} h={boxH(1, 2)} tone="blue" title={["Informer"]} lines={["options, bénéfices,", "risques, inconnues"]} />
-      <Arrow from={[milieu, 92]} to={[milieu, 112]} width={2.4} size={8} />
-      <Box x={0} y={116} w={W} h={boxH(1, 2)} tone="yellow" title={["Explorer"]} lines={["préférences,", "craintes, projets"]} />
-      <Arrow from={[milieu, 208]} to={[milieu, 228]} width={2.4} size={8} />
-      <Box x={0} y={232} w={W} h={boxH(1, 1)} tone="green" strong title={["Décider ensemble"]} lines={["un accord, un plan écrit"]} />
-      <Arrow from={[milieu, 298]} to={[milieu, 318]} width={2.4} size={8} />
-      <Box x={0} y={322} w={W} h={boxH(1, 2)} tone="violet" title={["Suivre"]} lines={["signes à surveiller,", "ajustements"]} />
-      <Arrow from={[W + 4, 366]} to={[W + 4, 44]} bend={70} width={2.4} />
-      <rect x={38} y={424} width={200} height={38} rx={19} className="fig-box fig-plain" strokeWidth={1.4} />
-      <Label x={milieu} y={449} weight={700}>
+      <Card x={0} y={y[0]} w={260} tone="fig1" title={informer.title} text={["options, bénéfices,", "risques, inconnues"]} />
+      <Card x={0} y={y[1]} w={260} tone="fig1" title={explorer.title} text={["préférences,", "craintes, projets"]} />
+      <Card x={0} y={y[2]} w={260} tone="fig1" variant="plein" {...decider} />
+      <Card x={0} y={y[3]} w={260} tone="fig1" {...suivre} />
+      {[y[1], y[2], y[3]].map((v) => (
+        <Wire key={v} pts={[[130, v - 22], [130, v - 2]]} tone="fig1" />
+      ))}
+      <Wire pts={[[262, y[3] + h / 2], [285, y[3] + h / 2], [285, h / 2], [263, h / 2]]} tone="fig1" />
+      <Txt x={130} y={fin + 40} size={22} title>
         avec la personne
-      </Label>
+      </Txt>
     </>
   );
 }

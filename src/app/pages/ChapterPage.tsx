@@ -1,164 +1,305 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState, type SyntheticEvent } from "react";
+import compiled from "virtual:contenu";
 import { chapterContent } from "../../content";
-import { chapterById, chapters } from "../../data";
-import { markTab, setResume, chapterStatus, useAppState } from "../../lib/store";
-import { cx, pctLabel } from "../../lib/text";
-import { TAB_KEYS, TAB_LABELS, type TabKey } from "../../types";
-import { FilterProvider, PageInfoProvider } from "../../components/content/contexts";
-import { ButtonLink } from "../../components/ui/Button";
-import { Icon } from "../../components/ui/Icon";
-import { Token } from "../../components/ui/Token";
-import { routeHref } from "../../lib/router";
+import { MdContent } from "../../content/render";
+import type { Fiche, MdNode, Plan } from "../../content/types";
+import { chapterById } from "../../data";
+import { getState, markTab, setResume, useAppState } from "../../lib/store";
+import { pageFile, parseRoute } from "../../lib/router";
+import type { TabKey } from "../../types";
+import { FilterProvider, NiveauContext, PageInfoProvider } from "../../components/content/contexts";
+import { Versions } from "../../components/content/Versions";
+import { Piece } from "../../components/ui/Piece";
+import { etat } from "../parcours";
+import { Suite } from "../Suite";
 
-export { TAB_LABELS };
-const TAB_HINTS: Record<TabKey, string> = {
-  avant: "objectifs et quiz d’amorçage",
-  cours: "l’essentiel, puis le détail",
-  exercer: "activités et cas",
-  verifier: "quiz et fiche",
-  sources: "références"
-};
+const OUTILS = "@outils";
+const idFiche = (id: string) => (id === OUTILS ? "outils" : id);
 
-export function ChapterPage({ id, tab }: { id: string; tab: TabKey | null }) {
-  const ch = chapterById[id];
-  const content = chapterContent[id];
-  const current: TabKey = tab ?? "avant";
-  const status = useAppState((s) => chapterStatus(s, id));
-  const visited = useAppState((s) => s.tabs[id]);
-  const post = useAppState((s) => s.quizzes[`${id}-post`]);
-  // Repère dans le module : une lettre par chapitre (d terminé, h commencé, e à faire), chaîne stable pour le magasin.
-  const marks = useAppState((s) => chapters.map((c) => chapterStatus(s, c.id)[0]).join(""));
+/** Les intertitres d'une partie passent sous son titre « h2 ». */
+const sousTitres = (nodes: MdNode[]) =>
+  nodes.map((n) => (typeof n !== "string" && "t" in n && /^h[23]$/.test(n.t) ? { ...n, t: `h${Number(n.t[1]) + 1}` } : n));
+
+/** Marque une partie comme vue, et retient où reprendre. */
+function vue(ch: string, part: TabKey) {
+  markTab(ch, part);
+  setResume(`${ch}-${part}`);
+}
+
+/** Une partie est vue quand elle reste 1 seconde à l'écran. */
+function usePartiesLues(id: string) {
   useEffect(() => {
-    markTab(id, current);
-    setResume(`${id}-${current}`);
-  }, [id, current]);
-  const info = useMemo(() => ({ id, citeOrder: content.citeOrder, extraRefs: content.extraRefs, takeaways: content.takeaways }), [id, content]);
-  const Body = content.tabs[current];
-  const idx = TAB_KEYS.indexOf(current);
-  const prev = idx > 0 ? TAB_KEYS[idx - 1] : null;
-  const next = idx < TAB_KEYS.length - 1 ? TAB_KEYS[idx + 1] : null;
-  const nextCh = chapters[chapters.indexOf(ch) + 1];
-
-  /* Repère permanent : quand l'en-tête du chapitre quitte l'écran, la barre d'étapes rappelle le chapitre. */
-  const headRef = useRef<HTMLElement>(null);
-  const [stuck, setStuck] = useState(false);
-  useEffect(() => {
-    const el = headRef.current;
-    if (!el || typeof IntersectionObserver === "undefined") return;
-    const top = (document.querySelector(".topbar") as HTMLElement | null)?.offsetHeight ?? 56;
-    const io = new IntersectionObserver(([e]) => setStuck(!e.isIntersecting && e.boundingClientRect.top < top), {
-      rootMargin: `-${top}px 0px 0px 0px`
-    });
-    io.observe(el);
-    return () => io.disconnect();
+    const timers = new Map<Element, number>();
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          window.clearTimeout(timers.get(e.target));
+          if (e.isIntersecting) timers.set(e.target, window.setTimeout(() => vue(id, (e.target as HTMLElement).dataset.partie as TabKey), 1000));
+        }
+      },
+      { rootMargin: "0px 0px -35% 0px" }
+    );
+    document.querySelectorAll("[data-partie]").forEach((el) => io.observe(el));
+    return () => {
+      io.disconnect();
+      timers.forEach((t) => window.clearTimeout(t));
+    };
   }, [id]);
+}
 
+/** Identifiant de la partie en cours de lecture, pour le plan. */
+function usePartieEnCours(ids: string[]) {
+  const [ici, setIci] = useState("");
+  useEffect(() => {
+    let raf = 0;
+    const suivre = () => {
+      raf = 0;
+      const seuil = window.innerHeight * 0.35;
+      let trouve = "";
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top < seuil) trouve = id;
+      }
+      // En bas de page, les dernières parties ne montent pas jusqu'au seuil.
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) trouve = ids[ids.length - 1];
+      setIci(trouve);
+    };
+    const demander = () => {
+      if (!raf) raf = window.requestAnimationFrame(suivre);
+    };
+    suivre();
+    window.addEventListener("scroll", demander, { passive: true });
+    window.addEventListener("resize", demander);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", demander);
+      window.removeEventListener("resize", demander);
+    };
+  }, [ids]);
+  return ici;
+}
+
+interface Entree {
+  titre?: string;
+  liens: { id: string; nom: string }[];
+}
+
+function entreesDuPlan(plan: Plan): Entree[] {
+  return [
+    ...plan.groupes.map((g) =>
+      g.fiches.every((f) => f.id === OUTILS)
+        ? { liens: [{ id: "outils", nom: g.titre }] }
+        : { titre: g.titre, liens: g.fiches.map((f) => ({ id: idFiche(f.id), nom: f.id === OUTILS ? g.titre : f.titre })) }
+    ),
+    {
+      liens: [
+        { id: "exercer", nom: "S’exercer" },
+        { id: "verifier", nom: "Vérifier" },
+        { id: "sources", nom: "Sources" }
+      ]
+    }
+  ];
+}
+
+function ListePlan({ entrees, ici }: { entrees: Entree[]; ici: string }) {
   return (
-    <PageInfoProvider value={info}>
-      <article className="chapter" aria-labelledby={`${id}-title`}>
-        <header className="chead" ref={headRef}>
-          <Token shape={ch.shape} color={ch.color} state={status} className="chead__token" />
-          <p className="chead__part">
-            Partie {ch.part === 1 ? "I" : "II"}, chapitre {ch.n} sur {chapters.length}
-          </p>
-          <h1 id={`${id}-title`} tabIndex={-1}>
-            {ch.title}
-          </h1>
-          <p className="chead__meta">
-            <span>
-              <Icon name="clock" />
-              {ch.time}
-            </span>
-            <span className={`chead__status is-${status}`}>
-              {status === "done" ? `Terminé, meilleur score ${post ? pctLabel(post.best) : ""}` : status === "half" ? "Commencé" : "À découvrir"}
-            </span>
-            <span className="chead__repere" aria-hidden="true" title={`Chapitre ${ch.n} sur ${chapters.length}`}>
-              {chapters.map((c, i) => (
-                <i key={c.id} data-st={marks[i]} className={cx(c.id === id && "is-here", i > 0 && c.part !== chapters[i - 1].part && "is-part")} />
-              ))}
-            </span>
-          </p>
-        </header>
-
-        <nav className={cx("ctabs", stuck && "is-stuck")} aria-label={`Étapes du chapitre ${ch.n}`}>
-          <p className="ctabs__ctx" aria-hidden="true">
-            <Token shape={ch.shape} color={ch.color} state={status} />
-            <span className="ctabs__ch">Chapitre {ch.n}</span>
-            <span className="ctabs__title">{ch.title}</span>
-          </p>
-          <ol>
-            {TAB_KEYS.map((k, i) => {
-              const seen = !!visited?.[k] && k !== current;
-              return (
-                <li key={k}>
-                  <a href={routeHref(`${id}-${k}`)} aria-current={k === current ? "page" : undefined} data-seen={seen ? "true" : undefined}>
-                    <span className="ctabs__n" aria-hidden="true">
-                      {seen ? <Icon name="check" /> : i + 1}
-                    </span>
-                    <span className="ctabs__label">{TAB_LABELS[k]}</span>
-                    {k === current && <span className="ctabs__mark" aria-hidden="true" />}
-                    <span className="visually-hidden">
-                      , {TAB_HINTS[k]}
-                      {seen ? ", déjà vu" : ""}
-                    </span>
-                  </a>
-                </li>
-              );
-            })}
-          </ol>
-        </nav>
-
-        <div className="prose" id={`${id}-panel`}>
-          {current === "cours" && <CourseTools />}
-          <FilterProvider key={current}>
-            <Body />
-          </FilterProvider>
+    <>
+      {entrees.map((e, i) => (
+        <div key={i}>
+          {e.titre && <p className="plan__groupe">{e.titre}</p>}
+          <ul>
+            {e.liens.map((l) => (
+              <li key={l.id}>
+                <a href={`#${l.id}`} aria-current={ici === l.id ? "location" : undefined}>
+                  {l.nom}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
-
-        <nav className="stepnav" aria-label="Étape suivante ou précédente">
-          {prev ? (
-            <ButtonLink variant="ghost" href={routeHref(`${id}-${prev}`)} icon="chevronLeft">
-              {TAB_LABELS[prev]}
-            </ButtonLink>
-          ) : (
-            <span />
-          )}
-          {next ? (
-            <ButtonLink href={routeHref(`${id}-${next}`)} iconAfter="chevronRight">
-              Étape suivante : {TAB_LABELS[next]}
-            </ButtonLink>
-          ) : ch.n === 6 ? (
-            <ButtonLink href={routeHref("bilan1")} iconAfter="chevronRight">
-              Faire le bilan de la partie I
-            </ButtonLink>
-          ) : nextCh ? (
-            <ButtonLink href={routeHref(`${nextCh.id}-avant`)} iconAfter="chevronRight">
-              Chapitre suivant : {nextCh.short}
-            </ButtonLink>
-          ) : (
-            <ButtonLink href={routeHref("final")} iconAfter="chevronRight">
-              Passer l’évaluation finale
-            </ButtonLink>
-          )}
-        </nav>
-      </article>
-    </PageInfoProvider>
+      ))}
+    </>
   );
 }
 
-/** Ouvrir ou replier toutes les sections du cours d'un coup. */
-function CourseTools() {
-  const toggle = (open: boolean) => document.querySelectorAll<HTMLDetailsElement>(".chapter .prose > details.acc").forEach((d) => (d.open = open));
+/** Une fiche : titre, résumé, et le texte sous « En savoir plus » (affiché d'emblée pour ce qui touche à la sécurité). */
+function CarteFiche({ fiche, onLire }: { fiche: Fiche; onLire: () => void }) {
+  if (fiche.id === OUTILS)
+    return (
+      <div id="outils" className="outils-groupe">
+        <p className="outils-groupe__intro">
+          <MdContent nodes={fiche.titreLong} />
+        </p>
+        <NiveauContext value={4}>
+          <Versions adaptations={fiche.adaptations}>
+            <MdContent nodes={fiche.corps} />
+          </Versions>
+        </NiveauContext>
+      </div>
+    );
+  // La compilation a déjà retiré le titre long et le sous-titre qui répètent le titre ou le résumé.
+  const long = fiche.titreLong.length > 0;
+  const corps = (
+    <NiveauContext value={4}>
+      {(long || fiche.sousTitre) && (
+        <p className="fiche__long">
+          {long && (
+            <b>
+              <MdContent nodes={fiche.titreLong} />
+            </b>
+          )}
+          {long && fiche.sousTitre ? " : " : ""}
+          {fiche.sousTitre}
+        </p>
+      )}
+      <Versions adaptations={fiche.adaptations}>
+        <MdContent nodes={fiche.corps} />
+      </Versions>
+    </NiveauContext>
+  );
   return (
-    <p className="course-tools">
-      <button type="button" className="linkbtn" onClick={() => toggle(true)}>
-        <Icon name="plus" />
-        Tout déplier
-      </button>
-      <button type="button" className="linkbtn" onClick={() => toggle(false)}>
-        <Icon name="up" />
-        Tout replier
-      </button>
-    </p>
+    <article className="fiche lx-carte" id={fiche.id} data-ouvre={fiche.visible ? undefined : true}>
+      <h3>{fiche.titre}</h3>
+      <p className="fiche__resume">{fiche.resume}</p>
+      {fiche.visible ? (
+        <div className="fiche__corps">{corps}</div>
+      ) : (
+        <details onToggle={(e: SyntheticEvent<HTMLDetailsElement>) => e.currentTarget.open && onLire()}>
+          <summary className="lx-touche lx-touche--petite">
+            En savoir plus<span className="visually-hidden"> : {fiche.titre}</span>
+          </summary>
+          <div className="fiche__corps">{corps}</div>
+        </details>
+      )}
+    </article>
+  );
+}
+
+export function ChapterPage({ id }: { id: string }) {
+  const ch = chapterById[id];
+  const content = chapterContent[id];
+  const { tabs } = compiled.chapters[id];
+  const { plan } = content;
+  const statut = useAppState((s) => etat(s, id));
+  const info = useMemo(() => ({ id, citeOrder: content.citeOrder, extraRefs: content.extraRefs, takeaways: content.takeaways }), [id, content]);
+  const entrees = useMemo(() => entreesDuPlan(plan), [plan]);
+  const ids = useMemo(() => entrees.flatMap((e) => e.liens.map((l) => l.id)), [entrees]);
+  const ici = usePartieEnCours(ids);
+  usePartiesLues(id);
+  // Ouvrir le chapitre suffit pour y reprendre ; la partie déjà retenue pour lui reste.
+  useEffect(() => {
+    if (parseRoute(getState().resume ?? "").page !== id) setResume(id);
+  }, [id]);
+  const ouvert = (part: TabKey) => (e: SyntheticEvent<HTMLDetailsElement>) => {
+    if (e.currentTarget.open) vue(id, part);
+  };
+  const lire = () => vue(id, "cours");
+  const nRefs = content.citeOrder.length + content.extraRefs.length;
+
+  return (
+    <PageInfoProvider value={info}>
+      <FilterProvider>
+        <article className="chapitre" aria-labelledby="titre">
+          <p className="retour">
+            <a href={pageFile("accueil")}>Le cours</a>
+          </p>
+          <header className="tete">
+            <div>
+              <h1 id="titre" tabIndex={-1}>
+                {plan.question}
+              </h1>
+              <p className="duree">
+                Chapitre {ch.n}, {plan.nom} · {ch.time}
+                {statut && ` · ${statut}`}
+              </p>
+            </div>
+            <span className="tete__niche lx-niche">
+              <Piece nom={plan.piece} />
+            </span>
+          </header>
+
+          <details className="plan-volet">
+            <summary className="lx-touche lx-touche--petite">Dans ce chapitre</summary>
+            <nav aria-label="Dans ce chapitre">
+              <ListePlan entrees={entrees} ici={ici} />
+            </nav>
+          </details>
+          <nav className="plan-cote" aria-label="Dans ce chapitre">
+            <p className="plan__titre">Dans ce chapitre</p>
+            <ListePlan entrees={entrees} ici={ici} />
+          </nav>
+
+          <section id="cours" className="essentiel lx-carte lx-carte--grande" aria-labelledby="essentiel-titre">
+            <h2 id="essentiel-titre" className="visually-hidden">
+              L’essentiel
+            </h2>
+            <p className="essentiel__cle">{plan.cle}</p>
+            <dl>
+              {plan.points.map((p) => (
+                <div key={p.terme}>
+                  <dt>{p.terme}</dt>
+                  <dd>{p.texte}</dd>
+                </div>
+              ))}
+            </dl>
+            <details onToggle={ouvert("cours")}>
+              <summary className="lx-touche lx-touche--petite">L’essentiel en phrases complètes</summary>
+              <div className="essentiel__phrases">
+                <MdContent nodes={content.essentiel} />
+              </div>
+            </details>
+          </section>
+
+          <section id="avant" className="avant" data-ouvre aria-label="Avant de lire">
+            <details onToggle={ouvert("avant")}>
+              <summary className="lx-touche lx-touche--petite">Avant de lire : objectifs et quiz de départ</summary>
+              <div className="prose">
+                <MdContent nodes={tabs.avant} />
+              </div>
+            </details>
+          </section>
+
+          <div data-partie="cours">
+            {plan.groupes.map((g) => (
+              <section key={g.titre} className="groupe">
+                <h2>{g.titre}</h2>
+                {g.fiches.map((f) => (
+                  <CarteFiche key={f.id} fiche={f} onLire={lire} />
+                ))}
+              </section>
+            ))}
+            {content.coursReste.length > 0 && (
+              <div className="prose">
+                <MdContent nodes={content.coursReste} />
+              </div>
+            )}
+          </div>
+
+          <section id="exercer" className="partie" data-partie="exercer">
+            <h2>S’exercer</h2>
+            <div className="prose">
+              <MdContent nodes={sousTitres(tabs.exercer)} />
+            </div>
+          </section>
+          <section id="verifier" className="partie" data-partie="verifier">
+            <h2>Vérifier</h2>
+            <div className="prose">
+              <MdContent nodes={sousTitres(tabs.verifier)} />
+            </div>
+          </section>
+          <section id="sources" className="partie" data-ouvre>
+            <h2>Sources</h2>
+            <details onToggle={ouvert("sources")}>
+              <summary className="lx-touche lx-touche--petite">Voir les {nRefs} références du chapitre</summary>
+              <div className="prose">
+                <MdContent nodes={sousTitres(tabs.sources)} />
+              </div>
+            </details>
+          </section>
+
+          <Suite page={id} />
+        </article>
+      </FilterProvider>
+    </PageInfoProvider>
   );
 }

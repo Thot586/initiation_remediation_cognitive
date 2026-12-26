@@ -1,41 +1,42 @@
-import { Arrow, Box, Label, Svg, boxH } from "../kit";
+import { Card, cardH, Svg, Txt, Wire } from "../kit";
 
 /** Chapitre 8 : transfert proche et transfert lointain, et ce qui le prépare. */
 export function Transfert() {
   return (
-    <Svg id="transfert" w={560} h={344} narrow={{ h: 490, children: <Narrow /> }} title="Du transfert proche au transfert lointain" desc="Un exercice entraîné en séance se transfère d’abord vers d’autres tâches cognitives, c’est le transfert proche, puis vers la vie quotidienne, c’est le transfert lointain, qui compte pour la personne et n’est jamais automatique. Il se prépare : objectifs fonctionnels, stratégies explicites, tâches à domicile, liens faits en séance, entourage.">
-      <Box x={10} y={30} w={160} h={84} tone="plain" title={["Exercice", "en séance"]} size={16} />
-      <Box x={200} y={30} w={160} h={84} tone="yellow" title={["Autres tâches", "cognitives"]} size={16} />
-      <Box x={390} y={30} w={160} h={84} tone="green" strong title={["Vie", "quotidienne"]} size={16} />
-      <Arrow from={[172, 72]} to={[197, 72]} width={2.6} size={8} />
-      <Arrow from={[362, 72]} to={[387, 72]} width={2.6} size={8} />
-      <Label x={185} y={146} size={14} weight={700} lines={["transfert", "proche"]} />
-      <Label x={375} y={146} size={14} weight={700} lines={["transfert lointain :", "celui qui compte"]} />
-      <rect x={70} y={174} width={420} height={30} rx={15} className="fig-box fig-green" strokeWidth={1.6} />
-      <Label x={280} y={194} size={15} weight={700} italic>
+    <Svg id="transfert" h={316} narrow={{ h: narrowH, children: <Narrow /> }} title="Du transfert proche au transfert lointain" desc="Un exercice entraîné en séance se transfère d’abord vers d’autres tâches cognitives, c’est le transfert proche, puis vers la vie quotidienne, c’est le transfert lointain, qui compte pour la personne et n’est jamais automatique. Il se prépare : objectifs fonctionnels, stratégies explicites, tâches à domicile, liens faits en séance, entourage.">
+      <Card x={0} y={0} w={176} h={82} title={["Exercice", "en séance"]} />
+      <Card x={252} y={0} w={176} h={82} tone="fig1" title={["Autres tâches", "cognitives"]} />
+      <Card x={504} y={0} w={176} h={82} tone="fig1" variant="plein" title={["Vie", "quotidienne"]} />
+      <Wire pts={[[179, 41], [249, 41]]} tone="fig1" />
+      <Wire pts={[[431, 41], [501, 41]]} tone="fig1" />
+      <Txt x={214} y={110} bold lines={["transfert", "proche"]} />
+      <Txt x={466} y={110} bold lines={["transfert lointain :", "celui qui compte"]} />
+      <Txt x={340} y={178} size={22} title italic tone="fig2">
         « Où pourriez-vous l’utiliser cette semaine ? »
-      </Label>
-      <Box x={10} y={214} w={540} h={118} dashed title={["Il se prépare dès le premier jour"]} lines={["objectifs fonctionnels, stratégies explicites,", "tâches à domicile écologiques, liens faits en séance,", "entourage et équipe"]} size={16} />
+      </Txt>
+      <Card x={0} y={204} w={680} h={112} variant="tirets" title={["Il se prépare dès le premier jour"]} text={["objectifs fonctionnels, stratégies explicites,", "tâches à domicile écologiques, liens faits en séance,", "entourage et équipe"]} />
     </Svg>
   );
 }
 
 /** Téléphone : du haut vers le bas, de la séance à la vie quotidienne. */
+const prepare = { title: ["Il se prépare dès", "le premier jour"], text: ["objectifs fonctionnels,", "stratégies explicites, tâches", "à domicile, liens faits en", "séance, entourage et équipe"] };
+const narrowH = 354 + cardH(prepare);
+
 function Narrow() {
   return (
     <>
-      <Box x={0} y={0} w={320} h={48} tone="plain" title={["Exercice en séance"]} />
-      <Arrow from={[30, 52]} to={[30, 88]} width={2.6} size={8} />
-      <Label x={48} y={76} weight={700} anchor="start">
+      <Card x={0} y={0} w={296} h={50} title={["Exercice en séance"]} />
+      <Wire pts={[[28, 52], [28, 94]]} tone="fig1" />
+      <Txt x={48} y={79} bold anchor="start">
         transfert proche
-      </Label>
-      <Box x={0} y={92} w={320} h={48} tone="yellow" title={["Autres tâches cognitives"]} />
-      <Arrow from={[30, 144]} to={[30, 194]} width={2.6} size={8} />
-      <Label x={48} y={164} weight={700} anchor="start" lines={["transfert lointain :", "celui qui compte"]} />
-      <Box x={0} y={198} w={320} h={48} tone="green" strong title={["Vie quotidienne"]} />
-      <rect x={0} y={260} width={320} height={60} rx={30} className="fig-box fig-green" strokeWidth={1.6} />
-      <Label x={160} y={285} weight={700} italic lines={["« Où pourriez-vous l’utiliser", "cette semaine ? »"]} />
-      <Box x={0} y={334} w={320} h={boxH(2, 4)} dashed title={["Il se prépare dès", "le premier jour"]} lines={["objectifs fonctionnels,", "stratégies explicites, tâches", "à domicile, liens faits en", "séance, entourage et équipe"]} />
+      </Txt>
+      <Card x={0} y={96} w={296} h={50} tone="fig1" title={["Autres tâches cognitives"]} />
+      <Wire pts={[[28, 148], [28, 202]]} tone="fig1" />
+      <Txt x={48} y={170} bold anchor="start" lines={["transfert lointain :", "celui qui compte"]} />
+      <Card x={0} y={204} w={296} h={50} tone="fig1" variant="plein" title={["Vie quotidienne"]} />
+      <Txt x={148} y={292} size={19} title italic tone="fig2" lines={["« Où pourriez-vous l’utiliser", "cette semaine ? »"]} />
+      <Card x={0} y={354} w={296} variant="tirets" {...prepare} />
     </>
   );
 }

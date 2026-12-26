@@ -23,53 +23,66 @@ Prérequis : Node.js 20 ou plus récent.
 ```bash
 npm install          # React, TypeScript, Vite, analyseur Markdown
 npm run dev          # serveur de développement, rechargé à chaque modification (code ou contenu)
-npm run check        # vérifie le contenu : syntaxe, références, sigles, quiz, schémas, animations, liens
+npm run check        # vérifie le contenu, les données, les adaptations et le format
 npm run typecheck    # vérification des types (TypeScript strict)
-npm run build        # produit le site dans dist/
+npm run build        # vérifie, puis produit le site dans dist/
 npm run videos       # exporte les animations en MP4 (Python, Playwright, ffmpeg)
 ```
 
-`dist/` contient une page HTML complète par étape, par exemple `index.html` pour l’accueil et `ch3-cours.html`, plus `assets/` (script, styles, polices) et `videos/`. Le dossier s’ouvre tel quel dans un navigateur, sans serveur, et se publie sur n’importe quel hébergement statique.
+`RC_DIST=/chemin/du/dossier npm run build` écrit le site dans un autre dossier que `dist/`.
+
+`dist/` contient une page HTML complète par chapitre et par rubrique, par exemple `index.html` et `ch3.html`, plus `assets/` (script, styles, polices) et `videos/`. Le dossier s’ouvre tel quel dans un navigateur et se publie sur n’importe quel hébergement de fichiers.
+
+## Modifier le cours
+
+Le mode d’emploi est dans [`contenu/LISEZMOI.md`](contenu/LISEZMOI.md). En bref :
+
+| Pour changer | Fichier |
+| --- | --- |
+| le texte d’une fiche | `contenu/chapitres/<chapitre>/2-cours.md` |
+| la question, le résumé d’une fiche | `contenu/chapitres/<chapitre>/plan.json` |
+| une question de quiz | `contenu/donnees/questions/<chapitre>.json` |
+| une référence, un sigle | `contenu/donnees/refs.json`, `glossary.json` |
+| les droits d’un outil | `contenu/outils.json` |
+| ajouter une adaptation | `contenu/adaptations/madagascar/<id-fiche>.md` |
 
 ## Ce qui a guidé l’architecture
 
-- **Le contenu est du texte, pas du code.** Tout le cours est rédigé en Markdown dans `contenu/`, relisible et modifiable sans connaître React. La syntaxe est décrite dans `contenu/LISEZMOI.md`.
-- **Les pages sont produites à l’avance.** À la construction, chaque page est rendue en HTML par React côté serveur. Le texte s’affiche immédiatement et reste lisible sans JavaScript. Le script, chargé juste après le premier affichage, reprend ensuite la page pour la rendre interactive : quiz, animations, recherche, progression.
-- **TypeScript et des vérifications automatiques servent de garde-fous.** C’est utile notamment quand une IA modifie le code ou le contenu : types stricts, `npm run check` et tests fonctionnels.
+- **Le contenu est une donnée, pas du code.** Le cours est écrit en Markdown et en JSON dans `contenu/`. Chaque fiche, question et référence a un identifiant fixe : des collègues pourront l’adapter depuis un panel.
+- **Les pages sont produites à l’avance.** Chaque page est écrite en HTML à la construction. Le texte se lit sans JavaScript. Le script ajoute ensuite les quiz, les animations, la recherche et la progression.
+- **Des vérifications automatiques gardent le contenu.** `npm run check` refuse une fiche mal placée, un identifiant inconnu, un champ manquant, une image de chapitre absente ou un tiret cadratin.
 
 ## Organisation
 
 ```
-contenu/                     le texte du module, en Markdown (voir contenu/LISEZMOI.md)
-markdown/                    compilation du Markdown en arbre JSON (directives, tableaux, citations, typographie)
+contenu/                     le texte du cours (voir contenu/LISEZMOI.md)
+markdown/
+  compile.mjs                compilation du contenu en données : blocs, références, recherche
+  donnees.mjs                plan des chapitres, accueil et outils : forme et rangement
+  adaptations.mjs            versions adaptées d’une fiche et empreinte du texte d’origine
+  table.mjs                  tableaux
 scripts/
-  build.mjs                  construction : vérification, script client, rendu de chaque page, fichiers statiques
+  build.mjs                  construction : vérification, script, rendu de chaque page, fichiers
   content-plugin.mjs         module « virtual:contenu » pour esbuild et Vite
 src/
-  main.tsx                   entrée navigateur : hydratation de la page produite à l’avance
+  main.tsx                   entrée navigateur
   ssr.tsx                    entrée serveur : liste des pages et rendu HTML
-  app/                       coquille (barre, sommaire, parcours, recherche, réglages) et gabarits de page
-  content/                   lecture du contenu compilé : rendu des nœuds, index de recherche
-  components/
-    content/                 accordéons, encadrés, citations, sigles, frises, fiches…
-    quiz/                    questions (5 types), quiz, activités, évaluation finale
-    learning/                cas, révisions de Leitner, progrès, glossaire, bibliographie, outils interactifs
-    charts/                  graphiques avant/après, haltères, barres avec seuil
-    media/Animation.tsx      lecteur d’animation : lecture, pause, barre, étapes, vitesse, sous-titres, plein écran
-    ui/                      boutons, icônes, jetons, fenêtres, bulles
-  illustrations/
-    kit.tsx                  nécessaire de dessin (cadres, flèches, pastilles, courbes, minutage)
-    schemas/                 un fichier par schéma SVG
-    animations/              un fichier par animation (étapes, sous-titres, image calculée à chaque instant)
-  data/                      questions, références, glossaire, cartes, cas, programmes (typés)
-  lib/                       état et persistance, routage, correction, révisions, recherche, statistiques
-  styles/                    jetons de conception, coquille, contenu, éléments interactifs, figures et lecteur
-public/videos/               vidéos MP4 exportées (copiées dans dist/videos)
+  app/                       coquille et gabarits de page
+  content/                   types du contenu compilé et rendu des blocs
+  components/                blocs du cours, quiz, exercices, graphiques, lecteur d’animation, éléments communs
+  illustrations/             schémas et animations SVG
+  data/                      lecture typée de contenu/donnees/ et contrôle de sa forme
+  lib/                       état enregistré, adresses, correction, révisions, recherche
+  styles/                    jetons visuels (jetons.css) et styles
+public/                      images, logos et vidéos, copiés dans dist/
 tools/
-  functest.py                parcours fonctionnel complet (Playwright)
-  check/                     vérification des identifiants du contenu
-  videos/                    export MP4, aperçu d’une animation, planche des schémas
-  migration/                 scripts ponctuels de migration (version 1 vers TSX, puis TSX vers Markdown)
+  check/content.mjs          le contrôle lancé par npm run check et npm run build
+  check/essais/              essais du format (plan et adaptations) sur un faux cours
+  check/empreinte.mjs        empreinte d’une fiche, pour son adaptation
+  check/rien-de-perdu.mjs    compare un ancien site construit avec le nouveau
+  functest.py                parcours complet dans un navigateur (Playwright)
+  videos/                    export MP4 et aperçus des dessins
+  ssr/run.mjs                exécute un script de rendu serveur, pour une vérification ponctuelle
 ```
 
 ## Les animations
@@ -81,24 +94,21 @@ Une animation est décrite dans un seul fichier de `src/illustrations/animations
 
 Le lecteur se pilote comme une vidéo : lecture et pause, barre de progression, étape précédente ou suivante, vitesse, pause après chaque étape (activée par défaut), plein écran et texte complet. Avant la lecture, il affiche l’image finale, et c’est elle qui reste visible sans JavaScript. Si le système demande moins d’animations, chaque étape s’affiche directement dans son état final.
 
-`npm run videos` produit pour chaque animation une vidéo MP4 1280 × 720 avec sous-titres incrustés, à réutiliser dans un diaporama. `python3 tools/videos/preview.py dossier identifiant` produit une planche d’images fixes pour la mise au point.
+`npm run videos` produit pour chaque animation une vidéo MP4 1280 × 720 avec sous-titres incrustés, à réutiliser dans un diaporama. `python3 tools/videos/planches.py` produit les planches d’images fixes pour la mise au point.
 
 ## Conception visuelle
 
-- Jetons géométriques des chapitres, encre marine, papier blanc, marge rose et lignes du cahier Seyès ; mode sombre « ardoise ». Schémas et animations suivent le thème.
-- Polices TeX Gyre Schola (lecture) et TeX Gyre Adventor (interface), licence GUST.
-- Couleurs des graphiques validées pour les daltonismes ; contrastes des textes au moins 4,5:1.
-- Accessibilité : navigation complète au clavier, éléments natifs (`<details>`, `<dialog>`), titres et descriptions des schémas pour les lecteurs d’écran, texte de chaque animation, mouvements réduits respectés.
-- Profondeur : le bureau porte un grain très léger (papier en clair, craie sur l’ardoise ; `python3 scripts/make-grain.py` régénère la tuile), la feuille et ce qui est posé dessus restent lisses. Une seconde feuille dépasse sous la page de cours ; « L’essentiel » est une fiche bristol à ligne rouge ; les exercices sont des plateaux creusés où les étiquettes sont en relief.
-- Mouvements, tous liés à une action et coupés si le système demande moins d’animations : passage d’une page à l’autre (`src/styles/passages.css`, le contenu glisse dans le sens du parcours, le trait de l’onglet se déplace), étiquette soulevée quand on la saisit et qui glisse à sa nouvelle place, anneaux du tableau de bord qui se remplissent, tronçon du parcours encré depuis la dernière visite de l’accueil, et lui seul.
-- Impression (`src/styles/impression.css`) : le chapitre sort comme des feuilles de cahier, volets ouverts, sans barre ni boutons, avec le titre du module et le numéro de page en pied. Contraste renforcé et couleurs forcées du système pris en compte.
-- Poids : polices en WOFF2 ; l’index de la recherche est un fichier à part (`assets/recherche.*.js`), chargé à la première ouverture de la recherche.
+- Un seul thème, clair. Les couleurs, les polices, les tailles, les rayons et les durées ne s’écrivent que dans `src/styles/jetons.css`.
+- Polices Jost (titres) et Atkinson Hyperlegible Next (texte). Aucun texte sous 16 px.
+- Une page répond à une question. L’essentiel tient sur un écran, le détail s’ouvre par « En savoir plus ».
+- Accessibilité : clavier, lecteur d’écran, focus visible, mouvement réduit, cibles de 44 px, écran de 320 px.
+- La politique de sécurité du site refuse les scripts en ligne.
 
 ## Vérifier
 
-- `npm run check` : contenu.
-- `python3 tools/functest.py` : vérifications fonctionnelles sur le site construit (adapter le chemin de Chrome si besoin).
-- `node tools/ssr/run.mjs fichier.tsx` : exécute un script de rendu serveur (pour des vérifications ponctuelles).
+- `npm run check` : contenu et format.
+- `python3 tools/functest.py` : parcours fonctionnel sur le site construit.
+- `node tools/check/rien-de-perdu.mjs <ancien-dist> [nouveau-dist]` : chaque phrase des anciennes pages de chapitre se retrouve dans le nouveau site. Les absences voulues sont dans `tools/check/exceptions.json`, avec leur raison.
 
 ## Hors ligne
 

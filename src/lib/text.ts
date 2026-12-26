@@ -8,6 +8,7 @@ export const normalize = (s: string) =>
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
     .toLowerCase()
+    .replace(/\u2060/g, "")
     .replace(/[’']/g, " ")
     .replace(/\s+/g, " ");
 
@@ -30,11 +31,3 @@ export const dateShort = (t: number) => new Date(t).toLocaleDateString("fr-FR");
 export function cx(...parts: (string | false | null | undefined)[]) {
   return parts.filter(Boolean).join(" ");
 }
-
-/** Typographie française : espaces fines insécables avant ; : ! ? » et après « (comme le contenu Markdown). */
-export const frTypo = (t: string) =>
-  t
-    .replace(/(?<=\S) ([;:!?»])/g, "\u202F$1")
-    .replace(/« /g, "«\u202F")
-    .replace(/(\d) %/g, "$1\u202F%")
-    .replace(/'/g, "’");

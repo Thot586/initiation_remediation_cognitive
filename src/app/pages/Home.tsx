@@ -1,75 +1,146 @@
 import { useMemo } from "react";
-import { pageContent } from "../../content";
-import { chapterById } from "../../data";
-import { parseRoute, routeHref } from "../../lib/router";
+import { accueil, chapterContent, pageContent } from "../../content";
+import { chapterById, chapters } from "../../data";
+import { pageFile, parseRoute, routeHref } from "../../lib/router";
 import { useAppState } from "../../lib/store";
 import { PageInfoProvider } from "../../components/content/contexts";
-import { Warmup } from "../../components/learning/widgets/Warmup";
 import { PathMap } from "../../components/learning/PathMap";
+import { Warmup } from "../../components/learning/widgets/Warmup";
 import { ButtonLink, ButtonRow } from "../../components/ui/Button";
-import { TrailSheet } from "../Trail";
-import { TAB_LABELS } from "./ChapterPage";
+import { Piece } from "../../components/ui/Piece";
+
+/** « 9 h 30 », à partir des durées « 45 min » des chapitres. */
+function dureeTotale() {
+  const min = chapters.reduce((a, c) => a + (parseInt(c.time, 10) || 0), 0);
+  return `${Math.floor(min / 60)} h${min % 60 ? ` ${min % 60}` : ""}`;
+}
+
+/** Un chapitre : sa pièce 3D dans une niche, son nom, sa question, sa durée. */
+function Carte({ id, petite }: { id: string; petite?: boolean }) {
+  const { plan } = chapterContent[id];
+  return (
+    <li>
+      <a className={`carte lx-carte lx-carte--touche${petite ? " carte--petite" : ""}`} href={pageFile(id)}>
+        <span className={`carte__niche lx-niche${petite ? " lx-niche--petite" : ""}`}>
+          <Piece nom={plan.piece} />
+        </span>
+        <span className="carte__nom">{plan.nom}</span>{" "}
+        <span className="carte__ph">{plan.accroche}</span>{" "}
+        <span className="duree">{chapterById[id].time}</span>
+      </a>
+    </li>
+  );
+}
+
+/** « S'exercer » : tests, cas et calculs, chaque ligne menant à sa page ou à son ancre. */
+function Pratique() {
+  return (
+    <section className="etage" aria-labelledby="exercer">
+      <h2 id="exercer">{accueil.pratique.titre}</h2>
+      <div className="groupes pratique">
+        {accueil.pratique.groupes.map((g) => (
+          <section key={g.titre}>
+            <h3 className="groupes__titre">{g.titre}</h3>
+            <ul className="lignes">
+              {g.liens.map((l) => (
+                <li key={l.vers}>
+                  <a className="ligne" href={routeHref(l.vers)}>
+                    <span className="ligne__nom">{l.nom}</span> {l.duree && <span className="duree">{l.duree}</span>}{" "}
+                    <span className="ligne__texte">{l.texte}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Groupes({ sujet, petit }: { sujet: (typeof accueil.sujets)[number]; petit?: boolean }) {
+  const Titre = petit ? "h3" : "h2";
+  return (
+    <div className={petit ? "groupes groupes--petits" : "groupes"}>
+      {sujet.groupes.map((g) => (
+        <section key={g.titre}>
+          <Titre className="groupes__titre">{g.titre}</Titre>
+          <ul>
+            {g.chapitres.map((id) => (
+              <Carte key={id} id={id} petite={petit} />
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  );
+}
+
+/* La reprise n'apparaît qu'avec un progrès ; sa place est réservée avant l'affichage (html[data-reprise]). */
+function Reprise() {
+  const resume = useAppState((s) => s.resume);
+  const page = resume ? parseRoute(resume).page : "";
+  return (
+    <p className="reprise">
+      {resume && chapterContent[page] && (
+        <a href={routeHref(resume)}>Reprendre : {chapterContent[page].plan.nom}</a>
+      )}
+    </p>
+  );
+}
 
 export function Home() {
-  const resume = useAppState((s) => s.resume);
-  const posDone = useAppState((s) => !!s.quizzes.pos?.done);
+  const [remediation, cadre] = accueil.sujets;
   const intro = pageContent.accueil;
   const info = useMemo(() => ({ id: "accueil", citeOrder: intro.citeOrder, extraRefs: [], takeaways: [] }), [intro]);
-  const r = resume ? parseRoute(resume) : null;
-  const resumeCh = r ? chapterById[r.page] : null;
   const Body = intro.Body;
 
   return (
-    <div className="home">
-      <section className="hero" aria-labelledby="home-title">
-        <div className="hero__text">
-          <p className="hero__kicker">Module d’autoformation pour les professionnels de la réhabilitation psychosociale</p>
-          <h1 id="home-title" tabIndex={-1}>
-            Initiation à la remédiation cognitive
-          </h1>
-          <p className="hero__lead">
-            On commence par la réhabilitation psychosociale et le rétablissement, puis on apprend à repérer, évaluer et entraîner la cognition. Chaque chapitre
-            s’ouvre et se ferme par un quiz : vous voyez ce que vous avez appris.
-          </p>
-          <ButtonRow>
-            {resumeCh && r ? (
-              <ButtonLink href={routeHref(resume ?? "")} iconAfter="chevronRight">
-                Reprendre : chapitre {resumeCh.n}, {TAB_LABELS[r.tab ?? "avant"].toLowerCase()}
-              </ButtonLink>
-            ) : (
-              <ButtonLink href={routeHref(posDone ? "ch1-avant" : "positionnement")} iconAfter="chevronRight">
-                {posDone ? "Commencer le chapitre 1" : "Commencer par le test de positionnement"}
-              </ButtonLink>
-            )}
-            <ButtonLink variant="ghost" href={routeHref(resumeCh ? "progres" : "ch1-avant")}>
-              {resumeCh ? "Voir mes progrès" : "Aller au chapitre 1"}
-            </ButtonLink>
-          </ButtonRow>
-        </div>
-        <TrailSheet />
+    <div className="accueil">
+      <div className="accueil__tete">
+        <h1 tabIndex={-1}>{accueil.titre}</h1>
+        <Reprise />
+      </div>
+      <p className="chapo">{accueil.chapo}</p>
+      <Groupes sujet={remediation} />
+
+      <section className="etage" aria-labelledby="cadre">
+        <h2 id="cadre">{cadre.titre}</h2>
+        {cadre.intro && <p className="intro">{cadre.intro}</p>}
+        <Groupes sujet={cadre} petit />
       </section>
 
-      <section className="sheet parcours-sheet" aria-labelledby="parcours-title">
-        <div className="sheet__head">
-          <h2 id="parcours-title">Le parcours</h2>
-          <p className="small">
-            Deux parties qui se répondent : la première installe le cadre (pourquoi et comment on accompagne le rétablissement), la seconde détaille un outil
-            central de ce cadre, la remédiation cognitive.
-          </p>
-        </div>
+      <Pratique />
+
+      <section className="etage" aria-labelledby="madagascar">
+        <h2 id="madagascar">{accueil.madagascar.titre}</h2>
+        <p className="intro">{accueil.madagascar.texte}</p>
+        <ButtonRow>
+          <ButtonLink variant="ghost" href={pageFile("madagascar")}>
+            {accueil.madagascar.lien}
+          </ButtonLink>
+        </ButtonRow>
+      </section>
+
+      <section className="etage" aria-labelledby="ordre">
+        <h2 id="ordre">Suivre tout le cours dans l’ordre</h2>
+        <p className="intro">
+          {chapters.length} chapitres, environ {dureeTotale()}. D’abord la réhabilitation, puis la remédiation.
+        </p>
         <PathMap />
+        <ButtonRow>
+          <ButtonLink variant="ghost" href={pageFile(chapters[0].id)}>Commencer au premier chapitre</ButtonLink>
+        </ButtonRow>
       </section>
 
-      <section className="sheet warmup-sheet" aria-labelledby="warmup-title">
-        <div className="sheet__head">
-          <h2 id="warmup-title">Échauffement : quarante secondes</h2>
-          <p className="small">Un exercice comme on en propose en séance de remédiation. Il ne compte pas dans vos scores.</p>
-        </div>
+      <section className="etage needs-js" aria-labelledby="echauffement">
+        <h2 id="echauffement">Échauffement : 40 secondes</h2>
+        <p className="intro">Un exercice comme en séance de remédiation. Il ne compte pas dans vos scores.</p>
         <Warmup />
       </section>
 
       <PageInfoProvider value={info}>
-        <div className="prose home__prose">
+        <div className="etage prose">
           <Body />
         </div>
       </PageInfoProvider>

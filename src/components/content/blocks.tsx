@@ -1,38 +1,26 @@
-import { useId, useState, type ReactNode } from "react";
-import { allQuestions, chapters, refs } from "../../data";
+import { useContext, useId, useState, type ReactNode } from "react";
+import { chapters } from "../../data";
 import { cx } from "../../lib/text";
-import type { Shape } from "../../types";
 import { Button } from "../ui/Button";
 import { Modal } from "../ui/Modal";
 import { useCopy } from "../ui/Copy";
 import { Icon } from "../ui/Icon";
-import { Token } from "../ui/Token";
-import { usePageInfo } from "./contexts";
+import { NiveauContext, usePageInfo } from "./contexts";
 
 /** Section repliable (élément natif <details> : ouvrable par la recherche, le clavier et l'impression). */
-export function Accordion({ id, title, sub, children, open, level }: { id?: string; title: ReactNode; sub?: ReactNode; children?: ReactNode; open?: boolean; level?: 2 | 3 | 4 }) {
-  const Title = level ? (`h${level}` as const) : "span";
+export function Accordion({ id, title, sub, children, open, level }: { id?: string; title: ReactNode; sub?: ReactNode; children?: ReactNode; open?: boolean; level?: number }) {
+  const mini = useContext(NiveauContext);
+  const Title = level ? (`h${Math.min(6, Math.max(level, mini))}` as "h3") : "span";
   return (
     <details className="acc" id={id} open={open}>
-      <summary>
+      <summary className="lx-touche lx-touche--petite">
         <span className="acc__head">
           <Title className="acc__title">{title}</Title>
           {sub && <span className="acc__sub">{sub}</span>}
         </span>
-        <Icon name="plus" className="acc__icon" />
       </summary>
       <div className="acc__body">{children}</div>
     </details>
-  );
-}
-
-export function Essentiel({ children }: { children: ReactNode }) {
-  const id = useId();
-  return (
-    <section className="essentiel" aria-labelledby={id}>
-      <h2 id={id}>L’essentiel</h2>
-      {children}
-    </section>
   );
 }
 
@@ -42,14 +30,14 @@ export function KeyTakeaways({ children }: { children: ReactNode }) {
   const copy = useCopy();
   const ch = chapters.find((c) => c.id === page);
   return (
-    <section className="aretenir" aria-labelledby={id}>
-      <h2 id={id}>À retenir</h2>
+    <section className="aretenir lx-creux" aria-labelledby={id}>
+      <h3 id={id}>À retenir</h3>
       {children}
       {takeaways.length > 0 && (
         <Button
           variant="quiet"
-          small
           icon="copy"
+          className="needs-js"
           onClick={() =>
             copy(
               [`À retenir${ch ? ` : chapitre ${ch.n}, ${ch.short}` : ""}`, ...takeaways.map((t) => `• ${t}`)].join("\n"),
@@ -71,13 +59,12 @@ export function Objectives({ children }: { children: ReactNode }) {
 /** Idée reçue suivie de sa réfutation. */
 export function Myth({ claim, children }: { claim: ReactNode; children: ReactNode }) {
   return (
-    <div className="myth">
+    <div className="myth lx-creux">
       <p className="myth__claim">
-        <span className="myth__label">Idée reçue</span>
-        {claim}
+        <b>Idée reçue :</b> {claim}
       </p>
       <div className="myth__answer">
-        <span className="myth__label">En réalité</span>
+        <b>En réalité :</b>
         <div>{children}</div>
       </div>
     </div>
@@ -86,7 +73,7 @@ export function Myth({ claim, children }: { claim: ReactNode; children: ReactNod
 
 export function Callout({ tone = "info", title, children }: { tone?: "info" | "warn" | "ok"; title?: ReactNode; children?: ReactNode }) {
   return (
-    <div className={`callout callout--${tone}`}>
+    <div className={cx("callout lx-creux", tone === "warn" && "lx-creux--garde")}>
       <Icon name={tone === "warn" ? "alert" : tone === "ok" ? "check" : "info"} className="callout__icon" />
       <div>
         {title && <p className="callout__t">{title}</p>}
@@ -101,7 +88,7 @@ export function Figure({ caption, children }: { caption?: ReactNode; children: R
   return (
     <figure className="fig">
       <div className="fig__frame">{children}</div>
-      <Button variant="quiet" small icon="zoom" className="fig__zoom" onClick={() => setZoom(true)}>
+      <Button variant="quiet" icon="zoom" className="fig__zoom needs-js" onClick={() => setZoom(true)}>
         Agrandir
       </Button>
       {caption && <figcaption>{caption}</figcaption>}
@@ -122,18 +109,11 @@ export function TableWrap({ children }: { children: ReactNode }) {
 }
 
 export function SeeMore({ label, children }: { label: string; children: ReactNode }) {
-  const [open, setOpen] = useState(false);
-  const id = useId();
   return (
-    <div className="more">
-      <div id={id} hidden={!open}>
-        {children}
-      </div>
-      <button type="button" className="linkbtn" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
-        <Icon name={open ? "up" : "chevronDown"} />
-        {open ? "Voir moins" : label}
-      </button>
-    </div>
+    <details className="more">
+      <summary className="lx-touche lx-touche--petite">{label}</summary>
+      {children}
+    </details>
   );
 }
 
@@ -144,12 +124,10 @@ export function Say({ no, yes }: { no: ReactNode; yes: ReactNode }) {
   return (
     <div className="say__row">
       <p className="say__no">
-        <span className="say__tag">Plutôt que</span>
-        {no}
+        <b>Plutôt que :</b> {no}
       </p>
       <p className="say__yes">
-        <span className="say__tag">Dire</span>
-        {yes}
+        <b>Dire :</b> {yes}
       </p>
     </div>
   );
@@ -167,16 +145,14 @@ export function Step({ title, children }: { title: string; children: ReactNode }
   );
 }
 
-export function Fictif() {
+function Fictif() {
   return <span className="fictif">cas fictif</span>;
 }
 
-export function CaseCard({ title, token, fictif, children }: { title: ReactNode; token?: string; fictif?: boolean; children: ReactNode }) {
-  const [shape, color] = (token ?? "circle ink").split(" ");
+export function CaseCard({ title, fictif, children }: { title: ReactNode; fictif?: boolean; children: ReactNode }) {
   return (
-    <div className="case">
+    <div className="case lx-creux">
       <p className="case__t">
-        {token && <Token shape={shape as Shape} color={color} />}
         <span>{title}</span>
         {fictif && <Fictif />}
       </p>
@@ -195,10 +171,4 @@ export function Pill({ level, children }: { level: string; children: ReactNode }
 
 export function Definitions({ children }: { children: ReactNode }) {
   return <dl className="defs">{children}</dl>;
-}
-
-/** Nombres affichés sur l'accueil, calculés à partir des données. */
-export function Count({ what }: { what: "q" | "refs" | "ch" | string }) {
-  const n = what === "q" ? allQuestions.length : what === "refs" ? Object.keys(refs).length : chapters.length;
-  return <>{n}</>;
 }

@@ -1,20 +1,21 @@
-// Construit le site dans dist/ : une page HTML complète par étape (produite à l'avance), plus le script et la feuille de style communs.
+// Construit le site dans dist/ : une page HTML complète par adresse (produite à l'avance), les renvois des anciennes adresses,
+// le script et la feuille de style communs.
 // Usage : node scripts/build.mjs [--dev]
 import { build } from "esbuild";
 import { createHash } from "node:crypto";
-import { cp, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
-import { esbuildContent, searchScript } from "./content-plugin.mjs";
+import { decouper, esbuildContent, esbuildTypo, pageScript, searchScript } from "./content-plugin.mjs";
 import { compileContent } from "../markdown/compile.mjs";
 import { checkContent } from "../tools/check/content.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dev = process.argv.includes("--dev");
-const tmp = path.join(root, ".build");
-const out = path.join(root, "dist");
+const out = path.resolve(root, process.env.RC_DIST || "dist");
+if ((root + path.sep).startsWith(out + path.sep)) throw new Error(`RC_DIST ne peut pas contenir le dépôt : ${out}`);
 
 const common = {
   bundle: true,
@@ -22,11 +23,13 @@ const common = {
   charset: "utf8",
   legalComments: "none",
   loader: { ".woff": "dataurl", ".woff2": "dataurl", ".svg": "text", ".png": "dataurl" },
-  plugins: [esbuildContent(root)],
+  plugins: [esbuildContent(root), esbuildTypo(root)],
   logLevel: "warning"
 };
 
-await rm(tmp, { recursive: true, force: true });
+// Un dossier de travail par construction : deux constructions peuvent tourner en même temps.
+await mkdir(path.join(root, ".build"), { recursive: true });
+const tmp = await mkdtemp(path.join(root, ".build", "site-"));
 await rm(out, { recursive: true, force: true });
 
 /* 0. Vérification du contenu (syntaxe et identifiants) */
@@ -37,8 +40,11 @@ if (problems.length) {
 }
 
 /* 1. Script et styles du navigateur */
+const { content } = compileContent(path.join(root, "contenu"));
+const decoupe = decouper(root, content);
 const client = await build({
   ...common,
+  plugins: [decoupe.plugin, esbuildTypo(root)],
   entryPoints: [path.join(root, "src/main.tsx")],
   outdir: path.join(tmp, "client"),
   format: "iife",
@@ -58,7 +64,7 @@ await mkdir(path.join(out, "assets"), { recursive: true });
 await writeFile(path.join(out, jsFile), js);
 await writeFile(path.join(out, cssFile), css);
 // Index de recherche : chargé seulement quand on ouvre la recherche (un script, pas fetch : marche aussi en file://).
-const searchJs = searchScript(compileContent(path.join(root, "contenu")).content.search);
+const searchJs = searchScript(content.search);
 const searchFile = `assets/recherche.${hash(searchJs)}.js`;
 await writeFile(path.join(out, searchFile), searchJs);
 for (const f of await readdir(path.join(tmp, "client"))) {
@@ -78,48 +84,76 @@ await build({
 const ssr = createRequire(import.meta.url)(path.join(tmp, "ssr.cjs"));
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-// Passage d'une page à l'autre : sens du parcours (chapitre et étape suivants ou précédents),
-// lu dans les adresses de départ et d'arrivée, pour que le contenu glisse du bon côté.
-const passage = `addEventListener("pagereveal",function(e){var v=e.viewTransition;if(!v||!v.types)return;try{var a=window.navigation&&navigation.activation,f=(a&&a.from&&a.from.url)||document.referrer,t=location.href,k=["avant","cours","exercer","verifier","sources"],r=function(u){var m=/\\/ch(\\d+)-([a-z]+)\\.html/.exec(u||"");return m?m[1]*10+k.indexOf(m[2]):-1},x=r(f),y=r(t);if(x>=0&&y>=0&&x!==y)v.types.add(y>x?"avant":"arriere")}catch(e){}});`;
-// Avant l'affichage : thème et taille de texte choisis, marqueur « js » (sans JavaScript, la page reste lisible),
-// et « revu » si l'accueil a déjà été ouvert pendant la session (les jetons du parcours ne se reposent pas à chaque retour).
-const boot = `(function(){var d=document.documentElement;d.classList.add("js");try{var s=JSON.parse(localStorage.getItem("rc-initiation-v2")||localStorage.getItem("rc-initiation-v1")||"{}");var t=s.theme||"auto";var dark=t==="dark"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);d.dataset.theme=dark?"dark":"light";if(s.scale)d.style.setProperty("--user-scale",String(s.scale))}catch(e){}try{if(sessionStorage.getItem("rc-vu"))d.dataset.revu="";if(/(^|\\/)(index\\.html)?$/.test(location.pathname))sessionStorage.setItem("rc-vu","1")}catch(e){}})();${passage}`;
+// Avant l'affichage : marqueur « js » (sans JavaScript, la page reste lisible), taille du texte choisie,
+// et place réservée à « Reprendre » sur l'accueil quand un chapitre a déjà été ouvert.
+const boot = `(function(){var d=document.documentElement;d.classList.add("js");try{var s=JSON.parse(localStorage.getItem("rc-initiation-v2")||localStorage.getItem("rc-initiation-v1")||"{}");if(s.scale)d.style.setProperty("--user-scale",String(Math.max(0.95,s.scale)));if(/^ch\\d+/.test(s.resume||""))d.setAttribute("data-reprise","")}catch(e){}})();`;
 
-// Le script de l'application est chargé juste après le premier affichage : le texte apparaît sans attendre.
-const start = `requestAnimationFrame(function(){setTimeout(function(){var s=document.createElement("script");s.src="${jsFile}";document.body.appendChild(s)},0)});`;
+// Les données de la page puis le script de l'application sont chargés juste après le premier affichage :
+// le texte apparaît sans attendre.
+const start = `(function(){var p=document.currentScript.dataset.page;requestAnimationFrame(function(){setTimeout(function(){[p,"${jsFile}"].forEach(function(f){var s=document.createElement("script");s.src=f;s.async=false;document.body.appendChild(s)})},0)})})();`;
 
-// Ces 2 scripts sont des fichiers, pas du code dans la page : la politique de sécurité du site refuse les scripts en ligne.
-const themeFile = "assets/theme.js";
+// Anciennes adresses d'un chapitre (ch3-cours.html) : vers sa page, à la bonne partie, en gardant l'ancre demandée.
+const renvoi = `(function(){var d=document.currentScript.dataset;location.replace(d.vers+(location.hash||"#"+d.partie))})();`;
+
+// Ces scripts sont des fichiers, pas du code dans la page : la politique de sécurité du site refuse les scripts en ligne.
+const bootFile = "assets/affichage.js";
 const startFile = `assets/demarrage.${hash(start)}.js`;
-await writeFile(path.join(out, themeFile), boot);
+const renvoiFile = `assets/renvoi.${hash(renvoi)}.js`;
+await writeFile(path.join(out, bootFile), boot);
 await writeFile(path.join(out, startFile), start);
+await writeFile(path.join(out, renvoiFile), renvoi);
 
-const page = (id, r) => `<!DOCTYPE html>
+const head = (title) => `<!DOCTYPE html>
 <html lang="fr" data-recherche="${searchFile}">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>${esc(title)}</title>`;
+
+const page = (id, r, dataFile) => `${head(r.title)}
     <meta name="description" content="${esc(r.description)}" />
-    <meta name="color-scheme" content="light dark" />
-    <title>${esc(r.title)}</title>
-    <script src="${themeFile}"></script>
+    <script src="${bootFile}"></script>
     <link rel="stylesheet" href="${cssFile}" />
+    <link rel="preload" href="${dataFile}" as="script" />
     <link rel="preload" href="${jsFile}" as="script" />
   </head>
-  <body>
-    <noscript><p class="noscript">JavaScript est désactivé : le cours reste lisible, mais les quiz, les animations, la recherche et le suivi de votre progression ne fonctionnent pas.</p></noscript>
+  <body class="luxe">
+    <noscript><p class="cadre">Sans JavaScript, le cours se lit en entier. Les quiz, la recherche et le suivi ne marchent pas.</p></noscript>
     <div id="root" data-route="${esc(id)}">${r.html}</div>
-    <script src="${startFile}"></script>
+    <script src="${startFile}" data-page="${dataFile}"></script>
+  </body>
+</html>
+`;
+
+const redirect = (ch, part) => `${head(`Chapitre ${ch.n}, ${ch.nom}`)}
+    <link rel="canonical" href="${ch.id}.html" />
+    <script src="${renvoiFile}" data-vers="${ch.id}.html" data-partie="${part}"></script>
+    <meta http-equiv="refresh" content="0; url=${ch.id}.html#${part}" />
+    <link rel="stylesheet" href="${cssFile}" />
+  </head>
+  <body class="luxe">
+    <main class="cadre">
+      <p>Cette page a changé d’adresse. <a href="${ch.id}.html#${part}">Ouvrir le chapitre ${ch.n}, ${esc(ch.nom)}</a></p>
+    </main>
   </body>
 </html>
 `;
 
 let total = 0;
+let lourde = [0, ""]; // la page dont les données pèsent le plus
 for (const id of ssr.routes) {
   const r = ssr.render(id);
-  const html = page(id, r);
+  const data = pageScript(decoupe.page(id));
+  const dataFile = `assets/page.${id}.${hash(data)}.js`;
+  await writeFile(path.join(out, dataFile), data);
+  if (Buffer.byteLength(data) > lourde[0]) lourde = [Buffer.byteLength(data), id];
+  const html = page(id, r, dataFile);
   total += Buffer.byteLength(html);
   await writeFile(path.join(out, r.file), html);
+}
+for (const ch of ssr.chapitres) {
+  for (const part of ["avant", "cours", "exercer", "verifier", "sources"]) await writeFile(path.join(out, `${ch.id}-${part}.html`), redirect(ch, part));
 }
 
 /* 3. Fichiers statiques (vidéos MP4 exportées, etc.) */
@@ -127,7 +161,7 @@ if (existsSync(path.join(root, "public"))) await cp(path.join(root, "public"), o
 
 await rm(tmp, { recursive: true, force: true });
 const kb = (n) => (n / 1024).toFixed(0) + " Ko";
-console.log(`dist/ : ${ssr.routes.length} pages (${kb(total)} de HTML), ${jsFile} ${kb(Buffer.byteLength(js))}, ${cssFile} ${kb(Buffer.byteLength(css))}, ${searchFile} ${kb(Buffer.byteLength(searchJs))}`);
+console.log(`${path.relative(root, out)}/ : ${ssr.routes.length} pages (${kb(total)} de HTML) et ${ssr.chapitres.length * 5} renvois, ${jsFile} ${kb(Buffer.byteLength(js))} (données d’une page : ${kb(lourde[0])} au plus, ${lourde[1]}), ${cssFile} ${kb(Buffer.byteLength(css))}, ${searchFile} ${kb(Buffer.byteLength(searchJs))}`);
 const inputs = Object.entries(client.metafile.inputs)
   .map(([file, info]) => [file.replace(/^.*node_modules\//, "node_modules/"), info.bytes])
   .sort((a, b) => b[1] - a[1])

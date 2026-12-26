@@ -4,11 +4,8 @@ export {
   Accordion,
   Callout,
   CaseCard,
-  Count,
   Definitions,
   Duo,
-  Essentiel,
-  Fictif,
   Figure,
   KeyTakeaways,
   Myth,
@@ -24,7 +21,6 @@ export {
 export { FilterChips, Timeline, TimelineItem, ToolCard, ToolFamily, ToolGrid } from "./filters";
 export { Reflection } from "./Reflection";
 export { SourcesList } from "./SourcesList";
-export { Token } from "../ui/Token";
 export { QuizBlock } from "../quiz/QuizBlock";
 export { Activity } from "../quiz/Activity";
 export { ExamHost } from "../quiz/ExamHost";

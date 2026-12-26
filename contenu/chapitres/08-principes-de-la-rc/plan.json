@@ -3,7 +3,7 @@
   "question": "Comment agit la remédiation cognitive ?",
   "accroche": "Exercices, stratégies, vie réelle. Comment agit la remédiation ?",
   "piece": "rouages",
-  "cle": "Un entraînement guidé par un thérapeute, qui sert dans la vie de tous les jours.",
+  "cle": "Un entraînement guidé par un thérapeute, pour mieux agir dans la vie de tous les jours.",
   "points": [
     {
       "terme": "Un thérapeute",
@@ -59,7 +59,7 @@
         {
           "id": "ch8-cadre",
           "titre": "Le cadre",
-          "resume": "Seul ou en groupe. Souvent 1 à 3 séances par semaine, pendant 1 à 3 mois."
+          "resume": "Seul ou en groupe. En France, souvent 1 à 3 séances par semaine, pendant 1 à 3 mois."
         }
       ]
     },

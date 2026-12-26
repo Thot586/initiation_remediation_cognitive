@@ -12,15 +12,6 @@ export function useMediaQuery(query: string) {
   );
 }
 
-/** Vrai sur Mac et iPhone (pour afficher ⌘ plutôt que Ctrl) ; faux pendant le rendu serveur et l'hydratation. */
-export function useIsMac() {
-  return useSyncExternalStore(
-    () => () => {},
-    () => /Mac|iPhone|iPad/.test(navigator.platform),
-    () => false
-  );
-}
-
 export const useReducedMotion = () => useMediaQuery("(prefers-reduced-motion: reduce)");
 
 /** Horloge qui avance chaque seconde tant que `active` est vrai. */
@@ -32,16 +23,4 @@ export function useNow(active: boolean, every = 1000) {
     return () => window.clearInterval(id);
   }, [active, every]);
   return now;
-}
-
-/** Fait défiler jusqu'à l'élément et le met brièvement en évidence. */
-export function revealElement(el: Element) {
-  let p = el.parentElement;
-  while (p) {
-    if (p.tagName === "DETAILS") (p as HTMLDetailsElement).open = true;
-    p = p.parentElement;
-  }
-  el.scrollIntoView({ block: "center" });
-  el.classList.add("is-found");
-  window.setTimeout(() => el.classList.remove("is-found"), 2400);
 }
