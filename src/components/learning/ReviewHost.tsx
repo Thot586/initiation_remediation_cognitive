@@ -2,11 +2,11 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { buildDeck, dueCards, type ReviewCard } from "../../lib/leitner";
 import { shuffle } from "../../lib/quiz";
 import { gradeCard, useAppState } from "../../lib/store";
-import { cx, dateLong } from "../../lib/text";
+import { dateLong, plural } from "../../lib/text";
+import { chapterHref } from "../../lib/router";
+import { Meter } from "../quiz/Meter";
 import { Button, ButtonLink, ButtonRow } from "../ui/Button";
-import { Icon } from "../ui/Icon";
 import { Rich } from "../ui/Rich";
-import { routeHref } from "../../lib/router";
 
 /** Révisions espacées : cinq boîtes de Leitner, cartes mélangées entre les chapitres. */
 export function ReviewHost() {
@@ -28,7 +28,7 @@ export function ReviewHost() {
             devient une carte.
           </p>
           <ButtonRow>
-            <ButtonLink href={routeHref("ch1-avant")} iconAfter="chevronRight">
+            <ButtonLink href={chapterHref("ch1")} iconAfter="chevronRight">
               Commencer le chapitre 1
             </ButtonLink>
           </ButtonRow>
@@ -36,7 +36,7 @@ export function ReviewHost() {
       ) : due.length ? (
         <>
           <p>
-            <b>{due.length}</b> carte(s) à revoir aujourd’hui, mélangées entre les chapitres.
+            <b>{plural(due.length, "carte", "cartes")}</b> à revoir aujourd’hui, mélangées entre les chapitres.
           </p>
           <ButtonRow>
             <Button icon="cards" onClick={() => setSession(shuffle(due).slice(0, 25))}>
@@ -59,22 +59,19 @@ export function ReviewHost() {
   );
 }
 
+const RETURNS = ["revient demain", "revient demain", "revient dans 3 jours", "revient dans 7 jours", "revient dans 16 jours"];
+
 function Boxes({ counts }: { counts: number[] }) {
-  const days = ["demain", "1 jour", "3 jours", "7 jours", "16 jours"];
   return (
     <ol className="boxes" aria-label="Répartition des cartes dans les cinq boîtes">
       {counts.map((n, i) => (
-        <li key={i} className="boxes__box">
-          <span className="boxes__stack" aria-hidden="true">
-            {Array.from({ length: Math.min(n, 6) }, (_, k) => (
-              <i key={k} style={{ ["--k" as string]: k }} />
-            ))}
-          </span>
-          <b>{n}</b>
+        <li key={i}>
+          <span className="lx-medaillon">{i + 1}</span>
           <span>
-            Boîte {i + 1}
-            <br />
-            <span className="small">revient dans {days[i]}</span>
+            <b>
+              Boîte {i + 1} : {plural(n, "carte", "cartes")}
+            </b>
+            <span className="small">{RETURNS[i]}</span>
           </span>
         </li>
       ))}
@@ -87,6 +84,7 @@ function Session({ cards, onEnd }: { cards: ReviewCard[]; onEnd: () => void }) {
   const [flipped, setFlipped] = useState(false);
   const [known, setKnown] = useState(0);
   const card = useRef<HTMLButtonElement>(null);
+  const end = useRef<HTMLDivElement>(null);
   const done = i >= cards.length;
 
   const grade = (ok: boolean) => {
@@ -107,17 +105,17 @@ function Session({ cards, onEnd }: { cards: ReviewCard[]; onEnd: () => void }) {
     return () => window.removeEventListener("keydown", onKey);
   });
   useEffect(() => {
-    card.current?.focus();
+    (card.current ?? end.current)?.focus();
   }, [i]);
 
   if (done)
     return (
-      <div className="result">
+      <div className="result" ref={end} tabIndex={-1}>
         <p className="result__score">
           <b>
             {known} / {cards.length}
           </b>
-          <span>carte(s) retrouvée(s)</span>
+          <span>{known > 1 ? "cartes retrouvées" : "carte retrouvée"}</span>
         </p>
         <p className="small">Les cartes retrouvées reviendront plus tard (1, 3, 7 puis 16 jours) ; les autres reviendront demain.</p>
         <ButtonRow>
@@ -136,32 +134,25 @@ function Session({ cards, onEnd }: { cards: ReviewCard[]; onEnd: () => void }) {
           Carte {i + 1} sur {cards.length}
         </span>
       </p>
-      <button ref={card} type="button" className={cx("flash__card", flipped && "is-flipped")} aria-pressed={flipped} onClick={() => setFlipped(!flipped)}>
-        <span className="flash__face flash__front" aria-hidden={flipped}>
-          <span className="flash__q">{c.question}</span>
-          <span className="flash__hint">Formulez votre réponse, puis touchez la carte pour la retourner.</span>
-        </span>
-        <span className="flash__face flash__back" aria-hidden={!flipped}>
-          <span className="flash__q flash__q--small">{c.question}</span>
-          <span className="flash__a">
-            <Rich html={c.answer} />
-          </span>
-        </span>
+      <Meter value={i / cards.length} />
+      <button ref={card} type="button" className="flash__card lx-carte lx-carte--grande lx-carte--touche" aria-expanded={flipped} onClick={() => setFlipped(!flipped)}>
+        <span className="flash__q">{c.question}</span>
+        <span className="small">{flipped ? "Masquer la réponse" : "Formulez votre réponse, puis touchez la carte pour l’afficher."}</span>
       </button>
-      {flipped ? (
+      <div role="status">
+        {flipped && (
+          <div className="flash__a lx-creux">
+            <Rich html={c.answer} />
+          </div>
+        )}
+      </div>
+      {flipped && (
         <ButtonRow>
           <Button icon="check" onClick={() => grade(true)}>
             Je la connaissais <kbd>1</kbd>
           </Button>
           <Button variant="ghost" icon="refresh" onClick={() => grade(false)}>
-            À revoir <kbd>2</kbd>
-          </Button>
-        </ButtonRow>
-      ) : (
-        <ButtonRow>
-          <Button variant="ghost" onClick={() => setFlipped(true)}>
-            <Icon name="cards" />
-            Afficher la réponse
+            Je dois la revoir <kbd>2</kbd>
           </Button>
         </ButtonRow>
       )}

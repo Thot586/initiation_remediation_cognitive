@@ -1,76 +1,67 @@
-import { Arrow, Box, Label, Svg, boxH } from "../kit";
+import { Card, cardH, Svg, Txt, W, Wire } from "../kit";
 
 /** Chapitre 5 : le modèle de la Classification internationale du fonctionnement (CIF), avec un exemple par case. */
 const MID = [
-  { x: 6, title: ["Fonctions", "du corps"], lines: ["ex. attention, mémoire"], tone: "blue" as const },
-  { x: 195, title: ["Activités"], lines: ["ex. préparer un repas"], tone: "yellow" as const },
-  { x: 384, title: ["Participation"], lines: ["ex. travailler,", "voir des amis"], tone: "green" as const }
+  { x: 0, title: ["Fonctions", "du corps"], one: "Fonctions du corps", text: ["ex. attention,", "mémoire"], line: "ex. attention, mémoire" },
+  { x: 240, title: ["Activités"], one: "Activités", text: ["ex. préparer", "un repas"], line: "ex. préparer un repas" },
+  { x: 480, title: ["Participation"], one: "Participation", text: ["ex. travailler,", "voir des amis"], line: "ex. travailler, voir des amis" }
 ];
-const MW = 170;
-const RAIL = 222;
+const MW = 200;
 
 export function LeModeleDeLaClassificationInternationaleDuFonctionnement() {
   return (
     <Svg
       id="le-modele-de-la-classification-internationale-du-fonctionnement"
-      w={560}
-      h={352}
+      h={448}
       title="Le modèle de la Classification internationale du fonctionnement (CIF)"
-      narrow={{ h: 590, children: <Narrow /> }}
+      narrow={{ h: NARROW_H, children: <Narrow /> }}
       desc="En haut, le problème de santé. Au milieu, trois niveaux qui interagissent : les fonctions du corps (par exemple l’attention et la mémoire), les activités (par exemple préparer un repas) et la participation (par exemple travailler, voir des amis). En bas, le contexte : les facteurs environnementaux (transports, regard des autres, aides) et les facteurs personnels (âge, histoire, motivation). Toutes les flèches vont dans les deux sens."
     >
-      <Box x={170} y={6} w={220} h={62} tone="red" title={["Problème de santé"]} lines={["trouble, maladie"]} size={16} />
+      <Card x={220} y={0} w={240} tone="fig3" title={["Problème de santé"]} text={["trouble, maladie"]} />
+      <Wire pts={[[100, 125], [100, 100], [580, 100], [580, 125]]} heads="both" />
+      <Wire pts={[[340, 79], [340, 125]]} heads="both" />
       {MID.map((m) => (
-        <Arrow key={m.x} from={[280, 72]} to={[m.x + MW / 2, 112]} both width={2} size={8} />
+        <Card key={m.one} x={m.x} y={128} w={MW} h={118} tone="fig1" title={m.title} text={m.text} />
       ))}
-      {MID.map((m) => (
-        <Box key={m.title[0]} x={m.x} y={116} w={MW} h={78} tone={m.tone} title={m.title} lines={m.lines} size={16} />
-      ))}
-      <Arrow from={[179, 155]} to={[192, 155]} both width={2} size={7} />
-      <Arrow from={[368, 155]} to={[381, 155]} both width={2} size={7} />
+      <Wire pts={[[202, 187], [238, 187]]} heads="both" />
+      <Wire pts={[[442, 187], [478, 187]]} heads="both" />
       {/* le contexte agit sur les trois niveaux, et réciproquement */}
-      <line x1={MID[0].x + MW / 2} y1={RAIL} x2={MID[2].x + MW / 2} y2={RAIL} className="fig-line" strokeWidth={2} />
-      {MID.map((m) => (
-        <Arrow key={`r${m.x}`} from={[m.x + MW / 2, RAIL]} to={[m.x + MW / 2, 198]} width={2} size={7} />
-      ))}
-      <Arrow from={[150, 248]} to={[150, RAIL]} width={2} size={7} />
-      <Arrow from={[410, 248]} to={[410, RAIL]} width={2} size={7} />
-      <Box x={20} y={252} w={260} h={70} tone="violet" title={["Facteurs environnementaux"]} lines={["ex. transports, regard", "des autres, aides"]} size={15} />
-      <Box x={290} y={252} w={250} h={70} tone="blue" title={["Facteurs personnels"]} lines={["ex. âge, histoire, motivation"]} size={15} />
-      <Label x={280} y={344} size={13} muted italic>
+      <Wire pts={[[100, 249], [100, 282], [580, 282], [580, 249]]} heads="both" />
+      <Wire pts={[[340, 282], [340, 249]]} />
+      <Wire pts={[[180, 282], [180, 317]]} />
+      <Wire pts={[[500, 282], [500, 317]]} />
+      <Card x={30} y={320} w={300} h={96} tone="fig4" title={["Facteurs environnementaux"]} text={["ex. transports, regard", "des autres, aides"]} />
+      <Card x={350} y={320} w={300} h={96} tone="fig4" title={["Facteurs personnels"]} text={["ex. âge, histoire,", "motivation"]} />
+      <Txt x={W / 2} y={442} muted italic>
         Tout interagit, dans les deux sens.
-      </Label>
+      </Txt>
     </Svg>
   );
 }
 
 /** Téléphone : les trois niveaux s'empilent sous le problème de santé, le contexte en dessous. */
+const h = cardH({ title: ["x"], text: ["x"] });
+const env = cardH({ title: ["x"], text: ["x", "x"] });
+const contexte = 4 * h + 3 * 26 + 30;
+const NARROW_H = contexte + env + 8 + h + 58;
+
 function Narrow() {
-  const levels = [
-    { title: "Fonctions du corps", line: "ex. attention, mémoire", tone: "blue" as const },
-    { title: "Activités", line: "ex. préparer un repas", tone: "yellow" as const },
-    { title: "Participation", line: "ex. travailler, voir des amis", tone: "green" as const }
-  ];
-  const h = boxH(1, 1);
-  const contexte = 88 + 3 * (h + 22) + 14;
-  const env = boxH(1, 2);
   return (
     <>
-      <Box x={30} y={0} w={260} h={h} tone="red" title={["Problème de santé"]} lines={["trouble, maladie"]} />
-      {levels.map((l, i) => {
-        const y = 88 + i * (h + 22);
+      <Card x={20} y={0} w={256} tone="fig3" title={["Problème de santé"]} text={["trouble, maladie"]} />
+      {MID.map((l, i) => {
+        const y = h + 26 + i * (h + 26);
         return (
-          <g key={l.title}>
-            <Arrow from={[160, y - 20]} to={[160, y - 4]} both width={2} size={7} />
-            <Box x={0} y={y} w={320} h={h} tone={l.tone} title={[l.title]} lines={[l.line]} />
+          <g key={l.one}>
+            <Wire pts={[[148, y - 24], [148, y - 2]]} heads="both" />
+            <Card x={0} y={y} w={296} tone="fig1" title={[l.one]} text={[l.line]} />
           </g>
         );
       })}
-      <Arrow from={[160, contexte - 34]} to={[160, contexte - 4]} both width={2} size={7} />
-      <rect x={0} y={contexte} width={320} height={env + boxH(1, 1) + 24} rx={14} className="fig-grid" strokeDasharray="5 4" />
-      <Box x={8} y={contexte + 8} w={304} h={env} tone="violet" title={["Facteurs environnementaux"]} lines={["transports, regard", "des autres, aides"]} />
-      <Box x={8} y={contexte + 16 + env} w={304} h={boxH(1, 1)} tone="blue" title={["Facteurs personnels"]} lines={["âge, histoire, motivation"]} />
-      <Label x={160} y={contexte + env + boxH(1, 1) + 50} muted italic lines={["Tout interagit,", "dans les deux sens."]} />
+      <Wire pts={[[148, contexte - 28], [148, contexte - 2]]} heads="both" />
+      <Card x={0} y={contexte} w={296} tone="fig4" title={["Facteurs environnementaux"]} text={["transports, regard", "des autres, aides"]} />
+      <Card x={0} y={contexte + env + 8} w={296} tone="fig4" title={["Facteurs personnels"]} text={["âge, histoire, motivation"]} />
+      <Txt x={148} y={contexte + env + 8 + h + 28} muted italic lines={["Tout interagit,", "dans les deux sens."]} />
     </>
   );
 }

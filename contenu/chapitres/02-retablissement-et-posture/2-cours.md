@@ -35,12 +35,14 @@ Dans la pratique, on parle souvent de quatre dimensions. Le rétablissement pers
 D’après Franck (2017), adapté de van der Stel (2012).
 :::
 
+:::voir-plus[Voir en tableau]
 | Dimension | Ce qu’elle recouvre | Exemples de leviers |
 | --- | --- | --- |
 | Clinique | Symptômes, rechutes, santé physique, effets des traitements | Traitement ajusté avec la personne, psychoéducation, thérapies |
 | Fonctionnelle | Autonomie au quotidien, cognition, habiletés | Remédiation cognitive, ergothérapie, entraînement des compétences sociales |
 | Sociale | Logement, travail, études, relations, citoyenneté | Emploi accompagné, logement d’abord, accès aux droits |
 | Personnelle | Espoir, identité, sens, pouvoir d’agir | Pairs, lutte contre l’autostigmatisation, décision partagée |
+:::
 
 :::idee-recue[Se rétablir, c’est guérir.]
 Une personne peut mener la vie qu’elle a choisie tout en ayant encore des symptômes, et à l’inverse être en rémission sans se sentir rétablie. Confondre les deux conduit à « attendre la guérison » pour soutenir les projets.
@@ -54,6 +56,7 @@ Les initiales anglaises des cinq processus forment le mot CHIME : *Connectedness
 
 En 2011, une revue systématique a rassemblé ce que disent les personnes concernées et les chercheurs sur ce qui fait avancer le rétablissement[@leamy2011]. Cinq processus reviennent : on les retient par l’acronyme anglais CHIME.
 
+:::voir-plus[Voir en tableau]
 | Processus | De quoi s’agit-il ? | Ce que l’on peut faire |
 | --- | --- | --- |
 | Lien | Relations, soutien des pairs, appartenance à une communauté | Favoriser les liens hors du soin (associations, GEM), proposer la pair-aidance, impliquer les proches avec l’accord de la personne |
@@ -61,6 +64,7 @@ En 2011, une revue systématique a rassemblé ce que disent les personnes concer
 | Identité | Se reconstruire une identité positive, au-delà du diagnostic | Parler de la personne avant de parler du trouble, travailler l’autostigmatisation, reconnaître ses rôles |
 | Sens | Donner un sens à l’expérience vécue, à ses activités et à ses rôles | Explorer les valeurs et ce qui compte, soutenir les activités qui ont du sens pour elle |
 | Pouvoir d’agir | Responsabilité personnelle, contrôle sur sa vie, appui sur ses forces | Décider ensemble, rédiger des plans de crise, donner accès à l’information et au dossier |
+:::
 
 Le modèle sert de grille pour examiner un service : que fait-on, concrètement, pour chacun de ces cinq processus[@slade2014] ?
 ::::

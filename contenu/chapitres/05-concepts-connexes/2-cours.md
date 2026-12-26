@@ -46,7 +46,7 @@ Dans la CIF, le fonctionnement résulte d’interactions dans les deux sens entr
 La loi du 11 février 2005 définit le handicap comme une limitation d’activité ou une restriction de participation subie dans son environnement, en raison d’une altération substantielle, durable ou définitive d’une ou plusieurs fonctions, dont les fonctions psychiques et cognitives[@loi2005]. Conséquence pratique : un même trouble peut être très handicapant dans un environnement et peu dans un autre. La réhabilitation agit donc sur la personne (compétences, stratégies) et sur l’environnement (aménagements, accompagnement, droits).
 
 :::voir-plus[Voir les principales aides et structures]
-- :sigle[MDPH] : évalue les besoins et ouvre les droits (:sigle[AAH], :sigle[RQTH], orientation vers un service, vers un :sigle[ESAT] sur préconisation de France Travail, ou vers un dispositif d’emploi accompagné).
+- :sigle[MDPH] : évalue les besoins et ouvre les droits (:sigle[AAH], :sigle[RQTH], orientation vers un service, vers un :sigle[ESAT], sur proposition de France Travail (dispositif généralisé au 1:sup[er] janvier 2027)[@handicap2025], ou vers un dispositif d’emploi accompagné).
 - :sigle[SAVS] et :sigle[SAMSAH] : accompagnement à domicile, avec une composante de soins pour le second.
 - :sigle[GEM] : associations d’entraide entre pairs, lieux de lien et d’activités.
 - :sigle[ESAT] : travail en milieu protégé, à distinguer de l’emploi accompagné en milieu ordinaire.

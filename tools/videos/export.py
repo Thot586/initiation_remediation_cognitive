@@ -24,7 +24,9 @@ def bundle():
     BUILD.mkdir(parents=True, exist_ok=True)
     script = f"""
 import {{ build }} from "esbuild";
+import {{ esbuildTypo }} from "./scripts/content-plugin.mjs";
 await build({{
+  plugins: [esbuildTypo("{ROOT.as_posix()}")],
   entryPoints: ["{(ROOT / 'tools/videos/entry.tsx').as_posix()}"],
   outdir: "{BUILD.as_posix()}",
   bundle: true, format: "iife", jsx: "automatic", minify: true,
@@ -35,11 +37,25 @@ await build({{
 """
     subprocess.run(["node", "--input-type=module", "-e", script], cwd=ROOT, check=True)
     (BUILD / "index.html").write_text(
-        '<!DOCTYPE html><html lang="fr" data-theme="light"><head><meta charset="utf-8">'
+        '<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">'
         '<link rel="stylesheet" href="entry.css"></head><body><div id="root"></div>'
         '<script src="entry.js"></script></body></html>',
         encoding="utf-8",
     )
+
+
+def open_page(browser, width, height):
+    """La page d'export, polices chargées (les quatre fichiers, avant toute capture)."""
+    page = browser.new_page(viewport={"width": width, "height": height}, device_scale_factor=1)
+    page.goto((BUILD / "index.html").as_uri())
+    page.wait_for_function("window.__ids")
+    missing = page.evaluate(
+        "async () => { const all = [...document.fonts]; await Promise.all(all.map((f) => f.load())); "
+        "return all.filter((f) => f.status !== 'loaded').map((f) => f.family); }"
+    )
+    if missing or not page.evaluate("document.fonts.size"):
+        raise SystemExit(f"Polices non chargées : {missing}")
+    return page
 
 
 def export(page, sid):
@@ -65,14 +81,10 @@ def main():
     bundle()
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path=CHROME, args=["--no-sandbox"])
-        page = b.new_page(viewport={"width": 1280, "height": 720}, device_scale_factor=1)
-        page.goto((BUILD / "index.html").as_uri())
-        page.wait_for_function("window.__ids && document.fonts.status === 'loaded'")
+        page = open_page(b, 1280, 720)
         ids = page.evaluate("__ids")
         todo = sys.argv[1:] or ids
         for sid in todo:
-            page.evaluate(f"__render({json.dumps(sid)}, 0)")
-            page.evaluate("document.fonts.ready")
             export(page, sid)
         b.close()
     done = sorted(f.stem for f in OUT.glob("*.mp4"))

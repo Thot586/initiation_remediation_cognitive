@@ -4,6 +4,9 @@ import { quizzes } from "../../src/lib/quiz";
 import { schemas } from "../../src/illustrations/schemas";
 import { scenes } from "../../src/illustrations/animations";
 import { routes } from "../../src/ssr";
+import { checkData } from "../../src/data/forme";
+
+export const dataErrors = checkData();
 
 export const ids = {
   refs: Object.keys(refs),
@@ -15,3 +18,8 @@ export const ids = {
   animations: Object.keys(scenes),
   routes
 };
+
+/** Fiche du cours que vise chaque question. */
+export const fiches = allQuestions.map((q) => ({ question: q.id, fiche: q.fiche }));
+/** Nombre de questions que les textes annoncent. */
+export const counts = { final: quizzes.final.items.length, pos: quizzes.pos.items.length };

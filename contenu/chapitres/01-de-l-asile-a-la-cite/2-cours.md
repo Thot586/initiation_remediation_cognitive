@@ -15,6 +15,7 @@ Trois repères de la frise ci-dessous : la loi de 1838, la circulaire de 1960 et
 D’après Shorter (1997) et les textes cités dans ce chapitre : chaque époque ajoute des réponses sans effacer toutes les précédentes.
 :::
 
+:::voir-plus[Voir en tableau]
 | Époque | Ce que l’on propose | Ce que cela permet | Ce que cela coûte ou laisse de côté |
 | --- | --- | --- | --- |
 | Jusqu’aux années 1950 | Asile, travail, contention ; comas insuliniques (1933), lobotomie (1935), électrochocs, alors sans anesthésie (1938) | Un abri et une surveillance | L’exclusion de la cité, des traitements risqués et peu évalués |
@@ -22,6 +23,7 @@ D’après Shorter (1997) et les textes cités dans ce chapitre : chaque époque
 | Années 1990 | Retour de la clozapine (1991 en France) ; antipsychotiques de deuxième génération | Choisir le médicament selon son profil d’effets indésirables | Effets métaboliques (poids, diabète) |
 | Années 2000-2010 | Psychoéducation, éducation thérapeutique (inscrite dans la loi en 2009), entraînement aux habiletés sociales, remédiation cognitive | Agir sur le fonctionnement et l’autonomie au quotidien | Une offre encore inégale selon les territoires |
 | Aujourd’hui | Pair-aidance, emploi accompagné (loi de 2016), plan de crise conjoint, réduction concertée des traitements | Construire les soins autour du projet de la personne | Des moyens et des formations à étendre |
+:::
 
 Les traitements de choc ont été proposés faute de mieux et avec peu de preuves ; l’électroconvulsivothérapie, réalisée aujourd’hui sous anesthésie, garde des indications précises[@shorter1997]. Les antipsychotiques diffèrent davantage par leurs effets indésirables que par leur efficacité, d’où l’importance de choisir avec la personne[@huhn2019]. L’éducation thérapeutique entre dans le code de la santé publique en 2009[@loiHpst2009] et l’emploi accompagné dans le code du travail en 2016[@loiTravail2016].
 ::::
@@ -89,7 +91,7 @@ La :sigle[CDPH] affirme l’égalité des droits, l’autonomie de décision et 
 :::
 
 :::accordeon[« Un chez-soi d’abord »]{date=2011 filtres=fr}
-Lancement à Lille, Marseille, Toulouse et Paris de l’expérimentation du logement d’abord pour des personnes sans abri vivant avec un trouble psychique sévère. Le dispositif est pérennisé fin 2016[@ucsda2016].
+Lancement à Lille, Marseille, Toulouse et Paris de l’expérimentation du logement d’abord pour des personnes sans abri vivant avec un trouble psychique sévère. Le dispositif est pérennisé fin 2016[@ucsda2016]. Fin 2026, l’objectif est de 41 sites pour les adultes, 12 pour les jeunes de 18 à 25 ans et 3 en zone rurale[@dihal2026].
 :::
 
 :::accordeon[Le modèle CHIME]{date=2011 filtres=int}
@@ -105,7 +107,7 @@ Création au CH Le Vinatier du centre ressource de réhabilitation psychosociale
 :::
 
 :::accordeon[Les projets territoriaux de santé mentale]{date=2016 filtres=fr}
-La loi du 26 janvier 2016 crée les :sigle[PTSM][@loi2016] ; le décret de 2017 leur fixe six priorités, dont des parcours « sans rupture » orientés vers le rétablissement et l’insertion[@decretptsm]. La même année, la loi crée le dispositif d’emploi accompagné.
+La loi du 26 janvier 2016 crée les :sigle[PTSM][@loi2016] ; le décret de 2017 leur fixe six priorités, dont des parcours « sans rupture » orientés vers le rétablissement et l’insertion[@decretptsm]. La même année, la loi crée le dispositif d’emploi accompagné. Une instruction du 1:sup[er] décembre 2025 demande d’actualiser les 104 :sigle[PTSM] entre 2025 et 2027, avec plus d’attention aux crises, à l’accès aux lits d’hospitalisation, aux enfants et aux adolescents[@instr2025ptsm].
 :::
 
 :::accordeon[La feuille de route santé mentale]{date=2018 filtres=fr}
@@ -125,7 +127,7 @@ Un essai randomisé français montre que des directives anticipées rédigées a
 :::
 
 :::accordeon[Grande cause nationale et plan psychiatrie]{date=2025 filtres=fr}
-La santé mentale est déclarée grande cause nationale. Le plan présenté le 11 juin 2025 compte 26 mesures organisées en trois temps : repérer, soigner, reconstruire[@plan2025]. La :sigle[HAS] engage des travaux sur les mesures d’anticipation[@hasanticip].
+La santé mentale est grande cause nationale en 2025, puis en 2026[@grandecause2026]. Le plan présenté le 11 juin 2025 compte 26 mesures organisées en trois temps : repérer, soigner, reconstruire[@plan2025]. La :sigle[HAS] engage des travaux sur les mesures d’anticipation[@hasanticip].
 :::
 
 :::accordeon[Objectif « zéro contention » en 2030]{date=2026 filtres=fr}
@@ -171,6 +173,7 @@ Elle s’adresse aux personnes vivant avec un trouble psychique sévère et pers
 | Loi du 26 janvier 2016 et décret du 27 juillet 2017 | Les PTSM : un diagnostic partagé puis un projet élaboré par tous les acteurs d’un territoire autour de six priorités, dont le parcours de santé et de vie sans rupture, l’accès aux soins somatiques et la promotion des droits[@loi2016; @decretptsm; @instrptsm2018]. |
 | Décret du 28 décembre 2016 | Pérennisation du dispositif « Un chez-soi d’abord »[@ucsda2016]. |
 | Instruction du 16 janvier 2019 | Développement des soins de réhabilitation psychosociale dans chaque région, avec des centres supports qui forment, évaluent et soutiennent la recherche, et une offre de proximité intégrée aux parcours[@dgos2019]. |
+| Décret du 28 septembre 2022 | En vigueur depuis le 1:sup[er] juin 2023 : un établissement autorisé en psychiatrie donne accès aux soins de réhabilitation psychosociale, selon la situation de la personne[@decretpsy2022]. |
 | Plan psychiatrie de juin 2025 | Vingt-six mesures autour de trois axes : repérer, soigner, reconstruire[@plan2025]. |
 
 :::voir-plus[Voir les priorités des PTSM]

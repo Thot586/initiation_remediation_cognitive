@@ -19,7 +19,11 @@ export function Modal({ open, onClose, title, children, className, hideTitle }: 
   useEffect(() => {
     const d = ref.current;
     if (!d) return;
-    if (open && !d.open) d.showModal();
+    if (open && !d.open) {
+      d.showModal();
+      // « autofocus » agit avant l'ouverture : l'élément marqué « data-focus » reçoit le focus ici.
+      d.querySelector<HTMLElement>("[data-focus]")?.focus();
+    }
     if (!open && d.open) d.close();
   }, [open]);
   return (
@@ -37,7 +41,7 @@ export function Modal({ open, onClose, title, children, className, hideTitle }: 
           <h2 id={titleId} className={cx("modal__title", hideTitle && "visually-hidden")}>
             {title}
           </h2>
-          <button type="button" className="iconbtn" onClick={onClose} aria-label="Fermer">
+          <button type="button" className="lx-touche lx-touche--petite" onClick={onClose} aria-label="Fermer">
             <Icon name="close" />
           </button>
         </header>

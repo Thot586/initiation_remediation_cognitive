@@ -1,16 +1,45 @@
+import type { ReactNode } from "react";
 import { refs } from "../../data";
-import { expectedAnswer, feedbackKind, questionLink } from "../../lib/quiz";
+import { expectedAnswer, feedbackKind, getQuestion, questionLink, type FeedbackKind } from "../../lib/quiz";
+import { cx } from "../../lib/text";
 import type { Question } from "../../types";
-import { mainLink } from "../content/annotations";
+import { refLinks } from "../content/annotations";
 import { Icon } from "../ui/Icon";
 import { Rich } from "../ui/Rich";
 
 export type Confidence = "sure" | "mid" | "guess";
 
-const TITLES = { ok: "Exact.", part: "Réponse partiellement juste.", ko: "Pas tout à fait." } as const;
+const VERDICTS: Record<FeedbackKind, string> = { ok: "Juste.", part: "Presque.", ko: "Erreur." };
+
+/** Encart de retour : une teinte, doublée d'un mot et d'un signe. */
+export function Verdict({ kind, detail, children }: { kind: FeedbackKind; detail?: string; children: ReactNode }) {
+  return (
+    <div className={cx("feedback lx-creux", kind === "ko" && "lx-creux--garde")} data-kind={kind}>
+      <p className="feedback__t">
+        <Icon name={kind === "ok" ? "check" : kind === "part" ? "alert" : "cross"} />
+        <span>
+          {VERDICTS[kind]}
+          {detail && ` ${detail}`}
+        </span>
+      </p>
+      {children}
+    </div>
+  );
+}
 
 /** Retour immédiat : verdict, explication, réponse attendue, lien vers le cours et sources. */
-export function Feedback({ q, score, confidence, pre }: { q: Question; score: number; confidence?: Confidence | null; pre?: boolean }) {
+export function Feedback({
+  q,
+  score,
+  confidence,
+  avantCours
+}: {
+  q: Question;
+  score: number;
+  confidence?: Confidence | null;
+  /** Quiz passé avant le cours : où la notion sera expliquée */
+  avantCours?: string;
+}) {
   const kind = feedbackKind(score);
   let calibration = "";
   if (confidence === "sure" && kind !== "ok")
@@ -18,42 +47,69 @@ export function Feedback({ q, score, confidence, pre }: { q: Question; score: nu
   else if (confidence === "guess" && kind === "ok") calibration = "Bonne réponse trouvée en devinant : relisez l’explication pour la consolider.";
   else if (confidence === "sure" && kind === "ok") calibration = "Certitude justifiée.";
   const showExpected = kind !== "ok" && q.type !== "match";
-  const link = questionLink(q);
   const sources = (q.ref ?? []).filter((id) => refs[id]);
   return (
-    <div className="feedback" data-kind={kind} role="status">
-      <p className="feedback__t">
-        <Icon name={kind === "ok" ? "check" : kind === "part" ? "alert" : "cross"} />
-        {TITLES[kind]}
-      </p>
-      <div className="feedback__x">
+    <Verdict kind={kind}>
+      <p>
         <Rich html={q.explain} />
-      </div>
+      </p>
       {showExpected && (
-        <p className="feedback__expected">
+        <p>
           <b>{q.type === "order" ? "Ordre attendu" : "Réponse attendue"} :</b> <Rich html={expectedAnswer(q)} />
         </p>
       )}
-      {(link || sources.length > 0) && (
-        <p className="feedback__more">
-          {link && <a href={link}>Revoir la notion dans le cours</a>}
-          {sources.length > 0 && (
-            <span>
-              Pour approfondir :{" "}
-              {sources.map((id, i) => (
+      <p className="feedback__more">
+        <a href={questionLink(q)}>Revoir la notion dans le cours</a>
+        {sources.length > 0 && (
+          <span>
+            Pour approfondir :{" "}
+            {sources.map((id, i) => {
+              const href = refLinks(refs[id])[0]?.href;
+              return (
                 <span key={id}>
                   {i > 0 && ", "}
-                  <a href={mainLink(refs[id])} target="_blank" rel="noopener noreferrer">
-                    {refs[id].short}
-                  </a>
+                  {href ? (
+                    <a href={href} target="_blank" rel="noopener noreferrer">
+                      {refs[id].short}
+                    </a>
+                  ) : (
+                    refs[id].short
+                  )}
                 </span>
-              ))}
-            </span>
-          )}
-        </p>
-      )}
-      {calibration && <p className="feedback__cal">{calibration}</p>}
-      {pre && score < 1 && <p className="feedback__cal">Pas d’inquiétude : se tromper avant le cours aide à mieux retenir ensuite. La notion est expliquée dans l’onglet Cours.</p>}
+              );
+            })}
+          </span>
+        )}
+      </p>
+      {calibration && <p>{calibration}</p>}
+      {avantCours && score < 1 && <p>Pas d’inquiétude : se tromper avant le cours aide à mieux retenir ensuite. La notion est expliquée {avantCours}.</p>}
+    </Verdict>
+  );
+}
+
+/** Une ligne de corrigé : la question, l'explication et la réponse attendue. */
+export function Correction({ id, n, points, link }: { id: string; n?: number; points?: string; link?: boolean }) {
+  const q = getQuestion(id);
+  if (!q) return null;
+  return (
+    <div className="review-item">
+      <p className="review-item__q">
+        {n != null && `${n}. `}
+        <Rich html={q.q} />
+        {points && <span className="small"> ({points})</span>}
+      </p>
+      <p>
+        <Rich html={q.explain} />
+      </p>
+      <p className="small">
+        <b>Réponse attendue :</b> <Rich html={expectedAnswer(q)} />
+        {link && (
+          <>
+            {" "}
+            <a href={questionLink(q)}>Revoir</a>
+          </>
+        )}
+      </p>
     </div>
   );
 }

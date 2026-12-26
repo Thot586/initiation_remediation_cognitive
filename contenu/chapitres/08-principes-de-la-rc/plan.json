@@ -1,0 +1,82 @@
+{
+  "nom": "Les principes",
+  "question": "Comment agit la remédiation cognitive ?",
+  "accroche": "Exercices, stratégies, vie réelle. Comment agit la remédiation ?",
+  "piece": "rouages",
+  "cle": "Un entraînement guidé par un thérapeute, pour mieux agir dans la vie de tous les jours.",
+  "points": [
+    {
+      "terme": "Un thérapeute",
+      "texte": "formé, actif, qui questionne"
+    },
+    {
+      "terme": "Des exercices",
+      "texte": "répétés, de plus en plus difficiles"
+    },
+    {
+      "terme": "Des stratégies",
+      "texte": "explicites, réutilisables"
+    },
+    {
+      "terme": "Le transfert",
+      "texte": "vers la vie quotidienne"
+    }
+  ],
+  "groupes": [
+    {
+      "titre": "Comprendre",
+      "fiches": [
+        {
+          "id": "ch8-ingredients",
+          "titre": "Les 4 ingrédients",
+          "resume": "Ce que les programmes efficaces ont en commun, et ce que 130 essais en disent."
+        },
+        {
+          "id": "ch8-approches",
+          "titre": "Restaurer, compenser, aménager",
+          "resume": "Entraîner la fonction, contourner la difficulté, ou changer l’environnement. Les 3 se combinent."
+        },
+        {
+          "id": "ch8-def",
+          "titre": "Définition et origines",
+          "resume": "Entraîner les processus cognitifs, pour des gains qui durent et qui servent dans la vie de tous les jours."
+        }
+      ]
+    },
+    {
+      "titre": "Mener l’entraînement",
+      "fiches": [
+        {
+          "id": "ch8-techniques",
+          "titre": "Les techniques en séance",
+          "resume": "Éviter l’erreur, aider puis retirer l’aide, dire à voix haute ce que l’on fait."
+        },
+        {
+          "id": "ch8-motivation",
+          "titre": "La motivation",
+          "resume": "Des exercices choisis avec la personne, reliés à sa vie, avec des progrès visibles."
+        },
+        {
+          "id": "ch8-cadre",
+          "titre": "Le cadre",
+          "resume": "Seul ou en groupe. En France, souvent 1 à 3 séances par semaine, pendant 1 à 3 mois."
+        }
+      ]
+    },
+    {
+      "titre": "Relier à la vie réelle",
+      "fiches": [
+        {
+          "id": "ch8-transfert",
+          "titre": "Le transfert",
+          "resume": "Réussir un exercice ne suffit pas. Le passage à la vie réelle se prépare dès le premier jour."
+        },
+        {
+          "id": "ch8-procedure",
+          "titre": "Les 6 étapes communes",
+          "resume": "Du bilan de départ au bilan final, avec 2 ou 3 objectifs choisis par la personne."
+        }
+      ]
+    }
+  ]
+}

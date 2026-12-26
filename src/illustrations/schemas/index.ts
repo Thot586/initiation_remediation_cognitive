@@ -10,7 +10,6 @@ import { DixEtapes } from "./dix-etapes";
 import { EcartType } from "./ecart-type";
 import { DeLaCognitionAuFonctionnement } from "./de-la-cognition-au-fonctionnement";
 import { EscalierDesObjectifsDuSoin } from "./escalier-des-objectifs-du-soin";
-import { LesCinqTempsDUneSeanceDeRemediation } from "./les-cinq-temps-d-une-seance-de-remediation";
 import { LesQuatreIngredientsDeLaRemediationCognitive } from "./les-quatre-ingredients-de-la-remediation-cognitive";
 import { LesTroisEnsemblesDeLaCognition } from "./les-trois-ensembles-de-la-cognition";
 import { LeModeleDeLaClassificationInternationaleDuFonctionnement } from "./le-modele-de-la-classification-internationale-du-fonctionnement";
@@ -32,7 +31,6 @@ export const schemas: Record<string, ComponentType> = {
   "de-la-cognition-au-fonctionnement": DeLaCognitionAuFonctionnement,
   "les-trois-ensembles-de-la-cognition": LesTroisEnsemblesDeLaCognition,
   "les-quatre-ingredients-de-la-remediation-cognitive": LesQuatreIngredientsDeLaRemediationCognitive,
-  "les-cinq-temps-d-une-seance-de-remediation": LesCinqTempsDUneSeanceDeRemediation,
   "trois-mots": TroisMots,
   chime: Chime,
   "cinq-epoques": CinqEpoques,

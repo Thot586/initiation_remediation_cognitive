@@ -28,12 +28,14 @@ Cet ordre a une raison : on ne propose un outil qu’une fois le besoin identifi
 Chaque volet cherche les capacités autant que les difficultés ; la personne évalue elle-même sa situation et ses priorités.
 :::
 
+:::voir-plus[Voir en tableau]
 | Volet | Qui ? | Ce que l’on cherche | Exemples d’outils |
 | --- | --- | --- | --- |
 | Clinique | Psychiatre, psychologue, infirmier | Symptômes, traitements et effets indésirables, santé physique, addictions, vécu de la maladie | Échelles de symptômes, d’insight (:sigle[IS]), d’autostigmatisation (:sigle[ISMI]), d’estime de soi (:sigle[SERS]), de rétablissement (:sigle[STORI]), de bien-être (:sigle[WEMWBS]), de qualité de vie (:sigle[S-QoL]), d’adhésion (:sigle[MARS]) |
 | Neuropsychologique | Neuropsychologue | Fonctions cognitives préservées et altérées, neurocognition et cognition sociale | Bilan standardisé, complété par l’évaluation des répercussions (chapitre 11) |
 | Fonctionnel | Ergothérapeute, infirmier, éducateur | Autonomie dans la vie quotidienne : logement, repas, courses, budget, transports, loisirs | Mises en situation, échelle d’autonomie sociale (:sigle[EAS]), bilan de vie quotidienne (:sigle[BVQ]) |
 | Social | Assistant de service social, conseiller en insertion | Droits et ressources, logement, emploi et formation, mesures de protection, réseau | Entretien social, point sur l’:sigle[AAH], la :sigle[RQTH], les services d’accompagnement (:sigle[SAVS], :sigle[SAMSAH]) |
+:::
 
 Plusieurs de ces échelles sont utilisées dans la cohorte nationale des centres de réhabilitation, ce qui permet de comparer et de suivre les évolutions[@rehabase]. Le bilan de vie quotidienne, entretien semi-structuré, explore pour chaque domaine la satisfaction, les ressources et les projets[@gaudelusEval].
 
@@ -77,7 +79,7 @@ Le PSI est organisé par domaines de vie : lieu de vie, entretien du logement, n
 Il est choisi par la personne, concret, observable, atteignable en quelques mois et daté. « Je voudrais faire mes courses seul avec une liste, une fois par semaine, d’ici deux mois » est plus utile que « améliorer l’autonomie ».
 :::
 
-:::cas[Mme L., 34 ans]{jeton="carré rouge" fictif}
+:::cas[Mme L., 34 ans]{fictif}
 Mme L. vit avec une schizophrénie depuis neuf ans. Ancienne aide-soignante auprès de personnes âgées, elle n’a plus travaillé depuis quatre ans. Elle vit seule dans un petit appartement, est suivie au CMP et prend un antipsychotique, un correcteur anticholinergique prescrit lors de son hospitalisation et une benzodiazépine le soir. Elle dit : « Je voudrais retravailler et revoir mes amies. » Sur l’échelle de satisfaction, elle place le travail et les amitiés tout en bas, et les signale comme prioritaires. Le bilan montre un ralentissement, une attention et une mémoire de travail fragiles, un raisonnement préservé et des difficultés à reconnaître la peur et la colère sur les visages. Elle cuisine des plats simples et prend les transports sans difficulté, mais oublie environ un rendez-vous sur trois et se dit « dans le brouillard » le matin.
 :::
 

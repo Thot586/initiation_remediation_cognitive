@@ -23,12 +23,14 @@ Faire varier la taille d’effet pour voir ce qu’elle signifie :
 ::::accordeon[Les grandes méta-analyses]{#ch10-meta sous-titre="Neurocognition, cognition sociale, biais, symptômes négatifs"}
 ### Remédiation de la neurocognition
 
+:::voir-plus[Voir en tableau]
 | Méta-analyse | Données | Cognition | Fonctionnement | À noter |
 | --- | --- | --- | --- | --- |
 | McGurk et al., 2007[@mcgurk2007] | 26 essais, 1 151 participants | 0,41 | 0,36 | Symptômes 0,28 ; effet sur le fonctionnement plus fort avec la réhabilitation |
 | Wykes et al., 2011[@wykes2011] | 40 études, 2 104 participants | 0,45 | 0,42 | Effets durables ; effet sur les symptômes faible et non maintenu ; rigueur méthodologique sans influence |
 | Vita et al., 2021[@vita2021] | 130 études, 8 851 participants | 0,29 | 0,22 | Thérapeute actif, stratégies et intégration à la réhabilitation améliorent l’effet |
 | Lejeune et al., 2021[@lejeune2021] | 73 essais, 4 594 participants | 0,19 à 0,33 | 0,21 | Groupes de liens avec le quotidien bénéfiques ; âge, sexe, symptômes et dose de médicament ne sont pas des freins |
+:::
 
 :::figure{#meta-neurocognition}
 Les quatre méta-analyses du tableau : des effets petits à moyens, un peu plus nets sur la cognition que sur le fonctionnement.
@@ -41,6 +43,7 @@ Les quatre méta-analyses du tableau : des effets petits à moyens, un peu plus 
 | Kurtz et Richardson, 2012[@kurtz2012] | 19 études, 692 participants | Reconnaissance des émotions 0,71 à 1,01 ; théorie de l’esprit 0,46 ; pas d’effet significatif sur la perception sociale ni sur les attributions ; fonctionnement 0,78 |
 | Nijman et al., 2020[@nijman2020] | 46 essais, méta-analyse en réseau | Programmes ciblés : émotions 0,68 ; programmes plus larges : théorie de l’esprit 0,42 et fonctionnement 0,82 (0,41 avec une remédiation neurocognitive associée) ; le groupe fait mieux sur le fonctionnement, l’individuel sur la reconnaissance des émotions ; effet sur le fonctionnement social maintenu au suivi |
 | Penney et al., 2022[@penney2022] | 43 études (MCT), randomisées ou non | Symptômes positifs 0,50 ; idées délirantes 0,69 ; hallucinations 0,26 ; fonctionnement 0,41 ; biais 0,16 ; maintien jusqu’à un an |
+| Wang et al., 2026[@wang2026] | 21 études, dont des essais non randomisés, 17 réunies dans le calcul ; programmes sur ordinateur, en ligne ou en réalité virtuelle | Reconnaissance des émotions 0,92 ; théorie de l’esprit 0,22 (résultat à la limite) |
 | Cella et al., 2017[@cella2017] | 45 études, 2 511 participants | Symptômes négatifs : 0,30 en fin de traitement, 0,36 au suivi |
 
 Sur la base de ces données, l’Association européenne de psychiatrie recommande la remédiation cognitive pour les troubles cognitifs de la schizophrénie[@vita2022].
@@ -60,9 +63,9 @@ C’est plutôt l’inverse : un niveau d’études plus bas et un QI prémorbid
 ::::
 
 :::accordeon[Avantages]{#ch10-avantages sous-titre="Pourquoi la proposer"}
-- Une intervention non médicamenteuse, bien tolérée[@vita2023accept], dont les effets durent dans le temps[@wykes2011].
+- Une intervention non médicamenteuse, bien tolérée[@vita2023accept], dont les effets durent dans le temps[@wykes2011] : en fin de suivi, ils restent petits mais nets sur la cognition (d = 0,23) et le fonctionnement (d = 0,26) (67 études, 5 334 participants)[@vita2024].
 - Des gains qui se traduisent dans le fonctionnement quand le transfert est organisé.
-- Un effet sur les symptômes négatifs[@cella2017]. Dans un essai, l’estime de soi a progressé dans le seul groupe RECOS, sans différence nette avec l’autre programme[@franck2013].
+- Un effet petit sur les symptômes négatifs[@cella2017] (0,18 dans 69 essais), plus net avec des temps de lien avec la vie quotidienne[@melville2025]. Dans un essai, l’estime de soi a progressé dans le seul groupe RECOS, sans différence nette avec l’autre programme[@franck2013].
 - Un levier pour d’autres soins, notamment l’emploi[@mcgurk2005; @cervello2021].
 - Une mise en œuvre possible par des soignants formés, y compris des infirmiers[@gaudelus2016], et des progrès de mémoire obtenus pour un surcoût faible dans un essai britannique[@wykes2007].
 - Une meilleure compréhension de son propre fonctionnement, qui peut redonner du pouvoir d’agir.

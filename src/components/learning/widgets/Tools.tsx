@@ -1,7 +1,8 @@
 import { useId, useMemo, useState, type ChangeEvent } from "react";
 import { dice, ERFCS_DOMAINS, erfcsCase, programs } from "../../../data";
-import { cx } from "../../../lib/text";
-import { Accordion, Callout } from "../../content/blocks";
+import { plural } from "../../../lib/text";
+import { Accordion } from "../../content/blocks";
+import { Choix } from "../../quiz/Choix";
 import { Button, ButtonRow } from "../../ui/Button";
 import { Icon } from "../../ui/Icon";
 import { Rich } from "../../ui/Rich";
@@ -22,40 +23,44 @@ export function DiceGame() {
   return (
     <div className="widget-body">
       <h3>Le jeu du dé : situation et difficulté</h3>
-      <p className="small">Tirez une situation et une difficulté cognitive. Notez les signes d’appel possibles et un aménagement, puis comparez avec nos propositions.</p>
+      <p className="small">Tirez une situation et une difficulté cognitive. Notez les signes d’appel possibles et un aménagement, puis comparez avec les propositions.</p>
       <ButtonRow>
         <Button icon="dice" onClick={roll}>
           {draw ? "Relancer les dés" : "Lancer les dés"}
         </Button>
       </ButtonRow>
-      {draw && s && cell && (
-        <div className="dice-out" key={draw.roll} aria-live="polite">
-          <div className="dice-faces" aria-hidden="true">
-            <span className="die">{draw.s + 1}</span>
-            <span className="die die--alt">{draw.k + 1}</span>
-          </div>
-          <Callout title={`Situation : ${s.t}`}>
+      <div role="status">
+        {draw && s && (
+          <p className="dice__draw lx-creux" key={draw.roll}>
+            <b>Situation : {s.t}</b>
+            <br />
             Difficulté tirée : <b>{dice.troubles[draw.k]}</b>
-          </Callout>
-          <label htmlFor={id} className="reflect__prompt">
-            Vos idées : signes d’appel, aménagement
-          </label>
-          <textarea id={id} className="lined" rows={3} value={note} onChange={(e: ChangeEvent<HTMLTextAreaElement>) => setNote(e.target.value)} />
-          <button type="button" className="linkbtn" aria-expanded={shown} onClick={() => setShown(!shown)}>
+          </p>
+        )}
+      </div>
+      {cell && (
+        <>
+          <div className="field">
+            <label htmlFor={id}>Vos idées : signes d’appel, aménagement</label>
+            <textarea id={id} className="lx-champ" rows={3} value={note} onChange={(e: ChangeEvent<HTMLTextAreaElement>) => setNote(e.target.value)} />
+          </div>
+          <button type="button" className="lx-touche lx-touche--petite" aria-expanded={shown} onClick={() => setShown(!shown)}>
             <Icon name={shown ? "up" : "chevronDown"} />
-            {shown ? "Masquer nos propositions" : "Voir nos propositions"}
+            {shown ? "Masquer les propositions" : "Voir les propositions"}
           </button>
-          {shown && (
-            <div className="dice-rev">
-              <p>
-                <b>Signes d’appel possibles :</b> <Rich html={cell[0]} />
-              </p>
-              <p>
-                <b>Aménagements ou stratégies :</b> <Rich html={cell[1]} />
-              </p>
-            </div>
-          )}
-        </div>
+          <div role="status">
+            {shown && (
+              <div className="dice__ideas lx-creux">
+                <p>
+                  <b>Signes d’appel possibles :</b> <Rich html={cell[0]} />
+                </p>
+                <p>
+                  <b>Aménagements ou stratégies :</b> <Rich html={cell[1]} />
+                </p>
+              </div>
+            )}
+          </div>
+        </>
       )}
     </div>
   );
@@ -83,7 +88,7 @@ function Totals({ t, title }: { t: ReturnType<typeof totals>; title: string }) {
     <>
       <h4>{title}</h4>
       <div className="tablewrap" role="region" aria-label={title} tabIndex={0}>
-        <table className="data stack">
+        <table className="data stack totals">
           <thead>
             <tr>
               <th scope="col">Domaine</th>
@@ -126,6 +131,9 @@ export function ErfcsSimulator() {
   };
   const agree = rows.filter((r, i) => r.pos === model[i].pos).length;
   const warn = rows.some((r) => !r.pos && (r.f || r.p));
+  // Sans réponse, il en manque une par question ; ensuite, la fréquence et la pénibilité de chaque difficulté présente.
+  const started = rows.some((r) => r.pos);
+  const missing = started ? rows.reduce((n, r) => n + (r.pos ? Number(!r.f) + Number(!r.p) : 0), 0) : rows.length;
   return (
     <div className="widget-body">
       <h3>
@@ -144,19 +152,17 @@ export function ErfcsSimulator() {
           const r = rows[i];
           const newDomain = i === 0 || erfcsCase.items[i - 1].dom !== it.dom;
           return (
-            <li key={i} className={cx("erfcs__item", r.pos && "is-positive")}>
+            <li key={i} className="erfcs__item">
               {newDomain && <p className="erfcs__dom">{ERFCS_DOMAINS[it.dom]}</p>}
               <p className="erfcs__theme">
-                <span className="erfcs__n">{i + 1}</span>
-                {it.theme}
+                <span className="lx-medaillon">{i + 1}</span>
+                <b>{it.theme}</b>
               </p>
               <p className="erfcs__said">« {it.said} »</p>
               <div className="erfcs__inputs">
-                <label className="switch">
-                  <input type="checkbox" checked={r.pos} onChange={() => set(i, { pos: !r.pos })} />
-                  <span className="switch__track" aria-hidden="true" />
+                <Choix type="checkbox" className="erfcs__present" checked={r.pos} onChange={() => set(i, { pos: !r.pos })}>
                   Difficulté présente
-                </label>
+                </Choix>
                 <Scale label="Fréquence" item={i + 1} value={r.f} disabled={!r.pos} onChange={(v) => set(i, { f: v })} />
                 <Scale label="Pénibilité" item={i + 1} value={r.p} disabled={!r.pos} onChange={(v) => set(i, { p: v })} />
               </div>
@@ -173,9 +179,13 @@ export function ErfcsSimulator() {
         </Button>
       </ButtonRow>
       <div aria-live="polite">
-        {view === "mine" && (
+        {view === "mine" && !started && (
+          <p className="warn">Répondez d’abord à au moins une question. Il manque {missing} réponses.</p>
+        )}
+        {view === "mine" && started && (
           <>
             <Totals t={totals(rows)} title="Vos totaux" />
+            {missing > 0 && <p className="warn">Il manque {plural(missing, "réponse", "réponses")} : la fréquence ou la pénibilité d’une difficulté présente.</p>}
             {warn && <p className="small">Attention : une fréquence ou une pénibilité cotée pour un item non positif n’est pas comptée.</p>}
           </>
         )}
@@ -198,12 +208,13 @@ function Scale({ label, item, value, disabled, onChange }: { label: string; item
   return (
     <fieldset className="scale" disabled={disabled}>
       <legend>{label}</legend>
-      {[1, 2, 3, 4, 5].map((v) => (
-        <label key={v} className="scale__opt">
-          <input type="radio" name={name} checked={value === v} onChange={() => onChange(v)} aria-label={`${label} ${v}, item ${item}`} />
-          <span>{v}</span>
-        </label>
-      ))}
+      <div className="echelle">
+        {[1, 2, 3, 4, 5].map((v) => (
+          <Choix key={v} className="scale__opt" name={name} checked={value === v} onChange={() => onChange(v)} aria-label={`${label} ${v}, item ${item}`}>
+            {v}
+          </Choix>
+        ))}
+      </div>
     </fieldset>
   );
 }
@@ -226,23 +237,24 @@ export function ProgramChooser() {
   return (
     <div className="widget-body">
       <h3>Aide au choix (pédagogique)</h3>
-      <p className="small">Sélectionnez des critères : la liste se filtre. Cet outil illustre une démarche de choix ; il ne remplace pas l’analyse clinique de l’équipe.</p>
+      <p className="small">
+        <span className="ecran">Sélectionnez des critères : la liste se filtre. </span>Cet outil illustre une démarche de choix ; il ne remplace pas l’analyse clinique de l’équipe.</p>
       {FILTERS.map(([k, label, opts]) => (
-        <div key={k} className="filter-row">
-          <p className="filter-row__label">{label}</p>
-          <div className="chips" role="group" aria-label={label}>
+        <fieldset key={k} className="filter-row">
+          <legend>{label}</legend>
+          <div className="chips">
             {opts.map(([v, t]) => (
-              <button key={v} type="button" className="chip chip--small" aria-pressed={(sel[k] ?? []).includes(v)} onClick={() => toggle(k, v)}>
+              <button key={v} type="button" className="chip lx-touche lx-touche--petite" aria-pressed={(sel[k] ?? []).includes(v)} onClick={() => toggle(k, v)}>
                 {t}
               </button>
             ))}
           </div>
-        </div>
+        </fieldset>
       ))}
       <div aria-live="polite">
         {list.length ? (
           <>
-            <p className="small">{list.length} programme(s) correspondant(s).</p>
+            <p className="small">{plural(list.length, "programme correspondant", "programmes correspondants")}.</p>
             {list.map((p) => (
               <Accordion key={p.name} title={p.name} sub={p.line}>
                 <p>

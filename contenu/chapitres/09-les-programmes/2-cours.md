@@ -11,6 +11,7 @@
 Les programmes selon leur cible principale et leur format ; IPT couvre la neurocognition et la cognition sociale.
 :::
 
+:::voir-plus[Voir en tableau]
 | Programme | Cible | Format et support | Repères |
 | --- | --- | --- | --- |
 | :sigle[CRT] | Flexibilité, mémoire, planification | Individuel, papier-crayon | Environ quarante séances ; amélioration durable de la mémoire de travail[@wykes2007] |
@@ -24,6 +25,7 @@ Les programmes selon leur cible principale et leur format ; IPT couvre la neuroc
 | :sigle[SCIT] | Émotions, attributions, intégration | Groupe | Une vingtaine de séances en trois phases ; résultats des essais contrastés[@combs2007; @roberts2014; @fiszdon2023] |
 | :sigle[MCT] | Biais de raisonnement | Groupe, diaporamas gratuits | 43 études : effets sur les idées délirantes, maintenus jusqu’à un an[@penney2022; @mctDownload] |
 | Cognitus & Moi | Attention, fonctions visuo-spatiales, chez l’enfant | Individuel, papier et écran | Conçu pour les enfants de 5 à 13 ans, avec ou sans déficience intellectuelle ; efficacité à l’étude[@demily2016; @favre2018] |
+:::
 
 Le livret de l’association francophone de remédiation cognitive présente ces programmes et les formations associées[@afrc2023].
 ::::
@@ -51,7 +53,7 @@ Les méta-analyses montrent des effets nets sur la reconnaissance des émotions 
 :::accordeon[Zoom sur l’entraînement métacognitif]{#ch9-mct sous-titre="Prendre conscience de ses biais, en groupe"}
 Le MCT, conçu à Hambourg, propose une dizaine de modules en groupe : saut aux conclusions, attributions, théorie de l’esprit, excès de confiance dans les erreurs de mémoire, changement de croyances, humeur et estime de soi[@moritz2007; @moritz2023]. La démarche est ludique et non confrontante : on fait l’expérience des biais sur des exemples neutres, avant de faire le lien avec sa propre vie. Les supports sont téléchargeables gratuitement, en français[@mctDownload].
 
-Une méta-analyse portant sur 43 études, dont certaines non randomisées, retrouve des effets sur les symptômes positifs (0,50) et les idées délirantes (0,69), plus modestes sur les biais eux-mêmes, avec un maintien jusqu’à un an[@penney2022].
+Une méta-analyse portant sur 43 études, dont certaines non randomisées, retrouve des effets sur les symptômes positifs (0,50) et les idées délirantes (0,69), plus modestes sur les biais eux-mêmes, avec un maintien jusqu’à un an[@penney2022]. Une synthèse de méta-analyses de 2025 va dans le même sens, mais juge leur qualité faible[@meinhart2025].
 :::
 
 ::::accordeon[Choisir avec la personne]{#ch9-choisir sous-titre="Une démarche en cinq questions"}

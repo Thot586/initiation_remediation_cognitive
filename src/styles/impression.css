@@ -1,203 +1,95 @@
-/* ==================================================================
-   Impression : le chapitre comme des feuilles de cahier
-   Seul le contenu s'imprime (ni barre, ni sommaire, ni boutons) ; la
-   marge rose reste, le grain et les ombres disparaissent ; les volets
-   repliés s'ouvrent (main.tsx, avant l'impression) ; titre du module et
-   numéro de page en pied de feuille.
-   ================================================================== */
-@page {
-  margin: 16mm 15mm 18mm 15mm;
-  @bottom-left {
-    content: "Initiation à la remédiation cognitive";
-    font: 8.5pt / 1 "Adventor", sans-serif;
-    color: #5e6883;
-  }
-  @bottom-right {
-    content: counter(page) " / " counter(pages);
-    font: 8.5pt / 1 "Adventor", sans-serif;
-    color: #5e6883;
-  }
-}
-
+/* Impression : le texte seul, volets ouverts (main.tsx), sans relief (luxe.css ne vaut qu'à l'écran). */
 @media print {
-  :root {
-    --floor: 0px;
-    --fs-read: var(--fs-small);
-    --fs-h4: 1.08rem;
-    --fs-h3: 1.25rem;
-    --fs-h2: 1.56rem;
-    --fs-h1: 2.15rem;
-  }
   html {
-    font-size: 10.5pt;
+    font-size: 87.5%;
   }
   body {
-    background: #fff;
+    background: var(--blanc);
   }
-  .skip,
-  .topbar,
-  .sidebar,
-  .scrim,
-  .ctabs,
-  .stepnav,
-  .footer,
-  .course-tools,
+  .haut,
+  .pied nav,
+  .pied .lx-touche,
+  .saut,
+  .retour,
+  .plan-volet,
+  .plan-cote,
+  .suite,
+  .btnrow,
+  .needs-js,
+  .ecran,
+  .quiz,
+  .widget--warmup,
+  .anim__dl,
+  .more > summary,
+  .fiche > details > summary,
+  #sources summary,
+  button:not(.term):not(.cite__btn),
+  input,
+  select,
+  textarea,
+  .lx-clou,
+  .q__hint,
+  .chips,
+  .filter-row,
+  .alpha,
   .toast,
-  .modal,
-  .btn,
-  .iconbtn,
-  .qactions,
-  .anim__controls,
-  .anim__bar,
-  .fig__zoom,
-  .chart__data,
-  .chead__repere,
-  noscript {
+  .cite__btn::after {
     display: none !important;
   }
-  .layout,
-  .layout__main,
-  main {
+  .chapitre {
     display: block;
-    min-height: 0;
-    padding: 0;
-  }
-  .chapter,
-  .page,
-  .home__prose {
     max-width: none;
-    margin: 0;
-    padding: 0 0 0 1.4rem;
+  }
+  summary {
+    list-style: none;
+  }
+  .reflect__answer::before {
+    content: "Proposition de réponse";
+    display: block;
+    font-weight: 700;
+  }
+  /* Un volet imprimé montre son contenu, même resté fermé. */
+  details::details-content {
+    display: block;
+    content-visibility: visible;
+  }
+  summary.lx-touche {
+    display: block;
+    margin: 0.5rem 0;
+    padding: 0;
     border: 0;
-    /* La marge rose en filet : un dégradé s'imprime avec une frange grise */
-    border-left: 1.2pt solid var(--margin);
-    border-radius: 0;
-    box-shadow: none;
     background: none;
+    color: var(--encre);
+    font: 700 var(--corps-texte) / 1.3 var(--police-texte);
   }
-  .chapter::after,
-  .page::after {
-    display: none;
+  summary.lx-touche::before {
+    content: none;
   }
-  /* Pièces posées : un simple filet, pas d'ombre */
-  .essentiel,
-  .aretenir,
-  .qcard--activity,
-  .order__item,
-  .match__row,
-  .kpis > div {
-    box-shadow: none !important;
-    border: 0.75pt solid #b8c1d2;
+  .fiche,
+  .callout,
+  .case,
+  .myth,
+  .mada li,
+  table {
     break-inside: avoid;
   }
-  .essentiel {
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
+  .fiche {
+    padding: 0;
   }
   h1,
   h2,
   h3 {
     break-after: avoid;
   }
-  /* Le papier garde ses tailles d'avant l'agrandissement du téléphone. */
-  .chead h1 {
-    font-size: clamp(1.55rem, 1.15rem + 1.5vw, 2.3rem);
-  }
-  .pagehead h1 {
-    font-size: clamp(1.9rem, 1.3rem + 1.8vw, 2.6rem);
-  }
-  .anim__caption,
-  .erfcs__theme {
-    font-size: var(--fs-ui);
-  }
-  .plot__label {
-    font-size: 12px;
-  }
-  .trail-sheet__caption {
-    font-size: 16px;
-  }
-  figure:not(.anim),
-  .fig,
-  table,
-  .chart,
-  blockquote {
-    break-inside: avoid;
-  }
-  summary {
-    break-after: avoid;
-  }
-  .acc__icon,
-  .anim__play,
-  .anim__poster {
-    display: none !important;
-  }
-  /* Animation non lancée : son image de départ, nette, plutôt qu'une affiche estompée */
-  .anim.is-poster .anim__stage > svg {
-    opacity: 1;
-  }
-  p,
-  li {
-    orphans: 3;
-    widows: 3;
-  }
   a {
-    color: inherit;
-    text-decoration: none;
+    color: var(--encre);
   }
-}
-
-/* ==================================================================
-   Contraste renforcé (réglage du système)
-   Pas de grain, filets et encre plus marqués, pièces cernées d'un vrai trait.
-   ================================================================== */
-@media (prefers-contrast: more) {
-  :root {
-    --ink-2: #263555;
-    --ink-3: #333f5c;
-    --rule: #8e99ae;
-    --rule-strong: #4f5b75;
-    --tray-inset: inset 0 0 0 1.5px var(--rule-strong);
-    --shadow-label: 0 0 0 1.5px var(--rule-strong);
-    --shadow-label-hi: 0 0 0 2px var(--ink);
-  }
-  [data-theme="dark"] {
-    --ink-2: #d6d9df;
-    --ink-3: #c2c6ce;
-    --rule: #6b7280;
-    --rule-strong: #9aa1ad;
-    --tray-inset: inset 0 0 0 1.5px var(--rule-strong);
-    --shadow-label: 0 0 0 1.5px var(--rule-strong);
-    --shadow-label-hi: 0 0 0 2px var(--ink);
-  }
-  body {
-    background-image: none;
-  }
-  .chapter,
-  .page,
-  .home__prose {
-    border: 1.5px solid var(--rule-strong);
-  }
-  .chapter::after,
-  .page::after {
-    display: none;
-  }
-}
-
-/* Couleurs forcées (Windows contraste élevé) : les pièces gardent un contour visible. */
-@media (forced-colors: active) {
-  .order__item,
-  .match__row,
-  .essentiel,
-  .kpis > div,
-  .qcard--activity {
-    border: 1px solid CanvasText;
-  }
-  .kpi__fill {
-    stroke: Highlight;
-  }
-  .ctabs__mark,
-  .chead__repere i[data-st="d"] {
-    background: Highlight;
-    forced-color-adjust: none;
+  /* Réponses à cocher sur papier : le texte seul, sans cadre. */
+  :is(#lx, .luxe) .lx-choix {
+    min-height: 0;
+    padding: 0.1rem 0;
+    border: 0;
+    background: none !important;
+    box-shadow: none !important;
   }
 }

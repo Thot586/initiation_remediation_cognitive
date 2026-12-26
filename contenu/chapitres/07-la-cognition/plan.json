@@ -1,0 +1,87 @@
+{
+  "nom": "La cognition",
+  "question": "Quelles fonctions sont touchées ?",
+  "accroche": "Oublis, erreurs, fatigue. Quelles fonctions sont touchées ?",
+  "piece": "connaissances",
+  "cle": "Oublier un rendez-vous ou perdre le fil n’est pas de la mauvaise volonté : c’est souvent la cognition.",
+  "points": [
+    {
+      "terme": "Neurocognition",
+      "texte": "attention, mémoire, organisation"
+    },
+    {
+      "terme": "Cognition sociale",
+      "texte": "comprendre les autres"
+    },
+    {
+      "terme": "Métacognition",
+      "texte": "penser sur sa façon de penser"
+    },
+    {
+      "terme": "Environ 4 personnes sur 5",
+      "texte": "ont ces troubles dans la schizophrénie"
+    }
+  ],
+  "groupes": [
+    {
+      "titre": "Comprendre",
+      "fiches": [
+        {
+          "id": "ch7-def",
+          "titre": "3 grands ensembles",
+          "resume": "Neurocognition, cognition sociale, métacognition."
+        },
+        {
+          "id": "ch7-neuro",
+          "titre": "Les fonctions au quotidien",
+          "resume": "À quoi elles servent, et ce qui se passe quand elles flanchent."
+        },
+        {
+          "id": "ch7-cs",
+          "titre": "La cognition sociale",
+          "resume": "Comprendre les autres et les situations sociales."
+        },
+        {
+          "id": "ch7-meta",
+          "titre": "La métacognition",
+          "resume": "Penser sur sa propre façon de penser, et repérer ses biais."
+        }
+      ]
+    },
+    {
+      "titre": "Mesurer l’effet",
+      "fiches": [
+        {
+          "id": "ch7-freq",
+          "titre": "Fréquence et évolution",
+          "resume": "Des troubles fréquents, présents dès le premier épisode, très variables d’une personne à l’autre."
+        },
+        {
+          "id": "ch7-impact",
+          "titre": "La vie quotidienne",
+          "resume": "La cognition prédit le travail, l’autonomie et les relations mieux que les symptômes positifs."
+        },
+        {
+          "id": "ch7-plainte",
+          "titre": "La plainte ne suffit pas",
+          "resume": "Certaines personnes très gênées se plaignent peu. Il faut aussi évaluer."
+        }
+      ]
+    },
+    {
+      "titre": "Agir",
+      "fiches": [
+        {
+          "id": "ch7-aggrav",
+          "titre": "Ce qui aggrave",
+          "resume": "Médicaments, sommeil, toxiques, sédentarité : on peut agir avant même la remédiation."
+        },
+        {
+          "id": "ch7-autres",
+          "titre": "Les autres troubles",
+          "resume": "Troubles bipolaires, dépression, troubles du neurodéveloppement."
+        }
+      ]
+    }
+  ]
+}

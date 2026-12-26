@@ -1,8 +1,7 @@
-import { useId, useState, type ChangeEvent, type ReactNode } from "react";
+import { useId, type ChangeEvent, type ReactNode } from "react";
 import { saveNote, useAppState } from "../../lib/store";
-import { Icon } from "../ui/Icon";
 
-/** Question de réflexion : la réponse s'écrit sur une page lignée et reste dans ce navigateur. */
+/** Question de réflexion : la réponse s'écrit dans la page et reste dans ce navigateur. */
 export function Reflection({
   title,
   prompt,
@@ -21,7 +20,6 @@ export function Reflection({
   const id = useId();
   const key = noteId ?? id;
   const note = useAppState((s) => s.notes[key] ?? "");
-  const [shown, setShown] = useState(false);
   return (
     <div className="reflect">
       {title && <p className="reflect__t">{title}</p>}
@@ -30,7 +28,7 @@ export function Reflection({
       </label>
       <textarea
         id={id}
-        className="lined"
+        className="lx-champ"
         rows={4}
         value={note}
         onChange={(e: ChangeEvent<HTMLTextAreaElement>) => saveNote(key, e.target.value)}
@@ -38,13 +36,10 @@ export function Reflection({
       />
       {children}
       {answer && (
-        <>
-          <button type="button" className="linkbtn" aria-expanded={shown} onClick={() => setShown(!shown)}>
-            <Icon name={shown ? "up" : "chevronDown"} />
-            {shown ? "Masquer la proposition" : answerLabel}
-          </button>
-          {shown && <div className="reflect__answer">{answer}</div>}
-        </>
+        <details className="more">
+          <summary className="lx-touche lx-touche--petite">{answerLabel}</summary>
+          <div className="reflect__answer">{answer}</div>
+        </details>
       )}
     </div>
   );

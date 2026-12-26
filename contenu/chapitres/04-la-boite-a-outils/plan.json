@@ -1,0 +1,57 @@
+{
+  "nom": "La boîte à outils",
+  "question": "Quel outil proposer ?",
+  "accroche": "14 outils en 4 familles. Partir du besoin.",
+  "piece": "boite-a-outils",
+  "cle": "Un outil se choisit à partir d’un besoin écrit dans le plan de suivi individualisé (PSI), jamais l’inverse.",
+  "points": [
+    {
+      "terme": "Comprendre",
+      "texte": "et reprendre confiance"
+    },
+    {
+      "terme": "S’entraîner",
+      "texte": "et se sentir mieux"
+    },
+    {
+      "terme": "Vivre dans la cité",
+      "texte": "emploi, logement, suivi"
+    },
+    {
+      "terme": "S’entourer",
+      "texte": "et prévoir les crises"
+    }
+  ],
+  "groupes": [
+    {
+      "titre": "Choisir",
+      "fiches": [
+        {
+          "id": "ch4-choisir",
+          "titre": "Partir d’un besoin",
+          "resume": "5 questions à se poser avant de proposer un outil."
+        }
+      ]
+    },
+    {
+      "titre": "Les 14 outils",
+      "fiches": [
+        {
+          "id": "@outils",
+          "titre": "",
+          "resume": ""
+        }
+      ]
+    },
+    {
+      "titre": "Lire une fiche",
+      "fiches": [
+        {
+          "id": "ch4-lire",
+          "titre": "Les rubriques et les preuves",
+          "resume": "6 rubriques pour chaque outil, et un repère sur le niveau de preuve."
+        }
+      ]
+    }
+  ]
+}

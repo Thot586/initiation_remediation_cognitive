@@ -1,40 +1,40 @@
-import { Box, Label, Svg, type Tone, boxH } from "../kit";
+import { Svg, Txt, W, WN } from "../kit";
 
 /** Chapitre 1 : ce que l'on peut proposer aux personnes, époque par époque (le détail est dans le tableau qui suit). */
-type Era = { when: string[]; title: string[]; change: string[]; tone: Tone; one: string; titleN: string[]; whenOne: string; changeN: string[] };
-export const ERAS: Era[] = [
-  { when: ["jusqu’aux", "années 1950"], title: ["On isole"], change: ["asile, contention : protéger,", "mais à l’écart de la cité"], tone: "plain", one: "On isole", titleN: ["On isole"], whenOne: "jusqu’aux années 1950", changeN: ["asile, contention :", "protéger, mais à l’écart", "de la cité"] },
-  { when: ["à partir", "de 1952"], title: ["On ouvre les portes"], change: ["premiers antipsychotiques :", "sortir de l’hôpital, malgré", "des effets moteurs"], tone: "blue", one: "On ouvre les portes", titleN: ["On ouvre les portes"], whenOne: "à partir de 1952", changeN: ["premiers antipsychotiques :", "sortir de l’hôpital, malgré", "des effets moteurs"] },
-  { when: ["années 1990"], title: ["On choisit selon", "la tolérance"], change: ["nouveaux antipsychotiques :", "choisir selon les effets", "indésirables"], tone: "violet", one: "On choisit selon la tolérance", titleN: ["On choisit selon", "la tolérance"], whenOne: "années 1990", changeN: ["nouveaux antipsychotiques :", "choisir selon les effets", "indésirables"] },
-  { when: ["années", "2000-2010"], title: ["On soigne le", "fonctionnement"], change: ["remédiation, psychoéducation :", "agir sur la vie quotidienne"], tone: "yellow", one: "On soigne le fonctionnement", titleN: ["On soigne le", "fonctionnement"], whenOne: "années 2000-2010", changeN: ["remédiation,", "psychoéducation : agir sur", "la vie quotidienne"] },
-  { when: ["aujourd’hui"], title: ["On décide avec", "la personne"], change: ["décision partagée : le projet", "de la personne guide les soins"], tone: "green", one: "On décide avec la personne", titleN: ["On décide avec", "la personne"], whenOne: "aujourd’hui", changeN: ["décision partagée : le", "projet de la personne", "guide les soins"] }
+const ERAS: { when: string[]; whenOne: string; title: string[]; change: string[]; narrow?: string[] }[] = [
+  { when: ["jusqu’aux", "années 1950"], whenOne: "jusqu’aux années 1950", title: ["On isole"], change: ["asile, contention : protéger,", "mais à l’écart de la cité"], narrow: ["asile, contention :", "protéger, mais à l’écart", "de la cité"] },
+  { when: ["à partir", "de 1952"], whenOne: "à partir de 1952", title: ["On ouvre les portes"], change: ["premiers antipsychotiques :", "sortir de l’hôpital, malgré", "des effets moteurs"] },
+  { when: ["années 1990"], whenOne: "années 1990", title: ["On choisit selon", "la tolérance"], change: ["nouveaux antipsychotiques :", "choisir selon les effets", "indésirables"] },
+  { when: ["années", "2000-2010"], whenOne: "années 2000-2010", title: ["On soigne le", "fonctionnement"], change: ["remédiation, psychoéducation :", "agir sur la vie quotidienne"], narrow: ["remédiation,", "psychoéducation : agir sur", "la vie quotidienne"] },
+  { when: ["aujourd’hui"], whenOne: "aujourd’hui", title: ["On décide avec", "la personne"], change: ["décision partagée : le projet", "de la personne guide les soins"], narrow: ["décision partagée : le", "projet de la personne", "guide les soins"] }
 ];
-
-const ROW = 66;
-const TOP = 38;
+const ROW = 80;
+const TOP = 40;
 
 export function CinqEpoques() {
   return (
     <Svg
       id="cinq-epoques"
-      w={560}
-      h={378}
+      h={TOP + 5 * ROW}
       title="Ce que l’on peut proposer, époque par époque"
-      narrow={{ h: 868, children: <Narrow /> }}
+      narrow={{ h: narrowH, children: <Narrow /> }}
       desc={ERAS.map((e) => `${e.when.join(" ")} : ${e.title.join(" ")} ; ${e.change.join(" ")}.`).join(" ")}
     >
-      <Label x={334} y={20} size={13} weight={700} anchor="start" muted>
+      <Txt x={400} y={18} bold anchor="start" muted>
         ce que l’on propose
-      </Label>
-      <line x1={120} y1={TOP + 6} x2={120} y2={TOP + 4 * ROW + 50} className="fig-line" strokeWidth={2.4} />
+      </Txt>
+      <rect x={136} y={TOP + 4 * ROW + 4} width={W - 136} height={ROW - 4} rx={10} className="f-card f-card--pale ton-fig1" />
+      <path d={`M122 ${TOP + 28} V${TOP + 4 * ROW + 40}`} className="f-rail" />
       {ERAS.map((e, i) => {
         const y = TOP + i * ROW;
+        const last = i === 4;
         return (
-          <g key={e.title.join(" ")}>
-            <Label x={104} y={y + (e.when.length === 1 ? 33 : 24)} size={13.5} anchor="end" muted lines={e.when} />
-            <circle cx={120} cy={y + 28} r={7} className={`fig-dot fig-${e.tone === "plain" ? "ink" : e.tone}`} />
-            <Box x={136} y={y + 2} w={186} h={54} tone={e.tone} strong={i === 4} title={e.title} size={15} />
-            <Label x={334} y={y + 33 - (e.change.length - 1) * 9} size={13.5} anchor="start" lines={e.change} />
+          <g key={e.whenOne}>
+            <line x1={136} y1={y} x2={W} y2={y} className="f-filet" />
+            <Txt x={104} y={y + (e.when.length === 1 ? 48 : 37)} anchor="end" muted lines={e.when} />
+            <circle cx={122} cy={y + 42} r={last ? 10 : 7} className={`f-point ton-${last ? "fig1" : "fig2"}`} />
+            <Txt x={150} y={y + (e.title.length === 1 ? 48 : 36)} size={19} title anchor="start" tone={last ? "fig1" : undefined} lines={e.title} />
+            <Txt x={400} y={y + 46 - (e.change.length - 1) * 11} anchor="start" muted lines={e.change} />
           </g>
         );
       })}
@@ -43,24 +43,30 @@ export function CinqEpoques() {
 }
 
 /** Téléphone : une frise verticale ; chaque époque dit ce que l'on fait et ce que cela change. */
-function Narrow() {
+const rows = (() => {
   let y = 0;
-  const rows = ERAS.map((e) => {
-    const h = boxH(e.titleN.length, e.changeN.length);
-    const row = { e, y, h };
-    y += 28 + h + 14;
+  return ERAS.map((e) => {
+    const change = e.narrow ?? e.change;
+    const row = { e, change, y, titre: y + 48, texte: y + 48 + e.title.length * 24 };
+    y = row.texte + change.length * 22 + 12;
     return row;
   });
+})();
+const narrowH = rows[4].texte + rows[4].change.length * 22;
+
+function Narrow() {
   return (
     <>
-      <line x1={9} y1={10} x2={9} y2={y - 24} className="fig-line" strokeWidth={2.4} />
-      {rows.map(({ e, y, h }, i) => (
-        <g key={e.one}>
-          <circle cx={9} cy={y + 12} r={7} className={`fig-dot fig-${e.tone === "plain" ? "ink" : e.tone}`} />
-          <Label x={24} y={y + 18} weight={700} anchor="start" muted>
+      <path d={`M10 14 V${rows[4].y + 14}`} className="f-rail" />
+      {rows.map(({ e, change, y, titre, texte }, i) => (
+        <g key={e.whenOne}>
+          {i > 0 && <line x1={28} y1={y - 8} x2={WN} y2={y - 8} className="f-filet" />}
+          <circle cx={10} cy={y + 14} r={i === 4 ? 10 : 7} className={`f-point ton-${i === 4 ? "fig1" : "fig2"}`} />
+          <Txt x={28} y={y + 20} bold anchor="start" tone="fig2">
             {e.whenOne}
-          </Label>
-          <Box x={24} y={y + 28} w={296} h={h} tone={e.tone} strong={i === 4} align="start" title={e.titleN} lines={e.changeN} />
+          </Txt>
+          <Txt x={28} y={titre} size={19} title anchor="start" tone={i === 4 ? "fig1" : undefined} lines={e.title} />
+          <Txt x={28} y={texte} anchor="start" muted lines={change} />
         </g>
       ))}
     </>

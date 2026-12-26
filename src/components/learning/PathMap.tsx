@@ -1,53 +1,29 @@
-import { chapters } from "../../data";
-import { chapterStatus, useAppState } from "../../lib/store";
-import { pctLabel } from "../../lib/text";
-import { Token } from "../ui/Token";
-import { routeHref } from "../../lib/router";
+import { etape, etat, PARCOURS } from "../../app/parcours";
+import { useAppState } from "../../lib/store";
 
-const STATUS = { done: "Terminé", half: "Commencé", empty: "À faire" } as const;
-
-/** Sommaire détaillé des deux parties, avec l'état de chaque chapitre. */
+/** Tout le cours dans l'ordre, avec l'état de chaque étape. */
 export function PathMap() {
   const s = useAppState((x) => x);
   return (
-    <div className="pathmap">
-      {[1, 2].map((part) => (
-        <section key={part} className="pathmap__part" aria-label={part === 1 ? "Partie I" : "Partie II"}>
-          <h3>
-            <span className="pathmap__kicker">{part === 1 ? "Partie I" : "Partie II"}</span>
-            {part === 1 ? "La réhabilitation psychosociale" : "La remédiation cognitive"}
-          </h3>
-          <ol>
-            {chapters
-              .filter((c) => c.part === part)
-              .map((c) => {
-                const st = chapterStatus(s, c.id);
-                const post = s.quizzes[`${c.id}-post`];
-                return (
-                  <li key={c.id}>
-                    <a href={routeHref(`${c.id}-avant`)} className="pathmap__link">
-                      <Token shape={c.shape} color={c.color} state={st} />
-                      <span className="pathmap__text">
-                        <span className="pathmap__title">
-                          <span className="pathmap__n">{c.n}</span> {c.title}
-                        </span>
-                        <span className="pathmap__desc">{c.desc}</span>
-                        <span className="pathmap__meta">
-                          {st !== "empty" && <span className={`pathmap__status is-${st}`}>{STATUS[st]}</span>}
-                          <span>
-                            {c.time}
-                            {st === "empty" && <span className="visually-hidden">, {STATUS[st].toLowerCase()}</span>}
-                          </span>
-                          {post?.done && <span>Meilleur score {pctLabel(post.best)}</span>}
-                        </span>
-                      </span>
-                    </a>
-                  </li>
-                );
-              })}
-          </ol>
-        </section>
-      ))}
-    </div>
+    <ol className="ordre">
+      {PARCOURS.map((page) => {
+        const e = etape(page);
+        const st = etat(s, page);
+        return (
+          <li key={page}>
+            <a href={e.href}>
+              <span className={e.n ? "ordre__n lx-medaillon" : "ordre__n"} aria-hidden="true">
+                {e.n ?? ""}
+              </span>
+              <span className="ordre__nom">
+                {e.n ? <span className="visually-hidden">Chapitre {e.n} : </span> : null}
+                {e.nom}
+              </span>
+              <span className="ordre__info">{st || e.duree}</span>
+            </a>
+          </li>
+        );
+      })}
+    </ol>
   );
 }

@@ -1,15 +1,15 @@
 import type { Answer, MatchQuestion, Question, QuizBank } from "../types";
 import { allQuestions, chapterById, chapters } from "../data";
-import { routeHref } from "./router";
+import { chapterHref, routeHref } from "./router";
 
-export const questionById: Record<string, Question> = Object.fromEntries(allQuestions.map((q) => [q.id, q]));
+const questionById: Record<string, Question> = Object.fromEntries(allQuestions.map((q) => [q.id, q]));
 export const getQuestion = (id: string): Question | undefined => questionById[id];
 
 export const chapterLabel = (ch: string) => {
   const c = chapterById[ch];
   return c ? `Chapitre ${c.n}. ${c.short}` : "Transversal";
 };
-export const questionLink = (q: Question) => (chapterById[q.ch] ? routeHref(`${q.ch}-cours`) : undefined);
+export const questionLink = (q: Question) => routeHref(q.fiche);
 
 /* ---------------------------------------------------------------- banques de questions */
 const bySet = (set: Question["set"], ch?: string) =>
@@ -22,7 +22,7 @@ chapters.forEach((c, i) => {
   const next = chapters[i + 1];
   quizzes[`${c.id}-pre`] = {
     id: `${c.id}-pre`,
-    title: "Quiz d’amorçage",
+    title: "Quiz de départ",
     items: pre,
     mode: "pre",
     ch: c.id,
@@ -37,9 +37,9 @@ chapters.forEach((c, i) => {
     pre: `${c.id}-pre`,
     ch: c.id,
     intro:
-      "Les questions du quiz d’amorçage reviennent, mélangées à de nouvelles questions. Chaque erreur rejoint vos cartes de révision.",
-    next: routeHref(c.n === 6 ? "bilan1" : next ? `${next.id}-avant` : "final"),
-    nextLabel: c.n === 6 ? "Faire le bilan de la partie I" : next ? "Chapitre suivant" : "Passer l’évaluation finale"
+      "Les questions du quiz de départ reviennent, mélangées à de nouvelles questions. Chaque erreur rejoint vos cartes de révision.",
+    next: c.n === 6 ? routeHref("bilan1") : next ? chapterHref(next.id) : routeHref("final"),
+    nextLabel: c.n === 6 ? "Faire le bilan des chapitres 1 à 6" : next ? "Passer au chapitre suivant" : "Passer l’évaluation finale"
   };
 });
 quizzes.pos = {
@@ -47,19 +47,18 @@ quizzes.pos = {
   title: "Test de positionnement",
   items: bySet("pos"),
   mode: "pre",
-  intro:
-    "Dix questions couvrant tout le module. Répondez spontanément : elles reviendront dans l’évaluation finale pour mesurer votre progression.",
-  next: routeHref("ch1-avant"),
+  intro: `${bySet("pos").length} questions couvrant tout le module. Répondez spontanément : elles reviendront dans l’évaluation finale pour mesurer votre progression.`,
+  next: chapterHref("ch1"),
   nextLabel: "Commencer le chapitre 1"
 };
 quizzes.bilan1 = {
   id: "bilan1",
-  title: "Bilan de la partie I",
+  title: "Bilan des chapitres 1 à 6",
   items: bySet("bilan"),
   mode: "post",
   intro:
     "Questions mélangées sur les chapitres 1 à 6, souvent sous forme de situations. Alterner les thèmes demande plus d’effort mais améliore la rétention.",
-  next: routeHref("ch7-avant"),
+  next: chapterHref("ch7"),
   nextLabel: "Commencer la partie II"
 };
 quizzes.final = {
@@ -69,8 +68,6 @@ quizzes.final = {
   mode: "post",
   intro: ""
 };
-
-export const totalQuestions = allQuestions.length;
 
 /* ---------------------------------------------------------------- tirage */
 /** Générateur pseudo-aléatoire reproductible (même graine, même suite) : le premier affichage est identique côté serveur et côté navigateur. */

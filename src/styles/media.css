@@ -1,697 +1,589 @@
-/* ------------------------------------------------------------------ schémas (src/illustrations) */
-.fig-svg {
+/*
+ * Schémas (src/illustrations), lecteur d'animations et graphiques (src/components/charts). Couleurs, polices et rayons : jetons.css seulement.
+ * Les dessins sont à plat. Les boutons et la barre de lecture viennent de luxe.css (lx-touche, lx-piste).
+ */
+
+/* ------------------------------------------------------------------ dessins : texte */
+.f-txt {
+  fill: var(--encre);
+  font-family: var(--police-texte);
+}
+.f-titre {
+  font-family: var(--police-titre);
+}
+.f-2 {
+  fill: var(--encre-2);
+}
+.f-ton {
+  fill: var(--ton);
+}
+.f-inv {
+  fill: var(--feuille);
+}
+/* Liseré de la couleur du fond, pour un texte posé sur un trait */
+.f-halo .f-txt {
+  paint-order: stroke;
+  stroke: var(--feuille);
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+
+/* ------------------------------------------------------------------ dessins : teintes */
+.ton-fig1 {
+  --ton: var(--fig-1);
+  --pale: var(--fig-1-pale);
+}
+.ton-fig2 {
+  --ton: var(--fig-2);
+  --pale: var(--fig-2-pale);
+}
+.ton-fig3 {
+  --ton: var(--fig-3);
+  --pale: var(--fig-3-pale);
+}
+.ton-fig4 {
+  --ton: var(--fig-4);
+  --pale: var(--fig-4-pale);
+}
+.ton-fig5 {
+  --ton: var(--fig-5);
+  --pale: var(--fig-5-pale);
+}
+.ton-neutre {
+  --ton: var(--encre-3);
+  --pale: var(--feuille);
+}
+
+/* ------------------------------------------------------------------ dessins : cadres et numéros */
+.f-card--pale {
+  fill: var(--pale);
+}
+.f-card--pale.ton-neutre {
+  stroke: var(--filet-fort);
+}
+.f-card--plein {
+  fill: var(--ton);
+}
+.f-card--contour {
+  fill: var(--feuille);
+  stroke: var(--ton);
+  stroke-width: 1.5;
+}
+.f-card--contour.ton-neutre {
+  stroke: var(--filet-fort);
+}
+.f-card--tirets {
+  fill: none;
+  stroke: var(--filet-fort);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+/* Secteurs d'un cadran, séparés par un blanc */
+.f-secteur {
+  stroke: var(--feuille);
+  stroke-width: 2;
+}
+/* Ce qui est en cours */
+.f-actif {
+  fill: none;
+  stroke: var(--ton);
+  stroke-width: 2.5;
+}
+.f-anneau {
+  fill: none;
+  stroke: var(--ton);
+  stroke-width: 3.5;
+}
+.f-num {
+  fill: var(--ton);
+}
+.f-num.is-off {
+  fill: var(--feuille);
+  stroke: var(--ton);
+  stroke-width: 1.5;
+}
+
+/* ------------------------------------------------------------------ dessins : traits, courbes, barres */
+.f-wire {
+  fill: none;
+  stroke: var(--ton);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.f-head {
+  fill: var(--ton);
+  stroke: none;
+}
+.f-lien {
+  fill: none;
+  stroke: var(--filet-fort);
+  stroke-width: 2;
+}
+.f-filet {
+  stroke: var(--filet);
+  stroke-width: 1;
+}
+.f-axe {
+  fill: none;
+  stroke: var(--encre-3);
+  stroke-width: 1.5;
+}
+.f-repere {
+  fill: none;
+  stroke: var(--encre-3);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+.f-repere[class*="ton-"] {
+  stroke: var(--ton);
+  stroke-width: 2;
+}
+.f-aire {
+  fill: var(--ton);
+  fill-opacity: 0.16;
+  stroke: var(--ton);
+  stroke-width: 2;
+}
+/* Zone grisée, assez foncée pour se voir seule */
+.f-aire--grise {
+  fill-opacity: 0.32;
+}
+.f-courbe {
+  fill: none;
+  stroke: var(--ton);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.f-plage {
+  stroke: var(--ton);
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+.f-point {
+  fill: var(--ton);
+  stroke: var(--feuille);
+  stroke-width: 2;
+}
+.f-barre {
+  fill: var(--pale);
+  stroke: var(--ton);
+}
+.f-barre:not([stroke-width]) {
+  stroke-width: 1.5;
+}
+.f-barre.ton-neutre {
+  fill: var(--filet);
+}
+.f-jauge {
+  fill: var(--filet);
+}
+.f-rail {
+  fill: none;
+  stroke: var(--fig-2-pale);
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+.f-picto {
+  fill: none;
+  stroke: var(--ton);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ------------------------------------------------------------------ dessins : lieux et objets */
+.f-route {
+  fill: none;
+  stroke: var(--fig-2-pale);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.f-tirets {
+  fill: none;
+  stroke: var(--laiton-trait);
+  stroke-width: 3;
+  stroke-dasharray: 2 10;
+  stroke-linecap: round;
+}
+.f-mur {
+  fill: var(--feuille);
+  stroke: var(--encre-3);
+  stroke-width: 4;
+}
+.f-bati {
+  fill: var(--encre-3);
+}
+.f-jour {
+  fill: var(--feuille);
+}
+.f-trace {
+  fill: none;
+  stroke: var(--encre);
+  stroke-width: 3;
+  stroke-dasharray: 7 6;
+}
+.f-coche {
+  fill: none;
+  stroke: var(--feuille);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.f-croix {
+  fill: none;
+  stroke: var(--fig-3);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.f-croix--encre {
+  stroke: var(--encre-3);
+}
+
+/* ------------------------------------------------------------------ cadre des figures, sans carte */
+.fig__title {
+  margin: 0 0 0.75rem;
+  color: var(--encre);
+  font: 600 var(--corps-3) / var(--interligne-titre) var(--police-titre);
+}
+.fig__scroll {
+  container-type: inline-size;
+}
+/* La version large à partir de 640 px, l'étroite en dessous : le texte reste à 16 px au moins. */
+svg.fig-svg,
+svg.anim__svg {
   display: block;
   width: 100%;
   height: auto;
-  overflow: visible;
+  margin-inline: auto;
+  overflow: visible; /* un filet posé au bord du dessin reste entier */
 }
-.fig-text {
-  font-family: var(--f-ui);
-  fill: var(--ink);
+svg.fig-svg.fig-svg--wide,
+svg.anim__svg.anim__svg--wide {
+  max-width: 47.5rem;
 }
-.fig-sub {
-  fill: var(--ink-2);
-}
-.fig-blue { --tone: var(--tk-blue); }
-.fig-yellow { --tone: var(--tk-yellow); }
-.fig-red { --tone: var(--tk-red); }
-.fig-green { --tone: var(--tk-green); }
-.fig-violet { --tone: var(--tk-violet); }
-.fig-ink { --tone: var(--ink); }
-.fig-plain { --tone: var(--ink); }
-.fig-before { --tone: var(--series-before); }
-.fig-after { --tone: var(--series-after); }
-
-/* Épaisseurs par défaut seulement si l'élément n'en précise pas (un attribut SVG ne l'emporterait pas sur le CSS). */
-.fig-box {
-  fill: color-mix(in srgb, var(--tone) 15%, var(--paper));
-  stroke: var(--ink);
-}
-.fig-box:not([stroke-width]) {
-  stroke-width: 2;
-}
-.fig-box.fig-plain {
-  fill: var(--paper);
-}
-.fig-box.fig-yellow {
-  fill: color-mix(in srgb, var(--tone) 26%, var(--paper));
-}
-.fig-box.is-strong {
-  stroke-width: 3.2;
-}
-/* Cadre secondaire : la couleur de sa colonne, en plus discret */
-.fig-box.fig-soft {
-  fill: color-mix(in srgb, var(--tone) 7%, var(--paper));
-  stroke: color-mix(in srgb, var(--tone) 45%, var(--ink));
-}
-.fig-arrow path {
-  stroke: var(--tone, var(--ink));
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.fig-arrow.fig-plain path,
-.fig-arrow.fig-ink path {
-  stroke: var(--ink-2);
-}
-.fig-badge {
-  fill: var(--tone);
-}
-.fig-badge__t {
-  font-family: var(--f-ui);
-  fill: var(--paper);
-}
-.fig-badgeg.fig-yellow .fig-badge__t {
-  fill: #1c2b4b;
-}
-.fig-shape {
-  fill: var(--tone);
-  stroke: var(--ink);
-  stroke-linejoin: round;
-}
-.fig-shape.is-empty {
-  fill: var(--paper);
-  stroke: var(--ink-3);
-  stroke-dasharray: 3 3;
-}
-.fig-line {
-  stroke: var(--ink-2);
-  fill: none;
-}
-.fig-line:not([stroke-width]) {
-  stroke-width: 1.6;
-}
-.fig-grid {
-  stroke: var(--rule);
-  fill: none;
-}
-.fig-grid:not([stroke-width]) {
-  stroke-width: 1;
-}
-.fig-fill {
-  fill: color-mix(in srgb, var(--tone) 22%, transparent);
-  stroke: var(--tone);
-}
-.fig-fill:not([stroke-width]) {
-  stroke-width: 2.4;
-}
-.fig-stroke {
-  fill: none;
-  stroke: var(--tone);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.fig-stroke:not([stroke-width]) {
-  stroke-width: 2.6;
-}
-.fig-dot {
-  fill: var(--tone);
-  stroke: var(--paper);
-}
-.fig-dot:not([stroke-width]) {
-  stroke-width: 2;
-}
-.fig-road {
-  fill: none;
-  stroke: var(--sunk);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-/*
- * Mode sombre : de la lumière sur une ardoise.
- * Dans les figures, les couleurs des chapitres deviennent lumineuses ; les cadres prennent
- * un contour de leur couleur et un fond teinté plus franc ; l'élément mis en avant rayonne.
- */
-[data-theme="dark"] .fig-svg,
-[data-theme="dark"] .anim__stage > svg {
-  --tk-blue: #86a9ff;
-  --tk-yellow: #f6c45c;
-  --tk-red: #ff8d95;
-  --tk-green: #52d3a3;
-  --tk-violet: #bba0ff;
-  --series-before: #f3a960;
-  --series-after: #86a9ff;
-  --fig-base: #20242c;
-  --fig-plain-line: #5d6678;
-  --fig-arrow: #95a1b8;
-}
-[data-theme="dark"] .fig-box {
-  fill: color-mix(in srgb, var(--tone) 17%, var(--fig-base));
-  stroke: color-mix(in srgb, var(--tone) 88%, #fff);
-}
-[data-theme="dark"] .fig-box:not([stroke-width]) {
-  stroke-width: 1.8;
-}
-[data-theme="dark"] .fig-box.fig-yellow {
-  fill: color-mix(in srgb, var(--tone) 16%, var(--fig-base));
-}
-[data-theme="dark"] .fig-box.fig-soft {
-  fill: color-mix(in srgb, var(--tone) 9%, var(--fig-base));
-  stroke: color-mix(in srgb, var(--tone) 55%, var(--fig-plain-line));
-}
-[data-theme="dark"] .fig-box.fig-plain,
-[data-theme="dark"] .fig-box.fig-ink {
-  fill: #262a33;
-  stroke: var(--fig-plain-line);
-}
-[data-theme="dark"] .fig-box.fig-ink {
-  fill: #3a404c;
-}
-[data-theme="dark"] .fig-box.is-strong {
-  stroke-width: 2.6;
-  filter: drop-shadow(0 0 7px color-mix(in srgb, var(--tone) 50%, transparent));
-}
-[data-theme="dark"] .fig-box.fig-plain.is-strong {
-  stroke: #e6e8ec;
-  filter: drop-shadow(0 0 6px rgba(230, 232, 236, 0.22));
-}
-/* Sous-titres d'un cadre coloré : un gris teinté de sa couleur */
-[data-theme="dark"] .fig-boxtext .fig-sub {
-  fill: color-mix(in srgb, var(--tone) 22%, #c3c8d1);
-}
-[data-theme="dark"] .fig-boxtext.fig-plain .fig-sub,
-[data-theme="dark"] .fig-boxtext.fig-ink .fig-sub {
-  fill: var(--ink-2);
-}
-[data-theme="dark"] .fig-arrow.fig-plain path,
-[data-theme="dark"] .fig-arrow.fig-ink path {
-  stroke: var(--fig-arrow);
-}
-[data-theme="dark"] .fig-line {
-  stroke: #6b7487;
-}
-[data-theme="dark"] .fig-grid {
-  stroke: #343945;
-}
-[data-theme="dark"] .fig-badge__t {
-  fill: #14171c;
-}
-[data-theme="dark"] .fig-badgeg.fig-ink .fig-badge {
-  fill: #d5d9e1;
-}
-[data-theme="dark"] .fig-shape {
-  stroke: color-mix(in srgb, var(--tone) 55%, #000);
-}
-[data-theme="dark"] .fig-shape.is-empty {
-  fill: transparent;
-  stroke: var(--ink-3);
-}
-[data-theme="dark"] .fig-dot {
-  stroke: var(--fig-base);
-}
-[data-theme="dark"] .fig-fill {
-  fill: color-mix(in srgb, var(--tone) 26%, transparent);
-}
-[data-theme="dark"] .fig-road {
-  stroke: #2b303a;
-}
-
-/* Texte posé sur un trait : liseré de la couleur du fond */
-.fig-halo text {
-  paint-order: stroke;
-  stroke: var(--paper);
-  stroke-width: 6px;
-  stroke-linejoin: round;
-}
-
-/* Scène des schémas et des animations : une planche finement pointillée */
-.fig__scroll,
-.anim__stage {
-  --stage-bg: var(--paper);
-  --stage-dots: radial-gradient(circle, rgba(28, 43, 75, 0.09) 1px, transparent 1.4px) 0 0 / 18px 18px;
-  background: var(--stage-dots), var(--stage-bg);
-}
-.fig__scroll {
-  padding: 0.5rem 0.9rem 0.9rem;
-}
-@media (max-width: 767.98px) {
-  .fig__scroll {
-    padding: 0.4rem 0.5rem 0.7rem;
-  }
-  .anim .anim__stage {
-    padding-inline: 0.5rem;
-  }
-}
-[data-theme="dark"] .fig__scroll,
-[data-theme="dark"] .anim__stage {
-  --stage-bg: radial-gradient(ellipse 80% 70% at 50% 45%, #20242c, #1a1d23);
-  --stage-dots: radial-gradient(circle, rgba(255, 255, 255, 0.06) 1px, transparent 1.4px) 0 0 / 18px 18px;
-}
-
-/* Agrandir un schéma : dans l'en-tête, à droite du titre */
-.fig {
-  position: relative;
-}
-.fig__zoom {
-  position: absolute;
-  top: 0.35rem;
-  right: 0.4rem;
-  opacity: 0;
-  transition: opacity 0.15s;
-  --btn-bg: transparent;
-  --btn-bd: transparent;
-}
-.fig:hover .fig__zoom,
-.fig__zoom:focus-visible {
-  opacity: 1;
-}
-@media (hover: none) {
-  .fig__zoom {
-    opacity: 1;
-  }
-}
-html:not(.js) .fig__zoom {
+svg.fig-svg.fig-svg--narrow,
+svg.anim__svg.anim__svg--narrow {
   display: none;
+  max-width: 21rem;
 }
-html:not(.js) .fig .fig__title {
-  padding-right: 1rem;
-}
-.modal.figzoom {
-  width: min(96vw, 1400px);
-  max-width: none;
-}
-.figzoom svg {
-  width: 100%;
-  height: auto;
-  max-height: 80vh;
-}
-/* Agrandi, le schéma garde son titre ; le bouton de fermeture passe dans le coin */
-.figzoom .modal__inner {
-  position: relative;
-}
-.figzoom .modal__head {
-  position: absolute;
-  top: 0.8rem;
-  right: 0.8rem;
-  margin: 0;
-}
-.figzoom .fig__title {
-  padding: 0 3.5rem 0.7rem 0;
-  font: 700 var(--fs-h3) / 1.3 var(--f-ui);
-}
-.figzoom .fig__scroll {
-  border-radius: var(--r-ctrl, 10px);
-}
-/* Sur téléphone, les schémas gardent un texte lisible : ils défilent horizontalement (ou s'agrandissent). */
-@media (max-width: 600px) {
-  .fig__scroll {
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    /* Ombres de défilement : indiquent qu'il reste du schéma à droite ou à gauche */
-    background:
-      linear-gradient(90deg, var(--paper) 40%, transparent) left / 1.5rem 100% no-repeat local,
-      linear-gradient(270deg, var(--paper) 40%, transparent) right / 1.5rem 100% no-repeat local,
-      radial-gradient(farthest-side at 0 50%, var(--scroll-shade), transparent) left / 0.7rem 100% no-repeat scroll,
-      radial-gradient(farthest-side at 100% 50%, var(--scroll-shade), transparent) right / 0.7rem 100% no-repeat scroll,
-      var(--stage-dots),
-      var(--stage-bg);
-  }
-  .fig__scroll {
-    --scroll-shade: rgba(18, 30, 58, 0.22);
-  }
-  [data-theme="dark"] .fig__scroll {
-    --scroll-shade: rgba(0, 0, 0, 0.55);
-  }
-  /* Dernier recours, pour une figure sans version étroite : elle défile dans son cadre */
-  .fig-svg--wide:not(.has-narrow) {
-    min-width: 500px;
-  }
-  .anim__stage:has(> .anim__svg--wide:not(.has-narrow)) {
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-  }
-  .anim__svg--wide:not(.has-narrow) {
-    min-width: 470px;
-  }
-}
-
-/*
- * Illustrations adaptées à l'écran.
- * 1. La version large s'affiche tant que son texte reste à 16 px au moins : cadre de 680 px,
- *    soit une échelle de 1,16 pour un dessin de 560 unités et un texte de 14 unités au moins.
- * 2. En dessous, la version étroite prend le relais : la même figure recomposée en hauteur.
- * 3. Sur grand écran, le dessin ne dépasse pas la hauteur visible, sans descendre sous l'échelle 1,17.
- */
-.fig__scroll,
-.anim__stage {
-  container-type: inline-size;
-}
-.fig .fig__scroll > svg.fig-svg--narrow,
-.anim .anim__stage > svg.anim__svg--narrow {
-  display: none;
-}
-@container (max-width: 679.98px) {
-  .fig .fig__scroll > svg.fig-svg--wide.has-narrow,
-  .anim .anim__stage > svg.anim__svg--wide.has-narrow {
+@container (max-width: 639.98px) {
+  svg.fig-svg.fig-svg--wide,
+  svg.anim__svg.anim__svg--wide {
     display: none;
   }
-  .fig .fig__scroll > svg.fig-svg--narrow,
-  .anim .anim__stage > svg.anim__svg--narrow {
+  svg.fig-svg.fig-svg--narrow,
+  svg.anim__svg.anim__svg--narrow {
     display: block;
   }
 }
-@supports not (container-type: inline-size) {
-  @media (max-width: 767.98px) {
-    .fig .fig__scroll > svg.fig-svg--wide.has-narrow,
-    .anim .anim__stage > svg.anim__svg--wide.has-narrow {
-      display: none;
-    }
-    .fig .fig__scroll > svg.fig-svg--narrow,
-    .anim .anim__stage > svg.anim__svg--narrow {
-      display: block;
-    }
+/* Sous 352 px, le dessin d'une fiche reprend une part de sa marge : le texte reste à 16 px à 320 px. */
+@media (max-width: 22rem) {
+  .fiche .fig__scroll,
+  .fiche .anim__stage {
+    margin-inline: -0.75rem;
   }
 }
-.fig-svg--wide {
-  max-height: max(calc(100dvh - var(--stick, 4rem) - 7rem), calc(var(--vbh, 400) * 1.17px));
-}
-.anim__stage > .anim__svg--wide {
-  max-height: max(calc(100dvh - var(--stick, 4rem) - 12rem), calc(var(--vbh, 400) * 1.17px));
-}
-/* Le haut de page réserve déjà la barre collante (scroll-padding-top sur html). */
-.fig-svg--narrow,
-.anim__svg--narrow {
-  max-width: 420px;
-  margin-inline: auto;
-}
-@media screen {
-  .fig__scroll > svg.fig-svg--wide,
-  .anim__stage > svg.anim__svg--wide {
-    --fig-min: 14px;
-  }
-}
-/* L'impression garde la version large dès que la feuille le permet. */
-@media print {
-  @container (min-width: 544px) {
-    .fig .fig__scroll > svg.fig-svg--wide.has-narrow,
-    .anim .anim__stage > svg.anim__svg--wide.has-narrow {
-      display: block;
-    }
-    .fig .fig__scroll > svg.fig-svg--narrow,
-    .anim .anim__stage > svg.anim__svg--narrow {
-      display: none;
-    }
-  }
-}
-/* Téléphone : les schémas vont d'un bord à l'autre de l'écran. */
-@media screen and (max-width: 599.98px) {
-  .prose > .fig,
-  .acc__body > .fig,
-  .prose > .anim,
-  .acc__body > .anim {
-    margin-inline: calc(-1 * var(--pad-l, 0px)) calc(-1 * var(--pad-r, 0px));
-    border-inline: 0;
-    border-radius: 0;
-  }
-  .fig .fig__scroll,
-  .anim .anim__stage {
-    padding-inline: 4px;
-  }
-  .modal.figzoom {
-    width: 100vw;
-  }
-  .figzoom .modal__inner {
-    padding-inline: 4px;
-  }
+/* Agrandi, le schéma prend la place disponible */
+.figzoom svg.fig-svg.fig-svg--wide {
+  max-width: 80rem;
 }
 
 /* ------------------------------------------------------------------ animations (lecteur) */
 .anim {
-  margin: 1.8rem 0;
-  border: 1px solid var(--rule-strong);
-  border-radius: var(--r-card, 14px);
-  background: var(--paper);
-  overflow: hidden;
+  margin: 1.5rem 0;
+  container-type: inline-size;
 }
 .anim__head {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 0.6rem;
-  padding: 0.75rem 1rem 0.25rem;
+  gap: 0.25rem 1rem;
+  margin-bottom: 0.75rem;
 }
 .anim__head p {
   margin: 0;
-  font: 700 var(--fs-ui) / 1.35 var(--f-ui);
+  color: var(--encre);
+  font: 600 var(--corps-3) / var(--interligne-titre) var(--police-titre);
 }
 .anim__count {
-  font: 600 var(--fs-small) / 1.3 var(--f-ui);
-  color: var(--ink-3);
+  color: var(--encre-2);
+  font-size: var(--corps-petit);
   white-space: nowrap;
 }
-.anim__stage {
-  position: relative;
-  padding: 0.4rem 0.8rem;
-}
-.anim__stage > svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  transition: opacity 0.3s ease-out;
-}
-/* Avant la lecture : l'image finale en filigrane, un seul bouton au centre */
-.anim.is-poster .anim__stage > svg {
-  opacity: 0.22;
-}
-.anim__poster {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  background: transparent;
-  border: 0;
-  cursor: pointer;
-  color: var(--ink);
-}
-.anim__poster span {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.8rem 1.4rem 0.8rem 1.1rem;
-  border-radius: 999px;
-  background: var(--pen);
-  color: #fff;
-  font: 700 var(--fs-ui) / 1.2 var(--f-ui);
-  box-shadow: var(--shadow-btn);
-  transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
-}
-[data-theme="dark"] .anim__poster span {
-  color: #121418;
-}
-.anim__poster:hover span,
-.anim__poster:focus-visible span {
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-btn-hi);
-}
-.anim__poster .icon {
-  width: 1.4rem;
-  height: 1.4rem;
-}
-/* Fin : le bouton de lecture devient « Revoir », sans rien poser sur l'image */
-.anim__again {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  min-height: 2.75rem;
-  padding: 0 1.05rem 0 0.85rem;
-  border: 0;
-  border-radius: 999px;
-  background: var(--ink);
-  color: var(--paper);
-  font: 700 var(--fs-small) / 1 var(--f-ui);
-  cursor: pointer;
-  animation: replay-in 0.3s ease-out both;
-}
-.anim__again:hover {
-  background: var(--pen);
-}
-.anim__again .icon {
-  width: 1.15rem;
-  height: 1.15rem;
-}
-@keyframes replay-in {
-  from {
-    opacity: 0;
-  }
-}
 .anim__caption {
-  min-height: 4.4em;
-  margin: 0;
-  padding: 0.65rem 1rem;
-  border-top: 1px solid var(--rule);
-  background: var(--sunk);
-  font: 400 var(--fs-read) / 1.5 var(--f-ui);
+  min-height: calc(3 * var(--interligne) * 1em);
+  margin: 0.75rem 0;
 }
-.anim__caption b {
-  margin-right: 0.2rem;
-}
-/* Barre de progression découpée en étapes : chaque segment se remplit, un clic y revient */
+/* Barre de lecture découpée en étapes : chaque segment se remplit, un clic y revient */
 .anim__segs {
-  list-style: none;
   display: flex;
   gap: 0.35rem;
-  margin: 0 !important;
-  padding: 0.75rem 1rem 0.2rem !important;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
 }
 .anim__segs li {
-  flex: 1 1 0;
+  flex-basis: 0;
   min-width: 0;
-  margin: 0 !important;
+  margin: 0;
 }
+/* En colonne : les barres restent alignées, que le titre tienne sur une ligne ou deux. */
 .anim__segs button {
-  display: grid;
-  gap: 0.4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
   width: 100%;
-  min-height: 2.75rem;
-  padding: 0.35rem 0 0.2rem;
+  height: 100%;
+  min-height: var(--cible);
+  padding: 0.5rem 0;
   border: 0;
+  border-radius: var(--rayon);
   background: none;
-  color: var(--ink-3);
+  color: var(--encre-2);
+  font: 400 var(--corps-petit) / 1.25 var(--police-texte);
   text-align: left;
   cursor: pointer;
 }
-.anim__bar {
-  display: block;
-  height: 0.35rem;
-  border-radius: 999px;
-  background: var(--rule);
-  overflow: hidden;
+.anim__segs button:hover {
+  color: var(--petrole);
 }
-.anim__bar > span {
-  display: block;
-  height: 100%;
-  background: var(--pen);
-  transform-origin: left center;
-}
-.anim__segs button:hover .anim__bar {
-  background: var(--rule-strong);
+.anim__segs button[aria-current="step"] {
+  color: var(--encre);
+  font-weight: 700;
 }
 .anim__seglabel {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.1rem;
-  min-width: 0;
-  font: 600 var(--fs-small) / 1.25 var(--f-ui);
+  gap: 0.3rem;
+  margin-top: 0.4rem;
 }
 .anim__seglabel i {
   font-style: normal;
-  font-variant-numeric: tabular-nums;
+  font-weight: 700;
 }
+/* Aucune coupure dans un mot : un nom qui dépasse fait passer aux numéros seuls (Animation.tsx). */
 .anim__seglabel span {
-  max-width: 100%;
-  overflow-wrap: break-word;
-  hyphens: auto;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  min-width: 0;
+  overflow: hidden; /* le temps de la mesure, rien ne pousse la page */
+  overflow-wrap: normal;
+  hyphens: manual;
 }
-.anim__segs button[aria-current="step"] {
-  color: var(--ink);
+.anim__segs[data-court] .anim__seglabel {
+  justify-content: center;
+}
+.anim__segs[data-court] .anim__seglabel span {
+  display: none;
+}
+.anim__etape {
+  margin: -0.5rem 0 1rem;
+  color: var(--encre);
+  font-weight: 700;
+  text-align: center;
 }
 .anim__controls {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.35rem 0.7rem 0.55rem;
-}
-.anim__controls .iconbtn {
-  width: 2.75rem;
-  height: 2.75rem;
-}
-.anim__play {
-  background: var(--ink);
-  color: var(--paper);
-  border-radius: 50%;
-}
-.anim__play:hover {
-  background: var(--pen);
-  color: var(--paper);
+  gap: 0.25rem 0.5rem;
 }
 .anim__time {
-  margin-left: 0.4rem;
-  font: 600 var(--fs-small) / 1 var(--f-ui);
-  color: var(--ink-2);
+  margin: 0 0.5rem 12px;
+  color: var(--encre-2);
+  font-size: var(--corps-petit);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-.anim__speed {
-  margin-left: auto;
-  min-width: 2.75rem;
-  min-height: 2.75rem;
-  padding: 0 0.6rem;
-  border: 1px solid transparent;
-  border-radius: var(--r-ctrl);
-  background: transparent;
-  color: var(--ink-2);
-  font: 700 var(--fs-small) / 1 var(--f-ui);
-  font-variant-numeric: tabular-nums;
+.anim__transcript summary {
+  min-height: var(--cible);
+  align-content: center;
+  color: var(--petrole);
+  font-weight: 700;
   cursor: pointer;
-}
-.anim__speed:hover {
-  background: var(--sunk);
-  border-color: var(--rule);
-  color: var(--ink);
 }
 .anim__dl {
-  min-height: var(--tap);
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
-  margin-top: 0.3rem;
-}
-.anim__dl .icon {
-  width: 1.1rem;
-  height: 1.1rem;
-}
-.anim__transcript {
-  border-top: 1px solid var(--rule);
-  padding: 0.5rem 1rem;
-  font: 400 var(--fs-read) / 1.5 var(--f-ui);
-}
-.anim__transcript summary {
-  padding-block: max(0px, (var(--tap) - 1.5em) / 2);
-  cursor: pointer;
-  font-weight: 700;
-  color: var(--ink-2);
-}
-.anim__transcript ol {
-  margin: 0.5rem 0 0.2rem;
+  gap: 0.4em;
+  min-height: var(--cible);
 }
 .anim figcaption {
-  padding: 0.6rem 1rem 0.8rem;
-  border-top: 1px solid var(--rule);
-  font: 400 var(--fs-read) / 1.5 var(--f-ui);
-  color: var(--ink-2);
+  color: var(--encre-2);
+  font-size: var(--corps-petit);
 }
 .anim:fullscreen {
   display: flex;
   flex-direction: column;
-  border: 0;
-  border-radius: 0;
+  margin: 0;
+  padding: var(--marge-ecran);
   overflow: auto;
+  background: var(--papier);
 }
 .anim:fullscreen .anim__stage {
-  flex: 1;
+  flex: 1 0 auto;
+  align-content: center;
+}
+.anim:fullscreen svg.anim__svg {
+  max-width: none;
+  max-height: calc(100vh - 19rem);
+}
+
+/* ------------------------------------------------------------------ graphiques des résultats et des progrès */
+.chart {
+  margin: 0.75rem 0 1.25rem;
+}
+.chart__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  color: var(--encre-2);
+  font-size: var(--corps-petit);
+}
+.chart__legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.chart__swatch {
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 50%;
+}
+.chart__rule {
+  height: 1rem;
+  border-left: 2px dashed var(--encre);
+}
+.ba__row,
+.tb__row {
   display: grid;
-  place-items: center;
+  grid-template-columns: minmax(0, 1fr) 6rem;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  margin: 0.6rem 0;
+  font-size: var(--corps-petit);
 }
-.anim:fullscreen .anim__stage > svg {
-  max-height: calc(100vh - 15rem);
+.ba__name,
+.tb__label {
+  grid-column: 1 / -1;
 }
-/* Sans JavaScript : l'image finale et le texte de l'animation restent lisibles. */
-html:not(.js) .anim__poster,
-html:not(.js) .anim__controls,
-html:not(.js) .anim__segs {
+.ba__track,
+.tb__track {
+  position: relative;
+  height: 0.9rem;
+  border-radius: var(--rayon);
+  background: var(--filet);
+}
+.ba__bar,
+.tb__bar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: var(--rayon);
+}
+.is-before:is(.ba__bar, .db__dot, .chart__swatch) {
+  background: var(--laiton);
+}
+.is-after:is(.ba__bar, .db__dot, .chart__swatch),
+.tb__bar {
+  background: var(--petrole);
+}
+/* Sur une même ligne, « avant » est un anneau et « après » un point plein : la forme double la couleur. */
+.is-before:is(.db__dot, .chart--db .chart__swatch) {
+  background: var(--feuille);
+  box-shadow: inset 0 0 0 3px var(--laiton);
+}
+.tb__track::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  left: var(--th);
+  border-left: 2px dashed var(--encre);
+}
+.ba__val,
+.tb__val {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.3rem;
+  font-variant-numeric: tabular-nums;
+}
+.tb__val.is-ok {
+  color: var(--petrole);
+}
+.tb__val.is-low {
+  color: var(--brique);
+}
+.db__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 4.5rem;
+  align-items: center;
+  column-gap: 0.75rem;
+}
+.db__row {
+  display: contents;
+}
+.db__spacer {
   display: none;
 }
-html:not(.js) .anim.is-poster .anim__stage > svg {
-  opacity: 1;
+.db__label {
+  grid-column: 1 / -1;
+  margin-top: 0.5rem;
+  font-size: var(--corps-petit);
 }
-/* Téléphone : numéros d'étape seulement, le titre est dans la légende */
-@media (max-width: 520px) {
-  .anim__seglabel span {
+.db__axis,
+.db__plot {
+  position: relative;
+  display: block;
+  height: 1.75rem;
+}
+.db__axis span {
+  position: absolute;
+  translate: -50% 0;
+  color: var(--encre-2);
+  font-size: var(--corps-petit);
+  white-space: nowrap;
+}
+.db__axis span:first-child {
+  translate: none;
+}
+.db__axis span:last-child {
+  translate: -100% 0;
+}
+.db__tick {
+  position: absolute;
+  inset-block: 0;
+  border-left: 1px solid var(--filet);
+}
+.db__link {
+  position: absolute;
+  top: calc(50% - 1.5px);
+  height: 3px;
+  background: var(--filet-fort);
+}
+.db__dot {
+  position: absolute;
+  top: calc(50% - 0.5rem);
+  width: 1rem;
+  height: 1rem;
+  margin-left: -0.5rem;
+  border: 2px solid var(--feuille);
+  border-radius: 50%;
+}
+.db__gain {
+  color: var(--encre-2);
+  font-size: var(--corps-petit);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* L'impression garde la version large. */
+@media print {
+  svg.fig-svg.fig-svg--wide,
+  svg.anim__svg.anim__svg--wide {
+    display: block;
+  }
+  svg.fig-svg.fig-svg--narrow,
+  svg.anim__svg.anim__svg--narrow {
     display: none;
   }
 }

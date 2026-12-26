@@ -1,0 +1,67 @@
+{
+  "nom": "Les résultats",
+  "question": "Que peut-on attendre de la remédiation ?",
+  "accroche": "Avantages et limites. Que peut-on attendre du programme ?",
+  "piece": "balance",
+  "cle": "La cognition et le fonctionnement s’améliorent. Les effets sont petits à moyens, et ils durent.",
+  "points": [
+    {
+      "terme": "Cognition",
+      "texte": "effets petits à moyens"
+    },
+    {
+      "terme": "Vie quotidienne",
+      "texte": "mieux avec d’autres soins de réhabilitation"
+    },
+    {
+      "terme": "Aussi utile",
+      "texte": "même avec des symptômes marqués"
+    },
+    {
+      "terme": "Limite",
+      "texte": "le transfert n’est pas automatique"
+    }
+  ],
+  "groupes": [
+    {
+      "titre": "Lire",
+      "fiches": [
+        {
+          "id": "ch10-es",
+          "titre": "La taille d’effet",
+          "resume": "Le d de Cohen, et comment l’expliquer simplement."
+        }
+      ]
+    },
+    {
+      "titre": "Savoir",
+      "fiches": [
+        {
+          "id": "ch10-meta",
+          "titre": "Les grandes méta-analyses",
+          "resume": "Neurocognition, cognition sociale, biais, symptômes négatifs."
+        },
+        {
+          "id": "ch10-conditions",
+          "titre": "Ce qui rend la remédiation plus efficace",
+          "resume": "Un thérapeute actif, des stratégies, un lien avec la réhabilitation."
+        }
+      ]
+    },
+    {
+      "titre": "Expliquer",
+      "fiches": [
+        {
+          "id": "ch10-avantages",
+          "titre": "Les avantages",
+          "resume": "Bien tolérée, des gains qui durent, un appui pour les autres soins."
+        },
+        {
+          "id": "ch10-limites",
+          "titre": "Les limites",
+          "resume": "Des effets modestes, variables, et un engagement exigeant. À dire aussi."
+        }
+      ]
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import { createElement, Fragment, type ReactNode } from "react";
+import { typo } from "../../../markdown/typo.mjs";
 import { routeHref } from "../../lib/router";
 
 /* Rendu des textes des données (questions, cas, définitions) qui contiennent un peu de HTML.
@@ -78,7 +79,7 @@ function parse(html: string): (El | string)[] {
 }
 
 function walk(node: El | string, key: number): ReactNode {
-  if (typeof node === "string") return node;
+  if (typeof node === "string") return typo(node);
   const kids = node.kids.map(walk);
   const tag = ALLOWED[node.tag];
   if (!tag) return createElement(Fragment, { key }, ...kids);
@@ -96,7 +97,7 @@ function walk(node: El | string, key: number): ReactNode {
 }
 
 export function richNodes(html: string): ReactNode[] {
-  if (!/[<&]/.test(html)) return [html];
+  if (!/[<&]/.test(html)) return [typo(html)];
   let nodes = cache.get(html);
   if (!nodes) {
     nodes = parse(html).map(walk);

@@ -19,10 +19,10 @@ export function FriseLegend() {
   return (
     <p className="legend">
       <span>
-        <i style={{ background: "var(--t-blue)", borderColor: "var(--t-blue)" }}></i>France
+        <i style={{ background: "var(--fig-1)", borderColor: "var(--fig-1)" }}></i>France
       </span>
       <span>
-        <i style={{ background: "var(--t-yellow)" }}></i>International
+        <i style={{ background: "var(--fig-2)", borderColor: "var(--fig-2)" }}></i>International
       </span>
     </p>
   );

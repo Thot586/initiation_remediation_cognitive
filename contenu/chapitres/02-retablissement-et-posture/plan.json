@@ -1,0 +1,77 @@
+{
+  "nom": "Le rétablissement",
+  "question": "Que veut dire se rétablir ?",
+  "accroche": "Partir des projets de la personne, et changer de posture.",
+  "piece": "chevalet",
+  "cle": "Se rétablir, c’est retrouver une vie satisfaisante, avec de l’espoir et du sens, même avec des symptômes.",
+  "points": [
+    {
+      "terme": "Clinique",
+      "texte": "rémission des symptômes, un meilleur fonctionnement"
+    },
+    {
+      "terme": "Personnel",
+      "texte": "une vie qui a du sens pour la personne"
+    },
+    {
+      "terme": "5 processus",
+      "texte": "lien, espoir, identité, sens, pouvoir d’agir"
+    },
+    {
+      "terme": "Une posture",
+      "texte": "partir des objectifs et des forces de la personne"
+    }
+  ],
+  "groupes": [
+    {
+      "titre": "Comprendre",
+      "fiches": [
+        {
+          "id": "ch2-defs",
+          "titre": "2 définitions fondatrices",
+          "resume": "Patricia Deegan en 1988, William Anthony en 1993."
+        },
+        {
+          "id": "ch2-clinpers",
+          "titre": "Clinique ou personnel",
+          "resume": "2 regards sur la même trajectoire. Ils peuvent évoluer séparément."
+        },
+        {
+          "id": "ch2-chime",
+          "titre": "Les 5 processus : CHIME",
+          "resume": "Lien, espoir, identité, sens, pouvoir d’agir. Une synthèse de 97 publications."
+        },
+        {
+          "id": "ch2-etapes",
+          "titre": "Un chemin par étapes",
+          "resume": "5 stades, rarement en ligne droite."
+        }
+      ]
+    },
+    {
+      "titre": "Agir",
+      "fiches": [
+        {
+          "id": "ch2-posture",
+          "titre": "La posture en pratique",
+          "resume": "Dans l’entretien, dans les mots, dans les décisions."
+        }
+      ]
+    },
+    {
+      "titre": "Juger",
+      "fiches": [
+        {
+          "id": "ch2-interets",
+          "titre": "Les intérêts",
+          "resume": "Des effets souvent modestes : décision partagée, autogestion, directives anticipées. Pour les pairs, des résultats inconstants."
+        },
+        {
+          "id": "ch2-limites",
+          "titre": "Les limites",
+          "resume": "7 mauvais usages du mot, la tension avec la contrainte, le poids des conditions de vie."
+        }
+      ]
+    }
+  ]
+}

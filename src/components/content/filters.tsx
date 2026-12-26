@@ -1,7 +1,7 @@
 import { useEffect, useId, type ReactNode } from "react";
-import type { Shape } from "../../types";
-import { Token } from "../ui/Token";
+import type { Adaptation } from "../../content/types";
 import { useFilterMatch, useFilters } from "./contexts";
+import { Versions } from "./Versions";
 
 /** Boutons de filtre (un seul choix actif). */
 export function FilterChips({ group, label, options, initial }: { group: string; label: string; options: string[][]; initial?: string }) {
@@ -11,9 +11,9 @@ export function FilterChips({ group, label, options, initial }: { group: string;
     if (initial && values[group] == null) set(group, initial);
   }, [group, initial, values, set]);
   return (
-    <div className="chips" role="group" aria-label={label}>
+    <div className="filtres needs-js" role="group" aria-label={label}>
       {options.map(([v, text]) => (
-        <button key={v} type="button" className="chip" aria-pressed={current === v} onClick={() => set(group, v)}>
+        <button key={v} type="button" className="lx-touche lx-touche--petite" aria-pressed={current === v} onClick={() => set(group, v)}>
           {text}
         </button>
       ))}
@@ -30,7 +30,6 @@ export function TimelineItem({ group, year, tags, children }: { group: string; y
   return (
     <li className="timeline__item" data-geo={tags} hidden={!visible}>
       <span className="timeline__year">{year}</span>
-      <span className="timeline__dot" aria-hidden="true" />
       <div className="timeline__body">{children}</div>
     </li>
   );
@@ -40,7 +39,7 @@ export function ToolGrid({ children }: { children: ReactNode }) {
   return <div className="toolgrid">{children}</div>;
 }
 
-/** Famille de fiches outils : elle disparaît quand le filtre n'en garde aucune. */
+/** Famille d'outils : elle disparaît quand le filtre n'en garde aucun. */
 export function ToolFamily({ group, tags, title, sub, children }: { group: string; tags: string; title: ReactNode; sub?: ReactNode; children: ReactNode }) {
   const visible = useFilterMatch(group, tags);
   const id = useId();
@@ -48,40 +47,44 @@ export function ToolFamily({ group, tags, title, sub, children }: { group: strin
     <section className="toolfam" aria-labelledby={id} hidden={!visible}>
       <h3 id={id}>{title}</h3>
       {sub && <p className="toolfam__sub">{sub}</p>}
-      <div className="toolgrid">{children}</div>
+      <div className="toolfam__liste">{children}</div>
     </section>
   );
 }
 
-/** Fiche outil repliable : pour quoi faire, pourquoi ça marche, limites… */
+/** Fiche d'un outil : son nom, ce à quoi il sert en une phrase, et le détail sous « En savoir plus ». */
 export function ToolCard({
+  id,
   group,
   tags,
-  token,
   name,
   need,
-  level,
+  adaptations = [],
   children
 }: {
+  id?: string;
   group: string;
   tags: string;
-  token: string;
   name: ReactNode;
   need?: ReactNode;
-  level?: 3 | 4;
+  adaptations?: Adaptation[];
   children: ReactNode;
 }) {
   const visible = useFilterMatch(group, tags);
-  const [shape, color] = token.split(" ");
-  const Name = level ? (`h${level}` as const) : "span";
+  const nom = useId();
+  const plus = useId();
   return (
-    <details className="tool" hidden={!visible}>
-      <summary>
-        <Token shape={shape as Shape} color={color} />
-        <Name className="tool__name">{name}</Name>
-        {need && <span className="tool__need">{need}</span>}
-      </summary>
-      <div className="tool__body">{children}</div>
-    </details>
+    <article className="fiche tool lx-carte" id={id} data-ouvre hidden={!visible}>
+      <h4 id={nom}>{name}</h4>
+      {need && <p className="fiche__resume">{need}</p>}
+      <details>
+        <summary className="lx-touche lx-touche--petite" id={plus} aria-labelledby={`${plus} ${nom}`}>
+          En savoir plus<span className="visually-hidden"> :</span>
+        </summary>
+        <div className="fiche__corps">
+          <Versions adaptations={adaptations}>{children}</Versions>
+        </div>
+      </details>
+    </article>
   );
 }

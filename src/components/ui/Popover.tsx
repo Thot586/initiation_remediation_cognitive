@@ -64,7 +64,7 @@ export function PopoverProvider({ children }: { children: ReactNode }) {
         createPortal(
           <div ref={ref} className="pop" role="dialog" aria-modal="false" tabIndex={-1}>
             <div className="pop__body">{state.content}</div>
-            <button type="button" className="linkbtn pop__close" onClick={() => close(true)}>
+            <button type="button" className="lx-touche lx-touche--petite pop__close" onClick={() => close(true)}>
               Fermer
             </button>
           </div>,

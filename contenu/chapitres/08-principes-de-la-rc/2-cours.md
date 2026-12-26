@@ -23,11 +23,13 @@ Les exercices, sur papier ou sur écran, ne sont qu’un des ingrédients. Sans 
 Trois façons d’agir sur une difficulté de mémoire ; elles se combinent souvent.
 :::
 
+:::voir-plus[Voir en tableau]
 | Approche | Principe | Exemple pour la mémoire | Exemple pour la planification |
 | --- | --- | --- | --- |
 | Restaurer | Entraîner la fonction par des exercices répétés et gradués, en développant des stratégies internes | Apprendre à catégoriser une liste pour mieux la retenir | Exercices de planification de difficulté croissante |
 | Compenser | Contourner la difficulté grâce à des aides externes ou à d’autres fonctions préservées | Agenda, alarmes, photos, listes | Listes d’étapes à cocher, minuteur |
 | Aménager | Modifier l’environnement pour réduire la charge cognitive | Toujours poser ses clés au même endroit | Routines fixes, plan de travail rangé |
+:::
 
 La compensation est parfois perçue comme un renoncement : c’est au contraire ce que tout le monde fait (agenda, liste de courses). Des programmes de compensation ont d’ailleurs montré des bénéfices dans des essais[@twamley2012].
 ::::

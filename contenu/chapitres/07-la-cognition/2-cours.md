@@ -93,7 +93,7 @@ L’:sigle[EPA] a publié des recommandations sur l’évaluation de la cognitio
 - **Le cannabis et l’alcool**.
 - **La sédentarité** : l’activité physique aérobie améliore la cognition[@firth2017].
 
-Les recommandations européennes associent donc l’optimisation du traitement (antipsychotiques de deuxième génération, réduction des charges anticholinergique et benzodiazépinique), la remédiation cognitive et l’exercice physique[@vita2022]. La remédiation intervient après un bilan, quand l’état clinique est stable[@wykes2011], avec un traitement stable à la dose minimale efficace[@franckRCnf].
+Les recommandations européennes associent donc l’optimisation du traitement (antipsychotiques de deuxième génération, réduction des charges anticholinergique et benzodiazépinique), la remédiation cognitive et l’exercice physique[@vita2022]. Une synthèse de 68 essais (9 525 personnes) ne trouve aucun antipsychotique qui, pris seul, fasse clairement mieux qu’un placebo sur la cognition. Elle classe parmi les moins favorables la clozapine et des antipsychotiques de première génération (halopéridol, fluphénazine). Les données sont encore rares, et le choix tient aussi compte de l’efficacité sur les symptômes[@feber2025]. La remédiation intervient après un bilan, quand l’état clinique est stable[@wykes2011], avec un traitement stable à la dose minimale efficace[@franckRCnf].
 :::
 
 :::accordeon[Au-delà de la schizophrénie]{#ch7-autres sous-titre="Troubles bipolaires, dépression, troubles du neurodéveloppement"}

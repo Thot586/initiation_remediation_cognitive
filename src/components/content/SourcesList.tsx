@@ -6,7 +6,7 @@ export function SourcesList() {
   const { id, citeOrder, extraRefs } = usePageInfo();
   return (
     <>
-      <h2>Références citées dans ce chapitre</h2>
+      <h3>Références citées dans ce chapitre</h3>
       <ol className="reflist">
         {citeOrder.map((r) => (
           <li key={r} id={`${id}-ref-${r}`}>
@@ -14,17 +14,16 @@ export function SourcesList() {
           </li>
         ))}
       </ol>
+      {/* Les liens de 5-sources.md suivent, sous ce même titre. */}
+      <h3>Pour aller plus loin</h3>
       {extraRefs.length > 0 && (
-        <>
-          <h2>Pour aller plus loin</h2>
-          <ul className="reflist reflist--plain">
-            {extraRefs.map((r) => (
-              <li key={r}>
-                <RefCard id={r} />
-              </li>
-            ))}
-          </ul>
-        </>
+        <ul className="reflist">
+          {extraRefs.map((r) => (
+            <li key={r}>
+              <RefCard id={r} />
+            </li>
+          ))}
+        </ul>
       )}
     </>
   );

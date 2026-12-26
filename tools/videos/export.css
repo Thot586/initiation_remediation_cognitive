@@ -1,7 +1,8 @@
 html,
 body {
   margin: 0;
-  background: #fff;
+  background: var(--feuille);
+  color: var(--encre);
 }
 .vid {
   box-sizing: border-box;
@@ -9,58 +10,51 @@ body {
   height: 720px;
   display: grid;
   grid-template-rows: auto 1fr auto;
-  padding: 28px 48px 0;
-  background: var(--paper);
-  color: var(--ink);
+  padding: 26px 48px 0;
+  background: var(--feuille);
 }
 .vid__head {
   margin: 0;
-  display: flex;
-  gap: 14px;
-  align-items: baseline;
-  font: 700 26px / 1.2 var(--f-ui);
+  font: 600 var(--corps-2) / var(--interligne-titre) var(--police-titre);
 }
+/* Le dessin prend la hauteur qui reste entre le titre et le sous-titre, sans jamais passer dessous. */
 .vid__stage {
   min-height: 0;
-  display: grid;
-  place-items: center;
-  padding: 10px 0;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 0 16px;
 }
 .vid__stage svg {
+  flex: 1;
+  min-height: 0;
   width: 100%;
-  height: 100%;
-  max-height: 100%;
+  overflow: visible;
 }
 .vid__cap {
   margin: 0 -48px;
   min-height: 112px;
   box-sizing: border-box;
   padding: 18px 48px 22px;
-  background: var(--sunk);
-  border-top: 2px solid var(--rule);
-  font: 400 25px / 1.42 var(--f-ui);
+  background: var(--papier);
+  border-top: 1px solid var(--filet);
+  font: 400 var(--corps-2) / 1.42 var(--police-texte);
 }
 
-.gal {
-  padding: 16px;
-  background: var(--paper);
+.planche {
   display: grid;
-  gap: 18px;
+  align-items: start;
+  gap: 32px;
+  width: max-content;
+  padding: 16px;
 }
-.gal__item {
-  padding: 0;
+.planche__id {
+  margin: 0 0 10px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--filet-fort);
+  color: var(--encre-3);
+  font: 400 var(--corps-petit) var(--police-texte);
 }
-.gal__item .fig,
-.gal__item .anim {
+.planche .fig,
+.planche .anim {
   margin: 0;
-}
-.gal__id {
-  margin: 0 0 6px;
-  font: 600 13px var(--f-ui);
-  color: var(--ink-3);
-}
-.gal svg {
-  width: 100%;
-  height: auto;
-  display: block;
 }

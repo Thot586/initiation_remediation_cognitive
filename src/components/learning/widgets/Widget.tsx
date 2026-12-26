@@ -15,5 +15,5 @@ const WIDGETS: Record<string, ComponentType> = {
 /** Outil interactif inséré dans le cours, désigné par son nom. */
 export function Widget({ name }: { name: string }) {
   const W = WIDGETS[name];
-  return <div className="widget">{W ? <W /> : <p>Outil introuvable : {name}.</p>}</div>;
+  return <div className={`widget widget--${name}`}>{W ? <W /> : <p>Outil introuvable : {name}.</p>}</div>;
 }

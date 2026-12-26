@@ -1,0 +1,148 @@
+{
+  "titre": "Que voulez-vous savoir ?",
+  "chapo": "La remédiation cognitive entraîne l’attention, la mémoire et l’organisation, au service des projets de la personne.",
+  "sujets": [
+    {
+      "id": "remediation",
+      "titre": "La remédiation cognitive",
+      "groupes": [
+        {
+          "titre": "Comprendre",
+          "chapitres": [
+            "ch7",
+            "ch8"
+          ]
+        },
+        {
+          "titre": "Évaluer et choisir",
+          "chapitres": [
+            "ch11",
+            "ch9"
+          ]
+        },
+        {
+          "titre": "Pratiquer et mesurer",
+          "chapitres": [
+            "ch12",
+            "ch10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rehabilitation",
+      "titre": "Le cadre : la réhabilitation psychosociale",
+      "intro": "La remédiation est un outil parmi d’autres. Ces 6 chapitres disent avec quoi elle se combine.",
+      "groupes": [
+        {
+          "titre": "Donner un sens aux soins",
+          "chapitres": [
+            "ch1",
+            "ch2"
+          ]
+        },
+        {
+          "titre": "Construire avec la personne",
+          "chapitres": [
+            "ch3",
+            "ch4"
+          ]
+        },
+        {
+          "titre": "Lever les freins",
+          "chapitres": [
+            "ch5",
+            "ch6"
+          ]
+        }
+      ]
+    }
+  ],
+  "pratique": {
+    "titre": "S’exercer",
+    "groupes": [
+      {
+        "titre": "Se tester",
+        "liens": [
+          {
+            "nom": "Test de positionnement",
+            "texte": "10 questions avant de commencer",
+            "vers": "positionnement",
+            "duree": "5 min"
+          },
+          {
+            "nom": "Révisions espacées",
+            "texte": "Les notions reviennent au bon moment",
+            "vers": "revisions"
+          },
+          {
+            "nom": "Bilan des chapitres 1 à 6",
+            "texte": "Après les 6 premiers chapitres",
+            "vers": "bilan1"
+          },
+          {
+            "nom": "Évaluation finale",
+            "texte": "42 questions, notées sur 100",
+            "vers": "final",
+            "duree": "1 h"
+          }
+        ]
+      },
+      {
+        "titre": "Suivre un cas",
+        "liens": [
+          {
+            "nom": "Thomas, 23 ans",
+            "texte": "Reprendre ses études après l’hôpital",
+            "vers": "ch2#cas-thomas"
+          },
+          {
+            "nom": "Lina, 31 ans",
+            "texte": "Oublis et lenteur, un projet de travail",
+            "vers": "ch12#cas-lina"
+          },
+          {
+            "nom": "Marc, 35 ans",
+            "texte": "S’organiser pour vivre en appartement",
+            "vers": "ch12#cas-marc"
+          },
+          {
+            "nom": "Yanis, 24 ans",
+            "texte": "Méfiance et reprise des études, après un premier épisode",
+            "vers": "ch12#cas-yanis"
+          }
+        ]
+      },
+      {
+        "titre": "Calculer et choisir",
+        "liens": [
+          {
+            "nom": "Convertir un score",
+            "texte": "Score z, percentile, note standard, note T",
+            "vers": "ch11#outil-converter"
+          },
+          {
+            "nom": "Coter la gêne sociale (ERF-CS)",
+            "texte": "14 questions, 4 domaines",
+            "vers": "ch11#outil-erfcs"
+          },
+          {
+            "nom": "Choisir un programme",
+            "texte": "Selon les fonctions touchées et les projets",
+            "vers": "ch9#outil-chooser"
+          },
+          {
+            "nom": "Lire une taille d’effet",
+            "texte": "Voir ce que veut dire d = 0,3",
+            "vers": "ch10#outil-effect"
+          }
+        ]
+      }
+    ]
+  },
+  "madagascar": {
+    "titre": "À Madagascar",
+    "texte": "Les bilans et les exemples viennent surtout de France et de Suisse. Des collègues de Madagascar vont les traduire et les adapter.",
+    "lien": "Voir les outils à adapter"
+  }
+}

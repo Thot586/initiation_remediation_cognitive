@@ -10,8 +10,11 @@ import { directive } from "micromark-extension-directive";
 import { directiveFromMarkdown } from "mdast-util-directive";
 import { gfmTable } from "micromark-extension-gfm-table";
 import { gfmTableFromMarkdown } from "./table.mjs";
+import { OUTILS, buildAccueil, buildMadagascar, buildOutils, buildPlan } from "./donnees.mjs";
+import { empreinte, listAdaptations, readAdaptation } from "./adaptations.mjs";
+import { typo } from "./typo.mjs";
 
-/** Étapes d'un chapitre, dans l'ordre, et le fichier correspondant. */
+/** Étapes d'un chapitre, dans l'ordre, et le fichier correspondant. Le cours est rangé par le plan du chapitre. */
 export const TABS = ["avant", "cours", "exercer", "verifier", "sources"];
 export const TAB_FILES = {
   avant: "1-avant.md",
@@ -21,22 +24,7 @@ export const TAB_FILES = {
   sources: "5-sources.md"
 };
 
-/* ------------------------------------------------------------------ typographie française */
-const NN = " "; // espace fine insécable
-/** Espaces fines insécables avant ; : ! ? », après «, et entre groupes de trois chiffres. */
-export function typo(t) {
-  return t
-    .replace(/^ ([;:!?»])/, NN + "$1")
-    .replace(/(?<=\S) ([;:!?»])/g, NN + "$1")
-    .replaceAll("« ", "«" + NN)
-    .replace(/(\d) %/g, "$1" + NN + "%")
-    .replace(/(\d) (?=\d{3}(?![\p{L}\p{N}_]))/gu, "$1" + NN)
-    .replace(/'/g, "’");
-}
-
 /* ------------------------------------------------------------------ vocabulaire */
-const TOKEN_SHAPES = { rond: "circle", carre: "square", carré: "square", triangle: "triangle", losange: "diamond", etoile: "star", étoile: "star", hexagone: "hexagon" };
-const TOKEN_COLORS = { bleu: "blue", jaune: "yellow", rouge: "red", vert: "green", violet: "violet", encre: "ink" };
 const TONES = { info: "info", attention: "warn", ok: "ok" };
 const LEVELS = { fort: "high", moyen: "mid", faible: "low" };
 const MOMENTS = { avant: "before", apres: "after", après: "after" };
@@ -87,8 +75,9 @@ const isLabel = (n) => n.type === "paragraph" && n.data && n.data.directiveLabel
 
 /* ------------------------------------------------------------------ compilateur d'un fichier */
 class FileCompiler {
-  constructor(file, shared) {
+  constructor(file, shared, source) {
     this.file = file;
+    this.source = source; // texte Markdown, pour l'empreinte de chaque fiche
     this.shared = shared; // { citeOrder, seenRefs, seenTerms, search, page, tab, errors }
     this.stack = []; // contextes englobants
   }
@@ -108,6 +97,20 @@ class FileCompiler {
       return fn();
     } finally {
       this.stack.pop();
+    }
+  }
+
+  /** Contenu d'une fiche à identifiant : la recherche y mène, et son empreinte sert aux adaptations. */
+  anchored(n, id, fn) {
+    if (!id) return fn();
+    if (this.shared.hashes.has(id)) this.fail(n, `identifiant en double : ${id}`);
+    this.shared.hashes.set(id, empreinte(this.source.slice(n.position.start.offset, n.position.end.offset)));
+    const outer = this.anchor;
+    this.anchor = id;
+    try {
+      return fn();
+    } finally {
+      this.anchor = outer;
     }
   }
 
@@ -169,7 +172,7 @@ class FileCompiler {
           this.fail(n, `élément non pris en charge dans le texte : ${n.type}`);
       }
     }
-    return merge(out);
+    return lierAppels(merge(out));
   }
 
   link(n) {
@@ -234,7 +237,7 @@ class FileCompiler {
   search(node) {
     if (this.inside(SEARCH_SKIP) || this.stack.includes("quiz")) return;
     const t = plain(node.c).replace(/[ \t\r\n]+/g, " ").trim();
-    if (t.length >= 12) this.shared.search.push(t);
+    if (t.length >= 12) this.shared.search.push(this.anchor ? { text: t, ancre: this.anchor } : { text: t });
   }
 
   block(n) {
@@ -248,6 +251,7 @@ class FileCompiler {
         }
         const tag = `h${n.depth}`;
         const node = { t: tag, c: this.with(tag, () => this.inline(n.children)) };
+        this.titre = plain(node.c);
         this.search(node);
         return node;
       }
@@ -293,6 +297,8 @@ class FileCompiler {
     const labels = head.children.map((cell) => plain(this.with("table", () => this.inline(cell.children))).trim());
     return this.with("table", () => ({
       k: "TableWrap",
+      // Le nom du tableau : le dernier intertitre, ou le titre de la section.
+      ...(this.titre ? { p: { nom: this.titre } } : {}),
       c: [
         {
           t: "table",
@@ -404,13 +410,18 @@ class FileCompiler {
         const sub = attr(n, "sous-titre");
         if (sub) p.sub = typo(sub);
         if (n.attributes && "ouvert" in n.attributes) p.open = true;
-        this.search({ c: p.title.$ });
-        // Le titre d'une section repliable est un vrai titre : h2, puis h3 pour une section dans une section.
-        this.accDepth = (this.accDepth || 0) + 1;
-        p.level = Math.min(this.accDepth + 1, 4);
-        const c = this.blocks(body);
-        this.accDepth--;
-        return { k: "Accordion", p, c };
+        return this.anchored(n, id, () => {
+          this.search({ c: p.title.$ });
+          // Le titre d'une section repliable est un vrai titre : h2, puis h3 pour une section dans une section.
+          this.accDepth = (this.accDepth || 0) + 1;
+          p.level = Math.min(this.accDepth + 1, 4);
+          const dehors = this.titre;
+          this.titre = plain(p.title.$);
+          const c = this.blocks(body);
+          this.titre = dehors;
+          this.accDepth--;
+          return { k: "Accordion", p, c };
+        });
       }
       case "idee-recue": {
         const claim = this.labelNodes(n, label, "Myth");
@@ -474,8 +485,6 @@ class FileCompiler {
       }
       case "cas": {
         const p = { title: { $: this.labelNodes(n, label, "CaseCard") || [] } };
-        const jeton = attr(n, "jeton");
-        if (jeton) p.token = this.token(n, jeton);
         if (n.attributes && "fictif" in n.attributes) p.fictif = true;
         return this.with("CaseCard", () => ({ k: "CaseCard", p, c: this.blocks(body) }));
       }
@@ -583,20 +592,14 @@ class FileCompiler {
     const p = {
       group,
       tags: attr(x, "filtres") || "",
-      token: this.token(x, attr(x, "jeton") || "rond encre"),
       name: { $: this.labelNodes(x, label, "ToolCard") || [] }
     };
     const need = attr(x, "besoin");
     if (need) p.need = typo(need);
-    return this.with("ToolCard", () => ({ k: "ToolCard", p, c: [{ t: "dl", c: this.dl(x, body.find((y) => y.type === "list")) }] }));
-  }
-
-  token(n, value) {
-    const [shape, color] = value.trim().split(/\s+/);
-    const s = TOKEN_SHAPES[shape] || (Object.values(TOKEN_SHAPES).includes(shape) ? shape : null);
-    const c = TOKEN_COLORS[color] || (Object.values(TOKEN_COLORS).includes(color) ? color : null);
-    if (!s || !c) this.fail(n, `jeton inconnu « ${value} » : forme (rond, carré, triangle, losange, étoile) puis couleur (bleu, jaune, rouge, vert, violet)`);
-    return `${s || "circle"} ${c || "ink"}`;
+    const id = attr(x, "id");
+    if (id) p.id = id;
+    else this.fail(x, ":::outil demande un identifiant : :::outil[Nom]{#ch4-nom …}");
+    return this.anchored(x, id, () => this.with("ToolCard", () => ({ k: "ToolCard", p, c: [{ t: "dl", c: this.dl(x, body.find((y) => y.type === "list")) }] })));
   }
 
   leaf(n) {
@@ -617,9 +620,13 @@ class FileCompiler {
         return { k: "Activity", p: { id } };
       case "cas-interactif":
         this.shared.scenarios.push({ id: need(), where: this.where(n) });
-        return { k: "ScenarioBlock", p: { id } };
-      case "outil-interactif":
-        return { k: "Widget", p: { name: need() } };
+        this.shared.ancres.push(`cas-${id}`);
+        return { t: "div", a: { id: `cas-${id}` }, c: [{ k: "ScenarioBlock", p: { id } }] };
+      case "outil-interactif": {
+        const name = need();
+        this.shared.ancres.push(`outil-${name}`);
+        return { t: "div", a: { id: `outil-${name}` }, c: [{ k: "Widget", p: { name } }] };
+      }
       case "auto-evaluation": {
         const m = MOMENTS[attr(n, "moment") || ""];
         if (!m) this.fail(n, "::auto-evaluation demande moment=avant ou moment=apres");
@@ -687,6 +694,78 @@ function merge(nodes) {
   return out;
 }
 
+/** Retire et renvoie le dernier mot d'une suite (ou son dernier élément, s'il est court). */
+function detacherMot(out) {
+  const last = out[out.length - 1];
+  if (typeof last === "string") {
+    const m = /[^ \n]+[ \n]*$/.exec(last);
+    if (!m) return null;
+    if (m.index) out[out.length - 1] = last.slice(0, m.index);
+    else out.pop();
+    return m[0];
+  }
+  if (last?.t === "b" || last?.t === "i") {
+    const c = [...last.c];
+    const mot = detacherMot(c);
+    if (mot == null) return null;
+    out[out.length - 1] = { ...last, c };
+    if (!c.length) out.pop();
+    return { ...last, c: [mot] };
+  }
+  return last && plain([last]).length <= 24 ? out.pop() : null;
+}
+
+/** Un appel de référence ne passe jamais seul à la ligne : lié au mot qui précède et à la ponctuation qui suit. */
+function lierAppels(nodes) {
+  if (!nodes.some((n) => n.k === "Cite")) return nodes;
+  const rest = [...nodes];
+  const out = [];
+  while (rest.length) {
+    const n = rest.shift();
+    if (n.k !== "Cite") {
+      out.push(n);
+      continue;
+    }
+    const group = [n];
+    while (rest[0]?.k === "Cite") group.push(rest.shift());
+    const suite = typeof rest[0] === "string" ? /^[.,;:!?…»)\u202F\u00A0]+/.exec(rest[0])?.[0] : undefined;
+    if (suite) {
+      group.push(suite);
+      rest[0] = rest[0].slice(suite.length);
+      if (!rest[0]) rest.shift();
+    }
+    const mot = detacherMot(out);
+    if (mot != null) group.unshift(mot);
+    out.push({ t: "span", a: { "data-colle": "" }, c: group });
+  }
+  return out;
+}
+
+/* ------------------------------------------------------------------ redites */
+const MOTS_VIDES = new Set("les des une aux ses son leur leurs que qui pour par sur dans avec sans est sont pas plus tout toute tous toutes cette ces".split(" "));
+/* « Cinq époques » redit « 5 époques ». */
+const NOMBRES = Object.fromEntries("un deux trois quatre cinq six sept huit neuf dix onze douze treize quatorze".split(" ").map((m, i) => [m, String(i + 1)]));
+/** Mots porteurs de sens d'un texte, sans accents, majuscules ni pluriel ; les nombres en chiffres. */
+const mots = (t) =>
+  (t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().match(/\p{L}+|\d+/gu) ?? [])
+    .filter((m) => (m.length > 2 || /\d/.test(m)) && !MOTS_VIDES.has(m))
+    .map((m) => NOMBRES[m] ?? m.replace(/(?<=\p{L}{3})[sx]$/u, ""));
+
+/**
+ * Le titre long et le sous-titre d'une fiche ne restent que s'ils disent autre chose. Un titre long le répète aussi
+ * s'il reprend des mots du titre et n'en ajoute pas plus qu'il n'en reprend, 2 au plus : il part.
+ */
+export function sansRedite(fiche) {
+  const titre = new Set(mots(fiche.titre));
+  const dit = new Set(mots(`${fiche.titre} ${fiche.resume}`));
+  const neufs = (t) => mots(t).filter((m) => !dit.has(m)).length;
+  const long = plain(fiche.titreLong);
+  const repris = new Set(mots(long).filter((m) => titre.has(m))).size;
+  if (neufs(long) > Math.min(2, repris)) for (const m of mots(long)) dit.add(m);
+  else fiche.titreLong = [];
+  if (fiche.sousTitre && !neufs(fiche.sousTitre)) delete fiche.sousTitre;
+}
+
 /* ------------------------------------------------------------------ lecture des fichiers */
 export function readFront(src) {
   const m = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/.exec(src);
@@ -726,13 +805,89 @@ function newShared(page) {
     figures: [],
     animations: [],
     links: [],
+    ancres: [], // cas et outils interactifs, où un lien peut mener
     takeaways: [],
+    hashes: new Map(),
     search: [],
     errors: []
   };
 }
 
 const rel = (root, f) => path.relative(root, f).split(path.sep).join("/");
+
+function readJson(file, where, errors) {
+  try {
+    return JSON.parse(readFileSync(file, "utf8"));
+  } catch (e) {
+    errors.push(`${where} : ${e.code === "ENOENT" ? "fichier manquant" : "JSON illisible : " + e.message}`);
+    return null;
+  }
+}
+
+/** Range le cours : l'essentiel, les fiches (accordéons et outils), et le reste dans l'ordre. */
+function splitCourse(nodes, where, errors) {
+  let essentiel = null;
+  const fiches = new Map();
+  const runs = [[]]; // suites de nœuds hors accordéon et hors essentiel
+  for (const n of nodes) {
+    if (n.k === "Essentiel") essentiel = n.c;
+    else if (n.k === "Accordion") {
+      if (!n.p.id) errors.push(`${where} : chaque section du cours demande un identifiant : :::accordeon[Titre]{#…}`);
+      else fiches.set(n.p.id, { titreLong: n.p.title.$, ...(n.p.sub ? { sousTitre: n.p.sub } : {}), corps: n.c, adaptations: [] });
+      runs.push([]);
+    } else runs[runs.length - 1].push(n);
+  }
+  if (!essentiel) errors.push(`${where} : bloc :::essentiel manquant`);
+  // La suite qui porte les fiches outils forme la fiche « @outils » ; son intertitre en devient le titre long.
+  const tools = runs.findIndex((r) => r.some((n) => n.k === "ToolGrid"));
+  if (tools >= 0) {
+    const [first, ...rest] = runs[tools];
+    const titled = first.t === "h2";
+    fiches.set(OUTILS, { titreLong: titled ? first.c : [], corps: titled ? rest : runs[tools], adaptations: [] });
+    runs[tools] = [];
+  }
+  return { essentiel: essentiel ?? [], fiches, coursReste: runs.flat() };
+}
+
+/** Ajoute à la fiche (ou à la carte d'outil) son adaptation publiée ; contrôle aussi les brouillons. */
+function compileAdaptation({ root, file, pays }, ficheId, chapter, collect, search) {
+  const where = rel(root, file);
+  const shared = newShared(chapter.id);
+  const { front, body } = readAdaptation(file, readFront, where, shared.errors);
+  const published = front.etat === "publiee";
+  if (published) shared.citeOrder = chapter.citeOrder;
+  const corps = new FileCompiler(where, shared, body).blocks(parseMarkdown(body).children);
+  collect(shared);
+  if (!published) return;
+  const adaptation = {
+    pays,
+    langue: front.langue,
+    auteur: typo(front.auteur || ""),
+    ...(front.relecteur ? { relecteur: typo(front.relecteur) } : {}),
+    date: front.date,
+    etat: front.etat,
+    aRevoir: front.empreinte !== chapter.hashes.get(ficheId),
+    corps
+  };
+  chapter.adaptees.add(ficheId);
+  const fiche = chapter.fiches.get(ficheId);
+  if (fiche) fiche.adaptations.push(adaptation);
+  else {
+    const card = findNode([...chapter.fiches.values()].flatMap((f) => f.corps), (n) => n.p?.id === ficheId);
+    if (card) (card.p.adaptations ??= []).push(adaptation);
+  }
+  for (const e of shared.search) search.push({ page: chapter.id, tab: "cours", ancre: ficheId, text: e.text });
+}
+
+function findNode(nodes, test) {
+  for (const n of nodes) {
+    if (typeof n === "string") continue;
+    if (test(n)) return n;
+    const found = n.c && findNode(n.c, test);
+    if (found) return found;
+  }
+  return null;
+}
 
 /**
  * Compile tout le dossier de contenu.
@@ -745,6 +900,11 @@ export function compileContent(root) {
   const errors = [];
   const usage = { refs: new Set(), terms: [], quizzes: [], activities: [], scenarios: [], figures: [], animations: [], links: [] };
   const files = [];
+  const adaptations = listAdaptations(root);
+  const hashes = new Map(); // empreinte de chaque fiche
+  const ficheChapters = new Map(); // chapitre de chaque fiche
+  const adaptees = new Set(); // fiches qui ont une adaptation publiée
+  const ancres = new Map(); // ancres de chaque chapitre
 
   const collect = (s) => {
     errors.push(...s.errors);
@@ -774,15 +934,38 @@ export function compileContent(root) {
       }
       const { front, body } = readFront(src);
       if (tab === "sources" && front["references-complementaires"]) extraRefs = [].concat(front["references-complementaires"]);
-      const fc = new FileCompiler(rel(root, file), shared);
+      const fc = new FileCompiler(rel(root, file), shared, body);
       shared.tab = tab;
       const before = shared.search.length;
       tabs[tab] = fc.blocks(parseMarkdown(body).children);
-      for (const text of shared.search.splice(before)) search.push({ page: id, tab, text });
+      for (const entry of shared.search.splice(before)) search.push({ page: id, tab, ...entry });
     }
     extraRefs.forEach((r) => shared.refsUsed.add(r));
     collect(shared);
-    chapters[id] = { id, citeOrder: shared.citeOrder, extraRefs, takeaways: shared.takeaways, tabs };
+
+    const planFile = path.join(chapDir, d, "plan.json");
+    files.push(planFile);
+    const where = rel(root, planFile);
+    const { essentiel, fiches, coursReste } = splitCourse(tabs.cours, rel(root, path.join(chapDir, d, TAB_FILES.cours)), errors);
+    delete tabs.cours;
+    ancres.set(id, new Set(["avant", "cours", "outils", "exercer", "verifier", "sources", ...shared.ancres, ...shared.hashes.keys()]));
+    const chapter = { id, citeOrder: shared.citeOrder, fiches, hashes: shared.hashes, adaptees };
+    for (const [ficheId, hash] of shared.hashes) {
+      hashes.set(ficheId, hash);
+      ficheChapters.set(ficheId, id);
+      for (const a of adaptations.get(ficheId) ?? []) {
+        files.push(a.file);
+        compileAdaptation({ root, ...a }, ficheId, chapter, collect, search);
+      }
+    }
+    const plan = buildPlan(readJson(planFile, where, errors), fiches, typo, where, errors);
+    for (const fiche of plan.groupes.flatMap((g) => g.fiches)) if (fiche.titre) sansRedite(fiche);
+    search.push({ page: id, tab: "cours", text: `${plan.question} ${plan.cle}` });
+    for (const f of plan.groupes.flatMap((g) => g.fiches)) if (f.titre) search.push({ page: id, tab: "cours", ancre: f.id, text: `${f.titre}. ${f.resume}` });
+    chapters[id] = { id, citeOrder: shared.citeOrder, extraRefs, takeaways: shared.takeaways, tabs, plan, essentiel, coursReste };
+  }
+  for (const [ficheId, list] of adaptations) {
+    if (!hashes.has(ficheId)) for (const a of list) errors.push(`${rel(root, a.file)} : aucune fiche « ${ficheId} » dans le cours`);
   }
 
   const pageDir = path.join(root, "pages");
@@ -792,13 +975,28 @@ export function compileContent(root) {
     files.push(file);
     const { front, body } = readFront(readFileSync(file, "utf8"));
     const shared = newShared(id);
-    const fc = new FileCompiler(rel(root, file), shared);
+    const fc = new FileCompiler(rel(root, file), shared, body);
     const tree = parseMarkdown(body);
     const nodes = fc.pageBody(tree.children, id);
-    for (const text of shared.search) search.push({ page: id, text });
+    for (const entry of shared.search) search.push({ page: id, ...entry });
     collect(shared);
     pages[id] = { id, title: typo(front.titre || id), citeOrder: shared.citeOrder, body: nodes };
   }
 
-  return { content: { chapters, pages, search }, errors, usage, files };
+  const accueilFile = path.join(root, "accueil.json");
+  const outilsFile = path.join(root, "outils.json");
+  files.push(accueilFile, outilsFile);
+  const madagascarFile = path.join(root, "madagascar.json");
+  files.push(madagascarFile);
+  const existe = (vers) => {
+    const [page, ancre] = vers.split("#");
+    return ancre ? Boolean(ancres.get(page)?.has(ancre)) : page === "madagascar" || page in pages || page in chapters;
+  };
+  const accueil = buildAccueil(readJson(accueilFile, "accueil.json", errors), chapters, existe, typo, "accueil.json", errors);
+  const outils = buildOutils(readJson(outilsFile, "outils.json", errors) ?? [], ficheChapters, typo, "outils.json", errors);
+  const madagascar = buildMadagascar(readJson(madagascarFile, "madagascar.json", errors), { outils, ficheChapters, adaptees }, typo, "madagascar.json", errors);
+
+  // La recherche compare des mots tapés au clavier : sans les gluons posés par la typographie.
+  for (const e of search) e.text = e.text.replaceAll("\u2060", "");
+  return { content: { chapters, pages, accueil, outils, madagascar, search }, errors, usage, files, hashes };
 }

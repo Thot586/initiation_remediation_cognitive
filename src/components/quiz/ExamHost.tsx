@@ -1,16 +1,18 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Answer } from "../../types";
 import { useNow } from "../../lib/hooks";
-import { chapterLabel, expectedAnswer, getQuestion, initialOrder, optionOrder, questionLink, quizzes, scoreAnswer, shuffle } from "../../lib/quiz";
+import { chapterLabel, getQuestion, initialOrder, optionOrder, quizzes, scoreAnswer, shuffle } from "../../lib/quiz";
 import { addMissedCard, firstScore, recordExam, useAppState } from "../../lib/store";
-import { cx, dateShort, pct, pctLabel } from "../../lib/text";
+import { cx, dateShort, pct, pctLabel, plural } from "../../lib/text";
 import { BeforeAfter, ThresholdBars } from "../charts/Charts";
 import { Accordion, Callout } from "../content/blocks";
 import { Button, ButtonLink, ButtonRow } from "../ui/Button";
 import { useCopy } from "../ui/Copy";
 import { Icon } from "../ui/Icon";
 import { Modal } from "../ui/Modal";
-import { Rich } from "../ui/Rich";
+import { Choix } from "./Choix";
+import { Correction } from "./Feedback";
+import { Meter } from "./Meter";
 import { QuestionView } from "./QuestionView";
 import { routeHref } from "../../lib/router";
 
@@ -32,7 +34,7 @@ interface ExamOutcome {
   per: [string, number][];
 }
 
-/** Évaluation finale notée sur 100 : 40 questions, barème, navigation libre, minuteur facultatif. */
+/** Évaluation finale notée sur 100 : barème, navigation libre, minuteur facultatif. */
 export function ExamHost() {
   const best = useAppState((s) => s.exam.best);
   const [timed, setTimed] = useState(false);
@@ -92,11 +94,9 @@ export function ExamHost() {
           Meilleur score à ce jour : <b>{pct(best)} / 100</b>.
         </p>
       )}
-      <label className="switch">
-        <input type="checkbox" checked={timed} onChange={() => setTimed(!timed)} />
-        <span className="switch__track" aria-hidden="true" />
+      <Choix type="checkbox"  checked={timed} onChange={() => setTimed(!timed)}>
         Activer un minuteur de 60 minutes
-      </label>
+      </Choix>
       <ButtonRow>
         <Button icon="play" onClick={() => start(timed)}>
           Commencer l’évaluation
@@ -110,7 +110,9 @@ function ExamRunner({ run, setRun, onFinish }: { run: ExamRun; setRun: (r: ExamR
   const [confirm, setConfirm] = useState(false);
   const now = useNow(run.timed);
   const left = run.timed ? LIMIT - (now - run.start) : null;
+  const box = useRef<HTMLDivElement>(null);
   const card = useRef<HTMLDivElement>(null);
+  const jump = useRef<HTMLDetailsElement>(null);
   const q = getQuestion(run.ids[run.cur])!;
   const answered = Object.values(run.answers).filter((a) => a != null).length;
   const missing = run.ids.length - answered;
@@ -118,20 +120,26 @@ function ExamRunner({ run, setRun, onFinish }: { run: ExamRun; setRun: (r: ExamR
   useEffect(() => {
     if (left != null && left <= 0) onFinish(run);
   }, [left, run, onFinish]);
+  useEffect(() => {
+    box.current?.scrollIntoView({ block: "start" });
+    card.current?.focus({ preventScroll: true });
+  }, [run.cur]);
 
   const go = (cur: number) => {
     setRun({ ...run, cur: Math.max(0, Math.min(run.ids.length - 1, cur)) });
-    card.current?.focus();
+    if (jump.current) jump.current.open = false;
   };
   const setAnswer = (a: Answer) => setRun({ ...run, answers: { ...run.answers, [run.cur]: a } });
   const flagged = !!run.flags[run.cur];
   const minutes = left != null ? Math.max(0, Math.floor(left / 60000)) : 0;
   const seconds = left != null ? Math.max(0, Math.floor((left % 60000) / 1000)) : 0;
 
+  const last = run.cur === run.ids.length - 1;
+
   return (
-    <div className="exam">
-      <header className="exam__bar">
-        <span className="exam__progress">
+    <div className="exam" ref={box}>
+      <div className="exam__bar">
+        <span>
           {answered} / {run.ids.length} réponses
         </span>
         {left != null && (
@@ -140,53 +148,58 @@ function ExamRunner({ run, setRun, onFinish }: { run: ExamRun; setRun: (r: ExamR
             {minutes} min {String(seconds).padStart(2, "0")} s
           </span>
         )}
-      </header>
-      <nav className="exam__nav" aria-label="Aller à une question">
-        {run.ids.map((id, i) => (
-          <button
-            key={id}
-            type="button"
-            className="exam__cell"
-            data-answered={run.answers[i] != null ? "true" : "false"}
-            data-flag={run.flags[i] ? "true" : "false"}
-            aria-current={i === run.cur ? "step" : undefined}
-            aria-label={`Question ${i + 1}${run.answers[i] != null ? ", répondue" : ""}${run.flags[i] ? ", marquée" : ""}`}
-            onClick={() => go(i)}
-          >
-            {i + 1}
-          </button>
-        ))}
-      </nav>
-      <div className="qcard" ref={card} tabIndex={-1}>
+        <Meter value={answered / run.ids.length} />
+      </div>
+      <details className="exam__jump" ref={jump}>
+        <summary className="lx-touche lx-touche--petite">
+          Aller à une question
+        </summary>
+        <nav className="exam__nav lx-plateau" aria-label="Aller à une question">
+          {run.ids.map((id, i) => (
+            <button
+              key={id}
+              type="button"
+              className="exam__cell lx-onglet"
+              data-answered={run.answers[i] != null ? "true" : "false"}
+              data-flag={run.flags[i] ? "true" : "false"}
+              aria-current={i === run.cur ? "step" : undefined}
+              aria-label={`Question ${i + 1}${run.answers[i] != null ? ", répondue" : ""}${run.flags[i] ? ", marquée" : ""}`}
+              onClick={() => go(i)}
+            >
+              {i + 1}
+            </button>
+          ))}
+        </nav>
+        <p className="small">Fond foncé : question répondue. Point sur le numéro : question marquée.</p>
+      </details>
+      <div className="qcard" ref={card} tabIndex={-1} role="group" aria-label={`Question ${run.cur + 1} sur ${run.ids.length}`}>
         <p className="qmeta">
           <span>
             Question {run.cur + 1} sur {run.ids.length}
           </span>
-          <span>
-            {q.pts ?? 1} point{(q.pts ?? 1) > 1 ? "s" : ""}
-          </span>
+          <span>{plural(q.pts ?? 1, "point", "points")}</span>
           <span>{chapterLabel(q.ch)}</span>
         </p>
         <QuestionView key={run.cur} q={q} value={run.answers[run.cur] ?? null} onChange={setAnswer} locked={false} order={run.orders[run.cur]} />
       </div>
       <ButtonRow className="exam__actions">
         <Button variant="ghost" icon="chevronLeft" disabled={run.cur === 0} onClick={() => go(run.cur - 1)}>
-          Précédente
+          Voir la précédente
         </Button>
-        <Button variant="ghost" icon="flag" aria-pressed={flagged} onClick={() => setRun({ ...run, flags: { ...run.flags, [run.cur]: !flagged } })}>
-          {flagged ? "Retirer la marque" : "Marquer pour y revenir"}
-        </Button>
-        <Button variant="ghost" iconAfter="chevronRight" disabled={run.cur === run.ids.length - 1} onClick={() => go(run.cur + 1)}>
-          Suivante
+        <Button iconAfter="chevronRight" disabled={last} onClick={() => go(run.cur + 1)}>
+          Voir la suivante
         </Button>
       </ButtonRow>
       <ButtonRow>
-        <Button icon="check" onClick={() => setConfirm(true)}>
+        <Button variant="ghost" icon="flag" onClick={() => setRun({ ...run, flags: { ...run.flags, [run.cur]: !flagged } })}>
+          {flagged ? "Retirer la marque" : "Marquer pour y revenir"}
+        </Button>
+        <Button variant={last ? "primary" : "ghost"} icon="check" onClick={() => setConfirm(true)}>
           Terminer et voir mon score
         </Button>
       </ButtonRow>
       <Modal open={confirm} onClose={() => setConfirm(false)} title="Terminer l’évaluation ?">
-        <p>{missing ? `${missing} question(s) sans réponse compteront zéro.` : "Toutes les questions ont une réponse."}</p>
+        <p>{missing ? `${plural(missing, "question sans réponse comptera", "questions sans réponse compteront")} zéro.` : "Toutes les questions ont une réponse."}</p>
         {Object.values(run.flags).some(Boolean) && <p className="small">Des questions sont encore marquées pour y revenir.</p>}
         <ButtonRow>
           <Button onClick={() => (setConfirm(false), onFinish(run))}>Oui, terminer</Button>
@@ -205,57 +218,34 @@ function ExamResult({ outcome, onAgain }: { outcome: ExamOutcome; onAgain: () =>
   const posPart = useAppState((s) => s.exam.posPart ?? null);
   const selfAfter = useAppState((s) => s.self.after);
   const ref = useRef<HTMLDivElement>(null);
-  const s100 = Math.round(outcome.score * 100);
+  const s100 = pct(outcome.score);
   const passed = outcome.score >= PASS;
   const toRework = outcome.rows.filter((r) => r.score < 1).length;
   useEffect(() => ref.current?.focus(), []);
   const bars = useMemo(() => outcome.per.map(([k, v]) => ({ key: k, label: k, value: v })), [outcome]);
 
   return (
-    <div className="result result--exam" ref={ref} tabIndex={-1}>
+    <div className="result" ref={ref} tabIndex={-1}>
       <p className="result__score">
         <b>{s100} / 100</b>
         <span className={cx("status", passed ? "status--ok" : "status--low")}>
           <Icon name={passed ? "check" : "alert"} />
-          {passed ? "Module validé (seuil : 70)" : "Seuil de validation : 70"}
+          {passed ? "Module validé (seuil : 70)" : "Module pas encore validé (seuil : 70)"}
         </span>
       </p>
       {!passed && <p>Révisez les chapitres signalés ci-dessous, puis retentez l’évaluation dans quelques jours.</p>}
       {posPre != null && posPart != null && (
         <>
-          <h3>Les dix questions du test de positionnement</h3>
+          <h3>Les {quizzes.pos.items.length} questions du test de positionnement</h3>
           <BeforeAfter before={posPre} after={posPart} beforeLabel="Au départ" afterLabel="Aujourd’hui" />
         </>
       )}
       <h3>Résultats par chapitre</h3>
       <ThresholdBars rows={bars} threshold={PASS} />
-      <Accordion title={`Corrigé détaillé (${toRework} question(s) à revoir)`}>
-        {outcome.rows.map((r, i) => {
-          const q = getQuestion(r.id)!;
-          const link = questionLink(q);
-          return (
-            <div key={r.id} className="review-item">
-              <p className="review-item__q">
-                {i + 1}. <Rich html={q.q} />{" "}
-                <span className="small">
-                  ({Math.round(r.score * r.weight * 10) / 10} / {r.weight})
-                </span>
-              </p>
-              <p>
-                <Rich html={q.explain} />
-              </p>
-              <p className="small">
-                <b>Réponse attendue :</b> <Rich html={expectedAnswer(q)} />
-                {link && (
-                  <>
-                    {" "}
-                    <a href={link}>Revoir</a>
-                  </>
-                )}
-              </p>
-            </div>
-          );
-        })}
+      <Accordion title={`Corrigé détaillé (${plural(toRework, "question à revoir", "questions à revoir")})`}>
+        {outcome.rows.map((r, i) => (
+          <Correction key={r.id} id={r.id} n={i + 1} points={`${Math.round(r.score * r.weight * 10) / 10} / ${r.weight}`} link />
+        ))}
       </Accordion>
       <ButtonRow>
         <Button variant="ghost" icon="refresh" onClick={onAgain}>

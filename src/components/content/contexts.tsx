@@ -12,6 +12,10 @@ const PageContext = createContext<PageInfo>({ id: "", citeOrder: [], extraRefs: 
 export const PageInfoProvider = PageContext.Provider;
 export const usePageInfo = () => useContext(PageContext);
 
+/* ---------------------------------------------------------------- niveau des titres des sections repliables */
+/** Niveau minimal d'un titre de section repliable : 4 dans une fiche, dont le titre est déjà un h3. */
+export const NiveauContext = createContext(2);
+
 /* ---------------------------------------------------------------- filtres (frise, boîte à outils) */
 interface Filters {
   values: Record<string, string>;

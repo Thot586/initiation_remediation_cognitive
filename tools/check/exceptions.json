@@ -1,0 +1,302 @@
+[
+  {
+    "texte": "Quiz d’amorçage",
+    "raison": "Renommé « Quiz de départ », le même nom partout."
+  },
+  {
+    "texte": "Les questions du quiz d’amorçage reviennent, mélangées à de nouvelles questions.",
+    "raison": "Renommé « quiz de départ », le même nom partout."
+  },
+  {
+    "motif": "^Partie (I|II), chapitre \\d+ sur 12$",
+    "raison": "En-tête de l’ancienne page : la nouvelle page affiche « Chapitre N » et le nom court du chapitre."
+  },
+  {
+    "texte": "De l’asile à la cité : repères historiques",
+    "raison": "Titre long du chapitre : la nouvelle page a pour titre la question de plan.json. Le titre long reste dans donnees/chapters.json."
+  },
+  {
+    "texte": "La santé mentale est déclarée grande cause nationale.",
+    "raison": "Phrase mise à jour le 26 décembre 2026 (mises à jour du contenu)."
+  },
+  {
+    "texte": "Faites glisser les éléments, ou utilisez les flèches, pour les remettre dans l’ordre.",
+    "raison": "Consigne de manipulation reformulée dans la nouvelle interface."
+  },
+  {
+    "texte": "Le rétablissement et la posture orientée rétablissement",
+    "raison": "Titre long du chapitre : la nouvelle page a pour titre la question de plan.json. Le titre long reste dans donnees/chapters.json."
+  },
+  {
+    "texte": "Évaluer et co-construire : le parcours et le plan de suivi individualisé",
+    "raison": "Titre long du chapitre : la nouvelle page a pour titre la question de plan.json. Le titre long reste dans donnees/chapters.json."
+  },
+  {
+    "texte": "La boîte à outils de la réhabilitation psychosociale",
+    "raison": "Titre long du chapitre : la nouvelle page a pour titre la question de plan.json. Le titre long reste dans donnees/chapters.json."
+  },
+  {
+    "texte": "En France, dispositif d’emploi accompagné créé en 2016, accessible sur décision de la commission des droits de la MDPH ou sur prescription de France Travail, de Cap emploi ou d’une mission locale ; à articuler avec l’équipe de soins.",
+    "raison": "Phrase mise à jour le 26 décembre 2026 (mises à jour du contenu)."
+  },
+  {
+    "texte": "Dispositifs « Un chez-soi d’abord » pérennisés par décret ; pour d’autres publics, logement accompagné et résidences accueil.",
+    "raison": "Phrase mise à jour le 26 décembre 2026 (mises à jour du contenu)."
+  },
+  {
+    "texte": "MSP formés à l’université depuis 2012 ; plus de 600 GEM en France ; la HAS encourage le recours aux pairs et un cadre national a été annoncé en 2026.",
+    "raison": "Phrase mise à jour le 26 décembre 2026 (mises à jour du contenu)."
+  },
+  {
+    "texte": "Les concepts connexes indispensables",
+    "raison": "Titre long du chapitre : la nouvelle page a pour titre la question de plan.json. Le titre long reste dans donnees/chapters.json."
+  },
+  {
+    "texte": "MDPH : évalue les besoins et ouvre les droits (AAH, RQTH, orientation vers un service, vers un ESAT sur préconisation de France Travail, ou vers un dispositif d’emploi accompagné).",
+    "raison": "Phrase mise à jour le 26 décembre 2026 (mises à jour du contenu)."
+  },
+  {
+    "texte": "La cognition dans les troubles psychiques",
+    "raison": "Titre long du chapitre : la nouvelle page a pour titre la question de plan.json. Le titre long reste dans donnees/chapters.json."
+  },
+  {
+    "texte": "Notez les signes d’appel possibles et un aménagement, puis comparez avec nos propositions.",
+    "raison": "Consigne de manipulation reformulée dans la nouvelle interface."
+  },
+  {
+    "texte": "Diplôme universitaire de remédiation cognitive : programme (cours, e-learning, formation pratique aux programmes, stage).",
+    "raison": "Référence mise à jour le 26 décembre 2026 : programme 2026-2027."
+  },
+  {
+    "texte": "Principes de la remédiation cognitive",
+    "raison": "Titre long du chapitre : la nouvelle page a pour titre la question de plan.json. Le titre long reste dans donnees/chapters.json."
+  },
+  {
+    "texte": "Les programmes de remédiation cognitive et comment choisir",
+    "raison": "Titre long du chapitre : la nouvelle page a pour titre la question de plan.json. Le titre long reste dans donnees/chapters.json."
+  },
+  {
+    "texte": "Ce que disent les preuves : avantages et limites",
+    "raison": "Titre long du chapitre : la nouvelle page a pour titre la question de plan.json. Le titre long reste dans donnees/chapters.json."
+  },
+  {
+    "texte": "Un effet sur les symptômes négatifs.",
+    "raison": "Phrase mise à jour le 26 décembre 2026 (mises à jour du contenu)."
+  },
+  {
+    "texte": "Évaluer pour remédier : bilan neuropsychologique, ERF et ERF-CS",
+    "raison": "Titre long du chapitre : la nouvelle page a pour titre la question de plan.json. Le titre long reste dans donnees/chapters.json."
+  },
+  {
+    "texte": "En pratique : le déroulé d’une remédiation cognitive, avec exemples",
+    "raison": "Titre long du chapitre : la nouvelle page a pour titre la question de plan.json. Le titre long reste dans donnees/chapters.json."
+  },
+  {
+    "texte": "Une frise, de 1793 à aujourd’hui",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "Trois mots proches, trois points de vue différents",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "Patricia Deegan (1988) et William Anthony (1993)",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "besoins, ressources,",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "Le regard de la personne : besoins, ressources, satisfaction",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "ELADEB, AERES et l’échelle de satisfaction du PSI",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "Structure, règles de formulation et exemple complet",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "Et pendant une hospitalisation ?",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "Les pièges les plus fréquents",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "Prendre conscience de ses biais, en groupe",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "Performance, répercussions, vécu",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "Déroulement, domaines et précautions",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "Une structure simple, une version pour la personne",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "Le traitement au service du rétablissement",
+    "raison": "Titre long du chapitre : la nouvelle page a pour titre la question de plan.json. Le titre long reste dans donnees/chapters.json."
+  },
+  {
+    "texte": "Cinq époques, de l’isolement à la décision partagée",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "L’élargissement des objectifs du soin",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "Deux définitions fondatrices",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "Rétablissement clinique et rétablissement personnel",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "Les cinq processus du rétablissement : le modèle CHIME",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "Intérêts : ce que l’on sait",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "Quatre volets, des outils pour chacun",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "Construire le plan de suivi individualisé",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "Six rubriques pour chaque outil, et un repère sur le niveau de preuve",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "Cinq questions à se poser avant de proposer un outil",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "Pouvoir d’agir et autodétermination",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "Deux expertises pour une décision",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "Le médicament, un outil au service du projet",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "Trois charges que l’on peut souvent alléger",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "s’ajoute aux troubles",
+    "raison": "Texte d’un schéma, accordé au pluriel : « s’ajoutent aux troubles »."
+  },
+  {
+    "texte": "Pourquoi une courbe hyperbolique",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "Réduire un antipsychotique : ce que disent les essais",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "Benzodiazépines, hypnotiques et correcteurs",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "Les fonctions neurocognitives au quotidien",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "La métacognition et les biais de raisonnement",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "Fréquence, ampleur et évolution",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "Pourquoi c’est décisif pour la vie quotidienne",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "Les quatre ingrédients essentiels",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "Panorama des programmes",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "Zoom sur RECOS",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "Zoom sur la cognition sociale : Gaïa, RC2S, ToMRemed",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "Trois programmes francophones, trois logiques",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "Zoom sur l’entraînement métacognitif",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "Le dossier du diplôme universitaire est une ressource interne à accès restreint : retirez ce lien si vous diffusez le module hors de l’équipe.",
+    "raison": "Phrase retirée : le lien dont elle parlait n’existe plus."
+  },
+  {
+    "texte": "Vous pouvez vous entraîner à la coter dans l’onglet « S’exercer ».",
+    "raison": "La page n’a plus d’onglets : « dans la partie « S’exercer » », avec un lien vers l’outil."
+  },
+  {
+    "texte": "Autres outils utiles",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "Formuler des objectifs à partir de l’évaluation",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "Trois exemples complets",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "Le déroulé en dix étapes",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "De la demande à l’intégration dans le PSI",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "Environ une heure, en cinq temps",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "Les jeux de société, des alliés",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  },
+  {
+    "texte": "Le compte rendu de fin de programme",
+    "raison": "Titre long ou sous-titre d’une fiche qui répétait son titre ou son résumé : la page ne l’affiche plus (règle sansRedite, markdown/compile.mjs)."
+  }
+]

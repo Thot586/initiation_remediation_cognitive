@@ -42,7 +42,7 @@ Filtrez les fiches selon le besoin de la personne :
 
 :::::outils{groupe=tools}
 ::::famille[Comprendre et reprendre confiance]{sous-titre="S’informer, apprendre avec d’autres, changer le regard sur soi"}
-:::outil[Psychoéducation et éducation thérapeutique]{jeton="rond bleu" filtres="comprendre crise" besoin="Comprendre son trouble et ses traitements, repérer les signes d’alerte"}
+:::outil[Psychoéducation et éducation thérapeutique]{#ch4-psychoeducation filtres="comprendre crise" besoin="Comprendre son trouble et ses traitements, repérer les signes d’alerte"}
 - **Pour quoi faire ?** Comprendre le trouble, les traitements et leurs effets, repérer ses signes précoces de rechute et savoir comment réagir ; participer aux décisions en connaissance de cause.
 - **Pourquoi ça marche** L’information réduit l’incertitude et la peur. Connaître ses signes d’alerte permet d’agir tôt. Comprendre un traitement permet de le discuter plutôt que de le subir. En groupe, on partage aussi l’expérience des autres participants.
 - **Ce que disent les études** :preuve[Preuves modérées]{niveau=moyen} Dans la revue Cochrane (44 essais, 5 142 participants), moins d’arrêts de traitement, moins de rechutes (une rechute évitée pour environ neuf personnes) et moins de réhospitalisations, surtout chez des patients hospitalisés au départ ; qualité des études limitée[@xia2011].
@@ -51,7 +51,7 @@ Filtrez les fiches selon le besoin de la personne :
 - **En pratique** Programmes d’éducation thérapeutique déclarés auprès de l’:sigle[ARS] (la déclaration a remplacé l’autorisation en 2021), souvent une dizaine de séances interactives, idéalement coanimées avec un pair.
 :::
 
-:::outil[Lutte contre l’autostigmatisation]{jeton="carré violet" filtres=espoir besoin="Ne plus se définir par le diagnostic, retrouver confiance en ses projets"}
+:::outil[Lutte contre l’autostigmatisation]{#ch4-autostigmatisation filtres=espoir besoin="Ne plus se définir par le diagnostic, retrouver confiance en ses projets"}
 - **Pour quoi faire ?** Aider la personne à ne pas faire siens les préjugés, à décider à qui et comment parler de son trouble, et à renouer avec ses objectifs.
 - **Pourquoi ça marche** L’autostigmatisation entraîne l’effet « à quoi bon » : on renonce à ses projets[@corrigan2009]. Travailler les croyances, partager entre pairs et préparer le dévoilement redonnent du pouvoir d’agir.
 - **Ce que disent les études** :preuve[Preuves en construction]{niveau=faible} Le programme *Coming Out Proud* (devenu *Honest, Open, Proud*) a réduit le stress lié à la stigmatisation dans un essai pilote, sans effet sur l’autostigmatisation[@rusch2014]. Une méta-analyse de cinq essais confirme l’effet sur ce stress ; l’effet sur l’autostigmatisation reste petit et inconstant[@rusch2021]. Contre la stigmatisation du public, le contact social est l’approche la mieux étayée[@thornicroft2022].
@@ -60,7 +60,7 @@ Filtrez les fiches selon le besoin de la personne :
 - **En pratique** Groupes animés par des pairs, psychoéducation non stigmatisante, travail du récit de soi.
 :::
 
-:::outil[Collèges de rétablissement]{jeton="étoile bleu" filtres="espoir comprendre" besoin="Apprendre ensemble, usagers, proches et professionnels"}
+:::outil[Collèges de rétablissement]{#ch4-colleges filtres="espoir comprendre" besoin="Apprendre ensemble, usagers, proches et professionnels"}
 - **Pour quoi faire ?** Proposer des formations sur le rétablissement et la vie avec un trouble, coconstruites et coanimées par des pairs et des professionnels, ouvertes à tous.
 - **Pourquoi ça marche** On y est étudiant, pas patient : le cadre éducatif change le rapport à soi et aux autres.
 - **Ce que disent les études** :preuve[Preuves en construction]{niveau=faible} Une revue de dix ans de recherche décrit des bénéfices rapportés (satisfaction, objectifs de rétablissement atteints, moindre recours aux soins), mais peu d’études de haut niveau de preuve[@theriault2020]. Une étude néerlandaise contrôlée, non randomisée, n’a pas trouvé de différence sur deux ans[@vanwezel2026].
@@ -71,7 +71,7 @@ Filtrez les fiches selon le besoin de la personne :
 ::::
 
 ::::famille[S’entraîner et se sentir mieux]{sous-titre="Travailler la cognition, les relations, les symptômes et la santé physique"}
-:::outil[Remédiation cognitive]{jeton="rond jaune" filtres="cognition emploi" besoin="Réduire l’impact des troubles de l’attention, de la mémoire, des fonctions exécutives ou de la cognition sociale"}
+:::outil[Remédiation cognitive]{#ch4-remediation filtres="cognition emploi" besoin="Réduire l’impact des troubles de l’attention, de la mémoire, des fonctions exécutives ou de la cognition sociale"}
 - **Pour quoi faire ?** Améliorer le fonctionnement cognitif et surtout son retentissement dans la vie quotidienne : suivre une formation, tenir un poste, s’organiser, comprendre les autres.
 - **Pourquoi ça marche** Exercices répétés et gradués, acquisition de stratégies, transfert préparé vers les situations réelles, avec un thérapeute qui guide la réflexion sur sa propre façon de faire.
 - **Ce que disent les études** :preuve[Preuves solides]{niveau=fort} 130 études, 8 851 participants : effets sur la cognition et le fonctionnement, plus nets quand elle est intégrée à la réhabilitation[@vita2021] ; recommandée par l’:sigle[EPA][@vita2022].
@@ -80,7 +80,7 @@ Filtrez les fiches selon le besoin de la personne :
 - **En pratique** Toute la partie II de ce module lui est consacrée.
 :::
 
-:::outil[Entraînement des compétences sociales]{jeton="triangle rouge" filtres=social besoin="Communiquer, s’affirmer, résoudre des problèmes relationnels"}
+:::outil[Entraînement des compétences sociales]{#ch4-competences-sociales filtres=social besoin="Communiquer, s’affirmer, résoudre des problèmes relationnels"}
 - **Pour quoi faire ?** Développer les habiletés de conversation, d’affirmation de soi, de résolution de problèmes interpersonnels et de gestion des émotions dans la relation.
 - **Pourquoi ça marche** Les principes de l’apprentissage social : observer un modèle, s’entraîner en jeu de rôle, recevoir un retour positif et précis, puis pratiquer dans la vie réelle grâce aux tâches entre les séances.
 - **Ce que disent les études** :preuve[Preuves modérées]{niveau=moyen} 27 essais, 1 437 participants : effet sur les symptômes négatifs (de l’ordre de 0,3 par rapport aux soins habituels) et la psychopathologie générale, effets sur le fonctionnement social dans une partie des comparaisons[@turner2018].
@@ -89,7 +89,7 @@ Filtrez les fiches selon le besoin de la personne :
 - **En pratique** Groupes de six à huit personnes, séances hebdomadaires organisées en modules, mises en situation réelles programmées.
 :::
 
-:::outil[Thérapie cognitive et comportementale des psychoses]{jeton="hexagone bleu" filtres=symptomes besoin="Mieux vivre avec des symptômes persistants et la détresse qui les accompagne"}
+:::outil[Thérapie cognitive et comportementale des psychoses]{#ch4-tcc filtres=symptomes besoin="Mieux vivre avec des symptômes persistants et la détresse qui les accompagne"}
 - **Pour quoi faire ?** Réduire la détresse liée aux voix ou aux idées de persécution, développer des stratégies d’adaptation, travailler l’estime de soi et la prévention des rechutes.
 - **Pourquoi ça marche** On examine ensemble les interprétations, on teste des hypothèses alternatives, on développe des stratégies concrètes, dans une relation collaborative.
 - **Ce que disent les études** :preuve[Preuves modérées]{niveau=moyen} Effets modestes, de l’ordre de 0,4 sur les symptômes ciblés, plus faibles dans les études les plus rigoureuses[@wykes2008].
@@ -98,7 +98,7 @@ Filtrez les fiches selon le besoin de la personne :
 - **En pratique** Séances individuelles ou en groupe ; l’entraînement métacognitif (chapitre 9) en est proche.
 :::
 
-:::outil[Activité physique et santé somatique]{jeton="losange vert" filtres="sante cognition" besoin="Réduire le risque cardiovasculaire, gagner en énergie, et aider la cognition"}
+:::outil[Activité physique et santé somatique]{#ch4-activite-physique filtres="sante cognition" besoin="Réduire le risque cardiovasculaire, gagner en énergie, et aider la cognition"}
 - **Pour quoi faire ?** Prévenir les complications métaboliques, améliorer la forme physique et le bien-être, soutenir la cognition.
 - **Pourquoi ça marche** L’espérance de vie des personnes vivant avec une schizophrénie est réduite d’environ quinze ans, en grande partie pour des causes somatiques[@hjorthoj2017; @dehert2011]. L’exercice aérobie agit sur le métabolisme et sur le cerveau.
 - **Ce que disent les études** :preuve[Preuves modérées]{niveau=moyen} Dix essais contrôlés, 385 personnes : amélioration de la cognition globale (g = 0,33), plus marquée avec un encadrement par des professionnels de l’activité physique[@firth2017] ; l’EPA recommande l’exercice physique pour la cognition[@vita2022].
@@ -109,25 +109,25 @@ Filtrez les fiches selon le besoin de la personne :
 ::::
 
 ::::famille[Vivre dans la cité]{sous-titre="Emploi, logement, suivi là où la personne habite"}
-:::outil[Emploi accompagné :sigle[(IPS)]{k=IPS}]{jeton="carré vert" filtres=emploi besoin="Obtenir et garder un emploi en milieu ordinaire, ou reprendre des études"}
+:::outil[Emploi accompagné :sigle[(IPS)]{k=IPS}]{#ch4-emploi-accompagne filtres=emploi besoin="Obtenir et garder un emploi en milieu ordinaire, ou reprendre des études"}
 - **Pour quoi faire ?** Accéder rapidement à un emploi en milieu ordinaire choisi par la personne, et s’y maintenir.
 - **Pourquoi ça marche** « Placer puis former » : on apprend un travail en le faisant, avec un soutien continu, plutôt qu’en s’entraînant longuement dans des situations protégées qui transfèrent mal. Les principes : pas de critère d’exclusion autre que le souhait de travailler, emploi ordinaire, recherche rapide, préférences de la personne, conseil sur les prestations sociales, soutien sans limite de durée, travail avec les employeurs, intégration avec l’équipe de soins.
 - **Ce que disent les études** :preuve[Preuves solides]{niveau=fort} 17 essais dans de nombreux pays : environ 2,4 fois plus de chances d’obtenir un emploi ordinaire qu’avec les services de réinsertion classiques[@modini2016]. Dans la méta-analyse en réseau Cochrane, l’emploi accompagné, seul ou renforcé par une autre intervention, arrive en tête ; qualité des preuves faible à modérée[@suijkerbuijk2017].
 - **Avantages** Revenu, rôle social, estime de soi ; résultats robustes d’un contexte à l’autre.
 - **Limites** Fidélité au modèle variable ; emplois parfois courts ou à temps partiel ; crainte de perdre ses allocations ; les troubles cognitifs réduisent les chances de maintien : dans un essai de petite taille, associer la remédiation cognitive a amélioré les résultats[@mcgurk2005].
-- **En pratique** En France, dispositif d’emploi accompagné créé en 2016, accessible sur décision de la commission des droits de la :sigle[MDPH] ou sur prescription de France Travail, de Cap emploi ou d’une mission locale ; à articuler avec l’équipe de soins.
+- **En pratique** En France, dispositif d’emploi accompagné créé en 2016, ouvert dès 16 ans aux personnes reconnues travailleurs handicapés ou bénéficiaires de l’obligation d’emploi, sur décision de la commission des droits de la :sigle[MDPH] ou sur prescription de France Travail, de Cap emploi ou d’une mission locale[@arrete2025ea] ; à articuler avec l’équipe de soins.
 :::
 
-:::outil[Logement d’abord (« Un chez-soi d’abord »)]{jeton="losange bleu" filtres=logement besoin="Accéder à un logement ordinaire sans condition préalable"}
+:::outil[Logement d’abord (« Un chez-soi d’abord »)]{#ch4-logement-dabord filtres=logement besoin="Accéder à un logement ordinaire sans condition préalable"}
 - **Pour quoi faire ?** Permettre à des personnes sans abri vivant avec un trouble psychique sévère d’accéder directement à un logement ordinaire, avec un accompagnement intensif.
 - **Pourquoi ça marche** Un logement stable est la base de tout le reste. On ne l’exige pas comme récompense d’un traitement ou d’une abstinence : la personne choisit, l’équipe pluridisciplinaire va vers elle et applique la réduction des risques.
 - **Ce que disent les études** :preuve[Preuves solides]{niveau=fort} À New York, accès plus rapide et plus stable au logement, sans aggravation des symptômes ni des consommations[@tsemberis2004]. En France (703 personnes, quatre villes) : meilleure stabilité dans le logement, moins de journées d’hospitalisation, meilleure qualité de vie sur certaines dimensions (bien-être psychologique, autonomie), sans surcoût global ; pas de différence sur les symptômes ni sur les consommations[@tinland2020].
 - **Avantages** Rompt le cercle rue, urgences, hôpital ; restaure la dignité et la citoyenneté.
 - **Limites** Dépend des logements disponibles ; risque d’isolement ; demande des équipes intensives.
-- **En pratique** Dispositifs « Un chez-soi d’abord » pérennisés par décret[@ucsda2016] ; pour d’autres publics, logement accompagné et résidences accueil.
+- **En pratique** Dispositifs « Un chez-soi d’abord » pérennisés par décret[@ucsda2016], avec des sites pour les jeunes de 18 à 25 ans et des projets en zone rurale[@dihal2026] ; pour d’autres publics, logement accompagné et résidences accueil.
 :::
 
-:::outil[Suivi intensif dans le milieu de vie]{jeton="hexagone violet" filtres="crise logement" besoin="Garder le lien quand venir au CMP est difficile et que les hospitalisations se répètent"}
+:::outil[Suivi intensif dans le milieu de vie]{#ch4-suivi-intensif filtres="crise logement" besoin="Garder le lien quand venir au CMP est difficile et que les hospitalisations se répètent"}
 - **Pour quoi faire ?** Maintenir des soins et un accompagnement pour des personnes qui décrochent des consultations, avec des hospitalisations fréquentes.
 - **Pourquoi ça marche** L’équipe va vers la personne, chez elle ; chaque intervenant suit peu de personnes, avec une grande disponibilité, et s’occupe de tous les aspects de la vie[@stein1980].
 - **Ce que disent les études** :preuve[Preuves modérées]{niveau=moyen} Revue Cochrane (40 essais, 7 524 participants) : un peu moins de jours d’hospitalisation et un meilleur maintien dans les soins qu’avec un suivi standard ; bénéfice plus net quand le recours à l’hôpital est élevé au départ et le modèle respecté ; qualité des preuves faible[@dieterich2017].
@@ -138,7 +138,7 @@ Filtrez les fiches selon le besoin de la personne :
 ::::
 
 ::::famille[S’entourer et prévoir]{sous-titre="Les proches, les pairs, et ce qui est décidé avant une crise"}
-:::outil[Interventions auprès des proches]{jeton="rond vert" filtres="famille crise" besoin="Aider les proches à comprendre, communiquer et prendre soin d’eux"}
+:::outil[Interventions auprès des proches]{#ch4-proches filtres="famille crise" besoin="Aider les proches à comprendre, communiquer et prendre soin d’eux"}
 - **Pour quoi faire ?** Informer les proches, améliorer la communication familiale, préparer les situations de crise et prévenir l’épuisement des aidants.
 - **Pourquoi ça marche** Un climat familial apaisé, moins chargé de critiques et d’inquiétude, est associé à moins de rechutes. Des proches informés deviennent des alliés du rétablissement et se sentent moins seuls.
 - **Ce que disent les études** :preuve[Preuves solides]{niveau=fort} Revue Cochrane (53 essais) : moins de rechutes (une évitée pour environ sept familles accompagnées), moins d’hospitalisations, meilleure adhésion au traitement ; qualité des preuves souvent faible[@pharoah2010].
@@ -147,16 +147,16 @@ Filtrez les fiches selon le besoin de la personne :
 - **En pratique** BREF : trois séances d’environ une heure avec une famille, la dernière en présence d’un bénévole de l’:sigle[Unafam]{k=UNAFAM}, puis un appel à trois mois[@brefARS; @rey2022]. Profamille : groupes de proches sur deux ans. Associations de familles.
 :::
 
-:::outil[Pair-aidance]{jeton="étoile jaune" filtres="espoir social" besoin="Un soutien fondé sur l’expérience vécue du trouble et du rétablissement"}
+:::outil[Pair-aidance]{#ch4-pair-aidance filtres="espoir social" besoin="Un soutien fondé sur l’expérience vécue du trouble et du rétablissement"}
 - **Pour quoi faire ?** Apporter espoir, soutien et conseils pratiques à partir d’un savoir expérientiel ; faire le lien entre usagers et équipes.
 - **Pourquoi ça marche** Le pair est un modèle de rôle : « si lui a pu, moi aussi ». La relation est plus horizontale, ce qui facilite la parole. Sa présence fait évoluer le regard des équipes.
 - **Ce que disent les études** :preuve[Preuves modérées]{niveau=moyen} Effets modestes sur le rétablissement personnel, l’espoir et le pouvoir d’agir, sans effet démontré sur les symptômes ni sur le recours aux soins[@white2020; @lloydevans2014].
 - **Avantages** Nourrit l’espoir et le lien ; transforme la culture des services.
 - **Limites** Place et statut parfois flous ; risque d’épuisement ; besoin de formation, de supervision et d’équipes préparées.
-- **En pratique** :sigle[MSP] formés à l’université depuis 2012[@msp] ; plus de 600 :sigle[GEM] en France[@cnsagem] ; la HAS encourage le recours aux pairs[@hasprecarite] et un cadre national a été annoncé en 2026[@annonces2026].
+- **En pratique** :sigle[MSP] formés à l’université depuis 2012[@msp] ; près de 700 :sigle[GEM] en 2023 (691), dont un peu plus de la moitié pour le handicap psychique[@cnsagem] ; la HAS encourage le recours aux pairs[@hasprecarite] et un cadre national a été annoncé en 2026[@annonces2026].
 :::
 
-:::outil[Mesures d’anticipation : plans de crise et directives anticipées]{jeton="triangle violet" filtres=crise besoin="Préparer à froid ce qui devra se passer en cas de crise"}
+:::outil[Mesures d’anticipation : plans de crise et directives anticipées]{#ch4-anticipation filtres=crise besoin="Préparer à froid ce qui devra se passer en cas de crise"}
 - **Pour quoi faire ?** Consigner avec la personne ses signes d’alerte, ce qui l’aide et ce qui ne l’aide pas, les personnes à prévenir et ses préférences de soins en cas de crise.
 - **Pourquoi ça marche** Les choix sont faits quand la personne peut les exprimer ; ils guident ensuite les équipes. La démarche renforce l’alliance et le sentiment de contrôle.
 - **Ce que disent les études** :preuve[Preuves solides]{niveau=fort} Plans de crise conjoints : 13 % d’hospitalisations sans consentement contre 27 % dans un premier essai[@henderson2004], résultat non retrouvé dans un essai plus large qui note une meilleure relation thérapeutique et des difficultés de mise en œuvre[@thornicroft2013]. Deux méta-analyses : environ un quart d’hospitalisations sans consentement en moins avec des directives anticipées ou des plans de crise[@dejong2016; @molyneaux2019]. En France, des directives rédigées avec des pairs : 27 % contre 40 % d’hospitalisations sans consentement, et plus de pouvoir d’agir[@tinland2022].
@@ -165,7 +165,7 @@ Filtrez les fiches selon le besoin de la personne :
 - **En pratique** L’outil « mon GPS » du Psycom[@gpsNotice; @gpsGuide] ; travaux de la HAS en cours[@hasanticip].
 :::
 
-:::outil[Plans d’autogestion : WRAP et IMR]{jeton="carré jaune" filtres="crise comprendre espoir" besoin="Devenir acteur de la gestion de sa santé au quotidien"}
+:::outil[Plans d’autogestion : WRAP et IMR]{#ch4-autogestion filtres="crise comprendre espoir" besoin="Devenir acteur de la gestion de sa santé au quotidien"}
 - **Pour quoi faire ?** Identifier ses outils de bien-être, ses déclencheurs, ses signes d’alerte et son plan d’action ; se fixer des objectifs personnels.
 - **Pourquoi ça marche** Des savoir-faire concrets et un sentiment d’efficacité personnelle accru ; souvent animé ou coanimé par des pairs.
 - **Ce que disent les études** :preuve[Preuves modérées]{niveau=moyen} :sigle[WRAP] animé par des pairs (519 adultes, huit séances, comparé à une liste d’attente) : moins de symptômes, plus d’espoir, et une qualité de vie améliorée sur une de ses dimensions[@cook2012]. Programme :sigle[IMR] : sa description initiale ne rapporte que des données pilotes (24 personnes)[@mueser2006]. Méta-analyse de l’autogestion : effets petits à moyens sur les symptômes, le fonctionnement et la qualité de vie[@lean2019].

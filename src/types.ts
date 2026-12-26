@@ -1,15 +1,9 @@
 /* Types partagés : contenu pédagogique, questions, état de progression. */
 
-export type Shape = "circle" | "triangle" | "square" | "diamond" | "hexagon" | "star";
-export type TokenColor = "blue" | "yellow" | "red" | "green" | "violet" | "ink";
-export type TokenState = "done" | "half" | "empty";
-
 export interface Chapter {
   id: string;
   n: number;
   part: 1 | 2;
-  shape: Shape;
-  color: TokenColor;
   time: string;
   short: string;
   title: string;
@@ -50,6 +44,8 @@ interface QuestionBase {
   stem?: string;
   q: string;
   explain: string;
+  /** Fiche du cours qui explique la notion (« ch3-psi ») */
+  fiche: string;
   ref?: string[];
   /** Barème dans l'évaluation finale (1 par défaut) */
   pts?: number;
@@ -76,7 +72,7 @@ export interface QuizBank {
   items: string[];
   mode: "pre" | "post";
   ch?: string;
-  /** Quiz d'amorçage associé, pour calculer le gain */
+  /** Quiz de départ associé, pour calculer le gain */
   pre?: string;
   intro: string;
   next?: string;
@@ -97,6 +93,7 @@ export interface ErfcsItem { dom: number; theme: string; said: string; ref: [num
 export interface ErfcsCase { items: ErfcsItem[]; comment: string }
 
 export interface Program {
+  id: string;
   name: string;
   line: string;
   tags: Record<"cible" | "format" | "support" | "public", string[]>;
@@ -107,6 +104,8 @@ export interface Program {
 export interface SearchEntry {
   page: string;
   tab?: TabKey;
+  /** Identifiant de la fiche qui contient le texte */
+  ancre?: string;
   title: string;
   text: string;
 }
@@ -115,7 +114,6 @@ export interface SearchEntry {
 export interface QuizRecord { done: boolean; last: number; best: number; first: number; n: number; at: number }
 export interface CardState { box: number; due: number; fromQ?: string }
 export interface ExamRecord { history: { at: number; score: number }[]; best?: number; last?: number; posPart?: number | null }
-export type Theme = "auto" | "light" | "dark";
 export interface AppState {
   v: 2;
   quizzes: Record<string, QuizRecord>;
@@ -124,7 +122,6 @@ export interface AppState {
   self: { before?: Record<string, number>; after?: Record<string, number> };
   notes: Record<string, string>;
   exam: ExamRecord;
-  theme: Theme;
   scale: number;
   /** Dernière page de cours visitée, pour reprendre */
   resume?: string;

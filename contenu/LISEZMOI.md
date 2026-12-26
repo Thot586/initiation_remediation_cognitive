@@ -1,25 +1,134 @@
-# Modifier le contenu du module
+# Modifier le contenu du cours
 
-Tout le texte du module est ici, en Markdown : du texte brut avec quelques signes de mise en forme. Un simple éditeur de texte suffit pour le relire ou le corriger. Le site est reconstruit avec `npm run build`. Pendant le travail, `npm run dev` affiche les changements à chaque enregistrement.
+Tout le texte du cours est dans ce dossier. Un éditeur de texte suffit pour le corriger. Après une modification, lancez `npm run check` : il vérifie tout et donne chaque erreur avec le fichier concerné.
 
 ```
 contenu/
+  accueil.json          la page d’accueil : titre, sujets, ordre des chapitres
+  madagascar.json       les textes de la page Madagascar
+  outils.json           les outils d’évaluation et de soin, et leurs droits (page Madagascar)
   chapitres/
-    01-de-l-asile-a-la-cite/
-      1-avant.md      objectifs et quiz d’amorçage
-      2-cours.md      l’essentiel, puis les sections repliables
-      3-exercer.md    activités, cas, réflexions
-      4-verifier.md   quiz de fin et fiche « À retenir »
-      5-sources.md    références du chapitre
+    08-principes-de-la-rc/
+      plan.json         la question du chapitre, la phrase clé, les 4 points, le titre et le résumé des fiches
+      1-avant.md        objectifs et quiz de départ
+      2-cours.md        l’essentiel en phrases complètes, puis le texte de chaque fiche
+      3-exercer.md      activités, cas, réflexions
+      4-verifier.md     quiz de fin et « À retenir »
+      5-sources.md      références du chapitre
     …
-  pages/              accueil, positionnement, bilan, évaluation finale, révisions, progrès, glossaire, bibliographie, pédagogie
+  donnees/              questions, références, sigles, cartes de révision, cas, programmes
+  adaptations/          les versions adaptées des fiches, par pays
+  pages/                accueil, positionnement, bilan, évaluation finale, révisions, progrès, glossaire, bibliographie, pédagogie
 ```
 
-Le numéro au début du nom de dossier donne le numéro du chapitre. Le reste du nom est libre. Le titre, la durée et la forme du jeton de chaque chapitre sont dans `src/data/chapters.ts`.
+Le numéro au début du dossier d’un chapitre donne son numéro.
 
-`npm run check` vérifie tout le contenu : syntaxe, références, sigles, quiz, schémas, animations et liens. Chaque erreur est donnée avec le fichier et la ligne.
+## Les identifiants
 
-## Le texte
+Chaque fiche, question ou référence a un identifiant, par exemple `ch8-transfert`. Il ne change jamais : le plan, les adaptations et la progression des visiteurs s’en servent. On change le texte, pas l’identifiant.
+
+## Changer une fiche
+
+Le texte d’une fiche est dans `2-cours.md`, dans un bloc qui porte son identifiant :
+
+```
+::::accordeon[Le transfert]{#ch8-transfert sous-titre="…"}
+Texte de la fiche.
+::::
+```
+
+Modifiez le texte entre la première et la dernière ligne. Si la fiche a une adaptation, le site signalera que l’original a changé.
+
+## Les fichiers en `.json`
+
+Ces fichiers rangent chaque texte sous un nom. On change le texte entre guillemets. On garde les noms, les virgules, les crochets et les accolades. `npm run check` signale une erreur.
+
+### `plan.json` : la page d’un chapitre
+
+| Nom | Ce qu’il affiche |
+| --- | --- |
+| `nom` | le nom court du chapitre (accueil, menu, recherche) |
+| `question` | le grand titre de la page |
+| `accroche` | la phrase sous le nom du chapitre, à l’accueil |
+| `piece` | l’image du chapitre : un nom de fichier de `public/pieces/`, sans `.webp` |
+| `cle` | la phrase à retenir, en haut |
+| `points` | les 4 points de l’essentiel : un `terme` et son `texte` |
+| `groupes` | les groupes de fiches, dans l’ordre : un `titre` et ses `fiches` |
+| `id` d’une fiche | son identifiant dans `2-cours.md` |
+| `titre` et `resume` d’une fiche | ce que l’on voit avant « En savoir plus » |
+| `visible: true` | la fiche s’affiche en entier, sans clic (réservé à la sécurité) |
+
+Chaque fiche du cours doit être placée une fois, et une seule, dans un groupe. La fiche `@outils` réunit les familles d’outils du chapitre 4.
+
+Pour une nouvelle fiche : ajoutez son bloc dans `2-cours.md` avec un identifiant neuf, puis placez-la dans `plan.json`.
+
+### `accueil.json` : la page d’accueil
+
+| Nom | Ce qu’il affiche |
+| --- | --- |
+| `titre` | le grand titre |
+| `chapo` | la phrase sous le titre |
+| `sujets` | les 2 parties du cours. Chacune a un `id` (ne pas changer), un `titre`, parfois une phrase `intro`, et des `groupes` |
+| `groupes` d’un sujet | un `titre` et la liste des `chapitres`, dans l’ordre (`ch1` à `ch12`) |
+| `pratique` | la partie « S’exercer » : un `titre` et des `groupes` de `liens` |
+| `nom` et `texte` d’un lien | le nom du lien et la phrase qui l’explique |
+| `vers` d’un lien | la page ouverte (`revisions`), ou un endroit d’un chapitre (`ch2#cas-thomas`) |
+| `duree` d’un lien | la durée, facultative |
+| `madagascar` | l’encadré vers la page Madagascar : un `titre`, un `texte`, et le texte du `lien` |
+
+### `madagascar.json` : la page Madagascar
+
+| Nom | Ce qu’il affiche |
+| --- | --- |
+| `titre`, `chapo` | le grand titre et la phrase sous le titre |
+| `etats` | le nom affiché de chaque état : `a-traduire`, `a-adapter`, `adapte` |
+| `groupes` | les tableaux de la page : un `titre` et des `lignes` |
+| `id` d’une ligne | son identifiant (ne pas changer) |
+| `nom`, `texte` d’une ligne | ce qui est à traduire ou à adapter |
+| `etat` d’une ligne | `a-traduire` ou `a-adapter`. `adapte` s’affiche tout seul quand une version adaptée est publiée |
+| `droits` d’une ligne | une phrase libre, par exemple « À demander » |
+| `fiche` d’une ligne | l’identifiant de la fiche du cours qui en parle |
+| `outils` d’une ligne | les identifiants des outils concernés, pris dans `outils.json` |
+| `exemple` | l’exemple à 2 versions : `titre`, `ligne` (l’`id` d’une ligne), `origine` (`titre`, `texte`), `adaptee` (`titre`, `attente` affiché tant que la version n’existe pas, `lien`), `note` |
+| `tests` | l’encadré sur les tests : `titre`, `texte` |
+| `outils` | la liste des outils : son `titre` (`{n}` est remplacé par le nombre), le `nom` et le `sens` de chaque sorte de `droits`, le nom de chaque `types` |
+
+## Changer une question de quiz
+
+Les questions sont dans `donnees/questions/` : un fichier par chapitre, et `evaluation.json` pour le positionnement, le bilan et l’évaluation finale.
+
+| Type | Ce que l’on écrit |
+| --- | --- |
+| `single` | `options`, et `answer` : le rang de la bonne réponse (le premier vaut 0) |
+| `multi` | `options`, et `answer` : la liste des rangs |
+| `tf` | `answer` : 0 pour vrai, 1 pour faux |
+| `order` | `items`, dans le bon ordre |
+| `match` | `pairs` : la liste des paires |
+
+`explain` est l’explication affichée après la réponse. `ref` cite des références de `donnees/refs.json`.
+
+Les autres fichiers de `donnees/` se modifient de la même façon : on change le texte entre guillemets, on garde les noms des champs et les identifiants.
+
+## Adapter une fiche pour Madagascar
+
+On ne modifie pas le texte d’origine. On ajoute un fichier dans `adaptations/madagascar/`. Le modèle et la marche à suivre sont dans `adaptations/madagascar/LISEZMOI.md`.
+
+## Les outils et leurs droits
+
+`outils.json` ne contient que des informations publiques : jamais de nom de contact, de courriel ni de note interne.
+
+| Ligne | Valeurs |
+| --- | --- |
+| `droits` | `libre`, `a-obtenir`, `accordes`, `non-disponible` |
+| `condition` | une phrase, obligatoire si l’outil est libre |
+| `etatMadagascar` | `a-traduire`, `a-adapter`, `adapte` ou `null` (pas encore examiné) |
+| `fiche` | l’identifiant de l’endroit où le cours parle de l’outil |
+
+Un outil passe à `libre` ou `accordes` seulement avec une preuve écrite.
+
+## Écrire le texte
+
+Phrases courtes, faits concrets, chiffres en chiffres. Pas de tiret cadratin.
 
 | Pour obtenir | On écrit |
 | --- | --- |
@@ -28,15 +137,15 @@ Le numéro au début du nom de dossier donne le numéro du chapitre. Le reste du
 | une liste | `- élément` ou `1. élément` |
 | un retour à la ligne dans un paragraphe | une barre oblique inversée `\` en fin de ligne |
 | un exposant (5ᵉ) | `5:sup[e]` |
-| un lien vers une autre page du module | `[texte](ch3-cours)`, `[texte](revisions)` |
+| un lien vers une autre page du cours | `[texte](ch3-cours)`, `[texte](revisions)` |
 | un lien externe | `[texte](https://…)` |
 | un appel de référence | `[@leamy2011]`, ou `[@leamy2011; @slade2009]` pour plusieurs |
-| un sigle expliqué au survol | `:sigle[PSI]`, ou `:sigle[texte affiché]{k=PSI}` |
+| un sigle expliqué au clic | `:sigle[PSI]`, ou `:sigle[texte affiché]{k=PSI}` |
 | un repère de niveau de preuve | `:preuve[Preuves solides]{niveau=fort}` (fort, moyen, faible) |
 
-Les espaces fines avant `; : ! ?` et dans les guillemets « » sont ajoutées automatiquement, de même que l’apostrophe typographique. Tapez des espaces ordinaires.
+Les espaces avant `; : ! ?` et dans les guillemets « » sont ajoutées toutes seules, ainsi que l’apostrophe typographique. Tapez des espaces ordinaires.
 
-Les identifiants des références sont ceux de `src/data/refs.ts`, ceux des sigles ceux de `src/data/glossary.ts`. Une référence citée est numérotée automatiquement, dans l’ordre de première citation du chapitre.
+Les références sont dans `donnees/refs.json`, les sigles dans `donnees/glossary.json`. Les références citées sont numérotées dans l’ordre de première citation du chapitre.
 
 ## Les tableaux
 
@@ -54,26 +163,25 @@ Un bloc commence par `:::nom` et se termine par `:::`. Le texte entre crochets e
 
 | Bloc | Usage |
 | --- | --- |
-| `:::essentiel` | encadré « L’essentiel » en tête du cours (une liste) |
+| `:::essentiel` | l’essentiel en phrases complètes (une liste) |
 | `:::a-retenir` | fiche « À retenir » (une liste, copiable) |
 | `:::objectifs` | objectifs du chapitre (une liste) |
-| `:::accordeon[Titre]{#id sous-titre="…"}` | section repliable ; ajouter `ouvert` pour l’ouvrir d’emblée |
+| `:::accordeon[Titre]{#id sous-titre="…"}` | dans le cours, une fiche ; dans une page, une section repliable |
 | `:::idee-recue[L’idée reçue]` | idée reçue, puis sa réfutation dans le bloc |
 | `:::encadre[Titre]{ton=attention}` | encadré ; `ton=info` (par défaut), `attention` ou `ok` |
 | `:::definitions` | liste de définitions : chaque puce commence par le terme en gras |
 | `:::etapes` | étapes numérotées : `1. **Titre** : description` |
 | `:::dire-autrement` | formulations : `- « à éviter » → « à dire »` |
-| `:::cas[Mme L., 34 ans]{jeton="carré rouge" fictif}` | vignette clinique |
+| `:::cas[Mme L., 34 ans]{fictif}` | situation clinique |
 | `:::deux-colonnes` | deux colonnes séparées par une ligne `---` |
-| `:::voir-plus[Voir les autres limites]` | suite masquée, dévoilée au clic |
+| `:::voir-plus[Voir les autres limites]` | suite masquée, montrée au clic |
+| `:::voir-plus[Voir en tableau]` | un tableau qui répète un schéma, montré au clic |
 | `:::reflexion{#identifiant titre="À vous"}` | question de réflexion ; après une ligne `---`, la réponse proposée |
 | `:::petit` | paragraphe en petits caractères |
-| `:::note-sources` | note en tête de la page Sources |
+| `:::note-sources` | note en tête des sources |
 | `::::frise{groupe=frise}` | frise : des `:::accordeon[…]{date=1838 filtres=fr}` |
-| `::::outils{groupe=tools}` | fiches outils : des `:::outil[Nom]{jeton="rond bleu" filtres="…" besoin="…"}`, rangées ou non dans des `:::famille[Titre]{sous-titre="…"}` |
-| `:::filtres[Libellé]{groupe=…}` | puces de filtre : `- valeur : Libellé` |
-
-Jetons : une forme (`rond`, `carré`, `triangle`, `losange`, `étoile`, `hexagone`) puis une couleur (`bleu`, `jaune`, `rouge`, `vert`, `violet`).
+| `::::outils{groupe=tools}` | les outils : des `:::outil[Nom]{#ch4-nom filtres="…" besoin="…"}`, rangés ou non dans des `:::famille[Titre]{sous-titre="…"}` |
+| `:::filtres[Libellé]{groupe=…}` | choix de filtre : `- valeur : Libellé` |
 
 ## Les illustrations
 
@@ -83,17 +191,19 @@ Jetons : une forme (`rond`, `carré`, `triangle`, `losange`, `étoile`, `hexagon
 | un schéma sans légende | `::figure{#identifiant}` |
 | une animation, avec sa légende | `:::animation{#identifiant}` puis la légende, puis `:::` |
 
-Les schémas sont dans `src/illustrations/schemas/`, les animations dans `src/illustrations/animations/`. Chaque animation est une suite d’étapes. Le titre et le sous-titre de chaque étape sont écrits en tête de son fichier : on peut les corriger directement. `npm run videos` exporte chaque animation en vidéo MP4 (dossier `public/videos/`), proposée au téléchargement sous le lecteur.
+Les schémas sont dans `src/illustrations/schemas/`, les animations dans `src/illustrations/animations/`. Le titre et le sous-titre de chaque étape d’une animation sont en tête de son fichier.
 
 ## Les éléments interactifs
 
 | Élément | On écrit |
 | --- | --- |
-| un quiz | `::quiz{#ch3-pre}` (les questions sont dans `src/data/questions/`) |
+| un quiz | `::quiz{#ch3-pre}` |
 | une activité | `::activite{#ch3-act-1}` |
-| un cas à embranchements | `::cas-interactif{#identifiant}` (`src/data/scenarios.ts`) |
+| un cas à choix | `::cas-interactif{#identifiant}` (`donnees/scenarios.json`) |
 | un outil interactif | `::outil-interactif{#effect}` (warmup, converter, effect, dice, erfcs, chooser) |
 | l’auto-évaluation | `::auto-evaluation{moment=avant}` ou `moment=apres` |
 | la liste des sources du chapitre | `::sources` |
 
 Dans `5-sources.md`, l’en-tête `references-complementaires: [id1, id2]` ajoute des références non citées dans le texte.
+
+`::sources` affiche les références, puis le titre « Pour aller plus loin ». Ne l’écrivez pas dans `5-sources.md` : les liens ajoutés après `::sources` suivent sous ce titre.

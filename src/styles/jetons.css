@@ -1,0 +1,73 @@
+/* Jetons du cours, les mêmes que ceux de « Décider ensemble ». Les couleurs, les polices, les corps, les rayons, l'ombre et les durées
+   ne s'écrivent qu'ici. Un seul thème, clair. */
+:root {
+  /* Encre et papier */
+  --encre: #141818;
+  --encre-2: #3d4545;
+  --encre-3: #4a4f4f;
+  --papier: #f6f3ec;
+  --feuille: #fffefb;
+  --blanc: #ffffff; /* papier de l'imprimante */
+  --filet: rgba(20, 24, 24, 0.14);
+  --filet-fort: rgba(20, 24, 24, 0.35);
+  --bord-champ: rgba(20, 24, 24, 0.52); /* 3:1 au moins sur la feuille et le papier */
+  --voile: rgba(20, 24, 24, 0.45);
+
+  /* Un sens par teinte. Pétrole : agir, lien, pour. Brique et corail : contre, danger.
+     Laiton : le temps et ce qui relie. Une teinte est toujours doublée d'un mot ou d'un signe. */
+  --petrole: #0f5a5e;
+  --petrole-fonce: #0a4346;
+  --petrole-pale: #e3eeec;
+  --petrole-voile: #f3f8f7;
+  --corail: #e0604c;
+  --brique: #9c3a1e;
+  --brique-pale: #f8e9e3;
+  --brique-voile: #fdf7f4;
+  --laiton: #8a6420; /* texte */
+  --laiton-trait: #c19a4b;
+
+  /* Figures : 5 teintes au plus par dessin, chacune avec son fond pâle. L'ordre compte : pétrole d'abord. */
+  --fig-1: var(--petrole);
+  --fig-1-pale: var(--petrole-pale);
+  --fig-2: var(--laiton);
+  --fig-2-pale: #f6ecd6;
+  --fig-3: var(--brique);
+  --fig-3-pale: var(--brique-pale);
+  --fig-4: #44617f;
+  --fig-4-pale: #e6ecf2;
+  --fig-5: #6b4f73;
+  --fig-5-pale: #efe8f0;
+
+  /* Polices et corps : 40, 28, 22, 19 et 17 px */
+  --police-titre: 'Jost', system-ui, sans-serif;
+  --police-texte: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+  --corps-1: 2.5rem;
+  --corps-2: 1.75rem;
+  --corps-3: 1.375rem;
+  --corps-texte: 1.1875rem;
+  --corps-petit: 1.0625rem;
+  --interligne: 1.5;
+  --interligne-titre: 1.2;
+
+  /* Formes */
+  --rayon: 6px;
+  --rayon-feuille: 10px;
+  --ombre: 0 1px 2px rgba(20, 24, 24, 0.05), 0 10px 30px rgba(20, 24, 24, 0.07);
+  --cible: 2.75rem;
+  --marge-ecran: clamp(0.75rem, 4vw, 2.5rem);
+
+  /* Mouvement */
+  --duree: 120ms;
+  --duree-glisse: 180ms;
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --encre-2: #141818;
+    --encre-3: #141818;
+    --filet: rgba(20, 24, 24, 0.5);
+    --filet-fort: #141818;
+    --bord-champ: #141818;
+    --laiton: #6b4c14;
+  }
+}

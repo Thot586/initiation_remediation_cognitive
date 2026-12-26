@@ -1,0 +1,82 @@
+{
+  "nom": "Les freins et les appuis",
+  "question": "Qu’est-ce qui freine, et qu’est-ce qui aide ?",
+  "accroche": "Stigmatisation, handicap psychique, pouvoir d’agir.",
+  "piece": "miroir",
+  "cle": "Les préjugés ferment des portes. Le pouvoir d’agir et la décision partagée en ouvrent.",
+  "points": [
+    {
+      "terme": "Stigmatisation",
+      "texte": "les préjugés des autres"
+    },
+    {
+      "terme": "« À quoi bon »",
+      "texte": "les préjugés devenus les siens"
+    },
+    {
+      "terme": "Handicap psychique",
+      "texte": "la personne et son environnement"
+    },
+    {
+      "terme": "Pouvoir d’agir",
+      "texte": "choisir, décider ensemble"
+    }
+  ],
+  "groupes": [
+    {
+      "titre": "Les freins",
+      "fiches": [
+        {
+          "id": "ch5-stigma",
+          "titre": "La stigmatisation",
+          "resume": "Stéréotypes, préjugés, discriminations : un frein à tous les soins."
+        },
+        {
+          "id": "ch5-auto",
+          "titre": "L’autostigmatisation",
+          "resume": "Quand on croit soi-même aux préjugés, on renonce à ses projets."
+        },
+        {
+          "id": "ch5-handicap",
+          "titre": "Le handicap psychique",
+          "resume": "Il naît entre la personne et son environnement : on peut agir sur les deux."
+        }
+      ]
+    },
+    {
+      "titre": "Les appuis",
+      "fiches": [
+        {
+          "id": "ch5-autodet",
+          "titre": "Le pouvoir d’agir",
+          "resume": "Une valeur, et un levier de motivation."
+        },
+        {
+          "id": "ch5-ddp",
+          "titre": "La décision partagée",
+          "resume": "2 expertises pour une décision."
+        },
+        {
+          "id": "ch5-autres",
+          "titre": "4 autres repères",
+          "resume": "Savoir de l’expérience, qualité de vie, santé physique, droits."
+        }
+      ]
+    },
+    {
+      "titre": "Le lien avec la cognition",
+      "fiches": [
+        {
+          "id": "ch5-insight",
+          "titre": "L’insight",
+          "resume": "La conscience de ses troubles a plusieurs dimensions. En manquer n’est pas de la mauvaise volonté."
+        },
+        {
+          "id": "ch5-pont",
+          "titre": "Cognition, motivation, fonctionnement",
+          "resume": "Pourquoi la remédiation cognitive est au cœur de la réhabilitation."
+        }
+      ]
+    }
+  ]
+}

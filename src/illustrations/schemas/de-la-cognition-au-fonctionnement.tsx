@@ -1,54 +1,59 @@
-import { Arrow, Box, Label, Svg, boxH } from "../kit";
+import { Card, cardH, Svg, Txt, Wire } from "../kit";
 
 /** Chapitre 5 : un modèle simplifié du lien entre cognition et fonctionnement. */
 export function DeLaCognitionAuFonctionnement() {
   return (
     <Svg
       id="de-la-cognition-au-fonctionnement"
-      w={560}
-      h={318}
+      h={392}
       title="De la cognition au fonctionnement"
-      narrow={{ h: 480, children: <Narrow /> }}
+      narrow={{ h: 560, children: <Narrow /> }}
       desc="La neurocognition (attention, mémoire, vitesse) agit sur le fonctionnement dans la vie réelle, directement et à travers la cognition sociale (comprendre les émotions et les intentions). La motivation et les symptômes négatifs, l’environnement et le soutien modulent ces liens."
     >
-      <Box x={170} y={8} w={220} h={56} tone="plain" dashed title={["Motivation,"]} lines={["symptômes négatifs"]} size={15} />
-      <Box x={6} y={108} w={154} h={78} tone="blue" title={["Neurocognition"]} lines={["attention, mémoire,", "vitesse"]} size={15} r={22} />
-      <Box x={196} y={108} w={164} h={78} tone="red" title={["Cognition", "sociale"]} lines={["émotions, intentions"]} size={15} r={22} />
-      <Box x={396} y={98} w={158} h={98} tone="green" strong title={["Fonctionnement", "dans la vie réelle"]} lines={["travail, logement,", "relations"]} size={15} />
-      <Arrow from={[162, 147]} to={[192, 147]} width={2.6} size={8} />
-      <Arrow from={[362, 147]} to={[392, 147]} width={2.6} size={8} />
+      <Txt x={0} y={32} anchor="start" muted italic lines={["en pointillé :", "ce qui module"]} />
+      <Card x={222} y={0} w={230} variant="tirets" title={["Motivation,"]} text={["symptômes négatifs"]} />
+      <Card x={0} y={110} w={190} h={132} tone="fig4" title={["Neurocognition"]} text={["attention, mémoire,", "vitesse"]} />
+      <Card x={232} y={110} w={190} h={132} tone="fig5" title={["Cognition", "sociale"]} text={["émotions,", "intentions"]} />
+      <Card x={464} y={110} w={216} h={132} tone="fig1" variant="plein" title={["Fonctionnement", "dans la vie réelle"]} text={["travail, logement,", "relations"]} />
+      <Wire pts={[[192, 176], [230, 176]]} />
+      <Wire pts={[[424, 176], [462, 176]]} />
       {/* effet direct, sous la cognition sociale */}
-      <Arrow from={[84, 190]} to={[440, 200]} bend={64} width={2.6} />
-      <Label x={262} y={248} size={13} weight={700} muted>
+      <Wire pts={[[95, 244], [95, 282], [520, 282], [520, 245]]} />
+      <Txt x={322} y={274} bold muted>
         effet direct
-      </Label>
+      </Txt>
       {/* ce qui module */}
-      <Arrow from={[392, 40]} to={[466, 94]} bend={-14} width={2} dashed />
-      <Arrow from={[392, 284]} to={[466, 200]} bend={14} width={2} dashed />
-      <Box x={170} y={258} w={220} h={52} tone="plain" dashed title={["Environnement,"]} lines={["soutien, aménagements"]} size={15} />
-      <Label x={6} y={36} size={12.5} anchor="start" muted italic lines={["en pointillé :", "ce qui module"]} />
+      <Wire pts={[[454, 37], [624, 37], [624, 107]]} dashed />
+      <Wire pts={[[472, 351], [624, 351], [624, 245]]} dashed />
+      <Card x={206} y={314} w={264} variant="tirets" title={["Environnement,"]} text={["soutien, aménagements"]} />
     </Svg>
   );
 }
 
 /** Téléphone : la chaîne se lit de haut en bas ; l'effet direct passe à droite, ce qui module est en bas. */
 function Narrow() {
+  const a = cardH({ title: ["x"], text: ["x", "x"] });
+  const b = cardH({ title: ["x"], text: ["x"] });
+  const c = cardH({ title: ["x", "x"], text: ["x", "x"] });
+  const s = a + 26;
+  const f = s + b + 26;
+  const m = f + c + 40;
   return (
     <>
-      <Box x={0} y={4} w={214} h={boxH(1, 2)} tone="blue" title={["Neurocognition"]} lines={["attention, mémoire,", "vitesse"]} r={22} />
-      <Arrow from={[107, 92]} to={[107, 112]} width={2.6} size={8} />
-      <Box x={0} y={116} w={214} h={boxH(1, 1)} tone="red" title={["Cognition sociale"]} lines={["émotions, intentions"]} r={22} />
-      <Arrow from={[107, 182]} to={[107, 202]} width={2.6} size={8} />
-      <Box x={0} y={206} w={214} h={boxH(2, 2)} tone="green" strong title={["Fonctionnement", "dans la vie réelle"]} lines={["travail, logement,", "relations"]} />
-      <Arrow from={[218, 46]} to={[218, 260]} bend={-64} width={2.6} />
-      <Label x={286} y={146} weight={700} muted lines={["effet", "direct"]} />
-      <Arrow from={[75, 354]} to={[75, 318]} width={2} dashed />
-      <Arrow from={[238, 354]} to={[190, 318]} bend={-10} width={2} dashed />
-      <Box x={0} y={358} w={150} h={boxH(1, 2)} tone="plain" dashed title={["Motivation,"]} lines={["symptômes", "négatifs"]} />
-      <Box x={156} y={358} w={164} h={boxH(1, 2)} tone="plain" dashed title={["Environnement,"]} lines={["soutien,", "aménagements"]} />
-      <Label x={160} y={470} muted italic>
+      <Card x={0} y={0} w={206} tone="fig4" title={["Neurocognition"]} text={["attention, mémoire,", "vitesse"]} />
+      <Card x={0} y={s} w={206} tone="fig5" title={["Cognition sociale"]} text={["émotions, intentions"]} />
+      <Card x={0} y={f} w={206} tone="fig1" variant="plein" title={["Fonctionnement", "dans la vie réelle"]} text={["travail, logement,", "relations"]} />
+      <Wire pts={[[103, a + 2], [103, s - 2]]} />
+      <Wire pts={[[103, s + b + 2], [103, f - 2]]} />
+      <Wire pts={[[208, a / 2], [226, a / 2], [226, f + c / 2], [209, f + c / 2]]} />
+      <Txt x={232} y={s + b / 2 - 6} anchor="start" bold muted lines={["effet", "direct"]} />
+      <Wire pts={[[60, m - 2], [60, f + c + 3]]} dashed />
+      <Wire pts={[[170, m - 2], [170, f + c + 3]]} dashed />
+      <Card x={0} y={m} w={128} h={a} variant="tirets" title={["Motivation,"]} text={["symptômes", "négatifs"]} />
+      <Card x={136} y={m} w={160} h={a} variant="tirets" title={["Environnement,"]} text={["soutien,", "aménagements"]} />
+      <Txt x={148} y={m + a + 28} muted italic>
         en pointillé : ce qui module
-      </Label>
+      </Txt>
     </>
   );
 }

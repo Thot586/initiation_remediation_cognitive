@@ -13,7 +13,7 @@ La décision médicale partagée repose sur deux temps : un échange d’informa
 Quatre temps qui se répètent : on informe, on explore les préférences, on décide ensemble, on suit, puis on réajuste.
 :::
 
-:::cas[Mme L., 34 ans]{jeton="carré rouge" fictif}
+:::cas[Mme L., 34 ans]{fictif}
 Mme L., que l’on a rencontrée au chapitre 3, veut retravailler auprès de personnes âgées. Elle prend un antipsychotique, un correcteur anticholinergique prescrit lors de son hospitalisation il y a trois ans, et une benzodiazépine le soir. Elle dit : « Le matin, je suis dans le brouillard. Est-ce que je pourrais prendre moins de médicaments ? » Ce chapitre suit la réponse de l’équipe.
 :::
 
@@ -42,7 +42,7 @@ Quel que soit son métier, chacun contribue :
 Trois charges médicamenteuses qui s’ajoutent aux troubles cognitifs liés à la maladie, et ce que l’on peut proposer pour chacune.
 :::
 
-**La charge anticholinergique.** Beaucoup de médicaments bloquent l’acétylcholine, un messager essentiel à l’attention et à la mémoire : les correcteurs (trihexyphénidyle, tropatépine, bipéridène), certains antipsychotiques, certains antidépresseurs, l’hydroxyzine. Leurs effets s’additionnent. Chez 1 120 personnes vivant avec une schizophrénie ou un trouble schizo-affectif, une charge élevée était associée à de moins bonnes performances dans tous les domaines cognitifs testés (étude transversale)[@joshi2021]. Elle est aussi liée à des progrès moindres en entraînement cognitif : dans un petit essai (55 personnes), l’activité anticholinergique mesurée dans le sang expliquait à elle seule 20 % des différences de gain[@vinogradov2009]. Les recommandations européennes conseillent donc de la réduire[@vita2022]. :preuve[Preuves modérées]{niveau=moyen}
+**La charge anticholinergique.** Beaucoup de médicaments bloquent l’acétylcholine, un messager essentiel à l’attention et à la mémoire : les correcteurs (trihexyphénidyle, tropatépine, bipéridène), certains antipsychotiques, certains antidépresseurs, l’hydroxyzine. Leurs effets s’additionnent. Chez 1 120 personnes vivant avec une schizophrénie ou un trouble schizo-affectif, une charge élevée était associée à de moins bonnes performances dans tous les domaines cognitifs testés (étude transversale)[@joshi2021]. Une méta-analyse de 2025 le confirme : plus la charge est forte, plus la cognition globale est faible (25 études, 4 620 personnes)[@mancini2025]. Elle est aussi liée à des progrès moindres en entraînement cognitif : dans un petit essai (55 personnes), l’activité anticholinergique mesurée dans le sang expliquait à elle seule 20 % des différences de gain[@vinogradov2009]. Les recommandations européennes conseillent donc de la réduire[@vita2022]. :preuve[Preuves modérées]{niveau=moyen}
 
 **Les benzodiazépines et hypnotiques.** Ils sédatent, ralentissent et gênent la mémoire. Dans une petite étude sans tirage au sort (30 personnes traitées par un antipsychotique), réduire les benzodiazépines prises en journée a été suivi, quatre semaines plus tard, d’une amélioration de la mémoire verbale et de la mémoire de travail[@kitajima2012]. Dans une grande cohorte finlandaise, leur usage était associé à une mortalité plus élevée, surtout par suicide : c’est une association, pas une preuve de causalité, mais elle invite à la prudence[@tiihonen2012]. :preuve[Preuves faibles]{niveau=faible}
 
@@ -73,7 +73,7 @@ D’après la méthode proposée par Horowitz et ses collègues.
 :::
 
 :::encadre[Ce qui est solide, ce qui reste à démontrer]{ton=attention}
-Le principe pharmacologique est bien établi : l’occupation des récepteurs suit une courbe hyperbolique. Que ce schéma réduise réellement le risque de rechute reste à démontrer par des essais : les auteurs eux-mêmes le présentent comme une proposition à tester[@horowitz2021]. Les recommandations britanniques appliquent déjà le même principe aux benzodiazépines, aux hypnotiques et aux antidépresseurs : des réductions proportionnelles à la dose en cours, de plus en plus petites[@nice2022]. Elles ne traitent pas des antipsychotiques.
+Le principe pharmacologique est bien établi : l’occupation des récepteurs suit une courbe hyperbolique. Que ce schéma réduise réellement le risque de rechute reste à démontrer par des essais : les auteurs eux-mêmes le présentent comme une proposition à tester[@horowitz2021]. Un essai français le teste (DREAMSPHEN, 288 personnes prévues, 12 centres, suivi de 24 mois). Ses résultats ne sont pas connus[@berna2026]. Les recommandations britanniques appliquent déjà le même principe aux benzodiazépines, aux hypnotiques et aux antidépresseurs : des réductions proportionnelles à la dose en cours, de plus en plus petites[@nice2022]. Elles ne traitent pas des antipsychotiques.
 :::
 
 En pratique, les petites doses demandent des moyens adaptés : comprimés sécables, formes buvables quand elles existent, préparations par la pharmacie. Le pharmacien est un allié précieux[@horowitz2021].
@@ -83,6 +83,7 @@ En pratique, les petites doses demandent des moyens adaptés : comprimés sécab
 :::definitions
 - **Premier épisode, suivi à 7 ans** : Après six mois de rémission, une stratégie de réduction ou d’arrêt a d’abord doublé les rechutes, puis le taux de rétablissement à 7 ans était de 40 % contre 18 % avec un traitement maintenu[@wunderink2013].
 - **Premier épisode, 347 personnes sur 4 ans (HAMLETT)** : Le critère principal, le fonctionnement évalué par la personne elle-même (WHODAS 2.0), n’a pas différé. La première année, la réduction a augmenté les rechutes et abaissé la qualité de vie ; aux années 3 et 4, le fonctionnement évalué par les chercheurs, critère secondaire, était meilleur. Les doses étaient pourtant comparables entre les groupes à partir d’un an ; trois suicides sont survenus dans le groupe réduction contre un dans le groupe maintien[@sommer2026].
+- **Premier épisode, arrêt du traitement, 12 essais** : Chez 1 133 adultes (psychose sans trouble de l’humeur), à 12 mois, 53 % de rechutes après arrêt contre 21 % avec un traitement maintenu[@kishi2026].
 - **Psychoses récurrentes, 253 personnes sur 2 ans (RADAR)** : Une réduction progressive et accompagnée n’a pas amélioré le fonctionnement social ; les rechutes sévères (avec hospitalisation) ont touché 25 % des personnes contre 13 % avec le traitement maintenu[@moncrieff2023].
 - **Schizophrénie multi-épisodes, 22 études** : Par rapport à la dose standard, le risque de rechute augmente de 44 % avec une dose basse (entre la moitié et la totalité du minimum recommandé) et de 72 % avec une dose très basse (moins de la moitié de ce minimum)[@hojlund2021].
 :::
@@ -100,7 +101,7 @@ L’arrêt brutal est la façon la plus susceptible de provoquer rechute et symp
 ::::accordeon[Benzodiazépines, hypnotiques et correcteurs]{#ch6-bzd sous-titre="Deux réductions souvent plus simples, qui comptent pour la cognition"}
 ### Benzodiazépines et hypnotiques
 
-La :sigle[HAS] recommande de proposer une stratégie d’arrêt à toute personne qui en prend chaque jour depuis plus de 30 jours[@hasBzd2015]. Ses repères :
+La :sigle[HAS] recommande de proposer une stratégie d’arrêt à toute personne qui en prend chaque jour depuis plus de 30 jours[@hasBzd2015]. Dans l’anxiété, la :sigle[HAS] rappelle en 2024 que la durée totale ne devrait pas dépasser 8 à 12 semaines, arrêt compris[@hasBzd2024]. Ses repères :
 
 :::etapes
 1. **Préparer** : Évaluer l’attachement au médicament (questionnaire :sigle[ECAB]), expliquer le déroulement, rassurer.
@@ -113,7 +114,7 @@ Des outils gratuits accompagnent la démarche : questionnaire ECAB, calendrier d
 
 ### Correcteurs anticholinergiques
 
-Prescrits pour corriger ou prévenir les effets moteurs des antipsychotiques, ils sont souvent poursuivis des années sans réévaluation, alors que leur bénéfice à long terme est discutable[@desmarais2012]. Dans deux petites études ouvertes (34 et 20 personnes), une réduction progressive (sur quatre semaines dans l’une) a permis l’arrêt chez la plupart des personnes, sans retour notable des effets moteurs, et les performances cognitives se sont améliorées, notamment l’attention et la vitesse ; dans l’une, la qualité de vie aussi[@ogino2011; @desmarais2014]. Les effets moteurs peuvent toutefois revenir chez certaines personnes : on les surveille[@desmarais2012]. :preuve[Preuves faibles]{niveau=faible}
+Prescrits pour corriger ou prévenir les effets moteurs des antipsychotiques, ils sont souvent poursuivis des années sans réévaluation, alors que leur bénéfice à long terme est discutable[@desmarais2012]. Dans deux petites études ouvertes (34 et 20 personnes), une réduction progressive (sur quatre semaines dans l’une) a permis l’arrêt chez la plupart des personnes, sans retour notable des effets moteurs, et les performances cognitives se sont améliorées, notamment l’attention et la vitesse ; dans l’une, la qualité de vie aussi[@ogino2011; @desmarais2014]. Une méta-analyse de 9 études d’arrêt (186 personnes) retrouve des progrès de mémoire verbale, de mémoire de travail et des fonctions exécutives. Des essais avec tirage au sort manquent[@mancini2025]. Les effets moteurs peuvent toutefois revenir chez certaines personnes : on les surveille[@desmarais2012]. :preuve[Preuves faibles]{niveau=faible}
 
 :::encadre[Un médicament à la fois]{ton=info}
 Réduire un seul médicament à la fois permet de savoir ce qui produit quoi. Chez Mme L., l’équipe propose de commencer par le correcteur, puis la benzodiazépine du soir ; la question de l’antipsychotique sera rediscutée plus tard, si elle le souhaite.
@@ -133,7 +134,7 @@ Un plan de réduction tient sur une page et se construit avec la personne :
 
 Distinguer sevrage et rechute guide la conduite, mais ce n’est pas toujours facile. Les symptômes physiques de sevrage commencent en général dans les jours qui suivent une baisse et s’atténuent en quelques semaines ; des mouvements anormaux peuvent apparaître plus tard et durer ; une rechute peut survenir dès les premières semaines, et les rechutes se regroupent dans les mois qui suivent[@horowitz2021]. Un signe psychique qui apparaît ou persiste se signale au psychiatre.
 
-:::cas[Mme L., trois mois plus tard]{jeton="carré rouge" fictif}
+:::cas[Mme L., trois mois plus tard]{fictif}
 Le correcteur a été arrêté en six semaines, sans retour des raideurs. La benzodiazépine du soir est réduite d’un quart toutes les trois semaines, avec un agenda du sommeil. Mme L. dit se sentir « plus réveillée ». Le bilan cognitif est programmé : la remédiation cognitive commencera sur une base plus juste.
 :::
 ::::

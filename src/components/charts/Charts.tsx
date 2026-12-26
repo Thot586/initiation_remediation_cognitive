@@ -2,11 +2,13 @@ import { useId, useState, type CSSProperties, type ReactNode } from "react";
 import { cx, pct } from "../../lib/text";
 import { Icon } from "../ui/Icon";
 
-/* Graphiques simples, en SVG, à une seule échelle (0 à 100 %).
-   Couleurs « avant » et « après » validées pour la vision des couleurs (clair et sombre). */
+/* Graphiques simples, en HTML, à une seule échelle. « Avant » en laiton, « après » en pétrole (styles/media.css) ;
+   chaque couleur est doublée d'un mot : légende, nom de ligne, tableau des données. */
 
 const NN = " ";
 const label = (v: number) => `${pct(v)}${NN}%`;
+/* Largeur d'une barre : vide à 0 %, et un score très bas reste visible. */
+const barre = (v: number) => (pct(v) ? `${Math.max(1.5, pct(v))}%` : "0");
 
 function Legend({ items }: { items: { name: string; cls: string }[] }) {
   return (
@@ -49,7 +51,7 @@ export function BeforeAfter({ before, after, beforeLabel = "Avant le cours", aft
         <div key={r.name} className="ba__row">
           <span className="ba__name">{r.name}</span>
           <span className="ba__track">
-            <span className={`ba__bar ${r.cls}`} style={{ width: `${Math.max(1.5, pct(r.v))}%` }} />
+            <span className={`ba__bar ${r.cls}`} style={{ width: barre(r.v) }} />
           </span>
           <b className="ba__val">{label(r.v)}</b>
         </div>
@@ -70,7 +72,7 @@ export interface DumbbellRow {
 export function Dumbbell({ rows, beforeName, afterName, min = 0, max = 1, unit = "%" }: { rows: DumbbellRow[]; beforeName: string; afterName: string; min?: number; max?: number; unit?: "%" | "" }) {
   const pos = (v: number) => `${2.5 + ((v - min) / (max - min)) * 95}%`;
   const ticks = unit === "%" ? [0, 0.5, 1] : Array.from({ length: max - min + 1 }, (_, k) => min + k);
-  const fmt = (v: number | null) => (v == null ? "n. d." : unit === "%" ? label(v) : String(v));
+  const fmt = (v: number | null) => (v == null ? "pas encore fait" : unit === "%" ? label(v) : String(v));
   return (
     <figure className="chart chart--db">
       <Legend items={[{ name: beforeName, cls: "is-before" }, { name: afterName, cls: "is-after" }]} />
@@ -148,7 +150,7 @@ export function ThresholdBars({ rows, threshold }: { rows: { key: string; label:
           <div key={r.key} className="tb__row">
             <span className="tb__label">{r.label}</span>
             <span className="tb__track" style={{ ["--th" as string]: `${pct(threshold)}%` }}>
-              <span className="tb__bar" style={{ width: `${Math.max(1.5, pct(r.value))}%` }} />
+              <span className="tb__bar" style={{ width: barre(r.value) }} />
             </span>
             <span className={`tb__val ${ok ? "is-ok" : "is-low"}`}>
               <Icon name={ok ? "check" : "alert"} label={ok ? "Au-dessus du seuil" : "En dessous du seuil"} />

@@ -1,15 +1,22 @@
 #!/usr/bin/env python3
-"""Captures d'écran avec une progression réaliste préchargée (pour la revue visuelle).
-usage : python3 tools/scenes.py <sortie> largeur:fragment[:dark][:full][:quiz][:exam][:flash][:open] ...
+"""Captures d'écran des pages construites, avec une progression réaliste préchargée (pour la revue visuelle).
+usage : python3 tools/scenes.py <sortie> largeur:page[#ancre][:full][:open][:quiz][:exam][:flash] ...
+ex. : python3 tools/scenes.py /tmp/vues 390:ch3#ch3-parcours:open 1280:final:exam
+Lit dist/ (ou RC_DIST) : lancer `npm run build` avant.
 """
 import json
+import os
 import pathlib
 import sys
 import time
 
 from playwright.sync_api import sync_playwright
 
-DIST = (pathlib.Path(__file__).resolve().parent.parent / "dist" / "index.html").as_uri()
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+DIST = (ROOT / os.environ.get("RC_DIST", "dist")).resolve()
+sys.path.insert(0, str(ROOT / "tools" / "videos"))
+from export import CHROME  # noqa: E402
+
 now = int(time.time() * 1000)
 DAY = 86_400_000
 
@@ -32,38 +39,35 @@ STATE = {
     "self": {"before": {str(i): 2 + (i % 2) for i in range(7)}, "after": {str(i): 4 for i in range(5)}},
     "notes": {},
     "exam": {"history": [{"at": now - 2 * DAY, "score": 0.62}], "best": 0.62, "last": 0.62, "posPart": 0.7},
-    "theme": "auto",
     "scale": 1,
-    "resume": "#ch4-cours",
 }
 
 out = pathlib.Path(sys.argv[1])
 out.mkdir(parents=True, exist_ok=True)
 errors = []
 with sync_playwright() as p:
-    b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
+    b = p.chromium.launch(executable_path=CHROME, args=["--no-sandbox"])
     for spec in sys.argv[2:]:
         parts = spec.split(":")
-        width, frag, acts = int(parts[0]), parts[1], parts[2:]
+        width, target, acts = int(parts[0]), parts[1], parts[2:]
+        name, _, anchor = target.partition("#")
         height = 1300 if width >= 2000 else 900 if width >= 700 else 820
         ctx = b.new_context(viewport={"width": width, "height": height}, reduced_motion="reduce")
         ctx.add_init_script(f"localStorage.setItem('rc-initiation-v2', {json.dumps(json.dumps(STATE))})")
         page = ctx.new_page()
         page.on("pageerror", lambda e, s=spec: errors.append(f"[{s}] {e}"))
         page.on("console", lambda m, s=spec: errors.append(f"[{s}] {m.text}") if m.type == "error" else None)
-        page.goto(DIST + "#" + frag)
+        page.goto((DIST / f"{name}.html").as_uri() + (f"#{anchor}" if anchor else ""))
         page.wait_for_timeout(400)
-        if "dark" in acts:
-            page.evaluate("document.documentElement.dataset.theme='dark'")
         if "open" in acts:
-            page.get_by_role("button", name="Tout déplier").click()
+            page.evaluate("document.querySelectorAll('details').forEach((d) => (d.open = true))")
         if "quiz" in acts:
             page.locator(".quiz").first.scroll_into_view_if_needed()
-            page.locator(".quiz").first.get_by_role("button", name="Commencer").or_(page.get_by_role("button", name="Refaire le quiz")).first.click()
+            page.get_by_role("button", name="Commencer le quiz").or_(page.get_by_role("button", name="Refaire le quiz")).first.click()
             card = page.locator(".qcard").first
             if card.locator(".opt").count():
                 card.locator(".opt").nth(1).click()
-            page.locator(".conf .chip").first.click()
+            page.locator(".conf button").first.click()
             page.get_by_role("button", name="Valider ma réponse").click()
             page.wait_for_timeout(300)
             page.locator(".quiz").first.scroll_into_view_if_needed()
@@ -79,11 +83,9 @@ with sync_playwright() as p:
             page.get_by_role("button", name="Commencer la révision").click()
             page.locator(".flash__card").click()
             page.wait_for_timeout(700)
-        if "scroll" in acts:
-            page.evaluate("window.scrollBy(0, 700)")
         page.wait_for_timeout(250)
-        name = f"{width}_{frag}{'_' + '-'.join(acts) if acts else ''}.png"
-        page.screenshot(path=str(out / name), full_page=("full" in acts))
+        shot = "_".join(x for x in (str(width), name, anchor, "-".join(acts)) if x)
+        page.screenshot(path=str(out / f"{shot}.png"), full_page=("full" in acts))
         ctx.close()
     b.close()
 print("\n".join(errors) if errors else "Aucune erreur.")
