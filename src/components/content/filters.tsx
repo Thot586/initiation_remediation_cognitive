@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useId, type ReactNode } from "react";
 import type { Shape } from "../../types";
 import { Token } from "../ui/Token";
 import { useFilterMatch, useFilters } from "./contexts";
@@ -40,6 +40,19 @@ export function ToolGrid({ children }: { children: ReactNode }) {
   return <div className="toolgrid">{children}</div>;
 }
 
+/** Famille de fiches outils : elle disparaît quand le filtre n'en garde aucune. */
+export function ToolFamily({ group, tags, title, sub, children }: { group: string; tags: string; title: ReactNode; sub?: ReactNode; children: ReactNode }) {
+  const visible = useFilterMatch(group, tags);
+  const id = useId();
+  return (
+    <section className="toolfam" aria-labelledby={id} hidden={!visible}>
+      <h3 id={id}>{title}</h3>
+      {sub && <p className="toolfam__sub">{sub}</p>}
+      <div className="toolgrid">{children}</div>
+    </section>
+  );
+}
+
 /** Fiche outil repliable : pour quoi faire, pourquoi ça marche, limites… */
 export function ToolCard({
   group,
@@ -47,6 +60,7 @@ export function ToolCard({
   token,
   name,
   need,
+  level,
   children
 }: {
   group: string;
@@ -54,15 +68,17 @@ export function ToolCard({
   token: string;
   name: ReactNode;
   need?: ReactNode;
+  level?: 3 | 4;
   children: ReactNode;
 }) {
   const visible = useFilterMatch(group, tags);
   const [shape, color] = token.split(" ");
+  const Name = level ? (`h${level}` as const) : "span";
   return (
     <details className="tool" hidden={!visible}>
       <summary>
         <Token shape={shape as Shape} color={color} />
-        <span className="tool__name">{name}</span>
+        <Name className="tool__name">{name}</Name>
         {need && <span className="tool__need">{need}</span>}
       </summary>
       <div className="tool__body">{children}</div>

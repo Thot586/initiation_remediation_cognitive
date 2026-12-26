@@ -70,7 +70,7 @@ Un bloc commence par `:::nom` et se termine par `:::`. Le texte entre crochets e
 | `:::petit` | paragraphe en petits caractères |
 | `:::note-sources` | note en tête de la page Sources |
 | `::::frise{groupe=frise}` | frise : des `:::accordeon[…]{date=1838 filtres=fr}` |
-| `::::outils{groupe=tools}` | fiches outils : des `:::outil[Nom]{jeton="rond bleu" filtres="…" besoin="…"}` |
+| `::::outils{groupe=tools}` | fiches outils : des `:::outil[Nom]{jeton="rond bleu" filtres="…" besoin="…"}`, rangées ou non dans des `:::famille[Titre]{sous-titre="…"}` |
 | `:::filtres[Libellé]{groupe=…}` | puces de filtre : `- valeur : Libellé` |
 
 Jetons : une forme (`rond`, `carré`, `triangle`, `losange`, `étoile`, `hexagone`) puis une couleur (`bleu`, `jaune`, `rouge`, `vert`, `violet`).

@@ -104,13 +104,13 @@ Les symptômes négatifs et l’autostigmatisation (« à quoi bon ») freinent 
 
 ::::accordeon[Le cadre : qui, comment, combien]{#ch8-cadre sous-titre="Individuel ou groupe, papier ou écran, rythme et durée"}
 :::deux-colonnes
-#### Individuel
+### Individuel
 
 Programme ajusté au profil et aux objectifs, rythme personnalisé ; plus coûteux en temps de thérapeute.
 
 ---
 
-#### Groupe
+### Groupe
 
 Émulation, partage de stratégies, situations sociales réelles ; moins individualisé. En cognition sociale, le format de groupe est associé à de meilleurs effets sur le fonctionnement, le format individuel à de meilleurs effets sur la reconnaissance des émotions[@nijman2020].
 :::

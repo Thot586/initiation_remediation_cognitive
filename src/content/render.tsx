@@ -35,6 +35,7 @@ import {
   Timeline,
   TimelineItem,
   ToolCard,
+  ToolFamily,
   ToolGrid,
   Widget
 } from "../components/content";
@@ -83,6 +84,7 @@ const registry: Record<string, ComponentType<any>> = {
   Timeline,
   TimelineItem,
   ToolCard,
+  ToolFamily,
   ToolGrid,
   Widget
 };

@@ -1,6 +1,10 @@
 :::essentiel
 - Un outil se choisit à partir d’un besoin du PSI, jamais l’inverse.
-- Quatre familles d’outils : comprendre (psychoéducation), entraîner et compenser (remédiation cognitive, compétences sociales), agir dans la cité (emploi accompagné, logement d’abord, suivi intensif), soutenir et anticiper (familles, pairs, plans de crise, autogestion).
+- Quatorze outils, en quatre familles :
+  - **comprendre et reprendre confiance** : psychoéducation, lutte contre l’autostigmatisation, collèges de rétablissement ;
+  - **s’entraîner et se sentir mieux** : remédiation cognitive, compétences sociales, thérapie cognitive et comportementale des psychoses, activité physique ;
+  - **vivre dans la cité** : emploi accompagné, logement d’abord, suivi intensif ;
+  - **s’entourer et prévoir** : proches, pair-aidance, plans de crise et directives anticipées, plans d’autogestion.
 - Les niveaux de preuve sont inégaux : très solides pour l’emploi accompagné, les interventions familiales ou le logement d’abord, plus modestes pour le suivi intensif ou la pair-aidance, encore en construction pour les collèges de rétablissement.
 - Chaque outil a des limites : accès, assiduité, transfert vers la vie réelle, effet sur certains critères seulement.
 - Les outils se combinent : par exemple remédiation cognitive et emploi accompagné.
@@ -16,9 +20,11 @@ Chaque fiche répond aux mêmes questions : pour quoi faire, pourquoi ça marche
 :::figure{#niveaux-preuve}
 Les quatorze outils des fiches ci-dessous, rangés selon leur niveau de preuve.
 :::
+::::
+
+## Les quatorze outils, en quatre familles
 
 Filtrez les fiches selon le besoin de la personne :
-::::
 
 :::filtres[Filtrer les outils par besoin]{groupe=tools}
 - all : Tous les outils
@@ -34,7 +40,8 @@ Filtrez les fiches selon le besoin de la personne :
 - sante : Santé physique
 :::
 
-::::outils{groupe=tools}
+:::::outils{groupe=tools}
+::::famille[Comprendre et reprendre confiance]{sous-titre="S’informer, apprendre avec d’autres, changer le regard sur soi"}
 :::outil[Psychoéducation et éducation thérapeutique]{jeton="rond bleu" filtres="comprendre crise" besoin="Comprendre son trouble et ses traitements, repérer les signes d’alerte"}
 - **Pour quoi faire ?** Comprendre le trouble, les traitements et leurs effets, repérer ses signes précoces de rechute et savoir comment réagir ; participer aux décisions en connaissance de cause.
 - **Pourquoi ça marche** L’information réduit l’incertitude et la peur. Connaître ses signes d’alerte permet d’agir tôt. Comprendre un traitement permet de le discuter plutôt que de le subir. En groupe, on partage aussi l’expérience des autres participants.
@@ -44,6 +51,26 @@ Filtrez les fiches selon le besoin de la personne :
 - **En pratique** Programmes d’éducation thérapeutique déclarés auprès de l’:sigle[ARS] (la déclaration a remplacé l’autorisation en 2021), souvent une dizaine de séances interactives, idéalement coanimées avec un pair.
 :::
 
+:::outil[Lutte contre l’autostigmatisation]{jeton="carré violet" filtres=espoir besoin="Ne plus se définir par le diagnostic, retrouver confiance en ses projets"}
+- **Pour quoi faire ?** Aider la personne à ne pas faire siens les préjugés, à décider à qui et comment parler de son trouble, et à renouer avec ses objectifs.
+- **Pourquoi ça marche** L’autostigmatisation entraîne l’effet « à quoi bon » : on renonce à ses projets[@corrigan2009]. Travailler les croyances, partager entre pairs et préparer le dévoilement redonnent du pouvoir d’agir.
+- **Ce que disent les études** :preuve[Preuves en construction]{niveau=faible} Le programme *Coming Out Proud* (devenu *Honest, Open, Proud*) a réduit le stress lié à la stigmatisation dans un essai pilote, sans effet sur l’autostigmatisation[@rusch2014]. Une méta-analyse de cinq essais confirme l’effet sur ce stress ; l’effet sur l’autostigmatisation reste petit et inconstant[@rusch2021]. Contre la stigmatisation du public, le contact social est l’approche la mieux étayée[@thornicroft2022].
+- **Avantages** Agit sur un frein majeur à tous les autres soins.
+- **Limites** Peu d’essais ; la stigmatisation structurelle demande aussi des actions collectives.
+- **En pratique** Groupes animés par des pairs, psychoéducation non stigmatisante, travail du récit de soi.
+:::
+
+:::outil[Collèges de rétablissement]{jeton="étoile bleu" filtres="espoir comprendre" besoin="Apprendre ensemble, usagers, proches et professionnels"}
+- **Pour quoi faire ?** Proposer des formations sur le rétablissement et la vie avec un trouble, coconstruites et coanimées par des pairs et des professionnels, ouvertes à tous.
+- **Pourquoi ça marche** On y est étudiant, pas patient : le cadre éducatif change le rapport à soi et aux autres.
+- **Ce que disent les études** :preuve[Preuves en construction]{niveau=faible} Une revue de dix ans de recherche décrit des bénéfices rapportés (satisfaction, objectifs de rétablissement atteints, moindre recours aux soins), mais peu d’études de haut niveau de preuve[@theriault2020]. Une étude néerlandaise contrôlée, non randomisée, n’a pas trouvé de différence sur deux ans[@vanwezel2026].
+- **Avantages** Décloisonne usagers, proches et soignants.
+- **Limites** Encore peu développés en France ; évaluation limitée.
+- **En pratique** Cours courts, inscription libre, catalogue construit avec les usagers.
+:::
+::::
+
+::::famille[S’entraîner et se sentir mieux]{sous-titre="Travailler la cognition, les relations, les symptômes et la santé physique"}
 :::outil[Remédiation cognitive]{jeton="rond jaune" filtres="cognition emploi" besoin="Réduire l’impact des troubles de l’attention, de la mémoire, des fonctions exécutives ou de la cognition sociale"}
 - **Pour quoi faire ?** Améliorer le fonctionnement cognitif et surtout son retentissement dans la vie quotidienne : suivre une formation, tenir un poste, s’organiser, comprendre les autres.
 - **Pourquoi ça marche** Exercices répétés et gradués, acquisition de stratégies, transfert préparé vers les situations réelles, avec un thérapeute qui guide la réflexion sur sa propre façon de faire.
@@ -62,7 +89,27 @@ Filtrez les fiches selon le besoin de la personne :
 - **En pratique** Groupes de six à huit personnes, séances hebdomadaires organisées en modules, mises en situation réelles programmées.
 :::
 
-:::outil[Emploi accompagné (:sigle[IPS])]{jeton="carré vert" filtres=emploi besoin="Obtenir et garder un emploi en milieu ordinaire, ou reprendre des études"}
+:::outil[Thérapie cognitive et comportementale des psychoses]{jeton="hexagone bleu" filtres=symptomes besoin="Mieux vivre avec des symptômes persistants et la détresse qui les accompagne"}
+- **Pour quoi faire ?** Réduire la détresse liée aux voix ou aux idées de persécution, développer des stratégies d’adaptation, travailler l’estime de soi et la prévention des rechutes.
+- **Pourquoi ça marche** On examine ensemble les interprétations, on teste des hypothèses alternatives, on développe des stratégies concrètes, dans une relation collaborative.
+- **Ce que disent les études** :preuve[Preuves modérées]{niveau=moyen} Effets modestes, de l’ordre de 0,4 sur les symptômes ciblés, plus faibles dans les études les plus rigoureuses[@wykes2008].
+- **Avantages** S’adresse directement à l’expérience des symptômes ; individualisée.
+- **Limites** Peu de thérapeutes formés ; effets variables selon les personnes.
+- **En pratique** Séances individuelles ou en groupe ; l’entraînement métacognitif (chapitre 9) en est proche.
+:::
+
+:::outil[Activité physique et santé somatique]{jeton="losange vert" filtres="sante cognition" besoin="Réduire le risque cardiovasculaire, gagner en énergie, et aider la cognition"}
+- **Pour quoi faire ?** Prévenir les complications métaboliques, améliorer la forme physique et le bien-être, soutenir la cognition.
+- **Pourquoi ça marche** L’espérance de vie des personnes vivant avec une schizophrénie est réduite d’environ quinze ans, en grande partie pour des causes somatiques[@hjorthoj2017; @dehert2011]. L’exercice aérobie agit sur le métabolisme et sur le cerveau.
+- **Ce que disent les études** :preuve[Preuves modérées]{niveau=moyen} Dix essais contrôlés, 385 personnes : amélioration de la cognition globale (g = 0,33), plus marquée avec un encadrement par des professionnels de l’activité physique[@firth2017] ; l’EPA recommande l’exercice physique pour la cognition[@vita2022].
+- **Avantages** Bénéfices multiples, peu coûteux, valorisant.
+- **Limites** Motivation et régularité difficiles à maintenir ; il faut un encadrement.
+- **En pratique** Activité physique adaptée, suivi diététique, dépistage métabolique et accès à un médecin généraliste.
+:::
+::::
+
+::::famille[Vivre dans la cité]{sous-titre="Emploi, logement, suivi là où la personne habite"}
+:::outil[Emploi accompagné :sigle[(IPS)]{k=IPS}]{jeton="carré vert" filtres=emploi besoin="Obtenir et garder un emploi en milieu ordinaire, ou reprendre des études"}
 - **Pour quoi faire ?** Accéder rapidement à un emploi en milieu ordinaire choisi par la personne, et s’y maintenir.
 - **Pourquoi ça marche** « Placer puis former » : on apprend un travail en le faisant, avec un soutien continu, plutôt qu’en s’entraînant longuement dans des situations protégées qui transfèrent mal. Les principes : pas de critère d’exclusion autre que le souhait de travailler, emploi ordinaire, recherche rapide, préférences de la personne, conseil sur les prestations sociales, soutien sans limite de durée, travail avec les employeurs, intégration avec l’équipe de soins.
 - **Ce que disent les études** :preuve[Preuves solides]{niveau=fort} 17 essais dans de nombreux pays : environ 2,4 fois plus de chances d’obtenir un emploi ordinaire qu’avec les services de réinsertion classiques[@modini2016]. Dans la méta-analyse en réseau Cochrane, l’emploi accompagné, seul ou renforcé par une autre intervention, arrive en tête ; qualité des preuves faible à modérée[@suijkerbuijk2017].
@@ -88,7 +135,9 @@ Filtrez les fiches selon le besoin de la personne :
 - **Limites** Coûteux ; risque de paternalisme si l’équipe décide à la place de la personne.
 - **En pratique** Équipes mobiles, :sigle[SAMSAH], équipes de logement d’abord.
 :::
+::::
 
+::::famille[S’entourer et prévoir]{sous-titre="Les proches, les pairs, et ce qui est décidé avant une crise"}
 :::outil[Interventions auprès des proches]{jeton="rond vert" filtres="famille crise" besoin="Aider les proches à comprendre, communiquer et prendre soin d’eux"}
 - **Pour quoi faire ?** Informer les proches, améliorer la communication familiale, préparer les situations de crise et prévenir l’épuisement des aidants.
 - **Pourquoi ça marche** Un climat familial apaisé, moins chargé de critiques et d’inquiétude, est associé à moins de rechutes. Des proches informés deviennent des alliés du rétablissement et se sentent moins seuls.
@@ -124,43 +173,8 @@ Filtrez les fiches selon le besoin de la personne :
 - **Limites** Demande un engagement régulier ; à adapter en cas de difficultés cognitives.
 - **En pratique** Groupes ou accompagnement individuel, supports écrits que la personne garde.
 :::
-
-:::outil[Thérapie cognitive et comportementale des psychoses]{jeton="hexagone bleu" filtres=symptomes besoin="Mieux vivre avec des symptômes persistants et la détresse qui les accompagne"}
-- **Pour quoi faire ?** Réduire la détresse liée aux voix ou aux idées de persécution, développer des stratégies d’adaptation, travailler l’estime de soi et la prévention des rechutes.
-- **Pourquoi ça marche** On examine ensemble les interprétations, on teste des hypothèses alternatives, on développe des stratégies concrètes, dans une relation collaborative.
-- **Ce que disent les études** :preuve[Preuves modérées]{niveau=moyen} Effets modestes, de l’ordre de 0,4 sur les symptômes ciblés, plus faibles dans les études les plus rigoureuses[@wykes2008].
-- **Avantages** S’adresse directement à l’expérience des symptômes ; individualisée.
-- **Limites** Peu de thérapeutes formés ; effets variables selon les personnes.
-- **En pratique** Séances individuelles ou en groupe ; l’entraînement métacognitif (chapitre 9) en est proche.
-:::
-
-:::outil[Activité physique et santé somatique]{jeton="losange vert" filtres="sante cognition" besoin="Réduire le risque cardiovasculaire, gagner en énergie, et aider la cognition"}
-- **Pour quoi faire ?** Prévenir les complications métaboliques, améliorer la forme physique et le bien-être, soutenir la cognition.
-- **Pourquoi ça marche** L’espérance de vie des personnes vivant avec une schizophrénie est réduite d’environ quinze ans, en grande partie pour des causes somatiques[@hjorthoj2017; @dehert2011]. L’exercice aérobie agit sur le métabolisme et sur le cerveau.
-- **Ce que disent les études** :preuve[Preuves modérées]{niveau=moyen} Dix essais contrôlés, 385 personnes : amélioration de la cognition globale (g = 0,33), plus marquée avec un encadrement par des professionnels de l’activité physique[@firth2017] ; l’EPA recommande l’exercice physique pour la cognition[@vita2022].
-- **Avantages** Bénéfices multiples, peu coûteux, valorisant.
-- **Limites** Motivation et régularité difficiles à maintenir ; il faut un encadrement.
-- **En pratique** Activité physique adaptée, suivi diététique, dépistage métabolique et accès à un médecin généraliste.
-:::
-
-:::outil[Lutte contre l’autostigmatisation]{jeton="carré violet" filtres=espoir besoin="Ne plus se définir par le diagnostic, retrouver confiance en ses projets"}
-- **Pour quoi faire ?** Aider la personne à ne pas faire siens les préjugés, à décider à qui et comment parler de son trouble, et à renouer avec ses objectifs.
-- **Pourquoi ça marche** L’autostigmatisation entraîne l’effet « à quoi bon » : on renonce à ses projets[@corrigan2009]. Travailler les croyances, partager entre pairs et préparer le dévoilement redonnent du pouvoir d’agir.
-- **Ce que disent les études** :preuve[Preuves en construction]{niveau=faible} Le programme *Coming Out Proud* (devenu *Honest, Open, Proud*) a réduit le stress lié à la stigmatisation dans un essai pilote, sans effet sur l’autostigmatisation[@rusch2014]. Une méta-analyse de cinq essais confirme l’effet sur ce stress ; l’effet sur l’autostigmatisation reste petit et inconstant[@rusch2021]. Contre la stigmatisation du public, le contact social est l’approche la mieux étayée[@thornicroft2022].
-- **Avantages** Agit sur un frein majeur à tous les autres soins.
-- **Limites** Peu d’essais ; la stigmatisation structurelle demande aussi des actions collectives.
-- **En pratique** Groupes animés par des pairs, psychoéducation non stigmatisante, travail du récit de soi.
-:::
-
-:::outil[Collèges de rétablissement]{jeton="étoile bleu" filtres="espoir comprendre" besoin="Apprendre ensemble, usagers, proches et professionnels"}
-- **Pour quoi faire ?** Proposer des formations sur le rétablissement et la vie avec un trouble, coconstruites et coanimées par des pairs et des professionnels, ouvertes à tous.
-- **Pourquoi ça marche** On y est étudiant, pas patient : le cadre éducatif change le rapport à soi et aux autres.
-- **Ce que disent les études** :preuve[Preuves en construction]{niveau=faible} Une revue de dix ans de recherche décrit des bénéfices rapportés (satisfaction, objectifs de rétablissement atteints, moindre recours aux soins), mais peu d’études de haut niveau de preuve[@theriault2020]. Une étude néerlandaise contrôlée, non randomisée, n’a pas trouvé de différence sur deux ans[@vanwezel2026].
-- **Avantages** Décloisonne usagers, proches et soignants.
-- **Limites** Encore peu développés en France ; évaluation limitée.
-- **En pratique** Cours courts, inscription libre, catalogue construit avec les usagers.
-:::
 ::::
+:::::
 
 ::::accordeon[Choisir un outil à partir d’un besoin]{#ch4-choisir sous-titre="Cinq questions à se poser avant de proposer un outil"}
 1. **À quel objectif du PSI répond-il ?** Si on ne sait pas le dire, ce n’est pas le bon moment.

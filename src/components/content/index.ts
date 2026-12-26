@@ -21,7 +21,7 @@ export {
   Steps,
   TableWrap
 } from "./blocks";
-export { FilterChips, Timeline, TimelineItem, ToolCard, ToolGrid } from "./filters";
+export { FilterChips, Timeline, TimelineItem, ToolCard, ToolFamily, ToolGrid } from "./filters";
 export { Reflection } from "./Reflection";
 export { SourcesList } from "./SourcesList";
 export { Token } from "../ui/Token";

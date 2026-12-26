@@ -18,13 +18,13 @@ Le rétablissement appartient à la personne. Les soignants ne « rétablissent 
 
 ::::accordeon[Rétablissement clinique et rétablissement personnel]{#ch2-clinpers sous-titre="Deux regards sur une même trajectoire, et quatre dimensions"}
 :::deux-colonnes
-#### Rétablissement clinique
+### Rétablissement clinique
 
 Défini de l’extérieur, par des critères : rémission des symptômes et retour à un fonctionnement satisfaisant pendant une durée donnée. Il se mesure par des échelles cliniques. C’est un résultat.
 
 ---
 
-#### Rétablissement personnel
+### Rétablissement personnel
 
 Défini par la personne : se sentir à nouveau acteur de sa vie, avoir des projets, des liens, une identité qui ne se résume pas au diagnostic. C’est un processus, possible avec des symptômes[@slade2014].
 :::
