@@ -23,6 +23,8 @@ export interface Fiche {
   resume: string;
   /** Contenu affiché sans volet (sécurité). */
   visible?: boolean;
+  /** Scène peinte, montrée avant « En savoir plus » : public/scenes/<image>.webp et <image>-petite.webp. */
+  scene?: { image: string; description: string; legende: string };
   /** Titre et sous-titre d'origine de la section, gardés s'ils ajoutent au titre et au résumé. */
   titreLong: MdNode[];
   sousTitre?: string;

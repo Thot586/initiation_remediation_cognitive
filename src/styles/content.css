@@ -248,9 +248,6 @@ html[data-reprise] .reprise {
   .groupes ul {
     gap: 0.45rem;
   }
-  .accueil {
-    margin-top: -0.5rem;
-  }
   .carte {
     grid-template-columns: 3.75rem minmax(0, 1fr) auto;
     grid-template-areas: "niche nom duree" "niche ph ph";
@@ -271,33 +268,288 @@ html[data-reprise] .reprise {
   .carte__ph {
     line-height: 1.3;
   }
-  .accueil > .chapo {
-    display: none;
-  }
 }
 @media (max-width: 36em) {
   .accueil h1 {
     font-size: var(--corps-2);
   }
-  /* Les cartes se resserrent, les 6 chapitres tiennent encore sur l'écran. */
-  .groupes {
-    gap: 0.5rem;
-  }
-  .groupes ul {
-    gap: 0.35rem;
-  }
-  .accueil {
-    margin-top: -0.25rem;
-  }
-  .carte {
-    padding-block: 0.25rem 0.3rem;
-  }
 }
-@media (max-width: 23em) {
+@media (max-width: 18em) {
   .carte,
   .carte--petite {
     grid-template-columns: 3.75rem minmax(0, 1fr);
     grid-template-areas: "niche nom" "niche ph" "niche duree";
+  }
+}
+
+/* L'essentiel sur un écran (règle du 27 décembre 2026) : les 6 chapitres tiennent sans défiler. La hauteur est celle que
+   le navigateur laisse à la page (svh), moins la barre du haut. Ce qui reste après les mots va aux pièces 3D : elles
+   cèdent les premières. Texte agrandi : la page défile, rien n'est coupé. */
+.premier {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - var(--haut) - 1.5rem);
+  min-height: calc(100svh - var(--haut) - 1.5rem);
+}
+.premier > .groupes {
+  flex: 1 0 auto;
+}
+.premier .groupes > section {
+  display: flex;
+  flex-direction: column;
+}
+.premier .groupes ul {
+  flex: 1 0 auto;
+  grid-auto-rows: 1fr;
+}
+/* La pièce ne demande aucune hauteur : elle remplit sa niche. */
+:is(#lx, .luxe) .premier .carte__niche {
+  position: relative;
+  min-height: 0;
+  padding: 0;
+}
+.premier .piece {
+  position: absolute;
+  inset: 0.25rem;
+  width: calc(100% - 0.5rem);
+  height: calc(100% - 0.5rem);
+}
+@media (min-width: 52.01em) {
+  .premier .carte {
+    grid-template-rows: minmax(0, 1fr) auto auto;
+  }
+  .premier .carte__niche {
+    align-self: stretch;
+    height: auto;
+  }
+}
+/* Trop bas pour une pièce au-dessus du texte : elle passe à gauche. */
+@media (min-width: 52.01em) and (max-height: 42rem) {
+  .premier .carte {
+    grid-template-columns: clamp(4.5rem, 33%, 8.5rem) minmax(0, 1fr);
+    grid-template-areas: "niche nom" "niche ph" "niche duree";
+    grid-template-rows: auto auto 1fr;
+    column-gap: 0.9rem;
+    padding: 0.6rem 0.7rem;
+  }
+  .premier .carte__ph {
+    line-height: 1.3;
+  }
+  .premier .carte__niche {
+    align-self: stretch;
+    margin: 0;
+  }
+}
+@media (max-width: 52em) {
+  .premier > .chapo {
+    display: none;
+  }
+}
+/* Téléphone : la question seule, sur une ligne. */
+@media (max-width: 36em) {
+  .premier {
+    margin-top: -0.5rem;
+  }
+  .premier .carte__mots {
+    display: none;
+  }
+  .premier .groupes {
+    gap: clamp(0.2rem, 0.9svh, 0.6rem);
+    margin-top: 0;
+  }
+  .premier .groupes__titre {
+    margin-bottom: 0.15rem;
+  }
+  .premier .groupes ul {
+    gap: clamp(0.3rem, 0.9svh, 0.6rem);
+  }
+  .premier .carte {
+    align-content: center;
+    grid-template-rows: auto auto;
+    padding-block: 0.1rem 0.2rem;
+  }
+  .premier .carte__niche {
+    align-self: stretch;
+    height: auto;
+    margin-block: 0.15rem;
+  }
+}
+@media (max-width: 36em) and (max-height: 38rem), (max-width: 24em) {
+  .premier .accueil__tete h1 {
+    font-size: 1.5rem;
+  }
+  .premier .groupes__titre,
+  .premier .carte__nom {
+    font-size: 1.125rem;
+  }
+  .premier .carte__ph {
+    font-size: 1rem;
+    line-height: 1.2;
+  }
+}
+/* Téléphone très étroit et court : la pièce cède sa place, la question reste sur une ligne. */
+@media (max-width: 22em) and (max-height: 44rem) {
+  :is(#lx, .luxe) .premier .carte__niche {
+    display: none;
+  }
+  .premier .carte {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "nom duree" "ph ph";
+  }
+}
+/* La ligne « Reprendre » s'ajoute : les questions laissent la place. */
+@media (max-width: 36em) and (max-height: 38rem) {
+  html[data-reprise] .premier .carte__ph {
+    display: none;
+  }
+  html[data-reprise] .premier .carte {
+    grid-template-areas: "niche nom duree";
+    grid-template-rows: auto;
+    min-height: var(--cible);
+  }
+}
+/* Entre le téléphone et l'ordinateur : les 2 chapitres d'un groupe côte à côte. */
+@media (min-width: 36.01em) and (max-width: 52em) {
+  .premier .groupes ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .premier .carte {
+    grid-template-columns: clamp(3.75rem, 28%, 6.5rem) minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    align-content: center;
+  }
+  :is(#lx, .luxe) .premier .carte__niche {
+    align-self: stretch;
+    width: 100%;
+    height: auto;
+    min-height: 3.5rem;
+  }
+}
+@media (min-width: 36.01em) and (max-width: 43em) {
+  .premier .carte {
+    grid-template-columns: 3.75rem minmax(0, 1fr) auto;
+    column-gap: 0.5rem;
+  }
+  .premier .carte__nom {
+    font-size: 1.125rem;
+  }
+}
+/* Fenêtre partagée, basse : tout se resserre. */
+@media (min-width: 36.01em) and (max-width: 52em) and (max-height: 39rem) {
+  .premier .groupes {
+    gap: 0.4rem;
+    margin-top: 0;
+  }
+  .premier .groupes__titre {
+    margin-bottom: 0.15rem;
+    font-size: 1.125rem;
+  }
+  .premier .carte {
+    padding-block: 0.25rem 0.35rem;
+  }
+  .premier .carte__ph {
+    font-size: 1rem;
+    line-height: 1.2;
+  }
+  :is(#lx, .luxe) .premier .carte__niche {
+    min-height: 0;
+  }
+}
+/* Tablette debout : la hauteur permet la pièce au-dessus du texte. */
+@media (min-width: 36.01em) and (max-width: 52em) and (min-height: 54rem) {
+  .premier .carte {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "niche niche" "nom duree" "ph ph";
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    align-content: stretch;
+    padding: 0.6rem 0.75rem;
+  }
+  :is(#lx, .luxe) .premier .carte__niche {
+    margin-bottom: 0.4rem;
+  }
+}
+@media (min-width: 52.01em) and (max-width: 62em) and (max-height: 42rem) {
+  .premier > .chapo {
+    display: none;
+  }
+  .premier .carte__nom {
+    font-size: 1.1875rem;
+  }
+}
+@media (min-width: 36.01em) and (max-width: 64em) and (max-height: 42rem) {
+  .premier .carte__mots {
+    display: none;
+  }
+}
+/* Téléphone couché : les noms et les questions, sans les pièces. */
+@media (max-height: 26rem) {
+  .premier .accueil__tete h1 {
+    font-size: 1.5rem;
+  }
+  .premier > .chapo,
+  .premier .carte__mots {
+    display: none;
+  }
+}
+@media (min-width: 36.01em) and (max-height: 26rem) {
+  .premier .groupes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-top: 0;
+  }
+  .premier .groupes__titre {
+    margin-bottom: 0.2rem;
+    padding: 0;
+    border: 0;
+    font-size: 1.125rem;
+  }
+  .premier .groupes ul {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.4rem;
+  }
+  .premier .carte {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "nom duree" "ph ph";
+    padding: 0.2rem 0.6rem 0.3rem;
+  }
+  .premier .carte__nom {
+    font-size: 1.125rem;
+  }
+  .premier .carte__ph {
+    line-height: 1.25;
+  }
+  :is(#lx, .luxe) .premier .carte__niche {
+    display: none;
+  }
+}
+
+@media (min-width: 36.01em) and (max-width: 44em) and (max-height: 26rem) {
+  .premier .carte__ph {
+    display: none;
+  }
+  .premier .carte {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "nom" "duree";
+    grid-template-rows: auto auto;
+    align-content: center;
+    min-height: var(--cible);
+  }
+  .premier .carte__duree {
+    justify-self: start;
+  }
+  .premier .carte__nom {
+    font-size: 1.0625rem;
+  }
+}
+
+/* Texte très agrandi : une touche large se coupe en 2 lignes, elle ne sort pas de la page. */
+@media (max-width: 22em) {
+  :is(#lx, .luxe) main .lx-touche {
+    max-width: calc(100% - 4px);
+    padding-inline: 0.75rem;
+    overflow-wrap: anywhere;
+    hyphens: auto;
   }
 }
 
@@ -435,6 +687,26 @@ html[data-reprise] .reprise {
 .avant {
   margin-top: 1rem;
 }
+/* La question, la phrase clé et les 4 points sur un écran : la place perdue autour d'eux se réduit avec la hauteur. */
+@media (max-height: 46rem) {
+  .retour {
+    margin-block: -0.75rem -0.5rem;
+  }
+  .tete__niche {
+    width: 6rem;
+    height: 6rem;
+  }
+  .essentiel {
+    margin-top: 0.75rem;
+    padding-block: 0.9rem 0.5rem;
+  }
+  .essentiel dl {
+    margin-block: 0.5rem 0.75rem;
+  }
+  .essentiel dl > div {
+    padding-block: 0.4rem;
+  }
+}
 .groupe {
   margin-top: 2.5rem;
 }
@@ -457,6 +729,18 @@ html[data-reprise] .reprise {
 }
 .fiche__resume {
   margin: 0.25rem 0 0.75rem;
+}
+.scene {
+  margin: 0 0 1rem;
+}
+.scene img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--rayon-feuille);
+}
+.scene figcaption {
+  margin-top: 0.6rem;
 }
 .fiche__corps {
   padding-top: 0.25rem;
@@ -566,8 +850,135 @@ html[data-reprise] .reprise {
   .fiche {
     padding-inline: 1rem;
   }
+  .essentiel {
+    margin-top: 0.75rem;
+    padding-block: 0.75rem 0.5rem;
+  }
+  .essentiel__cle,
+  .luxe .essentiel__cle {
+    font-size: var(--corps-texte);
+    line-height: 1.3;
+  }
   .essentiel dl {
     gap: 0 1rem;
+    margin-top: 0.5rem;
+  }
+  .essentiel dl > div {
+    padding-block: 0.35rem;
+  }
+  .essentiel dd {
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+}
+@media (max-width: 52em) and (max-height: 40rem) {
+  .tete h1 {
+    font-size: var(--corps-2);
+  }
+}
+@media (max-width: 21em) {
+  :is(#lx, .luxe) .tete__niche {
+    display: none;
+  }
+}
+@media (max-width: 36em) and (max-height: 40rem), (max-width: 23em) {
+  .essentiel__cle,
+  .luxe .essentiel__cle {
+    font-size: var(--corps-petit);
+  }
+  .tete h1 {
+    margin-bottom: 0.2rem;
+    font-size: 1.5rem;
+  }
+  .tete__niche {
+    width: 4.25rem;
+    height: 4.25rem;
+  }
+  .essentiel {
+    margin-top: 0.5rem;
+    padding: 0.6rem 0.85rem 0.4rem;
+  }
+  .essentiel dl {
+    gap: 0 0.75rem;
+    margin-top: 0.4rem;
+  }
+  .essentiel dl > div {
+    padding-block: 0.25rem;
+  }
+  .essentiel dt {
+    font-size: var(--corps-petit);
+    hyphens: auto;
+  }
+  .essentiel dd {
+    line-height: 1.2;
+  }
+}
+@media (max-width: 21em) {
+  .essentiel dl {
+    gap: 0 0.6rem;
+  }
+  .essentiel dt {
+    font-size: 1rem;
+  }
+}
+/* Le retour passe à droite du titre, sur le même rang. */
+@media (min-width: 36.01em) and (max-width: 69.99em) and (max-height: 26rem) {
+  .chapitre {
+    position: relative;
+  }
+  .retour {
+    position: absolute;
+    top: -0.4rem;
+    right: 0;
+    margin: 0;
+  }
+  .tete {
+    padding-right: 7rem;
+  }
+}
+/* Téléphone couché : la phrase clé, puis les 4 points sur un seul rang. */
+@media (min-width: 36.01em) and (max-height: 26rem) {
+  .chapitre {
+    max-width: none;
+  }
+  .tete h1 {
+    margin-bottom: 0.2rem;
+    font-size: 1.5rem;
+  }
+  :is(#lx, .luxe) .tete__niche {
+    display: none;
+  }
+  .essentiel {
+    margin-top: 0.5rem;
+    padding-block: 0.6rem;
+  }
+  .essentiel__cle,
+  .luxe .essentiel__cle {
+    font-size: var(--corps-petit);
+    line-height: 1.25;
+  }
+  .essentiel dl {
+    margin-top: 0.15rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0 1rem;
+  }
+  .essentiel dd {
+    font-size: 1rem;
+    line-height: 1.25;
+  }
+}
+@media (min-width: 36.01em) and (max-width: 41em) and (max-height: 26rem) {
+  .tete {
+    padding-right: 5.5rem;
+  }
+  .tete h1 {
+    font-size: 1.3125rem;
+  }
+  .essentiel {
+    padding-inline: 1rem;
+  }
+  .essentiel dt {
+    font-size: 1rem;
   }
 }
 

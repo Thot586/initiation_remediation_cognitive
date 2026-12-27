@@ -123,6 +123,25 @@ function ListePlan({ entrees, ici }: { entrees: Entree[]; ici: string }) {
   );
 }
 
+/** Une scène peinte à la gouache, 4 sur 3. La légende porte le message ; la description dit ce qu'on voit. */
+function Scene({ image, description, legende }: NonNullable<Fiche["scene"]>) {
+  return (
+    <figure className="scene">
+      <img
+        src={`scenes/${image}.webp`}
+        srcSet={`scenes/${image}-petite.webp 750w, scenes/${image}.webp 1500w`}
+        sizes="(max-width: 48rem) 94vw, 42rem"
+        width="1500"
+        height="1125"
+        alt={description}
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption>{legende}</figcaption>
+    </figure>
+  );
+}
+
 /** Une fiche : titre, résumé, et le texte sous « En savoir plus » (affiché d'emblée pour ce qui touche à la sécurité). */
 function CarteFiche({ fiche, onLire }: { fiche: Fiche; onLire: () => void }) {
   if (fiche.id === OUTILS)
@@ -158,6 +177,7 @@ function CarteFiche({ fiche, onLire }: { fiche: Fiche; onLire: () => void }) {
     <article className="fiche lx-carte" id={fiche.id} data-ouvre={fiche.visible ? undefined : true}>
       <h3>{fiche.titre}</h3>
       <p className="fiche__resume">{fiche.resume}</p>
+      {fiche.scene && <Scene {...fiche.scene} />}
       {fiche.visible ? (
         <div className="fiche__corps">{corps}</div>
       ) : (
@@ -216,12 +236,6 @@ export function ChapterPage({ id }: { id: string }) {
             </span>
           </header>
 
-          <details className="plan-volet">
-            <summary className="lx-touche lx-touche--petite">Dans ce chapitre</summary>
-            <nav aria-label="Dans ce chapitre">
-              <ListePlan entrees={entrees} ici={ici} />
-            </nav>
-          </details>
           <nav className="plan-cote" aria-label="Dans ce chapitre">
             <p className="plan__titre">Dans ce chapitre</p>
             <ListePlan entrees={entrees} ici={ici} />
@@ -248,6 +262,12 @@ export function ChapterPage({ id }: { id: string }) {
             </details>
           </section>
 
+          <details className="plan-volet">
+            <summary className="lx-touche lx-touche--petite">Dans ce chapitre</summary>
+            <nav aria-label="Dans ce chapitre">
+              <ListePlan entrees={entrees} ici={ici} />
+            </nav>
+          </details>
           <section id="avant" className="avant" data-ouvre aria-label="Avant de lire">
             <details onToggle={ouvert("avant")}>
               <summary className="lx-touche lx-touche--petite">Avant de lire : objectifs et quiz de départ</summary>

@@ -34,7 +34,12 @@
         {
           "id": "ch12-seance",
           "titre": "Une séance type",
-          "resume": "Environ 1 heure, en 5 temps."
+          "resume": "Environ 1 heure, en 5 temps.",
+          "scene": {
+            "image": "seance",
+            "description": "Mme L. et le soignant sont assis à une table, au même niveau. Elle pose elle-même la carte d’un rendez-vous après celles du réveil, du petit déjeuner et du bus. Il regarde, les mains posées, sans toucher aux cartes.",
+            "legende": "Mme L. (cas fictif) range les étapes d’un trajet vers un rendez-vous. Le soignant demande comment elle s’y prend. Il ne fait pas à sa place."
+          }
         }
       ]
     },

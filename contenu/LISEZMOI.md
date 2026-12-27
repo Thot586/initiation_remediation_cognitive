@@ -55,6 +55,7 @@ Ces fichiers rangent chaque texte sous un nom. On change le texte entre guilleme
 | `groupes` | les groupes de fiches, dans l’ordre : un `titre` et ses `fiches` |
 | `id` d’une fiche | son identifiant dans `2-cours.md` |
 | `titre` et `resume` d’une fiche | ce que l’on voit avant « En savoir plus » |
+| `scene` d’une fiche | facultatif : une image peinte, avec son nom de fichier `image` (dans `public/scenes/`), sa `description` pour les lecteurs d’écran et sa `legende` |
 | `visible: true` | la fiche s’affiche en entier, sans clic (réservé à la sécurité) |
 
 Chaque fiche du cours doit être placée une fois, et une seule, dans un groupe. La fiche `@outils` réunit les familles d’outils du chapitre 4.
