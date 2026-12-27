@@ -3,6 +3,11 @@
     "title": "Thomas, 23 ans",
     "start": "s1",
     "end": "end",
+    "scene": {
+      "image": "thomas",
+      "description": "Thomas est assis à une table, son carton à dessins ouvert devant lui. Il montre une affiche où un oiseau s’envole devant le soleil. En face, un soignant regarde l’affiche. Au pied de la table, le sac de voyage de Thomas.",
+      "legende": "Thomas (cas fictif) sort de l’hôpital. Il montre ses projets de graphisme."
+    },
     "nodes": {
       "s1": {
         "step": "Premier entretien",
@@ -312,7 +317,7 @@
     "end": "end",
     "scene": {
       "image": "yanis",
-      "description": "Dans un bus, Yanis est assis, son sac à dos serré sur les genoux. Il regarde de côté 2 passagères. Elles rient ensemble, les yeux sur un téléphone. Aucune ne le regarde.",
+      "description": "Dans un bus, Yanis est assis, son sac à dos serré à 2 mains sur les genoux. Il regarde de côté 2 passagères. Elles rient ensemble, les yeux sur un téléphone. Aucune ne le regarde.",
       "legende": "Yanis (cas fictif) croit qu’elles parlent de lui. Elles rient devant un téléphone."
     },
     "nodes": {
