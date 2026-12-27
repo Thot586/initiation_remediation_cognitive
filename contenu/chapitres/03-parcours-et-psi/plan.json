@@ -54,7 +54,12 @@
         {
           "id": "ch3-psi",
           "titre": "Le plan de suivi individualisé",
-          "resume": "Sa structure, ses règles de formulation et un exemple complet."
+          "resume": "Sa structure, ses règles de formulation et un exemple complet.",
+          "scene": {
+            "image": "mme-l",
+            "description": "Mme L. est assise à une table, chez elle. Elle touche l’écran de son téléphone, où l’on voit une cloche et un calendrier avec un jour en rouge. À côté, une carte de rendez-vous et une tasse. Des chaussures de marche sont posées contre le mur.",
+            "legende": "Mme L. (cas fictif) oublie un rendez-vous sur trois. Elle note le prochain dans son téléphone, avec une alarme."
+          }
         }
       ]
     },

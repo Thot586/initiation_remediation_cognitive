@@ -9,6 +9,7 @@ import { getState, markTab, setResume, useAppState } from "../../lib/store";
 import { pageFile, parseRoute } from "../../lib/router";
 import type { TabKey } from "../../types";
 import { FilterProvider, NiveauContext, PageInfoProvider } from "../../components/content/contexts";
+import { Scene } from "../../components/content/Scene";
 import { Versions } from "../../components/content/Versions";
 import { Piece } from "../../components/ui/Piece";
 import { etat } from "../parcours";
@@ -120,25 +121,6 @@ function ListePlan({ entrees, ici }: { entrees: Entree[]; ici: string }) {
         </div>
       ))}
     </>
-  );
-}
-
-/** Une scène peinte à la gouache, 4 sur 3. La légende porte le message ; la description dit ce qu'on voit. */
-function Scene({ image, description, legende }: NonNullable<Fiche["scene"]>) {
-  return (
-    <figure className="scene">
-      <img
-        src={`scenes/${image}.webp`}
-        srcSet={`scenes/${image}-petite.webp 750w, scenes/${image}.webp 1500w`}
-        sizes="(max-width: 48rem) 94vw, 42rem"
-        width="1500"
-        height="1125"
-        alt={description}
-        loading="lazy"
-        decoding="async"
-      />
-      <figcaption>{legende}</figcaption>
-    </figure>
   );
 }
 

@@ -5,6 +5,7 @@ import { useJs } from "../../lib/hooks";
 import { stripTags } from "../../lib/text";
 import type { FeedbackKind } from "../../lib/quiz";
 import { Accordion } from "../content/blocks";
+import { Scene } from "../content/Scene";
 import { Verdict } from "../quiz/Feedback";
 import { Button, ButtonRow } from "../ui/Button";
 import { Rich } from "../ui/Rich";
@@ -92,7 +93,16 @@ export function ScenarioBlock({ id }: { id: string }) {
           étape {path.length + (picked != null ? 0 : 1)} sur {steps}
         </span>
       </p>
-      <Rich html={n.text} />
+      {sc.scene && node === sc.start ? (
+        <div className="scn__depart">
+          <Scene {...sc.scene} />
+          <div>
+            <Rich html={n.text} />
+          </div>
+        </div>
+      ) : (
+        <Rich html={n.text} />
+      )}
       <div className="scn__choices" role="group" aria-label="Que faites-vous ?">
         {choices.map((ch, i) => (
           <div key={`${node}-${i}`}>

@@ -1,5 +1,5 @@
 import type { ComponentType } from "react";
-import type { TabKey } from "../types";
+import type { ScenePeinte, TabKey } from "../types";
 
 /* ---------------------------------------------------------------- contenu compilé depuis contenu/*.md */
 /** Nœud de l'arbre produit par markdown/compile.mjs : texte, élément HTML (t) ou composant (k). */
@@ -23,8 +23,8 @@ export interface Fiche {
   resume: string;
   /** Contenu affiché sans volet (sécurité). */
   visible?: boolean;
-  /** Scène peinte, montrée avant « En savoir plus » : public/scenes/<image>.webp et <image>-petite.webp. */
-  scene?: { image: string; description: string; legende: string };
+  /** Scène peinte, montrée avant « En savoir plus ». */
+  scene?: ScenePeinte;
   /** Titre et sous-titre d'origine de la section, gardés s'ils ajoutent au titre et au résumé. */
   titreLong: MdNode[];
   sousTitre?: string;

@@ -21,5 +21,7 @@ export const ids = {
 
 /** Fiche du cours que vise chaque question. */
 export const fiches = allQuestions.map((q) => ({ question: q.id, fiche: q.fiche }));
+/** Image peinte en tête d'un cas à choix. */
+export const imagesDesCas = Object.entries(scenarios).flatMap(([cas, { scene }]) => (scene ? [{ cas, image: scene.image }] : []));
 /** Nombre de questions que les textes annoncent. */
 export const counts = { final: quizzes.final.items.length, pos: quizzes.pos.items.length };

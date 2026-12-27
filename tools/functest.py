@@ -135,10 +135,29 @@ async def premier_ecran(browser):
             if bas > h:
                 coupes.append(f"{w}x{h} (+{bas - h:.0f})")
         ok(f"premier écran, {nom} : tient dans {len(FENETRES)} fenêtres {' '.join(coupes)}", not coupes)
-    scene = page.locator("#ch12-seance .scene img")
-    await scene.scroll_into_view_if_needed()
-    await expect(scene).to_be_visible()
-    ok("scène peinte : image chargée, décrite", await scene.evaluate("async e => { await e.decode(); return e.naturalWidth > 0 && e.alt.length > 40 }"))
+
+
+async def scenes(browser):
+    """Les scènes peintes : chargées, décrites ; celle d'un cas laisse voir sa question et ses choix."""
+    page = await page_of(browser, 1366, 700)
+    for nom, lieu, n in (("ch3", "#ch3-psi .scene img", 1), ("ch12", "#ch12-seance .scene img", 1), ("ch12", ".scn .scene img", 3)):
+        await go(page, nom)
+        images = page.locator(lieu)
+        await expect(images).to_have_count(n)
+        for i in range(n):
+            image = images.nth(i)
+            await image.scroll_into_view_if_needed()
+            vue = await image.evaluate("async e => { await e.decode(); return e.naturalWidth > 0 && e.alt.length > 40 }")
+            ok(f"scène {await image.get_attribute('src')} : chargée, décrite", vue)
+    for i in range(3):
+        cas = page.locator(".scn").nth(i)
+        haut = await cas.evaluate("e => e.querySelector('.scn__choices').getBoundingClientRect().bottom - e.getBoundingClientRect().top")
+        barre = await page.locator("header").first.evaluate("e => e.getBoundingClientRect().height")
+        ok(f"cas {i + 1} : image, question et choix sur un écran de 1366x700 ({haut + barre:.0f} px)", haut + barre <= 700)
+    cas = page.locator(".scn").first
+    await cas.locator(".scn__choice").first.click()
+    await cas.get_by_role("button", name="Continuer").click()
+    ok("cas : la scène ne montre que le départ", await cas.locator(".scene").count() == 0)
 
 
 async def navigation(browser):
@@ -636,7 +655,7 @@ async def main():
                 except Exception as e:  # un scénario qui casse ne masque pas les autres
                     ok(f"{label} : {str(e).splitlines()[0]}", False)
 
-        scenarios = (accueil, premier_ecran, navigation, volets, ancres, anciennes_adresses, progression, recherche, quiz, fiches_et_messages, pages_annexes, versions)
+        scenarios = (accueil, premier_ecran, scenes, navigation, volets, ancres, anciennes_adresses, progression, recherche, quiz, fiches_et_messages, pages_annexes, versions)
         await asyncio.gather(
             *(run(f.__name__, f(browser)) for f in scenarios),
             *(run(f"320 px {i}", etroit(browser, PAGES[i::3])) for i in range(3)),

@@ -386,6 +386,20 @@
   justify-content: space-between;
   gap: 0 1rem;
 }
+/* La scène du cas à côté de sa question, pour voir aussi les choix ; au-dessus quand la place manque */
+.scn__depart {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0 1.5rem;
+}
+.scn__depart > * {
+  flex: 1 1 18rem;
+  min-width: 0;
+}
+.scn__depart > div > :first-child {
+  margin-top: 0;
+}
 .scn__choices {
   display: grid;
   gap: 0.25rem;
