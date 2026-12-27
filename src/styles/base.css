@@ -1,5 +1,5 @@
 /* Règles communes : texte, liens, champs, fenêtres. Couleurs, polices et tailles : jetons.css.
-   Le relief (boutons, cartes, barres) : luxe.css. */
+   Le relief (boutons, cartes, barres) : vendor/socle/luxe.css. */
 *,
 *::before,
 *::after {

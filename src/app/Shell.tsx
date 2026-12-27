@@ -12,11 +12,11 @@ const RUBRIQUES = [
   { page: "progres", nom: "Progrès" }
 ];
 
-/** La barre du haut : nom du cours, Chercher, 4 rubriques. */
+/** La barre du haut : nom du cours, Chercher, 4 rubriques. Elle reste en haut quand on descend (barre.css du socle). */
 export function TopBar({ current, onSearch }: { current: string; onSearch: () => void }) {
   const rubrique = PARCOURS.includes(current) ? "accueil" : current;
   return (
-    <header className="haut lx-bande lx-bande--haut">
+    <header className="haut lx-bande lx-bande--haut barre-fixe">
       <div className="cadre">
         <a href={pageFile("accueil")} className="marque">
           <Marque />

@@ -288,8 +288,8 @@ html[data-reprise] .reprise {
 .premier {
   display: flex;
   flex-direction: column;
-  min-height: calc(100vh - var(--haut) - 1.5rem);
-  min-height: calc(100svh - var(--haut) - 1.5rem);
+  min-height: calc(100vh - var(--barre-place) - 1.5rem);
+  min-height: calc(100svh - var(--barre-place) - 1.5rem);
 }
 .premier > .groupes {
   flex: 1 0 auto;
@@ -644,8 +644,8 @@ html[data-reprise] .reprise {
     grid-row: 1 / span 20;
     align-self: start;
     position: sticky;
-    top: 1rem;
-    max-height: calc(100vh - 2rem);
+    top: calc(var(--barre-haut) + 1rem);
+    max-height: calc(100vh - var(--barre-haut) - 2rem);
     overflow: auto;
   }
   .plan-volet {
@@ -817,14 +817,11 @@ html[data-reprise] .reprise {
 }
 :is(#lx, .luxe) .suite .lx-touche {
   max-width: 100%;
+  justify-content: flex-start;
   text-align: left;
-}
-.suite__avant {
-  justify-self: start;
 }
 .suite__apres {
   grid-column: 2;
-  justify-self: end;
 }
 .suite small {
   display: block;
