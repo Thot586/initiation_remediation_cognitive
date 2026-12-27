@@ -1,6 +1,7 @@
 import { autoUpdate, computePosition, flip, offset, shift } from "@floating-ui/dom";
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { quandOnFerme } from "../../../vendor/socle/naviguer.js";
 
 type Open = (anchor: HTMLElement, content: ReactNode, viaKeyboard?: boolean) => void;
 const PopoverContext = createContext<Open>(() => {});
@@ -50,7 +51,9 @@ export function PopoverProvider({ children }: { children: ReactNode }) {
     document.addEventListener("pointerdown", onDown);
     document.addEventListener("keydown", onKey);
     window.addEventListener("hashchange", onHash);
+    const arret = quandOnFerme(() => close(true));
     return () => {
+      arret();
       document.removeEventListener("pointerdown", onDown);
       document.removeEventListener("keydown", onKey);
       window.removeEventListener("hashchange", onHash);
@@ -64,7 +67,7 @@ export function PopoverProvider({ children }: { children: ReactNode }) {
         createPortal(
           <div ref={ref} className="pop" role="dialog" aria-modal="false" tabIndex={-1}>
             <div className="pop__body">{state.content}</div>
-            <button type="button" className="lx-touche lx-touche--petite pop__close" onClick={() => close(true)}>
+            <button type="button" className="lx-touche lx-touche--petite pop__close fenetre-fermer" onClick={() => close(true)}>
               Fermer
             </button>
           </div>,

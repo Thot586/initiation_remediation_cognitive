@@ -3,39 +3,46 @@ import { buildDeck, dueCards } from "../lib/leitner";
 import { pageFile } from "../lib/router";
 import { useAppState } from "../lib/store";
 import { Button } from "../components/ui/Button";
-import { PARCOURS } from "./parcours";
 
 const RUBRIQUES = [
-  { page: "accueil", nom: "Le cours" },
   { page: "glossaire", nom: "Glossaire" },
   { page: "biblio", nom: "Bibliographie" },
   { page: "progres", nom: "Progrès" }
 ];
 
-/** La barre du haut : nom du cours, Chercher, 4 rubriques. Elle reste en haut quand on descend (barre.css du socle). */
+/** La barre du haut : accueil, retour, nom du cours, rubriques, Chercher. Elle reste en haut quand on descend
+    (barre.css du socle). Au téléphone, « Progrès » est sur l'accueil et en bas de page, le nom au-dessus du titre de l'accueil. */
 export function TopBar({ current, onSearch }: { current: string; onSearch: () => void }) {
-  const rubrique = PARCOURS.includes(current) ? "accueil" : current;
+  const surLAccueil = current === "accueil";
   return (
     <header className="haut lx-bande lx-bande--haut barre-fixe">
       <div className="cadre">
-        <a href={pageFile("accueil")} className="marque">
+        <a href={pageFile("accueil")} className="lx-touche lx-touche--sombre barre-accueil" aria-current={surLAccueil ? "page" : undefined}>
+          <span>Accueil</span>
+        </a>
+        {!surLAccueil && (
+          <a href={pageFile("accueil")} className="lx-touche lx-touche--sombre barre-retour">
+            <span>Retour</span>
+          </a>
+        )}
+        <p className="marque">
           <Marque />
           <span>Remédiation cognitive</span>
-        </a>
-        <Button variant="ghost" small className="lx-touche--sombre haut__chercher needs-js" onClick={onSearch}>
-          Chercher
-        </Button>
+        </p>
         <nav aria-label="Rubriques">
           <ul>
             {RUBRIQUES.map((r) => (
-              <li key={r.page}>
-                <a href={pageFile(r.page)} aria-current={rubrique === r.page ? (current === r.page ? "page" : "true") : undefined}>
+              <li key={r.page} className={`haut__${r.page}`}>
+                <a href={pageFile(r.page)} aria-current={current === r.page ? "page" : undefined}>
                   {r.nom}
                 </a>
               </li>
             ))}
           </ul>
         </nav>
+        <Button variant="ghost" small icon="search" className="lx-touche--sombre haut__chercher needs-js" onClick={onSearch}>
+          <span>Chercher</span>
+        </Button>
       </div>
     </header>
   );

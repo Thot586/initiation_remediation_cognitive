@@ -15,8 +15,11 @@ import "./styles/interactive.css";
 import "./styles/media.css";
 import "./styles/impression.css";
 import "../vendor/socle/barre.css";
+import "../vendor/socle/naviguer.css";
 // En s'exécutant, le module mesure la barre du HTML produit à l'avance.
 import { suisLaBarre } from "../vendor/socle/barre.js";
+// « Retour » et « i » : une seule écoute pour toute la page.
+import "../vendor/socle/naviguer.js";
 
 /** Anciennes adresses de la version à page unique (#ch3-cours) : redirigées vers la page correspondante. */
 const LEGACY = /^#(ch\d+(-(avant|cours|exercer|verifier|sources))?|positionnement|bilan1|final|revisions|progres|glossaire|biblio|pedagogie)$/;

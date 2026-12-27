@@ -9,7 +9,7 @@ import { Modal } from "../components/ui/Modal";
 /** Recherche (touche « Chercher », Ctrl K ou /) : tout le texte du cours, résultats au clavier. */
 export function SearchPalette({ open, onClose }: { open: boolean; onClose: () => void }) {
   return (
-    <Modal open={open} onClose={onClose} title="Chercher dans le cours" hideTitle className="modal--search">
+    <Modal open={open} onClose={onClose} title="Chercher" dit="La recherche lit tout le texte du cours. Écrivez un mot, puis touchez un résultat." className="modal--search">
       <SearchBody onClose={onClose} />
     </Modal>
   );
