@@ -220,6 +220,13 @@ export function ChapterPage({ id }: { id: string }) {
             <ListePlan entrees={entrees} ici={ici} />
           </nav>
 
+          <details className="plan-volet" data-plan-mobile>
+            <summary className="lx-touche lx-touche--petite">Dans ce chapitre</summary>
+            <nav aria-label="Dans ce chapitre">
+              <ListePlan entrees={entrees} ici={ici} />
+            </nav>
+          </details>
+
           <section id="cours" className="essentiel lx-carte lx-carte--grande" aria-labelledby="essentiel-titre">
             <h2 id="essentiel-titre" className="visually-hidden">
               L’essentiel
@@ -241,12 +248,6 @@ export function ChapterPage({ id }: { id: string }) {
             </details>
           </section>
 
-          <details className="plan-volet">
-            <summary className="lx-touche lx-touche--petite">Dans ce chapitre</summary>
-            <nav aria-label="Dans ce chapitre">
-              <ListePlan entrees={entrees} ici={ici} />
-            </nav>
-          </details>
           <section id="avant" className="avant" data-ouvre aria-label="Avant de lire">
             <details onToggle={ouvert("avant")}>
               <summary className="lx-touche lx-touche--petite">Avant de lire : objectifs et quiz de départ</summary>

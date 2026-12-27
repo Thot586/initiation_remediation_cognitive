@@ -79,7 +79,9 @@ function Player({ scene, caption }: { scene: Scene; caption?: ReactNode }) {
   useEffect(() => {
     if (!started || !takeFocus.current) return;
     takeFocus.current = false;
-    play.current?.focus({ preventScroll: true });
+    const button = play.current;
+    button?.focus({ preventScroll: true });
+    button?.scrollIntoView({ block: "nearest", behavior: "instant" });
   }, [started]);
 
   const seek = (to: number, autoplay: boolean) => {
@@ -93,14 +95,6 @@ function Player({ scene, caption }: { scene: Scene; caption?: ReactNode }) {
   const atEnd = t >= duration - 1e-3;
   const toggle = () => {
     if (playing) return setPlaying(false);
-    // Au lancement, l'animation et sa légende viennent à l'écran, sous la barre collante.
-    if (!started && fig.current) {
-      const el = fig.current;
-      const r = el.getBoundingClientRect();
-      const cap = el.querySelector(".anim__caption")?.getBoundingClientRect();
-      const top = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-      if (r.top < top - 1 || (cap && cap.bottom > window.innerHeight)) el.scrollIntoView({ block: "start", behavior: reduced ? "auto" : "smooth" });
-    }
     if (!started || atEnd) return seek(0, true);
     seek(t, true);
   };
@@ -158,7 +152,7 @@ function Player({ scene, caption }: { scene: Scene; caption?: ReactNode }) {
               <b>
                 {steps.length} étapes, {clock(duration)}.
               </b>{" "}
-              Les étapes s’enchaînent d’elles-mêmes ; vous pouvez revenir sur chacune.
+              Retrouvez chaque étape sous l’image ou dans le texte.
             </span>
           </>
         )}
@@ -173,13 +167,13 @@ function Player({ scene, caption }: { scene: Scene; caption?: ReactNode }) {
                 type="button"
                 onClick={() => seek(s.at, true)}
                 aria-current={started && i === cur ? "step" : undefined}
-                aria-label={`Étape ${i + 1} : ${s.title}`}
+                aria-label={`${i + 1} ${s.title}`}
               >
                 <span className="lx-piste" aria-hidden="true">
                   <span className="lx-plein" style={{ display: "block", width: `${fill * 100}%` }} />
                 </span>
                 <span className="anim__seglabel" aria-hidden="true">
-                  <i>{i + 1}</i>
+                  <i>{i + 1}</i>{" "}
                   <span>{s.title}</span>
                 </span>
               </button>
