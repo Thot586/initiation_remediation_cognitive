@@ -69,7 +69,6 @@
   .callout,
   .case,
   .myth,
-  .mada li,
   table {
     break-inside: avoid;
   }

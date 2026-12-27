@@ -51,7 +51,7 @@ Le mode d’emploi est dans [`contenu/LISEZMOI.md`](contenu/LISEZMOI.md). En bre
 Les collègues adaptent les fiches dans l’atelier du portail (`espace.fenohasina.fr/adaptations/`). Le cours lit les versions en ligne.
 
 - `node tools/adaptations/originaux.mjs <sortie>` écrit les textes d’origine, à copier dans le portail (`adaptations/originaux.json`). À refaire après un changement du contenu.
-- Une page de chapitre et la page Madagascar demandent une fois `https://espace.fenohasina.fr/adaptations/publication.json`, sans témoin, 3 secondes au plus. La dernière réponse bonne reste dans le navigateur et sert si le portail ne répond pas. Ce qui n’a pas la forme attendue est ignoré, et le texte reçu reste du texte.
+- Une page de chapitre demande une fois `https://espace.fenohasina.fr/adaptations/publication.json`, sans témoin, 3 secondes au plus. La dernière réponse bonne reste dans le navigateur et sert si le portail ne répond pas. Ce qui n’a pas la forme attendue est ignoré, et le texte reçu reste du texte.
 - L’adresse est écrite dans `src/lib/publication.ts`. Pour un essai : `RC_ADAPTATIONS=http://… npm run build`.
 - Sans version en ligne ou sans JavaScript, la page est celle du cours.
 
@@ -68,6 +68,7 @@ contenu/                     le texte du cours (voir contenu/LISEZMOI.md)
 markdown/
   compile.mjs                compilation du contenu en données : blocs, références, recherche
   donnees.mjs                plan des chapitres, accueil et outils : forme et rangement
+  adresses.mjs               adresse de l’espace professionnel
   textes.mjs                 textes adaptables d’une fiche : leur clé et leur remplacement
   table.mjs                  tableaux
 scripts/

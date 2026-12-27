@@ -5,7 +5,7 @@ import { chapterContent, pageContent } from "./content";
 import { chapterById, chapters } from "./data";
 import { pageFile, parseRoute } from "./lib/router";
 
-export const routes: string[] = ["accueil", ...Object.keys(pageContent).filter((p) => p !== "accueil"), "madagascar", ...chapters.map((c) => c.id)];
+export const routes: string[] = ["accueil", ...Object.keys(pageContent).filter((p) => p !== "accueil"), ...chapters.map((c) => c.id)];
 
 /** Titres des chapitres, pour les pages qui redirigent les anciennes adresses. */
 export const chapitres = chapters.map((c) => ({ id: c.id, n: c.n, nom: chapterContent[c.id].plan.nom }));

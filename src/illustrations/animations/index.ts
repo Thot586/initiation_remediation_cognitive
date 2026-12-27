@@ -2,7 +2,6 @@
 import { aQuoiBon } from "./a-quoi-bon";
 import { asileCite } from "./asile-cite";
 import { besoinOutil } from "./besoin-outil";
-import { decroissanceHyperbolique } from "./decroissance-hyperbolique";
 import { estompage } from "./estompage";
 import { lireProfil } from "./lire-profil";
 import { parcours } from "./parcours";
@@ -14,5 +13,5 @@ import { tailleEffet } from "./taille-effet";
 import type { Scene } from "./types";
 
 export const scenes: Record<string, Scene> = Object.fromEntries(
-  [asileCite, stadesRetablissement, parcours, besoinOutil, aQuoiBon, decroissanceHyperbolique, tacheQuotidienne, estompage, recosModules, tailleEffet, lireProfil, seance].map((s) => [s.id, s])
+  [asileCite, stadesRetablissement, parcours, besoinOutil, aQuoiBon, tacheQuotidienne, estompage, recosModules, tailleEffet, lireProfil, seance].map((s) => [s.id, s])
 );

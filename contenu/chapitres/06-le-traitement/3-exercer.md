@@ -1,7 +1,3 @@
-## La bonne courbe
-
-::activite{#ch6-act-1}
-
 ## Sevrage ou rechute ?
 
 ::activite{#ch6-act-2}

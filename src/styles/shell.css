@@ -163,7 +163,7 @@ main {
 .pied .cadre {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas: "liens liens" "reglages logos" "avis logos" "credit logos";
+  grid-template-areas: "liens liens" "pro pro" "reglages logos" "avis logos" "credit logos";
   gap: 0.5rem 2rem;
   align-items: start;
 }
@@ -181,10 +181,24 @@ main {
 .pied li {
   margin: 0;
 }
-.pied li a {
+.pied li a,
+.pied__pro a {
   display: inline-flex;
   align-items: center;
   min-height: var(--cible);
+}
+/* 2 classes : passe devant la place que « .pied p » donne à chaque paragraphe. */
+.pied .pied__pro {
+  grid-area: pro;
+  /* La phrase reste à côté du lien, ou passe entière dessous sur un écran étroit. */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.pied__pro a {
+  font-weight: 700;
 }
 .pied .lx-touche {
   grid-area: reglages;
@@ -217,7 +231,7 @@ main {
 @media (max-width: 52em) {
   .pied .cadre {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "liens" "reglages" "avis" "credit" "logos";
+    grid-template-areas: "liens" "pro" "reglages" "avis" "credit" "logos";
   }
   .pied p {
     grid-column: auto;

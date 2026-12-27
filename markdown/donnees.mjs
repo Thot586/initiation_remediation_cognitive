@@ -1,4 +1,4 @@
-// Données écrites à côté du Markdown : plan de chaque chapitre, accueil, outils, page de Madagascar. Forme contrôlée ici,
+// Données écrites à côté du Markdown : plan de chaque chapitre, accueil, outils, liste pour Madagascar. Forme contrôlée ici,
 // et rangement des fiches du cours dans les groupes du plan.
 
 /** Fiche du plan qui réunit les familles d'outils (chapitre 4). */
@@ -120,7 +120,8 @@ export function buildAccueil(raw, chapters, existe, typo, where, errors) {
 const ETATS_SAISIS = ["a-traduire", "a-adapter"];
 
 /**
- * Page de Madagascar : lignes à traduire ou à adapter, exemple à 2 versions, droits des outils.
+ * Liste pour Madagascar : lignes à traduire ou à adapter, exemple à 2 versions, droits des outils. Le cours ne l'affiche
+ * pas : tools/adaptations/originaux.mjs en tire les lignes pour le portail.
  * @param ficheChapters Map identifiant de fiche → chapitre
  */
 export function buildMadagascar(raw, { outils, ficheChapters }, typo, where, errors) {

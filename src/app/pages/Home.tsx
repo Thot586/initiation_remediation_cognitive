@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { ESPACE_PRO } from "../../../markdown/adresses.mjs";
 import { accueil, chapterContent, pageContent } from "../../content";
 import { chapterById, chapters } from "../../data";
 import { pageFile, parseRoute, routeHref } from "../../lib/router";
@@ -132,7 +133,7 @@ export function Home() {
         <h2 id="madagascar">{accueil.madagascar.titre}</h2>
         <p className="intro">{accueil.madagascar.texte}</p>
         <ButtonRow>
-          <ButtonLink variant="ghost" href={pageFile("madagascar")}>
+          <ButtonLink variant="ghost" href={ESPACE_PRO}>
             {accueil.madagascar.lien}
           </ButtonLink>
         </ButtonRow>
