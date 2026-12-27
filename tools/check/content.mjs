@@ -69,6 +69,9 @@ export async function checkContent() {
   const { content, errors, usage } = compileContent(path.join(root, "contenu"));
   for (const [id, { plan }] of Object.entries(content.chapters)) {
     if (plan.piece && !existsSync(path.join(root, "public/pieces", `${plan.piece}.webp`))) errors.push(`${id} : pièce sans image : public/pieces/${plan.piece}.webp`);
+    for (const f of plan.groupes.flatMap((g) => g.fiches))
+      for (const nom of f.scene ? [f.scene.image, `${f.scene.image}-petite`] : [])
+        if (!existsSync(path.join(root, "public/scenes", `${nom}.webp`))) errors.push(`${id} : scène sans image : public/scenes/${nom}.webp`);
   }
   await mkdir(path.join(root, ".build"), { recursive: true });
   const tmp = await mkdtemp(path.join(root, ".build", "ids-"));

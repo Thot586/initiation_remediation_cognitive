@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Parcours fonctionnel du site construit : navigation, volets, ancres, anciennes adresses, progression,
-recherche, quiz, versions de Madagascar (avec un faux portail local), 320 px sans défilement horizontal, aucune
+recherche, quiz, essentiel sur un écran, versions de Madagascar (avec un faux portail local), 320 px sans défilement horizontal, aucune
 erreur console.
 
 Usage : python3 tools/functest.py   (RC_DIST=dossier pour tester une autre construction)
@@ -102,7 +102,7 @@ async def accueil(browser):
         page = await page_of(browser, w, h)
         await go(page, "index")
         ok(f"accueil {w} : titre", lisible(await page.locator("h1").inner_text()).startswith("Que voulez-vous"))
-        cards = page.locator(".accueil > .groupes .carte")
+        cards = page.locator(".premier .groupes .carte")
         ok(f"accueil {w} : 6 chapitres de la remédiation", await cards.count() == 6)
         bottom = await cards.evaluate_all("els => Math.max(...els.map(e => e.getBoundingClientRect().bottom))")
         ok(f"accueil {w}x{h} : les 6 chapitres tiennent sur un écran ({bottom:.0f} px)", bottom <= h)
@@ -110,12 +110,35 @@ async def accueil(browser):
     phone = await page_of(browser, 390, 844)
     await phone.context.add_init_script("localStorage.setItem('rc-initiation-v2', JSON.stringify({v: 2, resume: 'ch8-cours'}))")
     await go(phone, "index")
-    bottom = await phone.locator(".accueil > .groupes .carte").evaluate_all("els => Math.max(...els.map(e => e.getBoundingClientRect().bottom))")
+    bottom = await phone.locator(".premier .groupes .carte").evaluate_all("els => Math.max(...els.map(e => e.getBoundingClientRect().bottom))")
     ok(f"accueil 390x844 avec « Reprendre » : les 6 chapitres tiennent ({bottom:.0f} px)", await phone.locator(".reprise a").is_visible() and bottom <= 844)
     ok("accueil : 15 étapes dans l’ordre", await page.locator(".ordre li").count() == 15)
     await page.get_by_role("button", name="Lancer l’échauffement").click()
     await page.locator(".wnum").first.click()
     ok("échauffement lancé", await page.locator(".warmup__grid").count() == 1)
+
+
+# Fenêtres laissées par le navigateur, barres comprises : téléphones debout et couchés, tablettes, portables, grands écrans.
+FENETRES = [(320, 568), (360, 560), (375, 553), (390, 664), (412, 732), (667, 331), (600, 560), (720, 600), (768, 940), (844, 330),
+            (900, 560), (1024, 650), (1280, 585), (1366, 625), (1440, 760), (1920, 940), (2560, 1200)]
+
+
+async def premier_ecran(browser):
+    """L'essentiel sur un écran : les 6 chapitres à l'accueil, la phrase clé et les 4 points d'un chapitre."""
+    page = await page_of(browser)
+    for nom, bloc in [("index", ".premier .groupes"), *[(c, ".essentiel dl") for c in CHAPTERS]]:
+        await go(page, nom)
+        coupes = []
+        for w, h in FENETRES:
+            await page.set_viewport_size({"width": w, "height": h})
+            bas = await page.locator(bloc).first.evaluate("e => e.getBoundingClientRect().bottom + scrollY")
+            if bas > h:
+                coupes.append(f"{w}x{h} (+{bas - h:.0f})")
+        ok(f"premier écran, {nom} : tient dans {len(FENETRES)} fenêtres {' '.join(coupes)}", not coupes)
+    scene = page.locator("#ch12-seance .scene img")
+    await scene.scroll_into_view_if_needed()
+    await expect(scene).to_be_visible()
+    ok("scène peinte : image chargée, décrite", await scene.evaluate("async e => { await e.decode(); return e.naturalWidth > 0 && e.alt.length > 40 }"))
 
 
 async def navigation(browser):
@@ -613,7 +636,7 @@ async def main():
                 except Exception as e:  # un scénario qui casse ne masque pas les autres
                     ok(f"{label} : {str(e).splitlines()[0]}", False)
 
-        scenarios = (accueil, navigation, volets, ancres, anciennes_adresses, progression, recherche, quiz, fiches_et_messages, pages_annexes, versions)
+        scenarios = (accueil, premier_ecran, navigation, volets, ancres, anciennes_adresses, progression, recherche, quiz, fiches_et_messages, pages_annexes, versions)
         await asyncio.gather(
             *(run(f.__name__, f(browser)) for f in scenarios),
             *(run(f"320 px {i}", etroit(browser, PAGES[i::3])) for i in range(3)),

@@ -46,6 +46,10 @@ export function buildPlan(raw, fiches, typo, where, errors) {
         placed.add(f.id);
         const fiche = { id: f.id, titre: typo(f.titre || ""), resume: typo(f.resume || ""), ...(found ?? { titreLong: [], corps: [] }) };
         if (f.visible) fiche.visible = true;
+        if (f.scene) {
+          need(f.scene, ["image", "description", "legende"], `${w}, scène de la fiche ${f.id}`, errors);
+          fiche.scene = { image: f.scene.image || "", description: typo(f.scene.description || ""), legende: typo(f.scene.legende || "") };
+        }
         return fiche;
       })
     };

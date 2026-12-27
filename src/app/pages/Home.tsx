@@ -15,6 +15,18 @@ function dureeTotale() {
   return `${Math.floor(min / 60)} h${min % 60 ? ` ${min % 60}` : ""}`;
 }
 
+/** « Oublis, erreurs, fatigue. Quelles fonctions sont touchées ? » : les mots-clés cèdent la place sur un petit écran. */
+function Accroche({ texte }: { texte: string }) {
+  const m = /^(.+[.…])\s(.+\?)$/.exec(texte);
+  if (!m) return <>{texte}</>;
+  return (
+    <>
+      <span className="carte__mots">{m[1]} </span>
+      {m[2]}
+    </>
+  );
+}
+
 /** Un chapitre : sa pièce 3D dans une niche, son nom, sa question, sa durée. */
 function Carte({ id, petite }: { id: string; petite?: boolean }) {
   const { plan } = chapterContent[id];
@@ -25,7 +37,9 @@ function Carte({ id, petite }: { id: string; petite?: boolean }) {
           <Piece nom={plan.piece} />
         </span>
         <span className="carte__nom">{plan.nom}</span>{" "}
-        <span className="carte__ph">{plan.accroche}</span>{" "}
+        <span className="carte__ph">
+          <Accroche texte={plan.accroche} />
+        </span>{" "}
         <span className="duree">{chapterById[id].time}</span>
       </a>
     </li>
@@ -97,12 +111,14 @@ export function Home() {
 
   return (
     <div className="accueil">
-      <div className="accueil__tete">
-        <h1 tabIndex={-1}>{accueil.titre}</h1>
-        <Reprise />
+      <div className="premier">
+        <div className="accueil__tete">
+          <h1 tabIndex={-1}>{accueil.titre}</h1>
+          <Reprise />
+        </div>
+        <p className="chapo">{accueil.chapo}</p>
+        <Groupes sujet={remediation} />
       </div>
-      <p className="chapo">{accueil.chapo}</p>
-      <Groupes sujet={remediation} />
 
       <section className="etage" aria-labelledby="cadre">
         <h2 id="cadre">{cadre.titre}</h2>

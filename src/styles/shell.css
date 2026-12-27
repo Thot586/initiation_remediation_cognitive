@@ -4,6 +4,20 @@
   margin-inline: auto;
   padding-inline: var(--marge-ecran);
 }
+/* La hauteur de la barre du haut, en rem : le premier écran en dépend (content.css, .premier). */
+:root {
+  --haut: 4.45rem;
+}
+@media (max-width: 52em) {
+  :root {
+    --haut: 6.7rem;
+  }
+}
+@media (min-width: 36.01em) and (max-height: 26rem) {
+  :root {
+    --haut: 3.4rem;
+  }
+}
 main {
   padding-block: 1rem 3.5rem;
 }
@@ -85,6 +99,59 @@ main {
   :is(#lx, .luxe) .haut .lx-touche {
     padding-inline: 0.5rem;
     font-size: 1rem;
+  }
+}
+
+/* Écran très étroit : le nom et « Chercher » restent sur un rang, les 4 rubriques sur un autre. */
+@media (max-width: 22em) {
+  .haut .cadre {
+    column-gap: 0.4rem;
+  }
+  :is(#lx, .luxe) .haut a.marque {
+    gap: 0.4rem;
+    font-size: 1.0625rem;
+  }
+  .haut nav ul {
+    gap: 0 0.5rem;
+  }
+  .haut nav a {
+    font-size: 0.9375rem;
+  }
+  :is(#lx, .luxe) .haut .lx-touche {
+    padding-inline: 0.35rem;
+  }
+}
+@media (max-width: 21em) {
+  .marque svg {
+    width: 24px;
+  }
+  .haut nav a {
+    font-size: 0.875rem;
+  }
+}
+/* Fenêtre très basse : un seul rang. */
+@media (min-width: 36.01em) and (max-height: 26rem) {
+  .haut .cadre {
+    flex-wrap: nowrap;
+    column-gap: 0.9rem;
+    padding-block: 0.15rem 0.3rem;
+  }
+  .haut nav {
+    flex-basis: auto;
+  }
+  main {
+    padding-top: 0.5rem;
+  }
+}
+/* Téléphone couché : le signe seul, le nom reste lu par les lecteurs d'écran. */
+@media (min-width: 36.01em) and (max-width: 48em) and (max-height: 26rem) {
+  .marque span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }
 
