@@ -1,23 +1,6 @@
 /* Les pages : accueil, chapitre, fiches, textes, glossaire, bibliographie.
    Couleurs, polices et tailles : jetons.css. Boutons, cartes, champs : luxe.css. */
 
-.retour {
-  margin: 0;
-}
-.retour a {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--cible);
-}
-.retour a::before {
-  content: "";
-  width: 0.5em;
-  height: 0.5em;
-  margin-right: 0.5em;
-  border: solid;
-  border-width: 0 0 2px 2px;
-  transform: rotate(45deg);
-}
 .chapo {
   max-width: 60rem;
   margin: 0.25rem 0 0;
@@ -58,6 +41,17 @@ summary::-webkit-details-marker {
 /* ------------------------------------------------------------------ accueil */
 .accueil h1 {
   margin: 0;
+}
+/* Le nom du cours est dans la barre. Quand elle n'a plus la place de l'écrire, il passe au-dessus du titre. */
+.accueil__nom {
+  display: none;
+  color: var(--laiton);
+  font: 600 1rem / 1.2 var(--police-titre);
+}
+@media (max-width: 60em) and (min-height: 26.01rem) {
+  .accueil__nom {
+    display: block;
+  }
 }
 .accueil__tete {
   display: flex;
@@ -288,8 +282,8 @@ html[data-reprise] .reprise {
 .premier {
   display: flex;
   flex-direction: column;
-  min-height: calc(100vh - var(--haut) - 1.5rem);
-  min-height: calc(100svh - var(--haut) - 1.5rem);
+  min-height: calc(100vh - var(--barre-place) - 1.5rem);
+  min-height: calc(100svh - var(--barre-place) - 1.5rem);
 }
 .premier > .groupes {
   flex: 1 0 auto;
@@ -644,8 +638,8 @@ html[data-reprise] .reprise {
     grid-row: 1 / span 20;
     align-self: start;
     position: sticky;
-    top: 1rem;
-    max-height: calc(100vh - 2rem);
+    top: calc(var(--barre-haut) + 1rem);
+    max-height: calc(100vh - var(--barre-haut) - 2rem);
     overflow: auto;
   }
   .plan-volet {
@@ -689,9 +683,6 @@ html[data-reprise] .reprise {
 }
 /* La question, la phrase clé et les 4 points sur un écran : la place perdue autour d'eux se réduit avec la hauteur. */
 @media (max-height: 46rem) {
-  .retour {
-    margin-block: -0.75rem -0.5rem;
-  }
   .tete__niche {
     width: 6rem;
     height: 6rem;
@@ -817,14 +808,11 @@ html[data-reprise] .reprise {
 }
 :is(#lx, .luxe) .suite .lx-touche {
   max-width: 100%;
+  justify-content: flex-start;
   text-align: left;
-}
-.suite__avant {
-  justify-self: start;
 }
 .suite__apres {
   grid-column: 2;
-  justify-self: end;
 }
 .suite small {
   display: block;
@@ -919,21 +907,6 @@ html[data-reprise] .reprise {
   }
   .essentiel dt {
     font-size: 1rem;
-  }
-}
-/* Le retour passe à droite du titre, sur le même rang. */
-@media (min-width: 36.01em) and (max-width: 69.99em) and (max-height: 26rem) {
-  .chapitre {
-    position: relative;
-  }
-  .retour {
-    position: absolute;
-    top: -0.4rem;
-    right: 0;
-    margin: 0;
-  }
-  .tete {
-    padding-right: 7rem;
   }
 }
 /* Téléphone couché : la phrase clé, puis les 4 points sur un seul rang. */

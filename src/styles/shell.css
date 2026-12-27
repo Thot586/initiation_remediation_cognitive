@@ -1,22 +1,15 @@
-/* La coquille : barre du haut, pied de page, recherche, réglages. Les bandes et les touches viennent de luxe.css. */
+/* La coquille : barre du haut, pied de page, recherche, réglages. Les bandes, les touches et la barre fixe viennent
+   du socle (vendor/socle). */
 .cadre {
   max-width: calc(1120px + 2 * var(--marge-ecran));
   margin-inline: auto;
   padding-inline: var(--marge-ecran);
 }
-/* La hauteur de la barre du haut, en rem : le premier écran en dépend (content.css, .premier). */
+/* La barre du haut reste en place quand on descend (barre.css), sur un seul rang à toutes les tailles. barre.js la
+   mesure ; avant lui, et sans lui, cette valeur dit sa hauteur : une cible, ses 5 px de jonc (--lx-marge-sombre), les
+   2 blancs. */
 :root {
-  --haut: 4.45rem;
-}
-@media (max-width: 52em) {
-  :root {
-    --haut: 6.7rem;
-  }
-}
-@media (min-width: 36.01em) and (max-height: 26rem) {
-  :root {
-    --haut: 3.4rem;
-  }
+  --barre-haut: calc(var(--cible) + 5px + 1rem);
 }
 main {
   padding-block: 1rem 3.5rem;
@@ -35,29 +28,30 @@ main {
 }
 
 /* ------------------------------------------------------------------ barre du haut */
-/* L'ordre à l'écran est celui du clavier : le nom, « Chercher », puis les rubriques. */
+/* Un seul rang : l'accueil, le retour, le nom du cours, les rubriques, « Chercher ». L'ordre à l'écran est celui du
+   clavier. Au téléphone, la place va aux gestes et aux rubriques : le nom se retire, il est au-dessus du titre de l'accueil. */
 .haut .cadre {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  column-gap: 1.25rem;
-  padding-block: 0.6rem 0.75rem;
+  column-gap: 0.6rem;
+  padding-block: 0.5rem;
 }
-:is(#lx, .luxe) .haut a.marque {
+.marque {
   display: flex;
-  margin-right: auto;
   align-items: center;
   gap: 0.6rem;
-  min-height: var(--cible);
+  min-width: 0;
+  margin: 0 0 0 0.4rem;
   font: 600 var(--corps-3) / var(--interligne-titre) var(--police-titre);
-  text-decoration: none;
 }
 .marque svg {
   flex: none;
 }
+.haut nav {
+  margin-left: auto;
+}
 .haut nav ul {
   display: flex;
-  flex-wrap: wrap;
   gap: 0 1.25rem;
   margin: 0;
   padding: 0;
@@ -71,87 +65,77 @@ main {
   align-items: center;
   min-height: var(--cible);
   font-size: var(--corps-petit);
+  white-space: nowrap;
+}
+.haut__chercher {
+  margin-left: 0.6rem;
+}
+/* Seule la rubrique ouverte est soulignée, comme sur les autres sites. */
+:is(#lx, .luxe) .haut nav a:not([aria-current]) {
+  text-decoration-line: none;
 }
 :is(#lx, .luxe) .haut nav a[aria-current] {
   font-weight: 700;
   text-decoration-thickness: 3px;
 }
-/* Le nom et « Chercher » sur un rang, les rubriques dessous. */
-@media (max-width: 52em) {
+@media (hover: hover) {
+  :is(#lx, .luxe) .haut nav a:hover {
+    text-decoration-line: underline;
+  }
+}
+@media (max-width: 60em) {
+  .marque {
+    display: none;
+  }
+}
+/* Téléphone : « Chercher » est une loupe, « Progrès » reste sur l'accueil et en bas de page. */
+@media (max-width: 40em) {
   .haut .cadre {
-    justify-content: space-between;
-    column-gap: 0.75rem;
-    padding-block: 0.25rem 0.5rem;
-  }
-  :is(#lx, .luxe) .haut a.marque {
-    font-size: 1.1875rem;
-  }
-  .haut nav {
-    flex-basis: 100%;
+    column-gap: 0.35rem;
+    padding-inline: 0.6rem;
   }
   .haut nav ul {
-    gap: 0 0.6rem;
+    gap: 0 clamp(0.25rem, 3.8rem - var(--user-scale, 1) * 3rem, 0.8rem);
   }
   .haut nav a {
     font-size: 1rem;
-    white-space: nowrap;
   }
-  :is(#lx, .luxe) .haut .lx-touche {
-    padding-inline: 0.5rem;
-    font-size: 1rem;
+  .haut__progres {
+    display: none;
   }
-}
-
-/* Écran très étroit : le nom et « Chercher » restent sur un rang, les 4 rubriques sur un autre. */
-@media (max-width: 22em) {
-  .haut .cadre {
-    column-gap: 0.4rem;
-  }
-  :is(#lx, .luxe) .haut a.marque {
-    gap: 0.4rem;
-    font-size: 1.0625rem;
-  }
-  .haut nav ul {
-    gap: 0 0.5rem;
-  }
-  .haut nav a {
-    font-size: 0.9375rem;
-  }
-  :is(#lx, .luxe) .haut .lx-touche {
-    padding-inline: 0.35rem;
-  }
-}
-@media (max-width: 21em) {
-  .marque svg {
-    width: 24px;
-  }
-  .haut nav a {
-    font-size: 0.875rem;
-  }
-}
-/* Fenêtre très basse : un seul rang. */
-@media (min-width: 36.01em) and (max-height: 26rem) {
-  .haut .cadre {
-    flex-wrap: nowrap;
-    column-gap: 0.9rem;
-    padding-block: 0.15rem 0.3rem;
-  }
-  .haut nav {
-    flex-basis: auto;
-  }
-  main {
-    padding-top: 0.5rem;
-  }
-}
-/* Téléphone couché : le signe seul, le nom reste lu par les lecteurs d'écran. */
-@media (min-width: 36.01em) and (max-width: 48em) and (max-height: 26rem) {
-  .marque span {
+  .haut__chercher > span {
     position: absolute;
     width: 1px;
     height: 1px;
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
+  }
+  :is(#lx, .luxe) .haut .haut__chercher {
+    min-width: var(--cible);
+    padding: 0;
+    margin-left: 0.35rem;
+  }
+}
+@media (max-width: 21.5em) {
+  .haut .cadre {
+    column-gap: 0.25rem;
+    padding-inline: 0.4rem;
+  }
+  .haut nav ul {
+    column-gap: 0.4rem;
+  }
+  .haut nav a {
+    font-size: 0.9375rem;
+  }
+}
+/* Fenêtre très basse, comme un téléphone couché : les blancs se serrent. */
+@media (max-height: 26rem) {
+  .haut .cadre {
+    padding-block: 0.15rem 0.3rem;
+  }
+  main {
+    padding-top: 0.5rem;
   }
 }
 

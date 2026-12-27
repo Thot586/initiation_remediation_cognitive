@@ -133,7 +133,7 @@ async def accueil(browser):
     for w, h in ((390, 844), (1280, 800)):
         page = await page_of(browser, w, h)
         await go(page, "index")
-        ok(f"accueil {w} : titre", lisible(await page.locator("h1").inner_text()).startswith("Que voulez-vous"))
+        ok(f"accueil {w} : titre", lisible(await page.locator("h1").inner_text()).endswith("Que voulez-vous savoir ?"))
         cards = page.locator(".premier .groupes .carte")
         ok(f"accueil {w} : 6 chapitres de la remédiation", await cards.count() == 6)
         bottom = await cards.evaluate_all("els => Math.max(...els.map(e => e.getBoundingClientRect().bottom))")

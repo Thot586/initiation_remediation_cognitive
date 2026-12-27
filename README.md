@@ -84,6 +84,7 @@ src/
   data/                      lecture typée de contenu/donnees/ et contrôle de sa forme
   lib/                       état enregistré, adresses, correction, révisions, recherche
   styles/                    jetons visuels (jetons.css) et styles
+vendor/socle/                copie vérifiée du socle commun : relief (luxe.css), barre fixe (barre.css, barre.js), accueil, retour, « i » et « Fermer » (naviguer.css, naviguer.js)
 public/                      images, logos et vidéos, copiés dans dist/
 tools/
   check/content.mjs          le contrôle lancé par npm run check et npm run build
@@ -108,7 +109,9 @@ Le lecteur se pilote comme une vidéo : lecture et pause, barre de progression, 
 
 ## Conception visuelle
 
-- Un seul thème, clair. Les couleurs, les polices, les tailles, les rayons et les durées ne s’écrivent que dans `src/styles/jetons.css`.
+- Un seul thème, clair. Les couleurs, les polices, les tailles, les rayons et les durées du cours ne s’écrivent que dans `src/styles/jetons.css`. Ceux du relief et de la barre fixe viennent du socle.
+- Le socle commun (`vendor/socle`) ne se modifie pas ici. Une nouvelle copie se prend depuis le dépôt `fenohasina-socle` : `python3 outils/copie.py <ce dossier>`, puis `python3 outils/verifie.py <ce dossier>`.
+- La barre du haut reste en place quand on descend, sur un seul rang : maison, retour, rubriques, recherche. Au téléphone, le nom du cours passe au-dessus du titre de l’accueil, et « Progrès » reste à l’accueil et en bas de page.
 - Polices Jost (titres) et Atkinson Hyperlegible Next (texte). Aucun texte sous 16 px.
 - Une page répond à une question. L’essentiel tient sur un écran, le détail s’ouvre par « En savoir plus ».
 - Accessibilité : clavier, lecteur d’écran, focus visible, mouvement réduit, cibles de 44 px, écran de 320 px.

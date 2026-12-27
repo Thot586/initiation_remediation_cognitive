@@ -125,7 +125,7 @@ export function Figure({ caption, children }: { caption?: ReactNode; children: R
         </Button>
       )}
       {caption && <figcaption>{caption}</figcaption>}
-      <Modal open={zoom} onClose={() => setZoom(false)} title="Schéma agrandi" hideTitle className="figzoom">
+      <Modal open={zoom} onClose={() => setZoom(false)} title="Schéma agrandi" className="figzoom">
         {zoom && (
           <div className="figzoom__scroll" role="region" aria-label="Schéma agrandi, à faire défiler" tabIndex={0} data-focus>
             <div className="figzoom__plan">{children}</div>
