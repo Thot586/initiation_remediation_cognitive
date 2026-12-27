@@ -172,7 +172,7 @@ async def premier_ecran(browser):
 async def scenes(browser):
     """Les scènes peintes : chargées, décrites ; celle d'un cas laisse voir sa question et ses choix."""
     page = await page_of(browser, 1366, 700)
-    for nom, lieu, n in (("ch3", "#ch3-psi .scene img", 1), ("ch12", "#ch12-seance .scene img", 1), ("ch12", ".scn .scene img", 3)):
+    for nom, lieu, n in (("ch2", ".scn .scene img", 1), ("ch3", "#ch3-psi .scene img", 1), ("ch12", "#ch12-seance .scene img", 1), ("ch12", ".scn .scene img", 3)):
         await go(page, nom)
         images = page.locator(lieu)
         await expect(images).to_have_count(n)
