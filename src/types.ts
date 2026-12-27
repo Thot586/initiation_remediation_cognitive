@@ -85,7 +85,10 @@ export interface Flashcard { id: string; ch: string; q: string; a: string }
 export type ChoiceQuality = "best" | "ok" | "bad";
 export interface ScenarioChoice { t: string; q: ChoiceQuality; fb: string; next?: string }
 export interface ScenarioNode { step?: string; text: string; choices?: ScenarioChoice[]; end?: boolean }
-export interface Scenario { title: string; start: string; end: string; nodes: Record<string, ScenarioNode> }
+export interface Scenario { title: string; start: string; end: string; scene?: ScenePeinte; nodes: Record<string, ScenarioNode> }
+
+/** Une scène peinte : public/scenes/<image>.webp et <image>-petite.webp, la description pour les lecteurs d'écran, la légende affichée. */
+export interface ScenePeinte { image: string; description: string; legende: string }
 
 export interface DiceGame { troubles: string[]; situations: { t: string; cells: [string, string][] }[] }
 

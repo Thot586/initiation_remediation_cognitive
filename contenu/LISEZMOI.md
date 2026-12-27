@@ -211,7 +211,7 @@ Les schémas sont dans `src/illustrations/schemas/`, les animations dans `src/il
 | --- | --- |
 | un quiz | `::quiz{#ch3-pre}` |
 | une activité | `::activite{#ch3-act-1}` |
-| un cas à choix | `::cas-interactif{#identifiant}` (`donnees/scenarios.json`) |
+| un cas à choix | `::cas-interactif{#identifiant}` (`donnees/scenarios.json`), avec s’il le faut une `scene` peinte, comme une fiche, montrée à la 1re étape |
 | un outil interactif | `::outil-interactif{#effect}` (warmup, converter, effect, dice, erfcs, chooser) |
 | l’auto-évaluation | `::auto-evaluation{moment=avant}` ou `moment=apres` |
 | la liste des sources du chapitre | `::sources` |

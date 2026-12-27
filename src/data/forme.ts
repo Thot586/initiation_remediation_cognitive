@@ -50,6 +50,7 @@ export function checkData(): string[] {
 
   for (const [id, s] of Object.entries(scenarios)) {
     need("scenarios.json", id, s, ["title", "start", "end"]);
+    if (s.scene) need("scenarios.json", `${id}.scene`, s.scene, ["image", "description", "legende"]);
     check(!!s.nodes[s.start], `scenarios.json : ${id} : étape de départ inconnue`);
     for (const [key, node] of Object.entries(s.nodes)) {
       need("scenarios.json", `${id}.${key}`, node, ["text"]);

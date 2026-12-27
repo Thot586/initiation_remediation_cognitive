@@ -86,6 +86,11 @@
     "title": "Lina, 31 ans",
     "start": "s1",
     "end": "end",
+    "scene": {
+      "image": "lina",
+      "description": "Lina est assise à son bureau, le crayon sur son carnet. Elle lève les yeux vers une collègue debout, qui lui parle. Dans la bulle, 4 dessins à la suite : une enveloppe, un téléphone, une imprimante, un dossier. Sur le carnet, seule l’enveloppe est notée.",
+      "legende": "Lina (cas fictif) reçoit 4 consignes à la suite. Elle n’en a noté qu’une."
+    },
     "nodes": {
       "s1": {
         "step": "L’indication",
@@ -193,6 +198,11 @@
     "title": "Marc, 35 ans",
     "start": "s1",
     "end": "end",
+    "scene": {
+      "image": "marc",
+      "description": "Marc est debout devant un plan de travail, en tablier. Il regarde une boîte à œufs vide, l’air contrarié. Devant lui, une carotte à moitié coupée, un saladier de farine avec un fouet et une casserole qui fume sur une plaque.",
+      "legende": "Marc (cas fictif) a commencé 3 choses à la fois. Il manque les œufs."
+    },
     "nodes": {
       "s1": {
         "step": "Observer",
@@ -300,6 +310,11 @@
     "title": "Yanis, 24 ans",
     "start": "s1",
     "end": "end",
+    "scene": {
+      "image": "yanis",
+      "description": "Dans un bus, Yanis est assis, son sac à dos serré sur les genoux. Il regarde de côté 2 passagères. Elles rient ensemble, les yeux sur un téléphone. Aucune ne le regarde.",
+      "legende": "Yanis (cas fictif) croit qu’elles parlent de lui. Elles rient devant un téléphone."
+    },
     "nodes": {
       "s1": {
         "step": "Comprendre",

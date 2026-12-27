@@ -65,13 +65,15 @@ async function writtenCounts(dir, { final, pos }) {
   return errors;
 }
 
+/** Une scène a 2 images : la grande, et la petite pour le téléphone. */
+const imagesAbsentes = (ou, image) =>
+  [image, `${image}-petite`].filter((nom) => !existsSync(path.join(root, "public/scenes", `${nom}.webp`))).map((nom) => `${ou} : scène sans image : public/scenes/${nom}.webp`);
+
 export async function checkContent() {
   const { content, errors, usage } = compileContent(path.join(root, "contenu"));
   for (const [id, { plan }] of Object.entries(content.chapters)) {
     if (plan.piece && !existsSync(path.join(root, "public/pieces", `${plan.piece}.webp`))) errors.push(`${id} : pièce sans image : public/pieces/${plan.piece}.webp`);
-    for (const f of plan.groupes.flatMap((g) => g.fiches))
-      for (const nom of f.scene ? [f.scene.image, `${f.scene.image}-petite`] : [])
-        if (!existsSync(path.join(root, "public/scenes", `${nom}.webp`))) errors.push(`${id} : scène sans image : public/scenes/${nom}.webp`);
+    for (const f of plan.groupes.flatMap((g) => g.fiches)) if (f.scene) errors.push(...imagesAbsentes(id, f.scene.image));
   }
   await mkdir(path.join(root, ".build"), { recursive: true });
   const tmp = await mkdtemp(path.join(root, ".build", "ids-"));
@@ -88,11 +90,12 @@ export async function checkContent() {
     plugins: [esbuildContent(root)],
     logLevel: "error"
   });
-  const { ids, fiches, counts, dataErrors } = createRequire(import.meta.url)(out);
+  const { ids, fiches, imagesDesCas, counts, dataErrors } = createRequire(import.meta.url)(out);
   await rm(tmp, { recursive: true, force: true });
   errors.push(...dataErrors, ...(await dashes(path.join(root, "contenu"))), ...(await writtenCounts(path.join(root, "contenu"), counts)));
   const known = ficheIds(content.chapters);
   for (const { question, fiche } of fiches) if (fiche && !known.has(fiche)) errors.push(`questions : ${question} : fiche inconnue : ${fiche}`);
+  for (const { cas, image } of imagesDesCas) errors.push(...imagesAbsentes(`scenarios.json : ${cas}`, image));
   const has = (list) => new Set(list);
   const refs = has(ids.refs), terms = has(ids.terms), quizzes = has(ids.quizzes), questions = has(ids.questions);
   const scenarios = has(ids.scenarios), figures = has(ids.figures), animations = has(ids.animations), routes = has(ids.routes);
