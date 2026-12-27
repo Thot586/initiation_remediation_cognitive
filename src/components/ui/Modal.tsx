@@ -1,6 +1,5 @@
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import { cx } from "../../lib/text";
-import { Icon } from "./Icon";
 
 interface ModalProps {
   open: boolean;
@@ -8,14 +7,16 @@ interface ModalProps {
   title: ReactNode;
   children: ReactNode;
   className?: string;
-  /** Masque le titre visuellement (il reste annoncé) */
-  hideTitle?: boolean;
+  /** Ce que dit « i » : à quoi sert la fenêtre. Sans objet pour une question ou un schéma. */
+  dit?: ReactNode;
 }
 
-/** Fenêtre modale fondée sur l'élément natif <dialog> (focus, Échap et fond gérés par le navigateur). */
-export function Modal({ open, onClose, title, children, className, hideTitle }: ModalProps) {
+/** Fenêtre fondée sur l'élément natif <dialog> : focus, Échap, fond et geste « retour » du téléphone sont gérés par le
+    navigateur. Sa tête (naviguer.css du socle) reste en haut : le titre, « i », puis « Fermer ». */
+export function Modal({ open, onClose, title, children, className, dit }: ModalProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
+  const ditId = useId();
   useEffect(() => {
     const d = ref.current;
     if (!d) return;
@@ -37,14 +38,24 @@ export function Modal({ open, onClose, title, children, className, hideTitle }: 
       }}
     >
       <div className="modal__inner">
-        <header className="modal__head">
-          <h2 id={titleId} className={cx("modal__title", hideTitle && "visually-hidden")}>
+        <header className="fenetre-tete">
+          <h2 id={titleId} className="modal__title">
             {title}
           </h2>
-          <button type="button" className="lx-touche lx-touche--petite" onClick={onClose} aria-label="Fermer">
-            <Icon name="close" />
+          {dit && (
+            <button type="button" className="lx-touche lx-touche--petite fenetre-info" aria-expanded={false} aria-controls={ditId}>
+              <span>Qu’est-ce que c’est ?</span>
+            </button>
+          )}
+          <button type="button" className="lx-touche lx-touche--petite fenetre-fermer" onClick={onClose}>
+            Fermer
           </button>
         </header>
+        {dit && (
+          <p id={ditId} className="fenetre-dit" hidden>
+            {dit}
+          </p>
+        )}
         {open && children}
       </div>
     </dialog>

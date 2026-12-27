@@ -113,7 +113,9 @@ export function Home() {
     <div className="accueil">
       <div className="premier">
         <div className="accueil__tete">
-          <h1 tabIndex={-1}>{accueil.titre}</h1>
+          <h1 tabIndex={-1}>
+            <span className="accueil__nom">Remédiation cognitive</span> {accueil.titre}
+          </h1>
           <Reprise />
         </div>
         <p className="chapo">{accueil.chapo}</p>

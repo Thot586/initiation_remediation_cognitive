@@ -6,7 +6,7 @@ import type { Fiche, MdNode, Plan } from "../../content/types";
 import { chapterById } from "../../data";
 import { demanderPublication } from "../../lib/publication";
 import { getState, markTab, setResume, useAppState } from "../../lib/store";
-import { pageFile, parseRoute } from "../../lib/router";
+import { parseRoute } from "../../lib/router";
 import type { TabKey } from "../../types";
 import { FilterProvider, NiveauContext, PageInfoProvider } from "../../components/content/contexts";
 import { Scene } from "../../components/content/Scene";
@@ -200,9 +200,6 @@ export function ChapterPage({ id }: { id: string }) {
     <PageInfoProvider value={info}>
       <FilterProvider>
         <article className="chapitre" aria-labelledby="titre">
-          <p className="retour">
-            <a href={pageFile("accueil")}>Le cours</a>
-          </p>
           <header className="tete">
             <div>
               <h1 id="titre" tabIndex={-1}>

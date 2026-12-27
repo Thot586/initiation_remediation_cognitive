@@ -4,7 +4,7 @@ import type { LigneMadagascar, Outil } from "../../content/types";
 import { chapterById } from "../../data";
 import { choisir, choixActuel, demanderPublication, usePublication, versionsDe } from "../../lib/publication";
 import type { VersionEnLigne } from "../../lib/publication-forme";
-import { pageFile, routeHref } from "../../lib/router";
+import { routeHref } from "../../lib/router";
 
 const parId = new Map(outils.map((o) => [o.id, o]));
 const minuscule = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
@@ -98,9 +98,6 @@ export function Madagascar() {
   useEffect(demanderPublication, []);
   return (
     <article className="page mada-page">
-      <p className="retour">
-        <a href={pageFile("accueil")}>Le cours</a>
-      </p>
       <h1 tabIndex={-1}>{titre}</h1>
       <p className="chapo">{chapo}</p>
 

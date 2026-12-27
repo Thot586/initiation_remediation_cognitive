@@ -228,16 +228,13 @@ textarea {
 .modal__inner {
   padding: 1rem 1.25rem 1.25rem;
 }
-.modal__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 0.75rem;
+/* La tête vient du socle (naviguer.css). Elle reste collée en haut : le blanc de la fenêtre est le sien. */
+.modal {
+  --fenetre-fond: var(--feuille);
 }
-.modal__head .lx-touche {
-  margin-left: auto;
-  padding-inline: 0.75rem;
+.modal .fenetre-tete {
+  margin-block: -1rem 0.5rem;
+  padding-block: 0.75rem 0.6rem;
 }
 .modal__title {
   margin: 0;
