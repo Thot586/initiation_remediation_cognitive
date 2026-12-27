@@ -5,8 +5,8 @@ Tout le texte du cours est dans ce dossier. Un éditeur de texte suffit pour le 
 ```
 contenu/
   accueil.json          la page d’accueil : titre, sujets, ordre des chapitres
-  madagascar.json       les textes de la page Madagascar
-  outils.json           les outils d’évaluation et de soin, et leurs droits (page Madagascar)
+  madagascar.json       ce qui est à traduire et à adapter à Madagascar (non affiché par le cours)
+  outils.json           les outils d’évaluation et de soin, et leurs droits (non affichés par le cours)
   chapitres/
     08-principes-de-la-rc/
       plan.json         la question du chapitre, la phrase clé, les 4 points, le titre et le résumé des fiches
@@ -17,7 +17,8 @@ contenu/
       5-sources.md      références du chapitre
     …
   donnees/              questions, références, sigles, cartes de révision, cas, programmes
-  pages/                accueil, positionnement, bilan, évaluation finale, révisions, progrès, glossaire, bibliographie, pédagogie
+  pages/                accueil, positionnement, bilan, évaluation finale, révisions, progrès, glossaire, bibliographie, pédagogie,
+                        et madagascar (un renvoi vers l’espace professionnel)
 ```
 
 Le numéro au début du dossier d’un chapitre donne son numéro.
@@ -74,22 +75,32 @@ Pour une nouvelle fiche : ajoutez son bloc dans `2-cours.md` avec un identifiant
 | `nom` et `texte` d’un lien | le nom du lien et la phrase qui l’explique |
 | `vers` d’un lien | la page ouverte (`revisions`), ou un endroit d’un chapitre (`ch2#cas-thomas`) |
 | `duree` d’un lien | la durée, facultative |
-| `madagascar` | l’encadré vers la page Madagascar : un `titre`, un `texte`, et le texte du `lien` |
+| `madagascar` | la partie « À Madagascar » : un `titre`, un `texte`, et le texte du `lien` vers l’espace professionnel |
 
-### `madagascar.json` : la page Madagascar
+## L’espace professionnel
 
-| Nom | Ce qu’il affiche |
+Une partie du cours est réservée aux comptes du portail, à l’adresse `espace.fenohasina.fr/professionnels/` : les outils à adapter à Madagascar, et les chiffres qui disent comment baisser une dose. Ces chiffres ne s’écrivent pas dans ce dossier. `tools/functest.py` les cherche dans le site construit.
+
+Pour renvoyer à l’espace professionnel : `[espace professionnel](espace-professionnel)`. L’adresse est écrite dans `markdown/adresses.mjs`.
+
+`pages/madagascar.md` garde l’ancienne adresse `madagascar.html`. Elle n’est ni dans les menus ni dans la recherche (`recherche: non`).
+
+### `madagascar.json` : ce qui est à adapter
+
+Le cours ne l’affiche pas. `tools/adaptations/originaux.mjs` en tire les lignes pour l’atelier du portail.
+
+| Nom | Ce qu’il contient |
 | --- | --- |
-| `titre`, `chapo` | le grand titre et la phrase sous le titre |
-| `etats` | le nom affiché de chaque état : `a-traduire`, `a-adapter`, `adapte` |
-| `groupes` | les tableaux de la page : un `titre` et des `lignes` |
+| `titre`, `chapo` | un titre et une phrase d’introduction |
+| `etats` | le nom de chaque état : `a-traduire`, `a-adapter`, `adapte` |
+| `groupes` | les lignes, par groupe : un `titre` et des `lignes` |
 | `id` d’une ligne | son identifiant (ne pas changer) |
 | `nom`, `texte` d’une ligne | ce qui est à traduire ou à adapter |
-| `etat` d’une ligne | `a-traduire` ou `a-adapter`. `adapte` s’affiche tout seul quand une version de la fiche est en ligne |
+| `etat` d’une ligne | `a-traduire` ou `a-adapter` |
 | `droits` d’une ligne | une phrase libre, par exemple « À demander » |
 | `fiche` d’une ligne | l’identifiant de la fiche du cours qui en parle |
 | `outils` d’une ligne | les identifiants des outils concernés, pris dans `outils.json` |
-| `exemple` | l’exemple à 2 versions : `titre`, `ligne` (l’`id` d’une ligne), `origine` (`titre`, `texte`), `adaptee` (`titre`, `attente` affiché tant que la version n’existe pas, `lien`), `note` |
+| `exemple` | l’exemple à 2 versions : `titre`, `ligne` (l’`id` d’une ligne), `origine` (`titre`, `texte`), `adaptee` (`titre`, `attente` tant que la version n’existe pas, `lien`), `note` |
 | `tests` | l’encadré sur les tests : `titre`, `texte` |
 | `outils` | la liste des outils : son `titre` (`{n}` est remplacé par le nombre), le `nom` et le `sens` de chaque sorte de `droits`, le nom de chaque `types` |
 
@@ -151,6 +162,7 @@ Phrases courtes, faits concrets, chiffres en chiffres. Pas de tiret cadratin.
 | un exposant (5ᵉ) | `5:sup[e]` |
 | un lien vers une autre page du cours | `[texte](ch3-cours)`, `[texte](revisions)` |
 | un lien externe | `[texte](https://…)` |
+| un lien vers l’espace professionnel | `[texte](espace-professionnel)` |
 | un appel de référence | `[@leamy2011]`, ou `[@leamy2011; @slade2009]` pour plusieurs |
 | un sigle expliqué au clic | `:sigle[PSI]`, ou `:sigle[texte affiché]{k=PSI}` |
 | un repère de niveau de preuve | `:preuve[Preuves solides]{niveau=fort}` (fort, moyen, faible) |

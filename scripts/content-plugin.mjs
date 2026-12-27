@@ -1,11 +1,14 @@
 // Module virtuel « virtual:contenu » : le contenu Markdown compilé (markdown/compile.mjs).
 // Pour le navigateur, le contenu est découpé : app.js porte ce que toutes les pages partagent, chaque page a son
-// fichier de données (window.__rcPage) avec son texte, ses questions, ses références, ses cas et ses outils.
+// fichier de données (window.__rcPage) avec son texte, ses questions, ses références et ses cas.
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { compileContent } from "../markdown/compile.mjs";
 
 export const CONTENT_ID = "virtual:contenu";
+
+/** Ce que le site lit. outils.json et madagascar.json sont vérifiés ici, mais n'entrent dans aucune page. */
+const duSite = ({ chapters, pages, accueil }) => ({ chapters, pages, accueil, search: [] });
 
 /** Extension esbuild (construction). */
 export function esbuildContent(root) {
@@ -18,7 +21,7 @@ export function esbuildContent(root) {
         const r = compileContent(dir);
         if (r.errors.length) return { errors: r.errors.map((text) => ({ text })) };
         // L'index de recherche n'est pas dans le script principal : fichier à part, chargé à la première recherche.
-        return { contents: `export default ${JSON.stringify({ ...r.content, search: [] })};`, loader: "js", watchFiles: r.files };
+        return { contents: `export default ${JSON.stringify(duSite(r.content))};`, loader: "js", watchFiles: r.files };
       });
     }
   };
@@ -36,8 +39,6 @@ function commun({ chapters, pages }) {
     ),
     pages: Object.fromEntries(Object.values(pages).map((p) => [p.id, { ...p, citeOrder: [], body: [] }])),
     accueil: { titre: "", chapo: "", sujets: [], pratique: { titre: "", groupes: [] }, madagascar: {} },
-    outils: [],
-    madagascar: {},
     search: []
   };
 }
@@ -86,7 +87,7 @@ export function decouper(root, content) {
         contents: `const c = ${JSON.stringify(commun(content))}, d = window.__rcPage;
 if (d.chapitre) c.chapters[d.chapitre.id] = d.chapitre;
 if (d.page) c.pages[d.page.id] = d.page;
-for (const k of ["accueil", "outils", "madagascar"]) if (d[k]) c[k] = d[k];
+if (d.accueil) c.accueil = d.accueil;
 export default c;`,
         loader: "js"
       }));
@@ -106,7 +107,6 @@ export default c;`,
     if (chapitre) data.chapitre = chapitre;
     if (texte) data.page = texte;
     if (id === "accueil") data.accueil = content.accueil;
-    if (id === "madagascar") Object.assign(data, { outils: content.outils, madagascar: content.madagascar });
 
     const veut = new Set(); // questions dont la page montre le texte
     const prendre = (test) => questions.filter(test).forEach((q) => veut.add(q.id));
@@ -153,7 +153,7 @@ export function viteContent(root) {
       if (id !== resolved) return null;
       const r = compileContent(dir);
       for (const e of r.errors) this.warn(e);
-      return `export default ${JSON.stringify({ ...r.content, search: [] })};`;
+      return `export default ${JSON.stringify(duSite(r.content))};`;
     },
     // En développement, l'index de recherche est posé directement dans la page.
     transformIndexHtml() {

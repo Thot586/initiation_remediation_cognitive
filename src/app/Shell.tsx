@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { ESPACE_PRO } from "../../markdown/adresses.mjs";
 import { buildDeck, dueCards } from "../lib/leitner";
 import { pageFile } from "../lib/router";
 import { useAppState } from "../lib/store";
@@ -64,7 +65,6 @@ export function Footer({ onSettings }: { onSettings: () => void }) {
   const flash = useAppState((s) => s.flash);
   const due = useMemo(() => dueCards(buildDeck(flash)).length, [flash]);
   const liens: [string, string, string?][] = [
-    ["madagascar", "Les outils à Madagascar"],
     ["progres", "Mes progrès"],
     ["revisions", "Révisions espacées", due ? `${due} à revoir` : ""],
     ["positionnement", "Test de positionnement"],
@@ -86,6 +86,10 @@ export function Footer({ onSettings }: { onSettings: () => void }) {
             ))}
           </ul>
         </nav>
+        <p className="pied__pro">
+          <a href={ESPACE_PRO}>Espace professionnel</a>
+          <span>Pour les professionnels qui ont un compte : des ressources en plus.</span>
+        </p>
         <Button variant="ghost" small className="lx-touche--sombre needs-js" onClick={onSettings}>
           Réglages d’affichage
         </Button>

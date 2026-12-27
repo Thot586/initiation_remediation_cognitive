@@ -9,7 +9,7 @@ import type { MdNode, PageContent } from "./types";
 const view = (nodes: MdNode[]): ComponentType => () => createElement(MdContent, { nodes });
 
 export const chapterContent = compiled.chapters;
-export const { accueil, outils, madagascar } = compiled;
+export const { accueil } = compiled;
 
 export const pageContent: Record<string, PageContent> = Object.fromEntries(
   Object.values(compiled.pages).map((p) => [p.id, { id: p.id, title: p.title, citeOrder: p.citeOrder, Body: view(p.body) }])

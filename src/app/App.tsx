@@ -11,7 +11,6 @@ import { elementDeLAncre, montrer, suivreLesAncres } from "./ancres";
 import { ChapterPage } from "./pages/ChapterPage";
 import { ContentPage } from "./pages/ContentPage";
 import { Home } from "./pages/Home";
-import { Madagascar } from "./pages/Madagascar";
 import { SearchPalette } from "./SearchPalette";
 import { SCALE_MIN, SettingsDialog } from "./SettingsDialog";
 import { Footer, TopBar } from "./Shell";
@@ -23,9 +22,7 @@ export function pageTitle(route: Route): string {
     ? `Chapitre ${ch.n}, ${chapterContent[route.page].plan.nom}`
     : route.page === "accueil"
       ? "Accueil"
-      : route.page === "madagascar"
-        ? "Les outils à Madagascar"
-        : (pageContent[route.page]?.title ?? "Accueil");
+      : (pageContent[route.page]?.title ?? "Accueil");
   return `${nom} : initiation à la remédiation cognitive`;
 }
 
@@ -81,7 +78,6 @@ export function App({ route }: { route: Route }) {
   const { page } = route;
   let contenu;
   if (chapterContent[page]) contenu = <ChapterPage key={page} id={page} />;
-  else if (page === "madagascar") contenu = <Madagascar />;
   else if (page !== "accueil" && pageContent[page]) contenu = <ContentPage key={page} page={pageContent[page]} />;
   else contenu = <Home />;
 

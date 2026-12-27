@@ -6,6 +6,7 @@ import { createHash } from "node:crypto";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
+import { ESPACE_PRO } from "../../../markdown/adresses.mjs";
 import { compileContent, sansRedite } from "../../../markdown/compile.mjs";
 import { adapter, cle, sha256, textesDe } from "../../../markdown/textes.mjs";
 import { typo } from "../../../markdown/typo.mjs";
@@ -231,6 +232,18 @@ export async function runEssais() {
     await write(root, "pages/essai.md", "Un mot lié[@x].\n");
     const [, colle, suite] = compileContent(root).content.pages.essai.body[0].c;
     assert.deepEqual([colle.a, colle.c[0], colle.c[1].k, colle.c[2], suite], [{ "data-colle": "" }, "lié", "Cite", ".", undefined]);
+
+    // « espace-professionnel » : l'adresse de la constante, sans nouvelle fenêtre ; « recherche: non » sort la page de la recherche.
+    assert.equal(ESPACE_PRO, "https://espace.fenohasina.fr/professionnels/");
+    await write(root, "accueil.json", JSON.stringify(accueil));
+    await write(root, "madagascar.json", JSON.stringify(madagascar));
+    await write(root, "pages/essai.md", "Une phrase assez longue pour que la recherche la garde : [ouvrir](espace-professionnel).\n");
+    r = compileContent(root);
+    assert.deepEqual(r.errors, []);
+    assert.deepEqual(r.content.pages.essai.body[0].c[1], { t: "a", a: { href: ESPACE_PRO }, c: ["ouvrir"] });
+    assert.ok(r.content.search.some((e) => e.page === "essai"));
+    await write(root, "pages/essai.md", "---\nrecherche: non\n---\nUne phrase assez longue pour que la recherche la garde : [ouvrir](espace-professionnel).\n");
+    assert.ok(!compileContent(root).content.search.some((e) => e.page === "essai"));
 
     const bad = structuredClone(plan);
     delete bad.cle;

@@ -71,7 +71,6 @@ export interface LigneMadagascar {
   id: string;
   nom: string;
   texte: string;
-  /** La page affiche « adapte » quand le portail a une version en ligne de la fiche. */
   etat: "a-traduire" | "a-adapter";
   droits: string;
   chapitre: string;
@@ -79,7 +78,7 @@ export interface LigneMadagascar {
   /** Identifiants de contenu/outils.json */
   outils: string[];
 }
-/** Page de Madagascar (contenu/madagascar.json). */
+/** Liste pour Madagascar (contenu/madagascar.json), non affichée par le cours. */
 export interface Madagascar {
   titre: string;
   chapo: string;

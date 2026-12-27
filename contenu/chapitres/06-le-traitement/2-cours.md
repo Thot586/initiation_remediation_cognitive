@@ -50,7 +50,7 @@ Trois charges médicamenteuses qui s’ajoutent aux troubles cognitifs liés à 
 
 | Charge | Effet sur la cognition | Ce que l’on peut proposer | Ce que l’on surveille |
 | --- | --- | --- | --- |
-| Correcteurs anticholinergiques | Mémoire, attention, vitesse | Réduction progressive sur quelques semaines, s’il n’y a plus d’effets moteurs à corriger | Retour de raideur, de tremblement, d’impatiences ; malaise de rebond |
+| Correcteurs anticholinergiques | Mémoire, attention, vitesse | Réduction progressive, s’il n’y a plus d’effets moteurs à corriger | Retour de raideur, de tremblement, d’impatiences ; malaise de rebond |
 | Benzodiazépines et hypnotiques | Sédation, mémoire, vigilance | Réduction progressive, au rythme de la personne ; prise en charge non médicamenteuse du sommeil et de l’anxiété | Insomnie, anxiété, irritabilité de sevrage |
 | Dose d’antipsychotique | Sédation, ralentissement, effets moteurs | Recherche de la dose minimale efficace, par paliers proportionnels | Signes précoces de rechute propres à la personne |
 
@@ -63,17 +63,15 @@ Les troubles cognitifs font bien partie de la maladie, mais l’ordonnance peut 
 L’imagerie (:sigle[TEP]) mesure la part des récepteurs :sigle[D2] occupés par un antipsychotique. Dans une étude de référence menée chez 22 personnes lors d’un premier épisode, traitées par halopéridol, la réponse clinique devenait probable au-delà d’environ 65 % d’occupation, l’élévation de la prolactine au-delà de 72 % et les effets moteurs au-delà de 78 %[@kapur2000]. Surtout, la relation entre la dose et l’occupation n’est pas une droite mais une courbe hyperbolique[@horowitz2021].
 
 :::figure{#occupation-d2}
-Courbe théorique, à titre d’illustration : aux fortes doses, retirer un quart de la dose fait perdre quelques points d’occupation ; aux faibles doses, la dernière marche fait perdre plusieurs dizaines de points.
+Courbe théorique, à titre d’illustration : la même baisse de dose fait perdre quelques points d’occupation aux fortes doses, et plusieurs dizaines de points aux faibles doses.
 :::
 
-Conséquence : une réduction « linéaire », qui retire chaque fois la même quantité en milligrammes, semble facile au début puis devient brutale à la fin, là où chaque milligramme compte. Horowitz et ses collègues proposent de retirer à chaque palier un quart (ou la moitié) de la dernière dose, ce qui correspond à une baisse d’environ 5 (ou 10) points d’occupation, avec des paliers de 3 à 6 mois ajustés à la tolérance ; certaines personnes préfèrent des baisses de 10 % ou moins chaque mois. Avant l’arrêt complet, la dernière dose peut devoir être aussi faible qu’un quarantième d’une dose thérapeutique[@horowitz2021].
+Conséquence : une réduction « linéaire », qui retire chaque fois la même quantité en milligrammes, semble facile au début puis devient brutale à la fin, là où chaque milligramme compte. Horowitz et ses collègues proposent de retirer à chaque palier une part de la dose en cours : les marches deviennent de plus en plus petites. Le rythme s’ajuste à la tolérance, et certaines personnes préfèrent des baisses encore plus petites. Avant l’arrêt complet, la dernière dose peut devoir être très petite[@horowitz2021].
 
-:::animation{#decroissance-hyperbolique}
-D’après la méthode proposée par Horowitz et ses collègues.
-:::
+Le détail des paliers est dans l’[espace professionnel](espace-professionnel).
 
 :::encadre[Ce qui est solide, ce qui reste à démontrer]{ton=attention}
-Le principe pharmacologique est bien établi : l’occupation des récepteurs suit une courbe hyperbolique. Que ce schéma réduise réellement le risque de rechute reste à démontrer par des essais : les auteurs eux-mêmes le présentent comme une proposition à tester[@horowitz2021]. Un essai français le teste (DREAMSPHEN, 288 personnes prévues, 12 centres, suivi de 24 mois). Ses résultats ne sont pas connus[@berna2026]. Les recommandations britanniques appliquent déjà le même principe aux benzodiazépines, aux hypnotiques et aux antidépresseurs : des réductions proportionnelles à la dose en cours, de plus en plus petites[@nice2022]. Elles ne traitent pas des antipsychotiques.
+Le principe pharmacologique est bien établi : l’occupation des récepteurs suit une courbe hyperbolique. Que cette méthode réduise réellement le risque de rechute reste à démontrer par des essais : les auteurs eux-mêmes la présentent comme une proposition à tester[@horowitz2021]. Un essai français le teste (DREAMSPHEN, 288 personnes prévues, 12 centres, suivi de 24 mois). Ses résultats ne sont pas connus[@berna2026]. Les recommandations britanniques appliquent déjà le même principe aux benzodiazépines, aux hypnotiques et aux antidépresseurs : des réductions proportionnelles à la dose en cours, de plus en plus petites[@nice2022]. Elles ne traitent pas des antipsychotiques.
 :::
 
 En pratique, les petites doses demandent des moyens adaptés : comprimés sécables, formes buvables quand elles existent, préparations par la pharmacie. Le pharmacien est un allié précieux[@horowitz2021].
@@ -105,16 +103,22 @@ La :sigle[HAS] recommande de proposer une stratégie d’arrêt à toute personn
 
 :::etapes
 1. **Préparer** : Évaluer l’attachement au médicament (questionnaire :sigle[ECAB]), expliquer le déroulement, rassurer.
-2. **Réduire progressivement** : Jamais d’un coup. Sur 4 à 10 semaines le plus souvent ; pour un usage ancien ou à forte dose, sur plusieurs mois, parfois un an ou plus. La personne choisit le rythme qui lui convient.
-3. **Ajuster** : En cas de signes de sevrage sans gravité, revenir au palier précédent, puis réduire plus lentement. Une confusion, des hallucinations ou des convulsions imposent une hospitalisation.
+2. **Réduire progressivement** : Jamais d’un coup. L’arrêt prend plus de temps après un usage ancien ou à forte dose. La personne choisit le rythme qui lui convient.
+3. **Ajuster** : En cas de signes de sevrage sans gravité, revenir au palier précédent, puis réduire plus lentement.
 4. **Suivre** : Surtout pendant les six premiers mois, période la plus à risque de reprise. Une diminution de dose est déjà un résultat favorable.
 :::
+
+:::encadre[Jamais seul, jamais d’un coup]{ton=attention}
+Une baisse de traitement se décide et se suit avec le médecin qui le prescrit. Elle se fait peu à peu. Pendant l’arrêt d’une benzodiazépine, une confusion, des hallucinations ou des convulsions imposent une hospitalisation.
+:::
+
+Les durées et le détail des paliers sont dans l’[espace professionnel](espace-professionnel).
 
 Des outils gratuits accompagnent la démarche : questionnaire ECAB, calendrier de suivi, agenda du sommeil[@hasBzd2015].
 
 ### Correcteurs anticholinergiques
 
-Prescrits pour corriger ou prévenir les effets moteurs des antipsychotiques, ils sont souvent poursuivis des années sans réévaluation, alors que leur bénéfice à long terme est discutable[@desmarais2012]. Dans deux petites études ouvertes (34 et 20 personnes), une réduction progressive (sur quatre semaines dans l’une) a permis l’arrêt chez la plupart des personnes, sans retour notable des effets moteurs, et les performances cognitives se sont améliorées, notamment l’attention et la vitesse ; dans l’une, la qualité de vie aussi[@ogino2011; @desmarais2014]. Une méta-analyse de 9 études d’arrêt (186 personnes) retrouve des progrès de mémoire verbale, de mémoire de travail et des fonctions exécutives. Des essais avec tirage au sort manquent[@mancini2025]. Les effets moteurs peuvent toutefois revenir chez certaines personnes : on les surveille[@desmarais2012]. :preuve[Preuves faibles]{niveau=faible}
+Prescrits pour corriger ou prévenir les effets moteurs des antipsychotiques, ils sont souvent poursuivis des années sans réévaluation, alors que leur bénéfice à long terme est discutable[@desmarais2012]. Dans deux petites études ouvertes (34 et 20 personnes), une réduction progressive a permis l’arrêt chez la plupart des personnes, sans retour notable des effets moteurs, et les performances cognitives se sont améliorées, notamment l’attention et la vitesse ; dans l’une, la qualité de vie aussi[@ogino2011; @desmarais2014]. Une méta-analyse de 9 études d’arrêt (186 personnes) retrouve des progrès de mémoire verbale, de mémoire de travail et des fonctions exécutives. Des essais avec tirage au sort manquent[@mancini2025]. Les effets moteurs peuvent toutefois revenir chez certaines personnes : on les surveille[@desmarais2012]. :preuve[Preuves faibles]{niveau=faible}
 
 :::encadre[Un médicament à la fois]{ton=info}
 Réduire un seul médicament à la fois permet de savoir ce qui produit quoi. Chez Mme L., l’équipe propose de commencer par le correcteur, puis la benzodiazépine du soir ; la question de l’antipsychotique sera rediscutée plus tard, si elle le souhaite.
@@ -134,7 +138,7 @@ Un plan de réduction tient sur une page et se construit avec la personne :
 
 Distinguer sevrage et rechute guide la conduite, mais ce n’est pas toujours facile. Les symptômes physiques de sevrage commencent en général dans les jours qui suivent une baisse et s’atténuent en quelques semaines ; des mouvements anormaux peuvent apparaître plus tard et durer ; une rechute peut survenir dès les premières semaines, et les rechutes se regroupent dans les mois qui suivent[@horowitz2021]. Un signe psychique qui apparaît ou persiste se signale au psychiatre.
 
-:::cas[Mme L., trois mois plus tard]{fictif}
-Le correcteur a été arrêté en six semaines, sans retour des raideurs. La benzodiazépine du soir est réduite d’un quart toutes les trois semaines, avec un agenda du sommeil. Mme L. dit se sentir « plus réveillée ». Le bilan cognitif est programmé : la remédiation cognitive commencera sur une base plus juste.
+:::cas[Mme L., quelque temps après]{fictif}
+Le correcteur a été arrêté peu à peu, sans retour des raideurs. La benzodiazépine du soir est maintenant réduite peu à peu, avec un agenda du sommeil. Mme L. dit se sentir « plus réveillée ». Le bilan cognitif est programmé : la remédiation cognitive commencera sur une base plus juste.
 :::
 ::::

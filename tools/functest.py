@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Parcours fonctionnel du site construit : navigation, volets, ancres, anciennes adresses, progression,
-recherche, quiz, essentiel sur un écran, versions de Madagascar (avec un faux portail local), 320 px sans défilement horizontal, aucune
-erreur console.
+recherche, quiz, essentiel sur un écran, lien vers l'espace professionnel, chiffres de baisse absents, versions de Madagascar
+(avec un faux portail local), 320 px sans défilement horizontal, aucune erreur console.
 
 Usage : python3 tools/functest.py   (RC_DIST=dossier pour tester une autre construction)
 """
@@ -29,6 +29,17 @@ checks: list[str] = []
 errors: list[str] = []
 
 PORTAIL = "https://espace.fenohasina.fr/adaptations/publication.json"
+ESPACE = "https://espace.fenohasina.fr/professionnels/"
+
+# Ce qui dit comment baisser une dose est réservé à l'espace professionnel : ces mots trahiraient un reste.
+# « ECAB » n'y est pas : l'échelle reste dans le cours.
+RETIRES = (
+    "quarantième", "un quart de la dose", "25 % de la dose", "25 % de dose", "un quart de la dernière dose",
+    "un quart (ou la moitié)", "par exemple un quart", "réduite d'un quart", "10 % de la dose", "10 % ou moins",
+    "toutes les trois semaines", "3 à 6 mois", "en six semaines", "4 à 10 semaines", "sur quelques semaines",
+    "sur quatre semaines dans l'une", "quelques semaines à un an", "un an ou plus", "2,25 ; 1,7",
+    "La bonne courbe", "decroissance-hyperbolique",
+)
 
 
 def ok(label, cond=True):
@@ -95,6 +106,27 @@ async def opened(page, selector):
 
 
 # ------------------------------------------------------------------ scénarios
+
+
+async def espace_pro(browser):
+    """Le lien du pied de page se touche et se voit au clavier ; les avertissements du chapitre 6 se lisent sans clic."""
+    page = await page_of(browser, 320, 700)
+    for nom in ("index", "ch6", "madagascar"):
+        await go(page, nom)
+        lien = page.locator("footer").get_by_role("link", name="Espace professionnel")
+        await lien.focus()
+        await page.keyboard.press("Shift+Tab")
+        await page.keyboard.press("Tab")
+        vu = await lien.evaluate("e => { const s = getComputedStyle(e); return document.activeElement === e && s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0 }")
+        boite = await lien.bounding_box()
+        ok(f"{nom} 320 px : « Espace professionnel » au clavier, cible de {boite['height']:.0f} px", vu and boite["height"] >= 44)
+    await go(page, "madagascar")
+    boite = await page.locator("main").get_by_role("link", name="Ouvrir l’espace professionnel").bounding_box()
+    ok(f"madagascar.html : le lien de la page a une cible de {boite['height']:.0f} px", boite["height"] >= 44)
+    await go(page, "ch6")
+    lu = lisible(await page.locator("main").inner_text())
+    for avertissement in ("Jamais seul, jamais d’un coup", "des hallucinations ou des convulsions imposent une hospitalisation", "L’arrêt brutal est"):
+        ok(f"ch6, sans clic : « {avertissement} »", avertissement in lu)
 
 
 async def accueil(browser):
@@ -442,11 +474,6 @@ async def pages_annexes(browser):
     await go(page, "biblio")
     await page.locator(".filtres button").nth(1).click()
     ok("bibliographie filtrée", await page.locator(".library section").count() == 1)
-    await go(page, "madagascar")
-    ok("Madagascar : 10 lignes en 3 groupes", await page.locator(".mada-page .groupe > .mada > li").count() == 10)
-    volet = page.locator("#outils-droits")
-    await volet.locator("summary").click()
-    ok("Madagascar : 42 outils et les 4 mots des droits", await volet.locator(".mada > li").count() == 42 and await volet.locator("dt").count() == 4)
     await go(page, "index")
     liens = await page.locator("a.ligne").evaluate_all("els => els.map(e => e.getAttribute('href'))")
     cibles = []
@@ -577,17 +604,7 @@ async def versions(browser):
         await touche(bloc, "Version d’origine").click()
         ok("retour à l'original, à l'identique", await texte(bloc) == origine and not await bloc.locator("[lang=mg], [lang=fr-MG]").count())
 
-        await page.evaluate("localStorage.removeItem('rc-version')")
-        await page.goto((site / "madagascar.html").as_uri())
-        await ready(page)
-        ligne = page.locator("#taches-a-domicile .mada__etat")
-        await expect(ligne).to_contain_text("Adapté")
-        ok("Madagascar : 2 lignes « Adapté », les autres inchangées", await page.locator(".mada__etat a").count() == 2 and lisible(await page.locator("#erf .mada__etat").inner_text()) == "À traduire et à adapter")
-        await ligne.get_by_role("link").click()
-        await page.wait_for_url("**/ch12.html#ch12-tad")
-        await ready(page)
-        await expect(page.locator("#ch12-tad span[lang=fr-MG]")).to_be_visible()
-        ok("le lien ouvre la fiche sur sa version", await opened(page, "#ch12-tad"))
+        await touche(bloc, "Madagascar").click()
 
         for mode in ("panne", "abime", "lent"):
             portail.mode = mode
@@ -630,6 +647,43 @@ async def etroit(browser, pages):
         ok(f"320 px sans défilement horizontal : {name} ({w})", w <= 320)
 
 
+def texte_brut(fichier):
+    """Le texte d'un fichier construit, sans les signes invisibles de la typographie, écrits tels quels ou échappés."""
+    t = fichier.read_text(encoding="utf-8")
+    for insecable in ("\u00a0", "\u202f", "\\u00a0", "\\u202f", "\\u202F"):
+        t = t.replace(insecable, " ")
+    for gluon in ("\u2060", "\\u2060"):
+        t = t.replace(gluon, "")
+    return t.replace("’", "'").replace("&#x27;", "'").lower()
+
+
+def statique_espace():
+    """Le lien sur chaque page, madagascar.html sans outil, aucun chiffre de baisse dans le site construit."""
+    lus = {f.relative_to(DIST).as_posix(): texte_brut(f) for f in DIST.rglob("*") if f.suffix in (".html", ".js", ".json", ".css", ".svg")}
+    html = {nom: (DIST / f"{nom}.html").read_text(encoding="utf-8") for nom in PAGES}
+    pieds = {nom: h[h.find("<footer"):h.find("</footer>")] for nom, h in html.items()}
+    sans = [nom for nom, pied in pieds.items() if f'href="{ESPACE}"' not in pied]
+    ok(f"lien « Espace professionnel » au pied des {len(PAGES)} pages {sans or ''}".rstrip(), not sans)
+    fenetres = sorted({nom for nom, h in html.items() for a in h.split("<a ")[1:] if ESPACE in a.split(">")[0] and "target=" in a.split(">")[0]})
+    ok(f"espace professionnel : jamais de nouvelle fenêtre {fenetres or ''}".rstrip(), not fenetres)
+    menus = [nom for nom, h in html.items() if 'href="madagascar.html' in h]
+    ok(f"madagascar.html n'est plus dans les menus {menus or ''}".rstrip(), not menus)
+    index = next(DIST.glob("assets/recherche.*.js")).read_text(encoding="utf-8")
+    entrees = json.loads(json.loads(index[index.index("JSON.parse(") + 11 : index.rindex(")")]))
+    ok("madagascar.html n'est pas dans la recherche", bool(entrees) and all(e["page"] != "madagascar" for e in entrees))
+    corps = html["madagascar"][html["madagascar"].find("<main") : html["madagascar"].find("</main>")]
+    mots = len(" ".join(morceau.partition(">")[2] for morceau in corps.split("<")).split())
+    donnees = lus["madagascar.html"] + "".join(t for nom, t in lus.items() if nom.startswith("assets/page.madagascar."))
+    outils = json.loads((ROOT / "contenu/outils.json").read_text(encoding="utf-8"))
+    groupes = json.loads((ROOT / "contenu/madagascar.json").read_text(encoding="utf-8"))["groupes"]
+    restes = [o["nom"] for o in outils if o["nom"].replace("’", "'").lower() in donnees]
+    restes += [ligne["texte"][:40] for g in groupes for ligne in g["lignes"] if ligne["texte"].replace("’", "'").lower()[:40] in donnees]
+    ok(f"madagascar.html : courte ({mots} mots), avec le lien, sans outil {restes[:3] or ''}".rstrip(), mots < 60 and f'href="{ESPACE}"' in corps and not restes)
+    trouves = sorted({f"{mot} ({nom})" for nom, t in lus.items() for mot in RETIRES if mot.lower() in t})
+    ok(f"aucun chiffre de baisse dans le site construit ({len(lus)} fichiers) {trouves or ''}".rstrip(), not trouves)
+    ok("aucune vidéo des paliers", not (DIST / "videos/decroissance-hyperbolique.mp4").exists())
+
+
 def statique():
     fautes = [f.name for f in DIST.glob("*.html") if any("src=" not in s.split(">")[0] for s in f.read_text(encoding="utf-8").split("<script")[1:])]
     ok(f"aucun script en ligne dans les pages {fautes or ''}".rstrip(), not fautes)
@@ -644,6 +698,7 @@ def statique():
 async def main():
     start = time.time()
     statique()
+    statique_espace()
     async with async_playwright() as p:
         browser = await p.chromium.launch(executable_path=CHROMIUM)
         gate = asyncio.Semaphore(4)
@@ -655,7 +710,7 @@ async def main():
                 except Exception as e:  # un scénario qui casse ne masque pas les autres
                     ok(f"{label} : {str(e).splitlines()[0]}", False)
 
-        scenarios = (accueil, premier_ecran, scenes, navigation, volets, ancres, anciennes_adresses, progression, recherche, quiz, fiches_et_messages, pages_annexes, versions)
+        scenarios = (espace_pro, accueil, premier_ecran, scenes, navigation, volets, ancres, anciennes_adresses, progression, recherche, quiz, fiches_et_messages, pages_annexes, versions)
         await asyncio.gather(
             *(run(f.__name__, f(browser)) for f in scenarios),
             *(run(f"320 px {i}", etroit(browser, PAGES[i::3])) for i in range(3)),

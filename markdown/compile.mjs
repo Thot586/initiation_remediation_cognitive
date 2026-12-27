@@ -10,6 +10,7 @@ import { directive } from "micromark-extension-directive";
 import { directiveFromMarkdown } from "mdast-util-directive";
 import { gfmTable } from "micromark-extension-gfm-table";
 import { gfmTableFromMarkdown } from "./table.mjs";
+import { ESPACE_PRO } from "./adresses.mjs";
 import { OUTILS, buildAccueil, buildMadagascar, buildOutils, buildPlan } from "./donnees.mjs";
 import { typo } from "./typo.mjs";
 
@@ -176,6 +177,8 @@ class FileCompiler {
   link(n) {
     const url = n.url;
     const c = this.inline(n.children);
+    // « espace-professionnel » : l'adresse reste écrite à un seul endroit, et la page s'ouvre dans la même fenêtre.
+    if (url === "espace-professionnel") return { t: "a", a: { href: ESPACE_PRO }, c };
     if (/^https?:/.test(url)) return { t: "a", a: { href: url, target: "_blank", rel: "noopener noreferrer" }, c };
     if (/^mailto:/.test(url)) return { t: "a", a: { href: url }, c };
     // lien interne : identifiant de page (revisions, ch3-cours, ch3-cours#ancre…)
@@ -922,7 +925,8 @@ export function compileContent(root) {
     const fc = new FileCompiler(rel(root, file), shared);
     const tree = parseMarkdown(body);
     const nodes = fc.pageBody(tree.children, id);
-    for (const entry of shared.search) search.push({ page: id, ...entry });
+    // « recherche: non » : la page s'ouvre par son adresse, la recherche ne la propose pas.
+    if (front.recherche !== "non") for (const entry of shared.search) search.push({ page: id, ...entry });
     collect(shared);
     pages[id] = { id, title: typo(front.titre || id), citeOrder: shared.citeOrder, body: nodes };
   }
@@ -934,7 +938,7 @@ export function compileContent(root) {
   files.push(madagascarFile);
   const existe = (vers) => {
     const [page, ancre] = vers.split("#");
-    return ancre ? Boolean(ancres.get(page)?.has(ancre)) : page === "madagascar" || page in pages || page in chapters;
+    return ancre ? Boolean(ancres.get(page)?.has(ancre)) : page in pages || page in chapters;
   };
   const accueil = buildAccueil(readJson(accueilFile, "accueil.json", errors), chapters, existe, typo, "accueil.json", errors);
   const outils = buildOutils(readJson(outilsFile, "outils.json", errors) ?? [], ficheChapters, typo, "outils.json", errors);

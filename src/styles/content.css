@@ -1,4 +1,4 @@
-/* Les pages : accueil, chapitre, fiches, textes, glossaire, bibliographie, Madagascar.
+/* Les pages : accueil, chapitre, fiches, textes, glossaire, bibliographie.
    Couleurs, polices et tailles : jetons.css. Boutons, cartes, champs : luxe.css. */
 
 .chapo {
@@ -1423,73 +1423,11 @@ table.data td:first-child {
   font-size: var(--corps-petit);
 }
 
-/* ------------------------------------------------------------------ Madagascar */
-.mada {
-  margin: 0.75rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-.mada li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: 1.5rem;
-  align-items: baseline;
-  margin: 0;
-  padding: 0.75rem 0;
-  border-top: 1px solid var(--filet);
-}
-.mada li > * {
-  grid-column: 1 / -1;
-  margin: 0 0 0.3rem;
-}
-.mada li > h3 {
-  grid-column: 1;
-  font-size: var(--corps-texte);
-}
-.mada li > .mada__etat {
-  grid-column: 2;
-  color: var(--laiton);
-  font-weight: 700;
-}
-.mada__droits {
-  color: var(--encre-2);
-}
-.mada__liens {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1.25rem;
-}
-.mada__liens a,
-.mada__etat a {
+/* ------------------------------------------------------------------ Madagascar : la page ne porte qu'un renvoi */
+.page[data-page="madagascar"] .prose a {
   display: inline-flex;
   align-items: center;
   min-height: var(--cible);
-}
-.mada__versions {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem;
-}
-.mada__versions > div + div {
-  padding-left: 1.5rem;
-  border-left: 1px solid var(--filet-fort);
-}
-.mada__attente {
-  color: var(--laiton);
-}
-@media (max-width: 36em) {
-  .mada li > h3,
-  .mada li > .mada__etat {
-    grid-column: 1 / -1;
-  }
-  .mada__versions {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.5rem;
-  }
-  .mada__versions > div + div {
-    padding: 0;
-    border: 0;
-  }
 }
 
 /* ------------------------------------------------------------------ encarts et arrivées par une ancre */
@@ -1498,8 +1436,7 @@ p.lx-creux {
 }
 /* Une grande zone qui reçoit le focus d'une ancre n'est pas entourée. */
 .chapitre section[tabindex="-1"]:focus,
-#outils[tabindex="-1"]:focus,
-#outils-droits[tabindex="-1"]:focus {
+#outils[tabindex="-1"]:focus {
   outline: none;
 }
 

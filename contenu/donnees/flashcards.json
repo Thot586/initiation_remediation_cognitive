@@ -159,7 +159,7 @@
     "id": "f6-2",
     "ch": "ch6",
     "q": "Pourquoi parle-t-on de décroissance hyperbolique ?",
-    "a": "Parce que l’occupation des récepteurs suit une courbe hyperbolique : on retire à chaque palier une part de la dose en cours (par exemple un quart), si bien que les marches deviennent de plus en plus petites."
+    "a": "Parce que l’occupation des récepteurs suit une courbe hyperbolique : on retire à chaque palier une part de la dose en cours, si bien que les marches deviennent de plus en plus petites."
   },
   {
     "id": "f6-3",

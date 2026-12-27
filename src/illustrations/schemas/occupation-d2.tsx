@@ -16,7 +16,7 @@ export function OccupationD2() {
       h={448}
       narrow={{ h: 506, children: <Plot narrow /> }}
       title="Dose et occupation des récepteurs D2 : une courbe hyperbolique"
-      desc="Courbe théorique. En abscisse, la dose en pourcentage de la dose habituelle ; en ordonnée, la part des récepteurs D2 occupés. La courbe monte vite aux faibles doses puis s’aplatit. Seuils repérés en imagerie : réponse clinique au-delà d’environ 65 %, élévation de la prolactine au-delà de 72 %, effets moteurs au-delà de 78 %. Passer de 100 % à 75 % de la dose ne fait perdre qu’environ 5 points d’occupation ; passer de 25 % à zéro en fait perdre 50."
+      desc="Courbe théorique. En abscisse, la dose en pourcentage de la dose habituelle ; en ordonnée, la part des récepteurs D2 occupés. La courbe monte vite aux faibles doses puis s’aplatit. Seuils repérés en imagerie : réponse clinique au-delà d’environ 65 %, élévation de la prolactine au-delà de 72 %, effets moteurs au-delà de 78 %. Une même baisse de dose fait perdre environ 5 points d’occupation tout en haut de la courbe, et environ 50 points tout en bas."
     >
       <Plot />
     </Svg>
@@ -62,17 +62,17 @@ function Plot({ narrow }: { narrow?: boolean }) {
       <Txt x={x0 + w / 2} y={y0 + 52} bold lines={narrow ? ["dose, en % de la", "dose habituelle"] : ["dose, en % de la dose habituelle"]} />
       <path d={d} className="f-courbe ton-fig1" />
 
-      {/* en haut de la courbe : retirer un quart change peu */}
+      {/* en haut de la courbe : la baisse change peu */}
       {!narrow && <path d={`M${sx(75)} ${sy(occ(75))} V${y0} M${sx(100)} ${sy(occ(100))} V${y0}`} className="f-repere" />}
       <circle cx={sx(100)} cy={sy(occ(100))} r={6} className="f-point ton-fig1" />
       <circle cx={sx(75)} cy={sy(occ(75))} r={6} className="f-point ton-fig1" />
-      <Txt x={narrow ? x0 + w - 4 : sx(87.5)} y={sy(50)} bold anchor={narrow ? "end" : "middle"} tone="fig1" lines={["−25 % de dose :", "−5 points"]} />
+      <Txt x={narrow ? x0 + w - 4 : sx(87.5)} y={sy(50)} bold anchor={narrow ? "end" : "middle"} tone="fig1" lines={["même baisse :", "−5 points"]} />
 
-      {/* en bas de la courbe : la dernière marche */}
+      {/* en bas de la courbe : la même baisse, la dernière marche */}
       <circle cx={sx(25)} cy={sy(occ(25))} r={6} className="f-point ton-fig3" />
       <circle cx={sx(0)} cy={sy(0)} r={6} className="f-point ton-fig3" />
       <Wire pts={[[sx(25) + 12, sy(occ(25))], [sx(25) + 12, sy(1)]]} tone="fig3" heads="both" width={2.5} />
-      <Txt x={sx(25) + 24} y={sy(24)} bold anchor="start" tone="fig3" lines={["de 25 % à 0 :", "−50 points"]} />
+      <Txt x={sx(25) + 24} y={sy(24)} bold anchor="start" tone="fig3" lines={["même baisse :", "−50 points"]} />
     </>
   );
 }
