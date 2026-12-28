@@ -5,9 +5,8 @@
   margin-inline: auto;
   padding-inline: var(--marge-ecran);
 }
-/* La barre du haut reste en place quand on descend (barre.css), sur un seul rang à toutes les tailles. barre.js la
-   mesure ; avant lui, et sans lui, cette valeur dit sa hauteur : une cible, ses 5 px de jonc (--lx-marge-sombre), les
-   2 blancs. */
+/* barre.js mesure l'en-tête et le laisse défiler quand il prend trop de place à l'écran.
+   Cette hauteur s'applique avant la mesure : une cible, ses 5 px de jonc et les deux blancs. */
 :root {
   --barre-haut: calc(var(--cible) + 5px + 1rem);
 }
@@ -28,11 +27,12 @@ main {
 }
 
 /* ------------------------------------------------------------------ barre du haut */
-/* Un seul rang : l'accueil, le retour, le nom du cours, les rubriques, « Chercher ». L'ordre à l'écran est celui du
-   clavier. Au téléphone, la place va aux gestes et aux rubriques : le nom se retire, il est au-dessus du titre de l'accueil. */
+/* Accueil, retour, nom du cours, rubriques et recherche suivent l'ordre du clavier.
+   Le nom se retire au téléphone. Les commandes passent à la ligne quand le texte agrandi dépasse. */
 .haut .cadre {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   column-gap: 0.6rem;
   padding-block: 0.5rem;
 }
@@ -48,10 +48,13 @@ main {
   flex: none;
 }
 .haut nav {
+  min-inline-size: 0;
+  max-inline-size: 100%;
   margin-left: auto;
 }
 .haut nav ul {
   display: flex;
+  flex-wrap: wrap;
   gap: 0 1.25rem;
   margin: 0;
   padding: 0;
@@ -65,7 +68,7 @@ main {
   align-items: center;
   min-height: var(--cible);
   font-size: var(--corps-petit);
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 .haut__chercher {
   margin-left: 0.6rem;

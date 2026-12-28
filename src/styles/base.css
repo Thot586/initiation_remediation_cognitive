@@ -16,7 +16,7 @@ body {
   background: var(--papier);
   color: var(--encre);
   font: var(--corps-texte) / var(--interligne) var(--police-texte);
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
   font-synthesis: none;
   font-variant-numeric: lining-nums;
 }

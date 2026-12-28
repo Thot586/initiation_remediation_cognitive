@@ -558,6 +558,9 @@ html[data-reprise] .reprise {
   justify-content: space-between;
   gap: 1.5rem;
 }
+.tete > div {
+  min-inline-size: 0;
+}
 .tete h1 {
   margin: 0 0 0.4rem;
 }
@@ -567,7 +570,9 @@ html[data-reprise] .reprise {
 .tete__niche {
   flex: none;
   width: 8rem;
-  height: 8rem;
+  max-inline-size: 28%;
+  height: auto;
+  aspect-ratio: 1;
   padding: 0.35rem;
 }
 .plan-cours {
@@ -701,7 +706,6 @@ html[data-reprise] .reprise {
 @media (max-height: 46rem) {
   .tete__niche {
     width: 6rem;
-    height: 6rem;
   }
   .essentiel {
     margin-top: 0.75rem;
@@ -830,6 +834,12 @@ html[data-reprise] .reprise {
 .suite__apres {
   grid-column: 2;
 }
+:is(#lx, .luxe) .chapitre :is(summary.lx-touche, .btnrow .lx-touche) {
+  max-inline-size: 100%;
+}
+:is(#lx, .luxe) .chapitre .lx-touche > span {
+  min-inline-size: 0;
+}
 .suite small {
   display: block;
   color: var(--encre-2);
@@ -844,7 +854,6 @@ html[data-reprise] .reprise {
   }
   .tete__niche {
     width: 5.5rem;
-    height: 5.5rem;
   }
   .groupe > h2,
   .partie > h2 {
@@ -896,7 +905,6 @@ html[data-reprise] .reprise {
   }
   .tete__niche {
     width: 4.25rem;
-    height: 4.25rem;
   }
   .essentiel {
     margin-top: 0.5rem;
