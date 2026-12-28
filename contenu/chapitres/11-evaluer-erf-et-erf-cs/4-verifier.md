@@ -1,3 +1,11 @@
+## Reprendre la situation du début
+
+Quelles questions relient le résultat du bilan à l’objectif de F. ?
+
+:::voir-plus[Lire la proposition de réponse]
+« Quels documents manquent le plus souvent ? Quand préparez-vous vos affaires ? Qu’avez-vous déjà essayé ? » Le test renseigne une performance. L’entretien précise dans quelles circonstances une difficulté se manifeste et quelle priorité F. choisit [@vianinERF].
+:::
+
 ::quiz{#ch11-post}
 
 :::a-retenir

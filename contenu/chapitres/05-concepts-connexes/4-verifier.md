@@ -1,3 +1,11 @@
+## Reprendre la situation du début
+
+Quels mots de A. voudriez-vous éclaircir et quelle information demanderiez-vous au lieu d’en conclure qu’il manque de motivation ?
+
+:::voir-plus[Lire la proposition de réponse]
+Demandez-lui s’il a déjà été écarté ou s’il craint de l’être. Regardez aussi avec lui les règles d’accès et les appuis offerts par l’activité. Les attentes de A. et les obstacles qu’il rencontre appellent des réponses différentes, que vous pouvez discuter avec lui.
+:::
+
 ::quiz{#ch5-post}
 
 :::a-retenir

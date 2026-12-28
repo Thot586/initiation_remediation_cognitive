@@ -1,3 +1,11 @@
+## Reprendre la situation du début
+
+Avant de relire, formulez pour L. un objectif différent d’une baisse des symptômes. À qui appartient le choix de cet objectif ?
+
+:::voir-plus[Lire la proposition de réponse]
+L. pourrait retenir « reprendre les cours que j’ai choisis ». L’équipe peut proposer des appuis et suivre les difficultés, mais c’est L. qui dit quelle reprise aurait du sens. Cela distingue une démarche de réhabilitation du rétablissement vécu par la personne [@anthony1993].
+:::
+
 ::quiz{#ch1-post}
 
 :::a-retenir

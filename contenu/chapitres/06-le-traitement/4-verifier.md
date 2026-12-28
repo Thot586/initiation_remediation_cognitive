@@ -1,3 +1,11 @@
+## Reprendre la situation du début
+
+Formulez une question pour R. et dites à qui vous proposeriez d’en parler avant tout changement.
+
+:::voir-plus[Lire la proposition de réponse]
+« À quels moments la fatigue gêne-t-elle votre formation et qu’espérez-vous gagner ? » Proposez d’en parler ensemble avec le prescripteur. Le récit de R. renseigne la décision partagée et l’équipe peut examiner les autres explications possibles de la fatigue.
+:::
+
 ::quiz{#ch6-post}
 
 :::a-retenir

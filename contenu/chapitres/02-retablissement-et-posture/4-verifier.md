@@ -1,3 +1,11 @@
+## Reprendre la situation du début
+
+Que répondriez-vous à T. pour explorer ce que jouer à nouveau changerait pour lui ?
+
+:::voir-plus[Lire la proposition de réponse]
+Par exemple : « Qu’est-ce que vous retrouveriez en rejouant ? Par quoi voudriez-vous commencer ? » Ces questions font émerger le sens du projet et le choix de la personne. Le suivi des symptômes garde sa place, avec un objectif formulé à partir de ce qui compte pour T. [@leamy2011; @anthony1993].
+:::
+
 ::quiz{#ch2-post}
 
 :::a-retenir

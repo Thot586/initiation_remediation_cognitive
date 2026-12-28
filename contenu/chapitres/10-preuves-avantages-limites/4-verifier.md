@@ -1,3 +1,11 @@
+## Reprendre la situation du début
+
+Proposez une réponse courte au proche. Quel résultat faudrait-il mesurer pour répondre à sa question précise ?
+
+:::voir-plus[Lire la proposition de réponse]
+Une moyenne de groupe sur un test cognitif renseigne sur la cognition. Pour répondre à sa question, il faut regarder un résultat de fonctionnement qui concerne l’emploi, comme l’accès à un travail ou le maintien dans ce travail. Un effet moyen ne prédit pas ce qui arrivera à une personne [@vita2021].
+:::
+
 ::quiz{#ch10-post}
 
 :::a-retenir

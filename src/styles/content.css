@@ -570,6 +570,22 @@ html[data-reprise] .reprise {
   height: 8rem;
   padding: 0.35rem;
 }
+.plan-cours {
+  font-size: var(--corps-petit);
+  margin-block: 0.8rem;
+}
+.plan-cours ol {
+  margin: 0;
+  padding-inline-start: 1.3rem;
+}
+.plan-cours :is(a, strong) {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--cible);
+}
+@media print {
+  .plan-cours :is(a, strong) { min-block-size: 0; }
+}
 .plan-volet {
   margin-top: 1rem;
 }
