@@ -88,7 +88,7 @@ interface Entree {
 
 function entreesDuPlan(plan: Plan): Entree[] {
   return [
-    { liens: [{ id: "avant", nom: "Situation de départ" }, { id: "cours", nom: "L’essentiel" }] },
+    { liens: [{ id: "cours", nom: "L’essentiel" }, { id: "avant", nom: "Situation de départ" }] },
     ...plan.groupes.map((g) =>
       g.fiches.every((f) => f.id === OUTILS)
         ? { liens: [{ id: "outils", nom: g.titre }] }
@@ -125,10 +125,10 @@ function ListePlan({ entrees, ici }: { entrees: Entree[]; ici: string }) {
   );
 }
 
-function PlanCours({ chapitre, apres }: { chapitre: string; apres?: boolean }) {
+function PlanCours({ chapitre }: { chapitre: string }) {
   // L’accueil présente les ressources de remédiation en premier. Le parcours commence par la réhabilitation.
   return (
-    <nav className="plan-cours" aria-label={apres ? "Place dans le cours après le chapitre" : "Place dans le cours"}>
+    <div className="plan-cours">
       <a href="index.html#ordre">Plan du cours</a>
       <ol>
         {[...accueil.sujets].reverse().map((sujet) => {
@@ -140,7 +140,7 @@ function PlanCours({ chapitre, apres }: { chapitre: string; apres?: boolean }) {
           );
         })}
       </ol>
-    </nav>
+    </div>
   );
 }
 
@@ -237,7 +237,9 @@ export function ChapterPage({ id }: { id: string }) {
           </header>
 
           <aside className="plan-cote">
-            <PlanCours chapitre={id} />
+            <nav aria-label="Place dans le cours">
+              <PlanCours chapitre={id} />
+            </nav>
             <nav aria-label="Dans ce chapitre">
               <p className="plan__titre">Dans ce chapitre</p>
               <ListePlan entrees={entrees} ici={ici} />
@@ -245,9 +247,9 @@ export function ChapterPage({ id }: { id: string }) {
           </aside>
 
           <details className="plan-volet" data-plan-mobile>
-            <summary className="lx-touche lx-touche--petite">Plan du cours et du chapitre</summary>
-            <PlanCours chapitre={id} />
-            <nav aria-label="Dans ce chapitre">
+            <summary className="lx-touche lx-touche--petite">Dans ce chapitre</summary>
+            <nav aria-label="Plan du cours et du chapitre">
+              <PlanCours chapitre={id} />
               <ListePlan entrees={entrees} ici={ici} />
             </nav>
           </details>
@@ -321,7 +323,9 @@ export function ChapterPage({ id }: { id: string }) {
             </details>
           </section>
 
-          <PlanCours chapitre={id} apres />
+          <nav aria-label="Place dans le cours après le chapitre">
+            <PlanCours chapitre={id} />
+          </nav>
           <Suite page={id} />
         </article>
       </FilterProvider>

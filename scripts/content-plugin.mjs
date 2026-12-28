@@ -28,7 +28,7 @@ export function esbuildContent(root) {
 }
 
 /** Contenu commun à toutes les pages : les plans sans le texte des fiches, les titres des pages. */
-function commun({ chapters, pages }) {
+function commun({ accueil, chapters, pages }) {
   const vide = (fiche) => ({ ...fiche, titreLong: [], sousTitre: undefined, corps: [] });
   return {
     chapters: Object.fromEntries(
@@ -38,7 +38,7 @@ function commun({ chapters, pages }) {
       ])
     ),
     pages: Object.fromEntries(Object.values(pages).map((p) => [p.id, { ...p, citeOrder: [], body: [] }])),
-    accueil: { titre: "", chapo: "", sujets: [], pratique: { titre: "", groupes: [] }, madagascar: {} },
+    accueil: { titre: "", chapo: "", sujets: accueil.sujets, pratique: { titre: "", groupes: [] }, madagascar: {} },
     search: []
   };
 }
