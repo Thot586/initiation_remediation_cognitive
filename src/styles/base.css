@@ -245,10 +245,12 @@ textarea {
   min-height: 14rem;
 }
 .pop {
-  position: absolute;
+  position: fixed;
   z-index: 60;
   width: max-content;
   max-width: min(26rem, calc(100vw - 1rem));
+  overflow: auto;
+  overscroll-behavior: contain;
   padding: 0.9rem 1rem 0.5rem;
   border: 1px solid var(--filet-fort);
   border-radius: var(--rayon-feuille);

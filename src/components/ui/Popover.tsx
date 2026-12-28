@@ -1,39 +1,46 @@
-import { autoUpdate, computePosition, flip, offset, shift } from "@floating-ui/dom";
+import { autoUpdate, computePosition, flip, offset, shift, size } from "@floating-ui/dom";
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { quandOnFerme } from "../../../vendor/socle/naviguer.js";
 
-type Open = (anchor: HTMLElement, content: ReactNode, viaKeyboard?: boolean) => void;
+type Open = (anchor: HTMLElement, content: ReactNode) => void;
 const PopoverContext = createContext<Open>(() => {});
 
 /** Une seule bulle à la fois (références, sigles), positionnée près de l'élément cliqué. */
 export function PopoverProvider({ children }: { children: ReactNode }) {
-  const [state, setState] = useState<{ anchor: HTMLElement; content: ReactNode; kb: boolean } | null>(null);
+  const [state, setState] = useState<{ anchor: HTMLElement; content: ReactNode } | null>(null);
   const ref = useRef<HTMLDivElement>(null);
 
   const close = useCallback((restoreFocus: boolean) => {
-    setState((s) => {
-      if (s && restoreFocus) s.anchor.focus();
-      return null;
-    });
-  }, []);
+    if (restoreFocus) state?.anchor.focus({ preventScroll: true });
+    setState(null);
+  }, [state]);
 
-  const open = useCallback<Open>((anchor, content, viaKeyboard = false) => {
-    setState((s) => (s && s.anchor === anchor ? null : { anchor, content, kb: viaKeyboard }));
+  const open = useCallback<Open>((anchor, content) => {
+    setState((s) => (s && s.anchor === anchor ? null : { anchor, content }));
   }, []);
 
   useLayoutEffect(() => {
     const el = ref.current;
     if (!state || !el) return;
     const place = () =>
-      computePosition(state.anchor, el, { placement: "bottom-start", middleware: [offset(8), flip({ padding: 8 }), shift({ padding: 8 })] }).then(
+      computePosition(state.anchor, el, {
+        placement: "bottom-start",
+        strategy: "fixed",
+        middleware: [
+          offset(8),
+          flip({ padding: 8 }),
+          shift({ padding: 8 }),
+          size({ padding: 8, apply: ({ availableHeight }) => { el.style.maxBlockSize = `${Math.max(0, availableHeight)}px`; } }),
+        ],
+      }).then(
         ({ x, y }) => {
           el.style.left = `${x}px`;
           el.style.top = `${y}px`;
         }
       );
     const stop = autoUpdate(state.anchor, el, place);
-    if (state.kb) el.focus();
+    el.focus({ preventScroll: true });
     return stop;
   }, [state]);
 
@@ -65,7 +72,13 @@ export function PopoverProvider({ children }: { children: ReactNode }) {
       {children}
       {state &&
         createPortal(
-          <div ref={ref} className="pop" role="dialog" aria-modal="false" tabIndex={-1}>
+          <div
+            ref={ref}
+            className="pop"
+            role="dialog"
+            aria-label={state.anchor.getAttribute("aria-label") ?? state.anchor.textContent}
+            tabIndex={-1}
+          >
             <div className="pop__body">{state.content}</div>
             <button type="button" className="lx-touche lx-touche--petite pop__close fenetre-fermer" onClick={() => close(true)}>
               Fermer

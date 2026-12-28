@@ -5,6 +5,7 @@ import { keepTarget, pageFile, routeHref } from "../lib/router";
 import { loadSearch, search, type Hit } from "../lib/search";
 import { TAB_LABELS } from "../types";
 import { Modal } from "../components/ui/Modal";
+import { changerAncre } from "./ancres";
 
 /** Recherche (touche « Chercher », Ctrl K ou /) : tout le texte du cours, résultats au clavier. */
 export function SearchPalette({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -53,7 +54,7 @@ function SearchBody({ onClose }: { onClose: () => void }) {
     keepTarget(h.entry.text);
     const [file, anchor] = href.split("#");
     if (window.location.pathname.endsWith(`/${file}`) || (file === "index.html" && window.location.pathname.endsWith("/"))) {
-      if (anchor) window.history.pushState(null, "", `#${anchor}`);
+      if (anchor) changerAncre(`#${anchor}`);
       window.dispatchEvent(new Event("rc-cible"));
     } else window.location.assign(href);
   };
