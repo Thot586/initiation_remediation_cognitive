@@ -9,6 +9,8 @@ import "../vendor/socle/jetons.css";
 import "./styles/jetons.css";
 import "./styles/base.css";
 import "../vendor/socle/luxe.css";
+import "../vendor/socle/mot.css";
+import "../vendor/socle/mot.js";
 import "./styles/shell.css";
 import "./styles/content.css";
 import "./styles/interactive.css";

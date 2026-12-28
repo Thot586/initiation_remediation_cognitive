@@ -144,6 +144,9 @@
 }
 
 /* ------------------------------------------------------------------ remettre dans l'ordre, associer */
+.order {
+  container-type: inline-size;
+}
 .order__item,
 .match__row,
 .erfcs__item {
@@ -183,6 +186,15 @@
   min-width: var(--cible);
   margin-bottom: 0.5rem;
   padding: 0;
+}
+@container (max-width: 16rem) {
+  .order__item {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .order__btns {
+    grid-column: 1 / -1;
+    justify-self: end;
+  }
 }
 /* Lignes serrées : 4 paires et « Valider » tiennent sur un téléphone */
 .match {

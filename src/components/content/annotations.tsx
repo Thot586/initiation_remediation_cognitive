@@ -1,7 +1,7 @@
-import { Fragment, type MouseEvent, type ReactNode } from "react";
+import { Fragment, useId, type MouseEvent, type ReactNode } from "react";
 import { chapters, glossary, refs } from "../../data";
 import { useJs } from "../../lib/hooks";
-import { pageFile } from "../../lib/router";
+import { glossaireHref, pageFile } from "../../lib/router";
 import { Rich } from "../ui/Rich";
 import { usePopover } from "../ui/Popover";
 import { usePageInfo } from "./contexts";
@@ -52,6 +52,7 @@ function GlossCard({ k }: { k: string }) {
           <Rich html={g.d} />
         </span>
       )}
+      {g && <a className="linkbtn" href={glossaireHref(k)}>Voir dans le glossaire</a>}
     </span>
   );
 }
@@ -101,25 +102,32 @@ export function Cite({ ids }: { ids: string[] }) {
   );
 }
 
-/** Sigle : un clic montre sa forme développée. Sans JavaScript, du texte simple. */
+/** Le survol et le clavier montrent la forme développée. L'entrée complète reste accessible sans JavaScript. */
 export function Term({ k, children }: { k: string; children?: ReactNode }) {
   const g = glossary[k];
   const js = useJs();
   const open = usePopover();
-  const label = typeof children === "string" ? children : k;
-  if (!js) return <>{children ?? k}</>;
+  const id = useId();
+  if (!g) return <>{children ?? k}</>;
+  const contenu = (
+    <>
+      {children ?? k}
+      <span role="tooltip" aria-hidden="true" id={`${id}-def`}>{g.x}</span>
+    </>
+  );
+  const attributs = { id, className: "term mot", "aria-describedby": `${id}-def` };
+  if (!js) return <a {...attributs} href={glossaireHref(k)}>{contenu}</a>;
   return (
     <button
+      {...attributs}
       type="button"
-      className="term"
-      aria-label={g ? `${label} : ${g.x}` : undefined}
       aria-haspopup="dialog"
       onClick={(e: MouseEvent<HTMLButtonElement>) => {
         stop(e);
         open(e.currentTarget, <GlossCard k={k} />);
       }}
     >
-      {children ?? k}
+      {contenu}
     </button>
   );
 }

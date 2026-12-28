@@ -53,6 +53,14 @@ export function PopoverProvider({ children }: { children: ReactNode }) {
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") close(true);
+      if (e.key !== "Tab" || !ref.current) return;
+      const actions = Array.from(ref.current.querySelectorAll<HTMLElement>("a[href], button:not([disabled])"));
+      const premier = actions[0];
+      const dernier = actions.at(-1);
+      if (document.activeElement === ref.current || document.activeElement === (e.shiftKey ? premier : dernier)) {
+        e.preventDefault();
+        (e.shiftKey ? dernier : premier)?.focus();
+      }
     };
     const onHash = () => close(false);
     document.addEventListener("pointerdown", onDown);
@@ -78,6 +86,10 @@ export function PopoverProvider({ children }: { children: ReactNode }) {
             role="dialog"
             aria-label={state.anchor.getAttribute("aria-label") ?? state.anchor.textContent}
             tabIndex={-1}
+            onClick={(e) => {
+              const a = (e.target as Element).closest("a[href]:not([target])");
+              if (a && !e.defaultPrevented && !e.button && !e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey) close(true);
+            }}
           >
             <div className="pop__body">{state.content}</div>
             <button type="button" className="lx-touche lx-touche--petite pop__close fenetre-fermer" onClick={() => close(true)}>
