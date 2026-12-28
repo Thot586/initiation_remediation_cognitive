@@ -82,9 +82,10 @@ export function Cite({ ids }: { ids: string[] }) {
               type="button"
               className="cite__btn"
               aria-label={`Référence ${num(id)}`}
+              aria-haspopup="dialog"
               onClick={(e: MouseEvent<HTMLButtonElement>) => {
                 stop(e);
-                open(e.currentTarget, <RefCard id={id} />, e.detail === 0);
+                open(e.currentTarget, <RefCard id={id} />);
               }}
             >
               {num(id) || "?"}
@@ -112,9 +113,10 @@ export function Term({ k, children }: { k: string; children?: ReactNode }) {
       type="button"
       className="term"
       aria-label={g ? `${label} : ${g.x}` : undefined}
+      aria-haspopup="dialog"
       onClick={(e: MouseEvent<HTMLButtonElement>) => {
         stop(e);
-        open(e.currentTarget, <GlossCard k={k} />, e.detail === 0);
+        open(e.currentTarget, <GlossCard k={k} />);
       }}
     >
       {children ?? k}

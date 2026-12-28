@@ -23,27 +23,77 @@ export function elementDeLAncre(hash: string): HTMLElement | null {
   }
 }
 
-/** Suit les ancres de la page : à l'arrivée, à chaque changement, et au second clic sur le même lien. */
+const volets = () => Array.from(document.querySelectorAll<HTMLDetailsElement>("main details"));
+const controles = () => Array.from(document.querySelectorAll<HTMLElement>("main a[href], main button, main summary"));
+
+function retenirLaLecture() {
+  try {
+    window.history.replaceState({
+      ...window.history.state,
+      lecture: {
+        y: window.scrollY,
+        volets: volets().flatMap((volet, index) => volet.open ? [index] : []),
+        focus: controles().indexOf(document.activeElement as HTMLElement)
+      }
+    }, "");
+  } catch { /* le navigateur conserve sa reprise native */ }
+}
+
+export function changerAncre(hash: string) {
+  if (hash === window.location.hash) return;
+  retenirLaLecture();
+  window.history.pushState(null, "", hash);
+}
+
+/** Un lien donne le focus à sa cible. L'historique rend la position de lecture. */
 export function suivreLesAncres() {
-  const aller = () => {
-    const el = elementDeLAncre(window.location.hash);
-    if (el) montrer(el);
+  let attente = 0;
+  const retenirApresDefilement = () => {
+    window.clearTimeout(attente);
+    attente = window.setTimeout(retenirLaLecture, 150);
+  };
+  const revenir = () => {
+    window.clearTimeout(attente);
+    const lecture = window.history.state?.lecture;
+    if (!lecture || !Number.isFinite(lecture.y) || !Array.isArray(lecture.volets)) return;
+    const ouverts = new Set(lecture.volets);
+    volets().forEach((volet, index) => { volet.open = ouverts.has(index); });
+    void document.fonts.ready.then(() => window.requestAnimationFrame(() => {
+      controles()[lecture.focus]?.focus({ preventScroll: true });
+      window.scrollTo({ top: lecture.y, behavior: "instant" });
+    }));
   };
   const clic = (e: MouseEvent) => {
     if (e.defaultPrevented || e.button !== 0 || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     const a = (e.target as Element).closest?.("a[href]");
-    if (!(a instanceof HTMLAnchorElement) || !a.hash || a.target || a.origin !== window.location.origin) return;
+    if (!(a instanceof HTMLAnchorElement) || !a.hash || a.target || a.hasAttribute("download") || a.origin !== window.location.origin) return;
     if (a.pathname !== window.location.pathname || a.search !== window.location.search) return;
+    const cible = elementDeLAncre(a.hash);
+    if (!cible) return;
+    e.preventDefault();
+    changerAncre(a.hash);
     const plan = a.closest<HTMLDetailsElement>("details[data-plan-mobile]");
     if (plan) plan.open = false;
-    if (a.hash === window.location.hash) aller();
+    montrer(cible);
   };
-  const raf = window.requestAnimationFrame(aller);
-  window.addEventListener("hashchange", aller);
+  const raf = window.requestAnimationFrame(() => {
+    const [navigation] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
+    if (navigation?.type === "back_forward") revenir();
+    else {
+      const el = elementDeLAncre(window.location.hash);
+      if (el) montrer(el);
+    }
+  });
+  window.addEventListener("pagehide", retenirLaLecture);
+  window.addEventListener("popstate", revenir);
+  window.addEventListener("scroll", retenirApresDefilement, { passive: true });
   document.addEventListener("click", clic);
   return () => {
     window.cancelAnimationFrame(raf);
-    window.removeEventListener("hashchange", aller);
+    window.clearTimeout(attente);
+    window.removeEventListener("pagehide", retenirLaLecture);
+    window.removeEventListener("popstate", revenir);
+    window.removeEventListener("scroll", retenirApresDefilement);
     document.removeEventListener("click", clic);
   };
 }
