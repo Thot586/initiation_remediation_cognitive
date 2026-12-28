@@ -1,3 +1,11 @@
+## Reprendre la situation du début
+
+Quelle question poser à E. pour distinguer l’oubli d’une étape de la difficulté à trouver un autre itinéraire ?
+
+:::voir-plus[Lire la proposition de réponse]
+« Quand le trajet change, savez-vous encore où vous voulez aller ? Arrivez-vous à choisir un autre chemin ? » Vous pouvez alors décrire à quel moment le problème survient. Ce récit permet de formuler une hypothèse à vérifier, avec d’autres exemples et le bilan.
+:::
+
 ::quiz{#ch7-post}
 
 :::a-retenir

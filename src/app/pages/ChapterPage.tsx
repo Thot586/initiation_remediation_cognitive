@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type SyntheticEvent } from "react";
 import compiled from "virtual:contenu";
-import { chapterContent } from "../../content";
+import { accueil, chapterContent } from "../../content";
 import { MdContent } from "../../content/render";
 import type { Fiche, MdNode, Plan } from "../../content/types";
 import { chapterById } from "../../data";
@@ -88,6 +88,7 @@ interface Entree {
 
 function entreesDuPlan(plan: Plan): Entree[] {
   return [
+    { liens: [{ id: "avant", nom: "Situation de départ" }, { id: "cours", nom: "L’essentiel" }] },
     ...plan.groupes.map((g) =>
       g.fiches.every((f) => f.id === OUTILS)
         ? { liens: [{ id: "outils", nom: g.titre }] }
@@ -121,6 +122,25 @@ function ListePlan({ entrees, ici }: { entrees: Entree[]; ici: string }) {
         </div>
       ))}
     </>
+  );
+}
+
+function PlanCours({ chapitre, apres }: { chapitre: string; apres?: boolean }) {
+  // L’accueil présente les ressources de remédiation en premier. Le parcours commence par la réhabilitation.
+  return (
+    <nav className="plan-cours" aria-label={apres ? "Place dans le cours après le chapitre" : "Place dans le cours"}>
+      <a href="index.html#ordre">Plan du cours</a>
+      <ol>
+        {[...accueil.sujets].reverse().map((sujet) => {
+          const ici = sujet.groupes.some((groupe) => groupe.chapitres.includes(chapitre));
+          return (
+            <li key={sujet.id}>
+              {ici ? <strong aria-current="step">{sujet.titre}</strong> : <a href={`index.html#${sujet.id}`}>{sujet.titre}</a>}
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
   );
 }
 
@@ -179,6 +199,7 @@ export function ChapterPage({ id }: { id: string }) {
   const content = chapterContent[id];
   const { tabs } = compiled.chapters[id];
   const { plan } = content;
+  const [situation, ...preparation] = tabs.avant;
   const statut = useAppState((s) => etat(s, id));
   const info = useMemo(() => ({ id, citeOrder: content.citeOrder, extraRefs: content.extraRefs, takeaways: content.takeaways }), [id, content]);
   const entrees = useMemo(() => entreesDuPlan(plan), [plan]);
@@ -206,7 +227,7 @@ export function ChapterPage({ id }: { id: string }) {
                 {plan.question}
               </h1>
               <p className="duree">
-                Chapitre {ch.n}, {plan.nom} · {ch.time}
+                Chapitre {ch.n}, {plan.nom}
                 {statut && ` · ${statut}`}
               </p>
             </div>
@@ -215,13 +236,17 @@ export function ChapterPage({ id }: { id: string }) {
             </span>
           </header>
 
-          <nav className="plan-cote" aria-label="Dans ce chapitre">
-            <p className="plan__titre">Dans ce chapitre</p>
-            <ListePlan entrees={entrees} ici={ici} />
-          </nav>
+          <aside className="plan-cote">
+            <PlanCours chapitre={id} />
+            <nav aria-label="Dans ce chapitre">
+              <p className="plan__titre">Dans ce chapitre</p>
+              <ListePlan entrees={entrees} ici={ici} />
+            </nav>
+          </aside>
 
           <details className="plan-volet" data-plan-mobile>
-            <summary className="lx-touche lx-touche--petite">Dans ce chapitre</summary>
+            <summary className="lx-touche lx-touche--petite">Plan du cours et du chapitre</summary>
+            <PlanCours chapitre={id} />
             <nav aria-label="Dans ce chapitre">
               <ListePlan entrees={entrees} ici={ici} />
             </nav>
@@ -248,11 +273,12 @@ export function ChapterPage({ id }: { id: string }) {
             </details>
           </section>
 
-          <section id="avant" className="avant" data-ouvre aria-label="Avant de lire">
+          <section id="avant" className="avant" data-ouvre aria-label="Situation de départ">
+            <div className="prose"><MdContent nodes={situation ? [situation] : []} /></div>
             <details onToggle={ouvert("avant")}>
-              <summary className="lx-touche lx-touche--petite">Avant de lire : objectifs et quiz de départ</summary>
+              <summary className="lx-touche lx-touche--petite">Objectifs et quiz de départ</summary>
               <div className="prose">
-                <MdContent nodes={tabs.avant} />
+                <MdContent nodes={preparation} />
               </div>
             </details>
           </section>
@@ -295,6 +321,7 @@ export function ChapterPage({ id }: { id: string }) {
             </details>
           </section>
 
+          <PlanCours chapitre={id} apres />
           <Suite page={id} />
         </article>
       </FilterProvider>

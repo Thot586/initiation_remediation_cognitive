@@ -1,3 +1,11 @@
+## Reprendre la situation du début
+
+Quel objectif de suivi proposeriez-vous à M. et comment sauriez-vous avec lui qu’il avance ?
+
+:::voir-plus[Lire la proposition de réponse]
+M. pourrait choisir d’essayer un premier trajet vers l’activité, puis de dire quelle partie du trajet est faisable seul et quelle partie lui demande un appui. Cette formulation rend visible une étape vers son projet et permet de convenir ensemble de la suivante.
+:::
+
 ::quiz{#ch3-post}
 
 :::a-retenir

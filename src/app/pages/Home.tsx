@@ -112,7 +112,7 @@ export function Home() {
 
   return (
     <div className="accueil">
-      <div className="premier">
+      <div className="premier" id={remediation.id}>
         <div className="accueil__tete">
           <h1 tabIndex={-1}>
             <span className="accueil__nom">Remédiation cognitive</span> {accueil.titre}
@@ -123,7 +123,7 @@ export function Home() {
         <Groupes sujet={remediation} />
       </div>
 
-      <section className="etage" aria-labelledby="cadre">
+      <section className="etage" id={cadre.id} aria-labelledby="cadre">
         <h2 id="cadre">{cadre.titre}</h2>
         {cadre.intro && <p className="intro">{cadre.intro}</p>}
         <Groupes sujet={cadre} petit />

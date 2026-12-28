@@ -1,3 +1,11 @@
+## Reprendre la situation du début
+
+Que vérifier avec J. avant de lui proposer un programme de cognition sociale ?
+
+:::voir-plus[Lire la proposition de réponse]
+Précisez la scène qu’il veut changer, puis examinez le bilan et les difficultés dans cette scène. Comprendre une intention ou reconnaître une émotion peuvent appeler des exercices différents. Le choix dépend aussi de la façon de travailler que J. accepte et de ce qui est disponible.
+:::
+
 ::quiz{#ch9-post}
 
 :::a-retenir

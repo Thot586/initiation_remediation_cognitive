@@ -1,3 +1,11 @@
+## Reprendre la situation du début
+
+Donnez à S. une occasion d’essayer sa stratégie hors du lieu de soin et un moyen de savoir ce qui a changé.
+
+:::voir-plus[Lire la proposition de réponse]
+S. peut choisir de tester une liste qu’il regroupe par rayon. Au retour, demandez-lui s’il a pu l’utiliser au bon moment et ce qui lui a échappé. Ce retour relie la stratégie exercée à la situation où il en a besoin.
+:::
+
 ::quiz{#ch8-post}
 
 :::a-retenir
