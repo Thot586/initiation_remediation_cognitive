@@ -3,7 +3,7 @@
 recherche, quiz, essentiel sur un écran, lien vers l'espace professionnel, chiffres de baisse absents, versions de Madagascar
 (avec un faux portail local), 320 px sans défilement horizontal, aucune erreur console.
 
-Usage : python3 tools/functest.py   (RC_DIST=dossier pour tester une autre construction)
+Usage : python3 tools/functest.py   (RC_DIST=dossier, CHROMIUM=chemin si nécessaire)
 """
 import asyncio
 import json
@@ -15,12 +15,13 @@ import tempfile
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import urlsplit
 
 from playwright.async_api import async_playwright, expect
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DIST = (ROOT / os.environ.get("RC_DIST", "dist")).resolve()
-CHROMIUM = "/opt/pw-browsers/chromium"
+CHROMIUM = os.environ.get("CHROMIUM", "/opt/pw-browsers/chromium")
 CHAPTERS = [f"ch{i}" for i in range(1, 13)]
 PAGES = ["index", "positionnement", "bilan1", "final", "revisions", "progres", "glossaire", "biblio", "pedagogie", "madagascar", *CHAPTERS]
 PARTS = ["avant", "cours", "exercer", "verifier", "sources"]
@@ -170,7 +171,7 @@ async def premier_ecran(browser):
 
 
 async def texte_agrandi(browser):
-    """Le texte à 200 % se lit à 360 px, commandes d'en-tête comprises."""
+    """Le texte à 200 % se lit à 360 px, puis à 320 px dans un chapitre et le glossaire."""
     page = await page_of(browser, 360, 800)
     for nom in CHAPTERS:
         await go(page, nom)
@@ -181,6 +182,16 @@ async def texte_agrandi(browser):
           return [racine.clientWidth, racine.scrollWidth];
         }""")
         ok(f"texte à 200 %, {nom} : {defilement} px dans {largeur} px", defilement <= largeur)
+    await page.set_viewport_size({"width": 320, "height": 256})
+    for nom in ("ch3", "glossaire"):
+        await go(page, nom)
+        defilement = await page.evaluate("""async () => {
+          document.documentElement.style.fontSize = "200%";
+          document.querySelectorAll("details").forEach(d => d.open = true);
+          await document.fonts.ready;
+          return document.documentElement.scrollWidth;
+        }""")
+        ok(f"texte à 200 %, {nom} à 320 × 256 : {defilement} px dans 320 px", defilement <= 320)
 
 
 async def scenes(browser):
@@ -278,6 +289,115 @@ async def ancres(browser):
     ok("ancre : second clic sur le même lien", await opened(page, f"#{fiche}"))
     await go(page, "ch8#sources")
     ok("ancre : les sources s'ouvrent", await opened(page, "#sources"))
+
+
+async def retour_lecture(browser):
+    """Un retour sans cache rétablit le passage avant même que les polices arrivent."""
+    for largeur, mobile in ((1280, False), (390, True)):
+        page = await page_of(browser, largeur, 844, has_touch=mobile, reduced_motion="reduce")
+        servir_polices = asyncio.Event()
+        servir_polices.set()
+        try:
+            demandes_en_attente = asyncio.Event()
+            site = "http://cours.test"
+
+            async def servir(route):
+                fichier = DIST / urlsplit(route.request.url).path.lstrip("/")
+                if fichier.suffix == ".woff2" and not servir_polices.is_set():
+                    demandes_en_attente.set()
+                    await servir_polices.wait()
+                if fichier.is_file():
+                    await route.fulfill(path=fichier)
+                else:
+                    await route.fulfill(status=404)
+
+            # Intercepter les requêtes neutralise le cache HTTP. Playwright désactive le cache de navigation de Chromium.
+            await page.context.route(f"{site}/**", servir)
+            await page.goto(f"{site}/ch3.html")
+            await ready(page)
+            fiche = page.locator("#ch3-auto")
+            await fiche.locator("summary").first.click()
+            terme = fiche.locator("button.term").first
+            await terme.focus()
+            await terme.evaluate("e => e.scrollIntoView({block: 'center'})")
+            await page.evaluate("document.fonts.ready.then(() => null)")
+            avant = await terme.evaluate("e => e.getBoundingClientRect().top")
+            y = await page.evaluate("scrollY")
+            await page.locator("header a[href='glossaire.html']").evaluate("a => a.click()")
+            await page.wait_for_url("**/glossaire.html")
+            await ready(page)
+            await page.evaluate("document.fonts.ready.then(() => null)")
+            servir_polices.clear()
+            await page.go_back(wait_until="commit")
+            await asyncio.wait_for(demandes_en_attente.wait(), timeout=8)
+            await ready(page)
+            try:
+                await expect(terme).to_be_focused(timeout=2000)
+                maintenant = await terme.evaluate("""e => ({
+                    haut: e.getBoundingClientRect().top, volet: e.closest('details').open, polices: document.fonts.status
+                })""")
+                ok(f"retour à {largeur} px avant les polices : volet, focus et passage",
+                   maintenant["volet"] and maintenant["polices"] == "loading" and abs(maintenant["haut"] - avant) <= 2)
+            finally:
+                if mobile:
+                    await page.keyboard.press("Control+Home")
+                    await page.wait_for_function("scrollY === 0")
+                servir_polices.set()
+            await page.evaluate("document.fonts.ready.then(() => new Promise(requestAnimationFrame))")
+            apres = await page.evaluate("scrollY")
+            ok(f"polices tardives à {largeur} px : {'défilement choisi conservé' if mobile else 'position exacte'}",
+               apres <= 2 if mobile else abs(apres - y) <= 2)
+        finally:
+            servir_polices.set()
+            await page.context.close()
+
+
+async def glossaire_depuis_une_fiche(browser):
+    """Le sigle ouvre une définition et le retour retrouve le même appel, y compris au clavier."""
+    for tactile in (False, True):
+        page = await page_of(browser, 390, 844, has_touch=tactile, reduced_motion="reduce")
+        try:
+            await go(page, "ch3")
+            fiche = page.locator("#ch3-auto")
+            await fiche.locator("summary").first.click()
+            terme = fiche.get_by_role("button", name="ELADEB", exact=True)
+            definition = terme.locator("[role=tooltip]")
+            if not tactile:
+                await terme.hover()
+                await expect(definition).to_be_visible()
+                await page.mouse.move(0, 0)
+                await terme.focus()
+                await page.keyboard.press("Tab")
+                await page.keyboard.press("Shift+Tab")
+                await expect(definition).to_be_visible()
+                await page.keyboard.press("Escape")
+                await expect(definition).to_be_hidden()
+                await page.keyboard.press("Enter")
+                await page.keyboard.press("Escape")
+                await expect(terme).to_be_focused()
+                await page.keyboard.press("Enter")
+                await page.keyboard.press("Tab")
+                await expect(page.get_by_role("link", name="Voir dans le glossaire")).to_be_focused()
+                await page.keyboard.press("Enter")
+            else:
+                await terme.tap()
+                await page.get_by_role("link", name="Voir dans le glossaire").tap()
+            await page.wait_for_url("**/glossaire.html#g-ELADEB")
+            await expect(page.locator("#g-ELADEB dt")).to_be_focused()
+            if tactile:
+                await page.locator("header .barre-retour").tap()
+            else:
+                await page.go_back(wait_until="commit")
+            await page.wait_for_url("**/ch3.html")
+            await expect(terme).to_be_focused()
+            await expect(fiche.locator("details").first).to_have_attribute("open", "")
+            await expect(page.locator(".pop")).to_have_count(0)
+            await page.go_forward(wait_until="commit")
+            await page.wait_for_url("**/glossaire.html#g-ELADEB")
+            await expect(page.locator("#g-ELADEB dt")).to_be_focused()
+            ok(f"sigle : définition, entrée du glossaire, retour exact et suivant ({'toucher' if tactile else 'clavier'})")
+        finally:
+            await page.context.close()
 
 
 async def anciennes_adresses(browser):
@@ -724,7 +844,8 @@ async def main():
                 except Exception as e:  # un scénario qui casse ne masque pas les autres
                     ok(f"{label} : {str(e).splitlines()[0]}", False)
 
-        scenarios = (espace_pro, accueil, premier_ecran, texte_agrandi, scenes, navigation, volets, ancres, anciennes_adresses, progression, recherche, quiz, fiches_et_messages, pages_annexes, versions)
+        scenarios = (espace_pro, accueil, premier_ecran, texte_agrandi, scenes, navigation, volets, ancres, retour_lecture,
+                     glossaire_depuis_une_fiche, anciennes_adresses, progression, recherche, quiz, fiches_et_messages, pages_annexes, versions)
         await asyncio.gather(
             *(run(f.__name__, f(browser)) for f in scenarios),
             *(run(f"320 px {i}", etroit(browser, PAGES[i::3])) for i in range(3)),

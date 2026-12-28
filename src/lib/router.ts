@@ -26,6 +26,7 @@ export function parseRoute(id: string): Route {
 }
 
 export const pageFile = (page: string) => (page === "accueil" ? "index.html" : `${page}.html`);
+export const glossaireHref = (sigle: string) => `${pageFile("glossaire")}#g-${encodeURIComponent(sigle)}`;
 
 /**
  * Adresse d'une page : « ch3-cours » → ch3.html#cours ; « ch3-cours#ref-x » → ch3.html#ref-x ;

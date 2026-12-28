@@ -18,11 +18,12 @@ function essentiels(keys: string[]) {
   return keys.filter((k) => new RegExp(`(^|[^\\p{L}-])${k}($|[^\\p{L}-])`, "u").test(texte));
 }
 
-function Sigle({ k }: { k: string }) {
+function Sigle({ k, ancre = false }: { k: string; ancre?: boolean }) {
   const g = glossary[k];
+  const id = ancre ? `g-${k}` : undefined;
   return (
-    <div className="gloss__item">
-      <dt>{k}</dt>
+    <div className="gloss__item" id={id}>
+      <dt id={id && `${id}-sigle`} data-ancre-focus={ancre || undefined} tabIndex={ancre ? -1 : undefined}>{k}</dt>
       <dd>
         {g.x}
         {g.d && (
@@ -83,9 +84,7 @@ export function GlossaryHost() {
           <dl className="gloss">
             {shown
               .filter((k) => lettre(k) === l)
-              .map((k) => (
-                <Sigle key={k} k={k} />
-              ))}
+              .map((k) => <Sigle key={k} k={k} ancre />)}
           </dl>
         </section>
       ))}

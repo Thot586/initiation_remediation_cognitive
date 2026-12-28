@@ -1349,7 +1349,7 @@ table.data td:first-child {
 .cite__btn:hover {
   background: var(--petrole-pale);
 }
-.term {
+.term.mot {
   display: inline;
   margin: 0;
   padding: 0;
@@ -1361,6 +1361,12 @@ table.data td:first-child {
   text-decoration-thickness: 2px;
   text-underline-offset: 0.2em;
   cursor: help;
+}
+.term.mot > [role="tooltip"] {
+  font-size: var(--corps-petit);
+}
+body:has(.pop) .term.mot > [role="tooltip"] {
+  visibility: hidden;
 }
 .term:hover {
   color: var(--petrole-fonce);
