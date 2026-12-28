@@ -33,7 +33,7 @@ main {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  column-gap: 0.6rem;
+  gap: var(--pas-2) 0.6rem;
   padding-block: 0.5rem;
 }
 .marque {
@@ -55,7 +55,7 @@ main {
 .haut nav ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 1.25rem;
+  gap: var(--pas-1) 1.25rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -66,7 +66,7 @@ main {
 .haut nav a {
   display: flex;
   align-items: center;
-  min-height: var(--cible);
+  min-height: var(--hauteur-touche);
   font-size: var(--corps-petit);
   overflow-wrap: anywhere;
 }
@@ -98,7 +98,7 @@ main {
     padding-inline: 0.6rem;
   }
   .haut nav ul {
-    gap: 0 clamp(0.25rem, 3.8rem - var(--user-scale, 1) * 3rem, 0.8rem);
+    column-gap: clamp(0.25rem, 3.8rem - var(--user-scale, 1) * 3rem, 0.8rem);
   }
   .haut nav a {
     font-size: 1rem;
