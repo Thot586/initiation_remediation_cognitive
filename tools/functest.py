@@ -169,6 +169,20 @@ async def premier_ecran(browser):
         ok(f"premier écran, {nom} : tient dans {len(FENETRES)} fenêtres {' '.join(coupes)}", not coupes)
 
 
+async def texte_agrandi(browser):
+    """Le texte à 200 % se lit à 360 px, commandes d'en-tête comprises."""
+    page = await page_of(browser, 360, 800)
+    for nom in CHAPTERS:
+        await go(page, nom)
+        largeur, defilement = await page.evaluate("""async () => {
+          const racine = document.documentElement;
+          racine.style.fontSize = "200%";
+          await document.fonts.ready;
+          return [racine.clientWidth, racine.scrollWidth];
+        }""")
+        ok(f"texte à 200 %, {nom} : {defilement} px dans {largeur} px", defilement <= largeur)
+
+
 async def scenes(browser):
     """Les scènes peintes : chargées, décrites ; celle d'un cas laisse voir sa question et ses choix."""
     page = await page_of(browser, 1366, 700)
@@ -710,7 +724,7 @@ async def main():
                 except Exception as e:  # un scénario qui casse ne masque pas les autres
                     ok(f"{label} : {str(e).splitlines()[0]}", False)
 
-        scenarios = (espace_pro, accueil, premier_ecran, scenes, navigation, volets, ancres, anciennes_adresses, progression, recherche, quiz, fiches_et_messages, pages_annexes, versions)
+        scenarios = (espace_pro, accueil, premier_ecran, texte_agrandi, scenes, navigation, volets, ancres, anciennes_adresses, progression, recherche, quiz, fiches_et_messages, pages_annexes, versions)
         await asyncio.gather(
             *(run(f.__name__, f(browser)) for f in scenarios),
             *(run(f"320 px {i}", etroit(browser, PAGES[i::3])) for i in range(3)),

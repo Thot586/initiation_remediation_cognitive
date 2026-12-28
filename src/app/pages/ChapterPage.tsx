@@ -246,14 +246,6 @@ export function ChapterPage({ id }: { id: string }) {
             </nav>
           </aside>
 
-          <details className="plan-volet" data-plan-mobile>
-            <summary className="lx-touche lx-touche--petite">Dans ce chapitre</summary>
-            <nav aria-label="Plan du cours et du chapitre">
-              <PlanCours chapitre={id} />
-              <ListePlan entrees={entrees} ici={ici} />
-            </nav>
-          </details>
-
           <section id="cours" className="essentiel lx-carte lx-carte--grande" aria-labelledby="essentiel-titre">
             <h2 id="essentiel-titre" className="visually-hidden">
               L’essentiel
@@ -274,6 +266,14 @@ export function ChapterPage({ id }: { id: string }) {
               </div>
             </details>
           </section>
+
+          <details className="plan-volet" data-plan-mobile>
+            <summary className="lx-touche lx-touche--petite">Dans ce chapitre</summary>
+            <nav aria-label="Plan du cours et du chapitre">
+              <PlanCours chapitre={id} />
+              <ListePlan entrees={entrees} ici={ici} />
+            </nav>
+          </details>
 
           <section id="avant" className="avant" data-ouvre aria-label="Situation de départ">
             <div className="prose"><MdContent nodes={situation ? [situation] : []} /></div>
