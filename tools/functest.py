@@ -535,7 +535,10 @@ async def fiche_atteinte(page):
     await page.wait_for_url(f"**/{href}")
     await ready(page)
     a_l_ecran = await opened(page, f"#{fiche}")
-    return href, a_l_ecran and await page.evaluate("document.activeElement.id") == fiche
+    focus = await page.locator(f"#{fiche}").evaluate("""el =>
+      document.activeElement === el.querySelector(":scope > h2, :scope > h3, :scope > details[open] > summary")
+    """)
+    return href, a_l_ecran and focus
 
 
 async def fiches_et_messages(browser):
