@@ -1453,6 +1453,37 @@ body:has(.pop) .term.mot > [role="tooltip"] {
   font-size: var(--corps-petit);
 }
 
+/* Dans le texte, un trait plein. Les définitions gardent leur pointillé.
+   Les renvois isolés gardent une grande cible, même sur téléphone. */
+@media screen {
+  .prose a[href]:not([class]):not(:where(nav *, .ref__links *)),
+  .ref__links a,
+  a.anim__dl {
+    color: var(--petrole);
+    font-weight: 650;
+    text-decoration: underline solid;
+    text-decoration-thickness: max(2px, 0.12em);
+    text-underline-offset: 0.17em;
+    overflow-wrap: anywhere;
+  }
+  .ref__links {
+    gap: 0.5rem;
+  }
+  .ref__links a,
+  .page[data-page="madagascar"] .prose a {
+    max-width: 100%;
+    padding: 0.35em 0.8em;
+    border: 1px solid currentColor;
+    border-radius: var(--rayon);
+    background-color: var(--petrole-voile);
+  }
+  :is(.prose, .ref__links) a[href]:not([class]):is(:hover, :focus-visible),
+  a.anim__dl:is(:hover, :focus-visible) {
+    background-color: var(--petrole-pale);
+    text-decoration-thickness: 0.17em;
+  }
+}
+
 /* ------------------------------------------------------------------ Madagascar : la page ne porte qu'un renvoi */
 .page[data-page="madagascar"] .prose a {
   display: inline-flex;
