@@ -195,12 +195,12 @@ function QuizResult({ quizId, results, heading, onRestart }: { quizId: string; r
     : !bank.ch
       ? toReread.length
         ? `${toReread.length > 1 ? "Ces chapitres méritent" : "Ce chapitre mérite"} une seconde lecture. Les notions manquées sont dans vos révisions.`
-        : "Très bonne maîtrise de ces chapitres."
+        : "Vous avez répondu correctement à toutes les questions de ce bilan."
       : score >= 0.8
-      ? "Très bonne maîtrise. Les notions de ce chapitre rejoignent vos révisions espacées pour les consolider dans quelques jours."
+      ? "Les notions de ce chapitre rejoignent vos révisions espacées. Vous les retrouverez dans quelques jours."
       : score >= 0.6
-        ? "Bonne base. Relisez les explications des questions manquées : elles ont été ajoutées à vos révisions."
-        : "Ce chapitre mérite une seconde lecture. Les notions manquées sont dans vos révisions ; refaites le quiz dans un jour ou deux plutôt que tout de suite.";
+        ? "Vos révisions reprennent les explications des questions manquées."
+        : "Vos révisions reprennent les notions manquées. Vous pouvez refaire le quiz dans 1 ou 2 jours.";
   const next = bank.next ?? (pre && bank.ch ? chapterHref(bank.ch, "cours") : routeHref("revisions"));
   const nextLabel = bank.nextLabel ?? (pre ? "Lire le chapitre" : "Ouvrir mes révisions");
 

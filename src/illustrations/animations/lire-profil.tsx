@@ -133,7 +133,7 @@ function Narrow({ t }: { t: number }) {
 
 export const lireProfil: Scene = {
   id: "lire-profil",
-  title: "Lire un profil, pas un score",
+  title: "Lire le profil cognitif de la personne",
   desc: "Six barres de scores z. Le seuil de moins 1,65 sépare trois scores déficitaires, vitesse de traitement, attention et mémoire verbale. Les fonctions exécutives et la cognition sociale sont des ressources. L’objectif de la personne, tenir un poste à mi-temps, est relié à la vitesse et à l’attention. Profil fictif.",
   w: 680,
   h: 372,

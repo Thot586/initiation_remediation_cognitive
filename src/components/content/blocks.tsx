@@ -161,10 +161,10 @@ export function Say({ no, yes }: { no: ReactNode; yes: ReactNode }) {
   return (
     <div className="say__row">
       <p className="say__no">
-        <b>Plutôt que :</b> {no}
+        <b>Formulation initiale :</b> {no}
       </p>
       <p className="say__yes">
-        <b>Dire :</b> {yes}
+        <b>Autre formulation :</b> {yes}
       </p>
     </div>
   );
