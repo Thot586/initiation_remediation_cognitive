@@ -62,7 +62,7 @@ Une méta-analyse portant sur 43 études, dont certaines non randomisées, retro
 2. **Quels sont ses objectifs ?** : Reprendre une formation, garder un emploi, se faire des amis : la cible du programme en découle.
 3. **Quelles sont ses préférences ?** : Groupe ou individuel, papier ou écran, horaires, lieu.
 4. **Quel est le contexte clinique ?** : Idées délirantes persistantes d’intensité légère à modérée (le MCT en groupe a du sens[@moritz2023]), anxiété sociale, fatigue, autres soins en cours.
-5. **Quelles ressources sont disponibles ?** : Thérapeutes formés, délais, transport. Mieux vaut un programme bien conduit qu’un programme idéal inaccessible.
+5. **Quelles ressources sont disponibles ?** : Thérapeutes formés, délais, transport. Quel programme l’équipe peut-elle assurer dans ces conditions ?
 :::
 
 L’ordre des programmes se discute au cas par cas. Une méta-analyse en réseau suggère qu’ajouter une remédiation neurocognitive n’augmente pas l’effet d’un entraînement de la cognition sociale sur la cognition sociale[@nijman2020] ; à l’inverse, une attention très fragile peut gêner l’apprentissage en groupe et justifier de commencer par elle.

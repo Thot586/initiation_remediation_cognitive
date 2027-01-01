@@ -1,6 +1,6 @@
 :::essentiel
 - On évalue à trois niveaux : les performances (bilan neuropsychologique), les répercussions au quotidien (:sigle[ERF], :sigle[ERF-CS], mises en situation) et le vécu de la personne (plainte, priorités, motivation).
-- Le bilan complet se fait de préférence en période stabilisée ; on lit un profil de forces et de faiblesses plutôt que des scores isolés.
+- Le bilan complet se fait de préférence en période stabilisée ; l’ensemble des résultats renseigne sur les forces et les difficultés de la personne.
 - L’ERF (Vianin, 2017) explore, par un entretien semi-structuré, les répercussions des troubles neurocognitifs dans six domaines, ceux des modules de RECOS.
 - L’ERF-CS (Peyroux et Gaudelus) explore en 14 questions et 4 domaines les répercussions des troubles de la cognition sociale ; chaque réponse positive est illustrée d’exemples et cotée en fréquence et en pénibilité, de 1 à 5.
 - On termine toujours par des objectifs formulés avec la personne, et l’on refait les mêmes évaluations après le programme.

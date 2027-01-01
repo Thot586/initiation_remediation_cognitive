@@ -14,5 +14,5 @@ Formulez une question pour R. et dites à qui vous proposeriez d’en parler ava
 - Occupation des récepteurs hyperbolique : réduire par paliers proportionnels, de plus en plus petits, espacés.
 - Réduire un antipsychotique augmente les rechutes à court terme ; un bénéfice fonctionnel à long terme est possible après un premier épisode.
 - Benzodiazépines (HAS) : arrêt progressif, au rythme de la personne ; une baisse est déjà un succès.
-- Un médicament à la fois, un plan écrit, des signes connus, un filet de sécurité.
+- Un médicament à la fois. Le plan écrit précise les signes d’alerte et les contacts utiles.
 :::

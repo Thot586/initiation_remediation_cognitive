@@ -34,7 +34,7 @@ function ActivityRun({ id, attempt, onRetry }: { id: string; attempt: number; on
     <div className="qcard qcard--activity">
       <QuestionView q={q} value={answer} onChange={(a) => (setAnswer(a), setWarn(false))} locked={score != null} order={order} />
       <div role="status">
-        {warn && <p className="warn">Faites d’abord vos choix.</p>}
+        {warn && <p className="warn">Une réponse est nécessaire.</p>}
         {score != null && <Feedback q={q} score={score} />}
       </div>
       <ButtonRow className="qactions">

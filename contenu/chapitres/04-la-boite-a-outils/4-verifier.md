@@ -9,7 +9,7 @@ L’emploi accompagné correspond à un projet d’emploi en milieu ordinaire. D
 ::quiz{#ch4-post}
 
 :::a-retenir
-- Toujours partir d’un objectif du PSI ; combiner deux ou trois outils plutôt que tout proposer.
+- Choisir un objectif du PSI. Combiner 2 ou 3 outils adaptés à cet objectif.
 - Preuves solides : emploi accompagné (≈ 2,4 fois plus d’emplois ordinaires), interventions familiales (moins de rechutes), logement d’abord, directives anticipées.
 - Preuves modérées : suivi intensif, psychoéducation, compétences sociales, pair-aidance, autogestion, TCC des psychoses, activité physique.
 - Pourquoi ça marche : apprendre en situation réelle (IPS), climat familial apaisé (familles), modèle d’espoir (pairs), décider à froid (anticipation).

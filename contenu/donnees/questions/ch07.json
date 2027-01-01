@@ -133,7 +133,7 @@
     "type": "tf",
     "q": "Toutes les personnes vivant avec une schizophrénie ont des performances cognitives inférieures à la norme.",
     "answer": 1,
-    "explain": "Une partie des personnes a des performances dans la norme : d’où l’intérêt d’un bilan individuel plutôt que de présupposer un déficit.",
+    "explain": "Certaines personnes ont des performances dans la norme. Le bilan individuel permet de repérer leurs difficultés éventuelles.",
     "ref": [
       "palmer1997"
     ]

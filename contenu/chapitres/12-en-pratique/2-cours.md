@@ -40,7 +40,7 @@ Une structure stable rassure et aide la mémoire ; les durées sont indicatives.
 | Nouvelle tâche | 5 min | Choisie ensemble, écrite, précise : quoi, quand, avec quelle stratégie. |
 :::
 
-La posture compte autant que le contenu : bienveillance, valorisation précise des réussites, humour, transparence sur l’intérêt de chaque exercice. Le thérapeute est un allié, pas un examinateur.
+La posture compte autant que le contenu : bienveillance, valorisation précise des réussites, humour, transparence sur l’intérêt de chaque exercice. Le thérapeute cherche avec la personne les stratégies qui lui conviennent.
 ::::
 
 :::accordeon[Les stratégies, fonction par fonction]{#ch12-strat sous-titre="Stratégies internes et aides externes"}
@@ -97,7 +97,7 @@ Une version courte, en langage simple, est remise à la personne : elle garde ai
 - **Des tâches à domicile oubliées** ou jamais reprises en séance.
 - **Une difficulté mal ajustée** : trop difficile (échecs répétés, découragement), trop facile (ennui).
 - **Un discours centré sur les déficits** : parler aussi des ressources et des progrès.
-- **Un programme choisi par habitude** plutôt que selon le bilan et les objectifs.
+- **Un programme choisi par habitude**, sans tenir compte du bilan ni des objectifs.
 - **Travailler seul** : sans lien avec l’équipe, l’emploi accompagné ou les proches, les stratégies restent dans la salle de séance.
 - **Ne pas réévaluer** : impossible alors de savoir ce qui a été utile.
 

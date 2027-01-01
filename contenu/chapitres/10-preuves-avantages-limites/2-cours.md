@@ -75,7 +75,7 @@ C’est plutôt l’inverse : un niveau d’études plus bas et un QI prémorbid
 ::::accordeon[Limites]{#ch10-limites sous-titre="Ce qu’il faut dire aussi"}
 - **Des effets moyens modestes**, avec une grande variabilité d’une personne à l’autre.
 - **Un transfert qui n’est pas automatique** : sans travail spécifique, les gains peuvent rester confinés aux tests.
-- **Des critères souvent indirects** : beaucoup d’études mesurent des tests plutôt que la vie réelle, et le recul au-delà d’un an est limité.
+- **Des critères souvent indirects** : beaucoup d’études mesurent les résultats aux tests. Leurs effets dans la vie quotidienne sont moins documentés. Le recul au-delà d’un an reste limité.
 - **Des données surtout issues de la schizophrénie** ; elles sont plus limitées pour les autres troubles.
 - **Un engagement exigeant** : séances régulières pendant plusieurs mois, avec des abandons, à un taux proche de celui des groupes témoins (environ 17 % contre 15 %)[@vita2023accept].
 - **Un usage encore limité** : dans une enquête française en ligne de 2023 (104 réponses, surtout de psychiatres, financement par un laboratoire), 36,5 % des répondants déclarent utiliser la remédiation cognitive[@amp2026].

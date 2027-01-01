@@ -3,7 +3,7 @@
 - L’évaluation a quatre volets (clinique, neuropsychologique, fonctionnel, social) et cherche les capacités préservées autant que les difficultés.
 - La personne évalue aussi elle-même sa satisfaction, ses besoins et ses priorités par domaine de vie.
 - Le PSI met en regard, pour chaque domaine prioritaire, la situation actuelle, la situation souhaitée (avec ses mots), les ressources et freins, et les soins proposés.
-- Le PSI est daté, partagé avec la personne et révisé : c’est un outil de travail, pas un compte rendu.
+- La personne et l’équipe partagent un PSI daté. Elles le révisent ensemble.
 :::
 
 ::::accordeon[Les six étapes du parcours]{#ch3-parcours sous-titre="Qui fait quoi, et pourquoi dans cet ordre"}
@@ -110,11 +110,11 @@ Attendre la sortie pour penser à la réhabilitation crée des parcours en point
 :::
 
 :::accordeon[Les pièges les plus fréquents]{#ch3-pieges sous-titre="Et comment les éviter"}
-- **Un PSI écrit sans la personne**, ou présenté pour signature : c’est un compte rendu, pas un plan.
+- **Un PSI écrit sans la personne** la prive du choix des objectifs. Une signature en fin de rédaction ne suffit pas.
 - **Les objectifs de l’équipe** à la place de ceux de la personne : « prendre son traitement » est un moyen, rarement un objectif de vie.
 - **Trop d’objectifs à la fois** : deux ou trois priorités valent mieux que dix lignes.
 - **Des objectifs flous** : « améliorer l’autonomie » ne permet pas de savoir si l’on progresse.
-- **L’outil avant le besoin** : proposer l’atelier disponible plutôt que celui qui répond à l’objectif.
+- **L’outil avant le besoin** : proposer un atelier disponible sans vérifier s’il répond à l’objectif.
 - **Oublier l’environnement** : proches, logement, employeur, services sociaux font partie des leviers.
 - **Ne jamais réévaluer** : un PSI non révisé devient vite obsolète.
 :::

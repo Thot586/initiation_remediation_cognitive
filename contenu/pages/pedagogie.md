@@ -23,7 +23,7 @@ Les révisions espacées reprennent les notions à intervalles croissants[@ceped
 :::
 
 :::accordeon[Ne pas surcharger]{sous-titre="Charge cognitive, segmentation, double codage"}
-L’essentiel est en haut de chaque cours ; les détails sont repliés et s’ouvrent à la demande. Les contenus sont découpés en courtes sections, et les schémas accompagnent le texte plutôt que de le répéter. Ces choix suivent les principes de la théorie de la charge cognitive et de l’apprentissage multimédia[@vanmerrienboer2010; @mayer2010].
+L’essentiel est en haut de chaque cours ; les détails sont repliés et s’ouvrent à la demande. Les schémas complètent chaque section du cours. Ces choix suivent les principes de la théorie de la charge cognitive et de l’apprentissage multimédia[@vanmerrienboer2010; @mayer2010].
 :::
 
 :::accordeon[Apprendre en faisant, avec un guidage]{sous-titre="Apprentissage actif, cas guidés, idées reçues"}
@@ -38,7 +38,7 @@ Le test de positionnement et l’auto-évaluation du sentiment de compétence so
 - Navigation complète au clavier, structure de titres et libellés pour les lecteurs d’écran.
 - Mise en page adaptée des petits téléphones aux grands écrans ; plan du chapitre à côté du texte sur ordinateur.
 - Quatre tailles de texte, animations réduites si votre système le demande.
-- Copie en un clic des douze fiches « À retenir » et de vos résultats (dans les réglages et en fin d’évaluation).
+- Une copie des 12 fiches « À retenir » et de vos résultats.
 :::
 
 :::accordeon[Les versions de Madagascar]{sous-titre="Ce que la page demande au portail"}

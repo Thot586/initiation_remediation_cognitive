@@ -44,7 +44,7 @@ Trois charges médicamenteuses qui s’ajoutent aux troubles cognitifs liés à 
 
 **La charge anticholinergique.** Beaucoup de médicaments bloquent l’acétylcholine, un messager essentiel à l’attention et à la mémoire : les correcteurs (trihexyphénidyle, tropatépine, bipéridène), certains antipsychotiques, certains antidépresseurs, l’hydroxyzine. Leurs effets s’additionnent. Chez 1 120 personnes vivant avec une schizophrénie ou un trouble schizo-affectif, une charge élevée était associée à de moins bonnes performances dans tous les domaines cognitifs testés (étude transversale)[@joshi2021]. Une méta-analyse de 2025 le confirme : plus la charge est forte, plus la cognition globale est faible (25 études, 4 620 personnes)[@mancini2025]. Elle est aussi liée à des progrès moindres en entraînement cognitif : dans un petit essai (55 personnes), l’activité anticholinergique mesurée dans le sang expliquait à elle seule 20 % des différences de gain[@vinogradov2009]. Les recommandations européennes conseillent donc de la réduire[@vita2022]. :preuve[Preuves modérées]{niveau=moyen}
 
-**Les benzodiazépines et hypnotiques.** Ils sédatent, ralentissent et gênent la mémoire. Dans une petite étude sans tirage au sort (30 personnes traitées par un antipsychotique), réduire les benzodiazépines prises en journée a été suivi, quatre semaines plus tard, d’une amélioration de la mémoire verbale et de la mémoire de travail[@kitajima2012]. Dans une grande cohorte finlandaise, leur usage était associé à une mortalité plus élevée, surtout par suicide : c’est une association, pas une preuve de causalité, mais elle invite à la prudence[@tiihonen2012]. :preuve[Preuves faibles]{niveau=faible}
+**Les benzodiazépines et hypnotiques.** Ils sédatent, ralentissent et gênent la mémoire. Dans une petite étude sans tirage au sort (30 personnes traitées par un antipsychotique), réduire les benzodiazépines prises en journée a été suivi, quatre semaines plus tard, d’une amélioration de la mémoire verbale et de la mémoire de travail[@kitajima2012]. Dans une grande cohorte finlandaise, leur usage était associé à une mortalité plus élevée, surtout par suicide : cette association ne prouve pas un lien de cause à effet. Elle invite à la prudence[@tiihonen2012]. :preuve[Preuves faibles]{niveau=faible}
 
 **Une dose d’antipsychotique plus élevée que nécessaire.** Au-delà de la dose utile, augmenter encore le blocage dopaminergique ajoute surtout des effets indésirables[@kapur2000]. Dans un petit essai ouvert (61 personnes), réduire de moitié la dose de rispéridone ou d’olanzapine chez des personnes stabilisées a amélioré les scores cognitifs en 28 semaines, sans aggravation des symptômes ; les auteurs appellent à confirmer ce résultat[@takeuchi2013]. :preuve[Preuves faibles]{niveau=faible}
 
@@ -89,7 +89,7 @@ En pratique, les petites doses demandent des moyens adaptés : comprimés sécab
 :preuve[Preuves solides]{niveau=fort} réduire augmente le risque de rechute à court terme.
 :preuve[Preuves faibles]{niveau=faible} un bénéfice possible à long terme sur le fonctionnement, après un premier épisode.
 
-Réduire n’est donc ni interdit ni anodin : c’est un choix que la personne peut faire en connaissance de cause, en sachant que la rechute est plus probable dans les mois qui suivent, et avec un filet de sécurité. L’objectif n’est pas forcément l’arrêt : ce peut être la dose minimale qui protège.
+La personne peut choisir de réduire la dose avec son équipe. Le risque de rechute augmente dans les mois qui suivent. Avant la décision, discuter de ce risque et des recours possibles. L’objectif peut être la dose minimale qui protège, sans arrêter le traitement.
 
 :::idee-recue[Quand une personne va bien depuis longtemps, on peut arrêter d’un coup.]
 L’arrêt brutal est la façon la plus susceptible de provoquer rechute et symptômes de sevrage. Les adaptations au traitement persistent des mois après l’arrêt, ce qui explique que les rechutes se regroupent dans cette période[@horowitz2021].
@@ -125,14 +125,14 @@ Réduire un seul médicament à la fois permet de savoir ce qui produit quoi. Ch
 :::
 ::::
 
-::::accordeon[Décider et suivre ensemble]{#ch6-plan sous-titre="Un plan écrit, des signes connus de tous, un filet de sécurité"}
+::::accordeon[Décider et suivre ensemble]{#ch6-plan sous-titre="Le plan écrit, les signes d’alerte et les personnes à appeler"}
 Un plan de réduction tient sur une page et se construit avec la personne :
 
 :::etapes
 1. **Son objectif** : Ce qu’elle espère (« être moins dans le brouillard le matin ») et ce qu’elle craint.
 2. **Le médicament et le premier palier** : Un seul à la fois, une baisse proportionnelle, la date du prochain point.
 3. **Ses signes à elle** : Les signes de sevrage, qui apparaissent le plus souvent dans les jours suivant une baisse (sommeil, anxiété, malaise), et ses signes précoces de rechute, appris de son histoire.
-4. **Le filet de sécurité** : Qui appeler, quand revenir au palier précédent, le plan de crise conjoint à jour.
+4. **En cas de difficulté** : Qui appeler ? Quand revenir au palier précédent ? Le plan de crise conjoint est-il à jour ?
 5. **La mesure** : Ce que l’on regardera : vigilance du matin, rendez-vous tenus, bilan cognitif avant la remédiation.
 :::
 

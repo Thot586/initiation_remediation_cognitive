@@ -101,7 +101,7 @@ La motivation intrinsèque prédit l’engagement et les progrès en remédiatio
 - **construire une relation collaborative**, où le thérapeute est un allié ;
 - **rendre les progrès visibles** : graphiques, carnet de bord, retour précis sur les réussites.
 
-Les symptômes négatifs et l’autostigmatisation (« à quoi bon ») freinent l’engagement : on les repère et on en parle, plutôt que d’y voir un manque de volonté.
+Les symptômes négatifs et l’autostigmatisation (« à quoi bon ») freinent l’engagement : en parler avec la personne avant de conclure à un manque de volonté.
 :::
 
 ::::accordeon[Le cadre : qui, comment, combien]{#ch8-cadre sous-titre="Individuel ou groupe, papier ou écran, rythme et durée"}

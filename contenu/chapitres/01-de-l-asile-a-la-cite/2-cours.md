@@ -67,7 +67,7 @@ La loi 180 organise la fermeture progressive des hôpitaux psychiatriques italie
 :::
 
 :::accordeon[Le suivi intensif dans le milieu de vie]{date=1980 filtres=int}
-Stein et Test publient l’évaluation d’un modèle où l’équipe va vers la personne, chez elle, plutôt que de l’attendre à l’hôpital : c’est l’origine de l’:sigle[ACT][@stein1980].
+Stein et Test publient l’évaluation d’un modèle où l’équipe rencontre la personne à son domicile : c’est l’origine de l’:sigle[ACT][@stein1980].
 :::
 
 :::accordeon[Le secteur obtient sa base légale]{date=1986 filtres=fr}
@@ -159,7 +159,7 @@ La réhabilitation est une démarche des soignants et des services ; le rétabli
 - **Rétablissement** Un processus personnel, vécu de l’intérieur : reprendre le pouvoir sur sa vie et lui donner un sens, avec ou sans symptômes[@anthony1993; @deegan1988]. Le point de vue est celui de la personne. La réhabilitation est un moyen ; le rétablissement est ce qu’elle cherche à favoriser.
 :::
 
-Retenez la formule souvent utilisée dans les équipes : la réhabilitation est une démarche, pas un lieu. Elle peut se pratiquer à l’hôpital, au CMP, au domicile ou dans un centre spécialisé.
+Les équipes pratiquent la réhabilitation à l’hôpital, au CMP, au domicile ou dans un centre spécialisé.
 
 :::idee-recue[La réhabilitation est réservée à la schizophrénie.]
 Elle s’adresse aux personnes vivant avec un trouble psychique sévère et persistant qui retentit sur leur vie quotidienne : troubles schizophréniques avant tout, mais aussi troubles bipolaires, certaines formes de dépression, troubles obsessionnels compulsifs sévères et certains troubles du spectre de l’autisme[@dgos2019].

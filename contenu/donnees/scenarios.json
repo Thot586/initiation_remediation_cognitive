@@ -406,7 +406,7 @@
           {
             "t": "Attendre la fin des programmes pour en parler.",
             "q": "ok",
-            "fb": "Mieux vaut relier dès maintenant la remédiation au projet : c’est un moteur de motivation.",
+            "fb": "Relier la remédiation au projet dès le début peut soutenir la motivation.",
             "next": "end"
           },
           {

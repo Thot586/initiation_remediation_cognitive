@@ -114,7 +114,7 @@ Les mots du soin transmettent des attentes. Quelques reformulations courantes :
 
 ### Dans les décisions
 
-La personne a le droit d’essayer et de se tromper, comme tout le monde. Le rôle du soignant n’est pas de supprimer tout risque, mais d’aider à le peser, de prévoir un filet de sécurité et de rester disponible si cela ne marche pas.
+La personne a le droit d’essayer et de se tromper. Le soignant l’aide à évaluer les risques. Ensemble, ils prévoient qui contacter en cas de difficulté. Le soignant reste disponible si l’essai échoue.
 
 :::idee-recue[Être orienté rétablissement, c’est laisser faire.]
 C’est accompagner activement : informer, y compris sur les risques, proposer des soins efficaces, donner son avis de professionnel, puis respecter la décision de la personne et préparer avec elle un plan de secours.

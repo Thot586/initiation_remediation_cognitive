@@ -273,7 +273,7 @@
       "C’est une étape après la sortie de l’hôpital"
     ],
     "answer": 0,
-    "explain": "La réhabilitation est une démarche, pas un lieu : chaque équipe peut l’intégrer à sa pratique."
+    "explain": "Chaque équipe peut intégrer la réhabilitation à sa pratique, quel que soit le lieu."
   },
   {
     "id": "bilan-x-5",
@@ -837,7 +837,7 @@
       "Les effets sont petits à moyens, durables, obtenus avec une intervention bien tolérée, et plus nets sur le fonctionnement quand la remédiation est intégrée à la réhabilitation",
       "Les effets sont en réalité supérieurs à 1",
       "Les chiffres ne comptent pas, seul le ressenti importe",
-      "Il a raison, mieux vaut y renoncer"
+      "Il a raison, je renonce au projet"
     ],
     "answer": 0,
     "pts": 2,

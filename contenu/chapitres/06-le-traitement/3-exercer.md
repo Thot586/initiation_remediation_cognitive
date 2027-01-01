@@ -11,5 +11,5 @@ Une personne que vous accompagnez vous dit : « J’aimerais arrêter mon traite
 
 ---
 
-Commencer par comprendre : « Qu’est-ce qui vous fait penser à arrêter ? Qu’est-ce qui vous gêne ? Qu’espérez-vous ? » Puis informer sans dramatiser ni banaliser, et proposer d’en parler ensemble avec le psychiatre. Rappeler qu’un arrêt brutal est le plus risqué, qu’une réduction progressive est possible, et qu’on peut préparer ensemble un plan avec des signes d’alerte et un filet de sécurité.
+Commencer par comprendre : « Qu’est-ce qui vous fait penser à arrêter ? Qu’est-ce qui vous gêne ? Qu’espérez-vous ? » Puis informer sans dramatiser ni banaliser, et proposer d’en parler ensemble avec le psychiatre. Rappeler qu’un arrêt brutal est le plus risqué, qu’une réduction progressive est possible, et qu’on peut préparer ensemble un plan qui précise les signes d’alerte et les personnes à appeler.
 :::
