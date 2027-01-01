@@ -306,6 +306,10 @@
 :is(#lx, .luxe) :is(.qcard, .result, .scn):focus {
   outline: none;
 }
+/* À l'ouverture d'une page, le titre reçoit le focus tout seul. Le cadre revient au premier appui sur Tab. */
+:is(#lx, .luxe) h1[data-arrivee]:focus {
+  outline: none;
+}
 .result__score {
   display: flex;
   flex-wrap: wrap;

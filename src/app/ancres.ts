@@ -159,6 +159,11 @@ export function suivreLesAncres() {
     if (plan) plan.open = false;
     montrer(cible);
   };
+  const auClavier = (e: KeyboardEvent) => {
+    if (e.key !== "Tab") return;
+    window.removeEventListener("keydown", auClavier);
+    document.querySelector<HTMLElement>("h1[data-arrivee]")?.removeAttribute("data-arrivee");
+  };
   const raf = window.requestAnimationFrame(() => {
     const [navigation] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
     if (navigation?.type === "back_forward") {
@@ -169,7 +174,12 @@ export function suivreLesAncres() {
       if (el) montrer(el);
       else if (document.activeElement === document.body) {
         const titre = document.querySelector<HTMLElement>("main h1");
-        if (titre) placerFocus(titre);
+        if (titre) {
+          // Le lecteur d'écran lit le titre. Sans appui sur Tab, aucun cadre ne l'entoure (interactive.css).
+          titre.dataset.arrivee = "";
+          window.addEventListener("keydown", auClavier);
+          placerFocus(titre);
+        }
       }
     }
   });
@@ -188,6 +198,7 @@ export function suivreLesAncres() {
     window.removeEventListener("scroll", retenirApresDefilement);
     document.removeEventListener("focusin", retenirFocus);
     document.removeEventListener("click", clic);
+    window.removeEventListener("keydown", auClavier);
     dernierFocus = null;
   };
 }
