@@ -87,7 +87,7 @@ La loi du 11 février 2005 inclut l’altération des fonctions psychiques dans 
 :::
 
 :::accordeon[La convention de l’ONU]{date=2006 filtres=int}
-La :sigle[CDPH] affirme l’égalité des droits, l’autonomie de décision et l’inclusion des personnes handicapées, y compris psychiques. La France la ratifie en 2010[@crpd].
+La :sigle[CDPH] affirme l’égalité des droits, l’autonomie de décision et l’inclusion des personnes en situation de handicap, y compris psychique. La France la ratifie en 2010[@crpd].
 :::
 
 :::accordeon[« Un chez-soi d’abord »]{date=2011 filtres=fr}
